@@ -93,9 +93,9 @@ DECISIONS = [
            "The layout on the Rosetta Stone itself (BM EA 24) was not checked; the derivation follows the book's figure."],
   'would_decide': 'N16/N17: a larger image of the same cartouche, or a facsimile of the stone (the BM record lists Quirke & Andrews 1988, "The Rosetta Stone: facsimile drawing").'},
  {'id': 'd22',
-  'question': 'nswt-bjtj written as a 2×2 group (M23 L2 over X1 X1): is the order difference honorific or graphic transposition ("Allen against Poe")?',
-  'decision': 'Graphic. TRANSPOSE(graphic) stays, now decided. Allen and Poe do not disagree: Allen too reads the sedge-first order of nswt as making a compact group under the meaning he prefers.',
-  'outcome': 'DECIDED (type); OPEN (whether there is a reorder at all)',
+  'question': 'nswt-bjtj written as a 2×2 group (M23 L2 over X1 X1): is the order difference honorific or graphic transposition ("Allen against Poe"), and is the 2×2 walked by rows or by columns?',
+  'decision': 'Default layer A is GRID(cols) [⿰ [⿱ M23 X1] [⿱ L2 X1]], approved by Grant 2026-11-29. WALK_read(tree, LINE) of that tree is M23 X1 L2 X1 and matches the reading, so no TRANSPOSE is marked. Basis of the GRID choice (recorded separately from the reading order): AES encoder practice 192/207; HieroJax 4/5; not decided by the source picture. Alternative: GRID(rows) [⿱ [⿰ M23 L2] [⿰ X1 X1]] + TRANSPOSE(graphic). Under the rows tree the reorder type is graphic, decided 2026-11-27: Allen and Poe do not disagree; Allen too reads the sedge-first order of nswt as making a compact group under the meaning he prefers. Gardiner §16 reading (b) (upper before lower inside each stacked pair) is compatible with the column tree; it is not the recorded basis.',
+  'outcome': 'DECIDED (default GRID(cols), Grant 2026-11-29; type graphic under the rows tree, 2026-11-27)',
   'evidence': [
    {'source': 'Gardiner 1957', 'locus': '§55, p. 51', 'label': 'source',
     'finding': 'This very group (sedge and bee over two t) is listed among abbreviations as n-sw-bit "king of Upper and Lower Egypt", literally "he who belongs to the sedge of Upper Egypt and the bee of Lower Egypt".'},
@@ -116,9 +116,13 @@ DECISIONS = [
    {'source': 'Rahman', 'locus': 'p. 81', 'label': 'observation (this site)',
     'finding': 'The figure shows sedge and bee over two t; no n (N35) is written.'},
   ],
-  'status': 'HYPOTHESIS (the tree); reorder type graphic from Gardiner 1957 §§55–57, Allen 2010 §4.15, Poe 2010 pp. 6, 63; row vs column walk OPEN.',
-  'open': ['Whether the 2×2 quadrat is walked by rows (sedge, bee, t, t: a graphic reorder) or by columns (sedge, t, bee, t: no reorder). The book\'s figure fits both trees.'],
-  'would_decide': 'A rule for walking a 2×2 quadrat. This is backlog item 5 (a v1 label for column reading order), which needs Grant\'s approval before anything is added.'},
+  'status': 'HYPOTHESIS (the tree); layer A GRID(cols), approved by Grant 2026-11-29 (basis: AES encoder practice 192/207; HieroJax 4/5; not decided by the source picture); alternative GRID(rows) + TRANSPOSE(graphic); reorder type under the rows tree graphic from Gardiner 1957 §§55–57, Allen 2010 §4.15, Poe 2010 pp. 6, 63.',
+  'open': [],
+  'would_decide': None,
+  'grid': 'cols',
+  'grid.basis': 'AES encoder practice 192/207; HieroJax 4/5; not decided by the source picture',
+  'layer_A': '[⿰ [⿱ M23 X1] [⿱ L2 X1]]',
+  'layer_A_alternative': '[⿱ [⿰ M23 L2] [⿰ X1 X1]]'},
 ]
 
 
@@ -194,7 +198,11 @@ def check_drv():
     d03, d20, d22 = ds['d03'], ds['d20'], ds['d22']
     if d03['B'] != '[CLOSE [SPELL2 n1:PHON1 n2:PHON1] n3:DET_H]' or d03.get('B_alt'): errs.append('d03: layer B is not the decided CLOSE tree')
     if 'OPEN' in d20['status'].split('N16')[0]: errs.append('d20: orientation still marked OPEN')
-    if d22['reorder'] != 'TRANSPOSE(graphic)' or 'decided' not in d22['status']: errs.append('d22: reorder type not recorded as decided graphic')
+    if d22['A'] != '[⿰ [⿱ n1 n3] [⿱ n2 n4]]': errs.append('d22: layer A is not the decided GRID(cols) tree')
+    if d22['reorder'] != '-': errs.append('d22: default GRID(cols) must have no TRANSPOSE')
+    if d22.get('grid') != 'cols': errs.append('d22: GRID(cols) not recorded')
+    if 'HYPOTHESIS' not in d22['status'] or 'Grant 2026-11-29' not in d22['status']:
+        errs.append('d22: status must keep HYPOTHESIS and record Grant 2026-11-29')
     for d in ds.values():
         if d['errors']: errs.append(f"{d['id']}: {d['errors']}")
     rej = DV.parse_bracket(DECISIONS[0]['rejected'])
@@ -212,7 +220,7 @@ def main():
     if errs:
         print('\n'.join(errs)); sys.exit(1)
     hj = hierojax_bjtj()
-    out = {'date': '2026-11-27', 'item': 'EXPLORATION backlog 4', 'sources': SOURCES, 'decisions': DECISIONS,
+    out = {'date': '2026-11-29', 'item': 'EXPLORATION backlog 4 and 5', 'sources': SOURCES, 'decisions': DECISIONS,
            'heights': heights,
            'counts': {'aes': aes_counts(A), 'hierojaxNswtBjtj': {'groups': hj, 'byClass': dict(Counter(g['class'] for g in hj))}},
            'note': 'Counts are context, not rules. TLA sign sequences are editorial linearizations; HieroJax relative positions are '

@@ -41,7 +41,13 @@ def qrow(d, size='3.2em'):
 def card(d, bi):
     sig = ' '.join(f"{s['id']}={s['code']}" for s in d['signs_list'])
     A = d['A_tree']; B = d['B_tree']; Balt = d['B_alt_tree']
-    lay = [f'<div class="layer"><div class="lab">{bi("層 A：配置（主要部なし）", "Layer A: layout (headless)")}</div><pre class="bracket">{esc(d["A"])}</pre><div class="svgscroll">{DV.svg_tree(A, d, "A")}</div></div>']
+    a_lab = bi("層 A：配置（主要部なし）", "Layer A: layout (headless)")
+    if d.get('grid'):
+        a_lab += f' · GRID({esc(d["grid"])})'
+    lay = [f'<div class="layer"><div class="lab">{a_lab}</div><pre class="bracket">{esc(d["A"])}</pre><div class="svgscroll">{DV.svg_tree(A, d, "A")}</div></div>']
+    if d.get('grid.basis'):
+        lay[0] += f'<p class="meta">{bi("根拠", "basis")}: {esc(d["grid.basis"])}</p>'
+
     if B:
         lay.append(f'<div class="layer"><div class="lab">{bi("層 B：型付きの機能（主要部 _H）", "Layer B: typed function (heads _H)")}</div><pre class="bracket">{esc(d["B"])}</pre><div class="svgscroll">{DV.svg_tree(B, d, "B")}</div></div>')
     else:
@@ -53,7 +59,12 @@ def card(d, bi):
         walk = (f'<div class="layer"><div class="lab">WALK_write ≠ WALK_read · {esc(d["reorder"])}</div>'
                 f'<div class="svgscroll">{DV.svg_walk(d)}</div></div>')
     else:
-        walk = f'<p class="meta">WALK_write = WALK_read = {" ".join(d["read_list"])}</p>'
+        seq = ' '.join(d['read_list'])
+        if d.get('grid'):
+            walk = f'<p class="meta">WALK_read(tree, LINE) = {seq} · WALK_write = WALK_read</p>'
+        else:
+            walk = f'<p class="meta">WALK_write = WALK_read = {seq}</p>'
+
     mm = ''
     for key, lab in (('mismatch', 'B'), ('mismatch_alt', 'B_alt')):
         for m in d[key]:
@@ -140,8 +151,8 @@ def pages(bi):
 
 <h2>{bi("4. 順序：木と歩き", "4. Order: trees and walks")}</h2>
 <p>{bi(
- "木は階層だけを表す。順序は木の上の線形化として別に書く。WALK_write は層 A の葉を左から、縦の結合では上から辿った並びである。本書（pp. 60–61）が Bruaw から引く「上の記号が先」という規則は、この既定の歩きの定義そのものである（<a href=\"rahman#d25\">d25</a>）。WALK_read は読む順で、層 B の葉の並びと一致しなければならない。",
- "A tree records hierarchy only; order is written separately as linearizations over it. WALK_write is the leaf order of layer A read left to right, top first at vertical joins. The rule the book takes from Bruaw (pp. 60–61), signs above come first, is exactly the definition of this default walk (<a href=\"rahman#d25\">d25</a>). WALK_read is the reading order and must equal the leaf order of layer B.")}</p>
+ "木は階層だけを表す。順序は木の上の線形化として別に書く。読む順の既定の歩きは WALK_read(tree, LINE) と書き、層 A を深さ優先で辿る。⿱ は上を下より先にし（Gardiner 1957 §16, p. 25；Allen 2010 §1.7, p. 5）、⿰ は行の始まりに近い娘を先にする。⿰ の順は LINE(rtl|ltr) に依存する。LINE は行の性質であり、木の性質ではない。このサイトの WALK_write は、選んだ層 A のその既定の歩きである。本書（pp. 60–61）が Bruaw から引く「上の記号が先」という規則は、⿱ についてのこの既定そのものである（<a href=\"rahman#d25\">d25</a>）。層 B の葉の並びは、読む順の WALK_read と一致しなければならない。",
+ "A tree records hierarchy only; order is written separately as linearizations over it. The default reading walk is written WALK_read(tree, LINE): a depth-first walk of layer A, with ⿱ read top before bottom (Gardiner 1957, §16, p. 25; Allen 2010, §1.7, p. 5) and ⿰ read from the daughter nearer the line start. The ⿰ order depends on LINE(rtl|ltr). LINE is a property of the line, not of the tree. WALK_write on this site is that default walk of the chosen layer-A tree. The rule the book takes from Bruaw (pp. 60–61), signs above come first, is exactly this default for ⿱ (<a href=\"rahman#d25\">d25</a>). The leaf order of layer B must equal the reading-order WALK_read.")}</p>
 <p>{bi(
  f"二つの歩きが食い違うときは、木は一つのまま、歩きの上に並べ替えを記す（規格の既定 (b)）。ラベルは TRANSPOSE(honorific) または TRANSPOSE(graphic) である。漢字のサイトの<a href=\"{KANJI}walk-permutation\">「書き順と歩き順の置換」</a>の語彙でいえば、敬意による転置は reorder の型に当たる。尊ぶ語のかたまりが、それが追い越すかたまりより先に書かれる。今回の例には return の型に当たるものはない。",
  f"When the two walks differ, the tree stays single and the reorder is marked on the walk (the standard's default (b)), labelled TRANSPOSE(honorific) or TRANSPOSE(graphic). In the vocabulary of the kanji site's <a href=\"{KANJI}walk-permutation\">written order vs walk order</a>, honorific transposition is of the reorder type: the honoured block is written ahead of the block it passes. No case of the return type occurs here.")}</p>
@@ -177,7 +188,7 @@ def pages(bi):
 <tr><td>1</td><td>{bi("根のある順序木。節点は演算子のラベル・項数・娘から成る。葉は字形と語釈。ブラケット形式が正本で、図はそこから生成する。項数は演算子が決め、娘の数が違えば検査器が落とす。", "Rooted ordered tree; node = operator label + arity + daughters; leaves = glyph + gloss. Bracket form is the source of truth; figures are generated from it. Arity is fixed by the operator; a wrong daughter count fails the checker.")}</td><td>{bi("<code>data/derivations/rahman.drv</code> の A・B の行。図は <code>tools/derivations.py</code> が生成する。", "The A and B lines of <code>data/derivations/rahman.drv</code>; figures from <code>tools/derivations.py</code>.")}</td></tr>
 <tr><td>2</td><td>{bi("主要部は機能の木にだけ置き、_H で示す。配置の木には主要部がない。", "Heads only in the function tree, marked _H; layout trees are headless.")}</td><td>{bi("限定符（DET）にだけ _H を付ける。", "Only determinatives (DET) carry _H.")}</td></tr>
 <tr><td>3</td><td>{bi("二つの層：A 配置、B 型付きの機能。葉の番号でつなぎ、食い違いは明記する。", "Two layers: A layout, B typed function; linked by node ids; mismatches stated.")}</td><td>{bi("方形の木と記号のはたらきの木。食い違いは MISMATCH として自動で報告する。", "Quadrat tree and sign-function tree; mismatches reported automatically as MISMATCH.")}</td></tr>
-<tr><td>4</td><td>{bi("木は階層、順序は木の上の名前付きの線形化（WALK）。例外は記録し、木には組み込まない。", "Tree = hierarchy; order = named linearizations (WALK). Exceptions are recorded, not built into the tree.")}</td><td>WALK_write, WALK_read</td></tr>
+<tr><td>4</td><td>{bi("木は階層、順序は木の上の名前付きの線形化（WALK）。例外は記録し、木には組み込まない。", "Tree = hierarchy; order = named linearizations (WALK). Exceptions are recorded, not built into the tree.")}</td><td>WALK_write, WALK_read(tree, LINE)</td></tr>
 <tr><td>5</td><td>{bi("並べ替え：(a) 移動（層 B が支持するときだけ）、(b) 線形化の並べ替え。既定は (b) で、WALK_write ≠ WALK_read と記し、TRANSPOSE(honorific) のラベルを付ける。", "Reordering: (a) movement, only if layer B argues for it; (b) linearization reorder, marked WALK_write ≠ WALK_read with TRANSPOSE(honorific). Default (b).")}</td><td>{bi("すべて (b)。書記上の並べ替えには TRANSPOSE(graphic) も使う。", "All (b); TRANSPOSE(graphic) is also used for graphic reorders.")}</td></tr>
 <tr><td>6</td><td>{bi("どの木にも HYPOTHESIS。確かな事実には出典。未決は OPEN。CONJECTURE は使わない。グラントの考えは GRANT'S HYPOTHESIS（グラントの仮説）と明記する。", "HYPOTHESIS on every tree; attested facts with source; OPEN for unresolved; no CONJECTURE; Grant's ideas credited as GRANT'S HYPOTHESIS.")}</td><td>{bi("各導出の見出しに表示する。", "Shown in each derivation's header line.")}</td></tr>
 <tr><td>7</td><td>{bi("主張しないこと：記号の木は統語・Merge・X バー・θ ではない。書き順・読み順は心理的な導出ではない。機能の木は語の形態・意味そのものではない。二つの水準が同じだとは言わない。並行関係は「グラントの承認待ち」の注に置く。", "Not claimed: glyph trees are syntax / Merge / X-bar / θ; stroke or reading order is a psychological derivation; function tree = word morphology/semantics; the two levels are the same. Any parallel goes in a 'Parallel (for Grant to approve)' note.")}</td><td>{bi("<a href=\"derivations\">二層の導出</a>の最後に明記する。", "Stated at the end of <a href=\"derivations\">Two-layer derivations</a>.")}</td></tr>
@@ -193,7 +204,20 @@ signs: n1 U7 mr | n2 D21 r | n3 A2
 A: [LINE2 [⿱ n1 n2] n3]
 B: [CLOSE [CMPL2 n1:PHON2 n2:COMPL] n3:DET_H]
 read: n1 n2 n3</pre>
-<p class="meta">{bi("クレジット：規格 v1 は Syntax · Semantics · Interface とともに起草し、グラントが承認した。", "Credit: standard v1 drafted with Syntax · Semantics · Interface; approved by Grant Golland.")}</p>
+<h2>{bi("2×2 の方形のラベル GRID（v1）", "The GRID label for 2×2 quadrats (v1)")}</h2>
+<p>{bi(
+ "2026年11月29日にグラントが承認した、このサイトでのラベルである。個々の木の状態は HYPOTHESIS のままである。",
+ "A label for use on this site, approved by Grant on 29 November 2026. Status on individual trees remains HYPOTHESIS.")}</p>
+<p>{bi(
+ "2×2 の格子は歩きの例外ではなく、層 A の選択である。GRID(cols) は［⿰［⿱ a c］［⿱ b d］］で、歩きは a・c・b・d である。GRID(rows) は［⿱［⿰ a b］［⿰ c d］］で、歩きは a・b・c・d である。出典の図が決められないときは GRID(OPEN) とし、両方の木を残す。",
+ "A 2×2 grid is a layer-A choice, not a walk exception. GRID(cols) is [⿰ [⿱ a c] [⿱ b d]] and walks a, c, b, d. GRID(rows) is [⿱ [⿰ a b] [⿰ c d]] and walks a, b, c, d. When the source picture cannot decide, the label is GRID(OPEN) and both trees are kept.")}</p>
+<p>{bi(
+ "各 GRID の選択の根拠は、読みの順とは別に記録する。根拠と読みを循環させないためである。選んだ木の WALK_read(tree, LINE) が読みの順と異なるときにだけ、歩きの上に TRANSPOSE(graphic) を付ける。",
+ "The basis of each GRID choice is recorded separately from the reading order, so the choice is not circular. TRANSPOSE(graphic) is marked on the walk only when WALK_read(tree, LINE) of the chosen tree differs from the reading order.")}</p>
+<p>{bi(
+ "d22（nswt-bjtj）の既定は GRID(cols) である。根拠は AES の編者の並べ方 192/207、HieroJax の組み方 4/5 であり、本書の図だけでは決まらない。別案は GRID(rows) に TRANSPOSE(graphic) を付けたものである。決定はグラントによる。詳しくは<a href=\"resolutions#d22\">未決の解決</a>を見よ。",
+ "The default for d22 (nswt-bjtj) is GRID(cols). The basis is AES encoder practice, 192/207, and HieroJax grouping, 4/5; it is not decided by the book's figure. The alternative is GRID(rows) with TRANSPOSE(graphic). The decision is Grant's. See <a href=\"resolutions#d22\">Resolutions</a>.")}</p>
+<p class="meta">{bi("クレジット：規格 v1 は Syntax · Semantics · Interface とともに起草し、2026年11月21日にグラントが承認した。GRID ラベル（v1）は2026年11月29日にグラントが承認した。", "Credit: standard v1 drafted with Syntax · Semantics · Interface; approved by Grant Golland on 21 November 2026. The GRID label (v1) was approved by Grant on 29 November 2026.")}</p>
 '''
 
     groups = ''
@@ -271,9 +295,9 @@ read: n1 n2 n3</pre>
 <h2>{bi("未決の問い", "Open questions")}</h2>
 <ul>
 <li>{bi("解決（2026年11月27日）：d03 ḥb の W3 は綴りを閉じる限定符とした（Gardiner 1957, p. 527; Allen 2010, p. 448）。<a href=\"resolutions#d03\">未決の解決</a>を見よ。", "Resolved (27 Nov 2026): in d03 ḥb, W3 is the determinative closing the spelling (Gardiner 1957, p. 527; Allen 2010, p. 448). See <a href=\"resolutions#d03\">Resolutions</a>.")}</li>
-<li>{bi("解決（2026年11月27日）：d22 の転置は書記上のもの（graphic）とした。2×2 の方形を行ごとに辿るか列ごとに辿るかは OPEN のまま。<a href=\"resolutions#d22\">未決の解決</a>を見よ。", "Resolved (27 Nov 2026): the d22 reorder is graphic. Whether the 2×2 quadrat is walked by rows or by columns stays OPEN. See <a href=\"resolutions#d22\">Resolutions</a>.")}</li>
+<li>{bi("解決（2026年11月27日）：d22 の転置は、行ごとの木を取る場合、書記上のもの（graphic）とした。<a href=\"resolutions#d22\">未決の解決</a>を見よ。", "Resolved (27 Nov 2026): the d22 reorder, if the row tree is taken, is graphic. See <a href=\"resolutions#d22\">Resolutions</a>.")}</li>
 <li>{bi("解決（2026年11月27日）：d20 の図は右から左に読み、記号は右を向く。向きの食い違いはなかった。<a href=\"resolutions#d20\">未決の解決</a>を見よ。", "Resolved (27 Nov 2026): the d20 figure reads right to left and its signs face right; there was no mismatch. See <a href=\"resolutions#d20\">Resolutions</a>.")}</li>
-<li>{bi("方形の中で列ごとに読む並べ替え（d22）に、規格 v1 で専用のラベルを設けるべきか。", "Should v1 add a label for column-wise reading inside a quadrat (d22)?")}</li>
+<li>{bi("解決（2026年11月29日、グラント）：2×2 の方形には GRID(cols)・GRID(rows)・GRID(OPEN) のラベルを用いる。d22 の既定は GRID(cols) である。根拠は AES 192/207、HieroJax 4/5 であり、本書の図だけでは決まらない。別案は GRID(rows)＋TRANSPOSE(graphic)。<a href=\"notation\">記法</a>と<a href=\"resolutions#d22\">未決の解決</a>を見よ。", "Resolved (29 Nov 2026, Grant): a 2×2 quadrat is labelled GRID(cols), GRID(rows) or GRID(OPEN). The default for d22 is GRID(cols). The basis is AES 192/207 and HieroJax 4/5; it is not decided by the book's figure. The alternative is GRID(rows) + TRANSPOSE(graphic). See <a href=\"notation\">Notation</a> and <a href=\"resolutions#d22\">Resolutions</a>.")}</li>
 </ul>
 '''
     return derivations, notation, rahman
