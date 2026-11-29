@@ -13,10 +13,11 @@ import page_depth as PD
 import page_boundaries as PB
 import page_second_text as PS
 import page_resolutions as PR
+import page_hieratic as PH
 
 NAV = [('index', 'トップ', 'Top'), ('concept', '考え方', 'Concept'), ('operators', '演算子', 'Operators'),
        ('derivations', '二層の導出', 'Derivations'), ('notation', '記法', 'Notation'),
-       ('pilot', 'パイロット調査', 'Pilot'), ('rahman', 'ラフマン再読', 'Rahman'), ('depth', '深さの在りか', 'Depth'), ('boundaries', '方形と語', 'Boundaries'), ('second-text', '二つ目のテキスト', 'Second texts'), ('resolutions', '未決の解決', 'Resolutions'), ('sources', '出典', 'Sources')]
+       ('pilot', 'パイロット調査', 'Pilot'), ('rahman', 'ラフマン再読', 'Rahman'), ('depth', '深さの在りか', 'Depth'), ('boundaries', '方形と語', 'Boundaries'), ('second-text', '二つ目のテキスト', 'Second texts'), ('resolutions', '未決の解決', 'Resolutions'), ('hieratic', 'ヒエラティックの筆', 'Hieratic'), ('sources', '出典', 'Sources')]
 
 def bi(ja, en, tag='span', cls=''):
     c = f' {cls}' if cls else ''
@@ -135,6 +136,7 @@ index = f'''
 <a class="card" href="boundaries"><strong>{bi("方形の境目と語の境目", "Quadrat and word boundaries")}</strong><span>{bi("EA 581 と EA 162 で、方形が TLA の語の境目をまたぐ頻度。", "How often a quadrat crosses a TLA word boundary, in EA 581 and EA 162.")}</span></a>
 <a class="card" href="second-text"><strong>{bi("二つ目のテキスト", "Second texts")}</strong><span>{bi("列で横の結合が増えるか：EA 614・EA 567・EA 162 で EA 581 の観察を確かめる。", "Do horizontal joins rise in columns? The EA 581 observation checked on EA 614, EA 567 and EA 162.")}</span></a>
 <a class="card" href="resolutions"><strong>{bi("未決の解決", "Resolutions")}</strong><span>{bi("d03・d20・d22 の未決を文法書のページで決める：限定符の木、図の向き、書記上の転置。", "The open points of d03, d20 and d22 settled from the grammars: the determinative tree, the figure's orientation, graphic transposition.")}</span></a>
+<a class="card" href="hieratic"><strong>{bi("ヒエラティックの筆", "Hieratic strokes")}</strong><span>{bi("AKU-PAL の模写は筆ごとの輪郭を写すが、筆の順の欄はない。重なりから読める順と、歩きの層が OPEN である理由。", "AKU-PAL facsimiles outline single strokes but have no stroke-order field: what order the overlaps show, and why a walk layer stays OPEN.")}</span></a>
 <a class="card" href="sources"><strong>{bi("出典", "Sources")}</strong><span>{bi("一次資料、コーパス、ライセンス。", "Primary sources, corpora, licences.")}</span></a>
 </div>
 <div class="flag spec">{bi(
@@ -163,11 +165,11 @@ concept = f'''
  "漢字のサイトの大部分は、筆順を木のたどり方として調べている。ヒエログリフの記号は絵であり、記号の中の線を引く順序が規範として定められていたことを示す資料は、少なくとも記念碑の書体については見つかっていない。だからこの層には足場がない。",
  "Most of the kanji site studies stroke order as a walk through the tree. Hieroglyphic signs are pictures, and for the monumental script there is no evidence we have found that the order of lines inside a sign was ever prescribed. So this layer has nothing to stand on.")}</p>
 <p>{bi(
- "筆記体のヒエラティックには手がかりがある。マインツの AKU-PAL データベースは、版1.3（2024年）から、ヒエラティックの字形ごとに筆の運び（Strichfolge）をベクトル画像で示している。Regulski（2018）は、パピルス Gardiner II（BM EA 10676）で、記号を組み立てる個々の筆の運びを調べ、一つの文書の中でどこまで揃っているかを論じている。",
- "The cursive hieratic script offers some leads. Since version 1.3 (2024) the AKU-PAL database in Mainz shows the stroke sequence (Strichfolge) of hieratic graphemes as vector graphics. Regulski (2018) studies the individual brush strokes that build signs in Papyrus Gardiner II (BM EA 10676) and asks how standardised they are within a single document.")}</p>
+ "筆記体のヒエラティックには手がかりがある。マインツの AKU-PAL データベースは、版1.3（2023年11月23日）から「筆の順をベクトル画像で表示」している（同サイト「Über AKU-PAL」）。Regulski（2018）は、パピルス Gardiner II（BM EA 10676）で、記号を組み立てる個々の筆の運びを調べ、一つの文書の中でどこまで揃っているかを論じている。",
+ "The cursive hieratic script offers some leads. Since version 1.3 (23 Nov 2023) the AKU-PAL database in Mainz offers a “display of stroke sequence as vector graphic” (its “Über AKU-PAL” page). Regulski (2018) studies the individual brush strokes that build signs in Papyrus Gardiner II (BM EA 10676) and asks how standardised they are within a single document.")}</p>
 <div class="flag spec">{bi(
- "<strong>推測。</strong>ヒエラティックの筆の運びが、漢字の筆順のような共有の規範だったのか、書き手ごとの癖だったのかは、ここではまだ確かめていない。Regulski の論文は個人の書き癖を手がかりにしており、規範の存在を示すものではない。",
- "<strong>Speculation.</strong> Whether hieratic stroke sequences were a shared norm like kanji stroke order, or individual habit, has not been checked here. Regulski's paper works from individual writing habits; it does not show that a norm existed.")}</div>
+ "<strong>OPEN。</strong>ヒエラティックの筆の運びが、漢字の筆順のような共有の規範だったのか、書き手ごとの癖だったのかは決まっていない。Regulski の論文は個人の書き癖を手がかりにしており、規範の存在を示すものではない。AKU-PAL のデータが筆の順について何を言えるかは<a href=\"hieratic\">ヒエラティックの筆</a>で調べた。",
+ "<strong>OPEN.</strong> Whether hieratic stroke sequences were a shared norm like kanji stroke order, or individual habit, is not settled. Regulski's paper works from individual writing habits; it does not show that a norm existed. What the AKU-PAL data can say about stroke order is examined on <a href=\"hieratic\">Hieratic strokes</a>.")}</div>
 
 <h2>{bi("3. 意味が変わるもの：読む向き", "3. What changes meaning: reading direction")}</h2>
 <p>{bi(
@@ -402,7 +404,7 @@ pilot = f'''
 <ul>
 <li>{bi("方形の境界は語の境界とどれだけ一致するか。TLA の語の区切りと照らし合わせて数えた。<a href=\"boundaries\">方形の境目と語の境目</a>を見よ。", "How often do quadrat boundaries match word boundaries? Counted against the TLA word division: see <a href=\"boundaries\">Quadrat and word boundaries</a>.")}</li>
 <li>{bi("縦書きの列で横の結合が増えるのは、列の幅に記号を詰めるためか。ほかの石碑やパピルスの転写でも同じか。", "Do horizontal joins rise in columns because signs are packed to the column's width? Does the same hold on other stelae, and in transcriptions of papyri?")}</li>
-<li>{bi("ヒエラティックの筆の運び（AKU-PAL の Strichfolge）は、書き手を越えて共有された順序だったか。", "Were hieratic stroke sequences (AKU-PAL's Strichfolge) an order shared across scribes?")}</li>
+<li>{bi("ヒエラティックの筆の運び（AKU-PAL の Strichfolge）は、書き手を越えて共有された順序だったか。AKU-PAL には筆の順の欄がない。<a href=\"hieratic\">ヒエラティックの筆</a>を見よ。", "Were hieratic stroke sequences (AKU-PAL's Strichfolge) an order shared across scribes? AKU-PAL has no stroke-order field: see <a href=\"hieratic\">Hieratic strokes</a>.")}</li>
 <li>{bi("同じ語の方形の組み方は、時代や素材でどれだけ揺れるか。", "How much does the quadrat layout of the same word vary by period and medium?")}</li>
 </ul>
 '''
@@ -435,7 +437,7 @@ SRC = [
  ]),
  (bi('筆の運び（ヒエラティック）', 'Stroke sequence (hieratic)'), [
   ('Regulski, I. “Writing habits as identity marker: on sign formation in Papyrus Gardiner II.” In <i>Ägyptologische „Binsen“-Weisheiten III</i>. Stuttgart: Franz Steiner, 2018. doi:10.25358/openscience-395.', 'https://doi.org/10.25358/openscience-395'),
-  ('AKU-PAL: Paläographie des Hieratischen und der Kursivhieroglyphen, Mainz. Version 1.3 (27 Feb 2024) adds “display of stroke sequence as vector graphics”.', 'https://en.aku.uni-mainz.de/2024/02/27/aku-pal-version-1-3-released/'),
+  ('AKU-PAL: Paläographie des Hieratischen und der Kursivhieroglyphen, Mainz. “Über AKU-PAL”, version history: version 1.3, published 23 Nov 2023, adds “Anzeige der Strichfolge als Vektorgrafik”. Read 28 Nov 2026.', 'https://aku-pal.uni-mainz.de/about'),
  ]),
  (bi('コーパスとライセンス', 'Corpora and licences'), [
   ('Thesaurus Linguae Aegyptiae, Original Earlier Egyptian sentences, corpus v18, premium (Hugging Face; CC BY-SA 4.0). Hieroglyphs in Unicode, but without format controls: 0 of 12,773 sentences contain U+13430–U+1345F (checked 21 Nov 2026).', 'https://huggingface.co/datasets/thesaurus-linguae-aegyptiae/tla-Earlier_Egyptian_original-v18-premium'),
@@ -451,6 +453,7 @@ SRC.append((bi('深さの在りか（漢字の木）', 'Where the depth sits (ka
 SRC.append((bi('方形の境目と語の境目（語の区切り）', 'Quadrat and word boundaries (word division)'), PB.SOURCES))
 SRC.append((bi('二つ目のテキスト（行と列）', 'Second texts (rows and columns)'), PS.SOURCES))
 SRC.append((bi('未決の解決（d03・d20・d22）', 'Resolutions (d03, d20, d22)'), PR.SOURCES))
+SRC.append((bi('ヒエラティックの筆（AKU-PAL）', 'Hieratic strokes (AKU-PAL)'), PH.SOURCES))
 src_html = ''
 for head, items in SRC:
     src_html += f'<h2>{head}</h2><ul>' + ''.join(f'<li>{t}' + (f' <a href="{u}">{u}</a>' if u else '') + '</li>' for t, u in items) + '</ul>'
@@ -474,7 +477,8 @@ PAGES += [('derivations', '二層の導出', 'Two-layer derivations', _der), ('n
           ('rahman', 'ラフマン再読', 'Rahman re-read', _rah), ('depth', '深さの在りか', 'Where the depth sits', PD.pages(bi)),
           ('boundaries', '方形の境目と語の境目', 'Quadrat and word boundaries', PB.pages(bi)),
           ('second-text', '二つ目のテキスト', 'Second texts', PS.pages(bi)),
-          ('resolutions', '未決の解決', 'Resolutions', PR.pages(bi))]
+          ('resolutions', '未決の解決', 'Resolutions', PR.pages(bi)),
+          ('hieratic', 'ヒエラティックの筆', 'Hieratic strokes', PH.pages(bi))]
 for slug, tj, te, body in PAGES:
     (ROOT / 'site' / f'{slug}.html').write_text(page(slug, tj, te, body), encoding='utf8')
 print('built', [p[0] for p in PAGES])
