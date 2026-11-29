@@ -11,8 +11,8 @@ C = R['counts']; AES = C['aes']; HJ = C['hierojaxNswtBjtj']
 REPO = 'https://github.com/crimsonflower420/Hieroglyph-Operators'
 
 SOURCES = [
- ('Gardiner, A. H. <i>Egyptian Grammar</i>. 3rd ed., revised. Oxford: Griffith Institute, 1957. Checked: §16 (p. 25), §54 with n. 1 (p. 50), §§55–57 (p. 51), sign list W3 (p. 527).', ''),
- ('Allen, J. P. <i>Middle Egyptian: An Introduction to the Language and Culture of Hieroglyphs</i>. 2nd ed., revised. Cambridge University Press, 2010. Checked: §4.15 (p. 44), sign list W3 (p. 448).', ''),
+ ('Gardiner, A. H. <i>Egyptian Grammar</i>. 3rd ed., revised. Oxford: Griffith Institute, 1957. Checked: §16 main text (p. 25; footnote 1 not verified, sidenote clipped in the scan), §54 with n. 1 (p. 50), §§55–57 (p. 51), sign list W3 (p. 527).', ''),
+ ('Allen, J. P. <i>Middle Egyptian: An Introduction to the Language and Culture of Hieroglyphs</i>. 2nd ed., revised. Cambridge University Press, 2010. Checked: §1.7 (p. 5), §4.15 (p. 44), sign list W3 (p. 448).', ''),
  ('Poe, W. C. <i>The Writing of a Skillful Scribe: An Introduction to Hieratic Middle Egyptian through the Text of The Shipwrecked Sailor</i>. Santa Rosa, CA, 2010. Checked: “Transposition of glyphs” (p. 6) and the titles of the king (p. 63).', 'https://egyptologyforum.org/bbs/Stableford/Poe%2C%20The_Writing_of_a_Skillful_Scribe_An_intr.pdf'),
  ('Peust, C. “Die honorative Transposition in der ägyptischen Schrift.” <i>Lingua Aegyptia</i> 15 (2007): 93–135. Checked: §0 Einführung (pp. 93–94).', 'https://doi.org/10.11588/propylaeumdok.00003221'),
  ('Schweitzer, S. D. AES – Ancient Egyptian Sentences (TLA database excerpt, January 2018), all 16 corpus files at commit 35276d25, CC BY-SA 4.0. Extract: data/nswt-aes.json.', 'https://github.com/simondschweitzer/aes'),
@@ -66,6 +66,9 @@ def pages(bi):
 
     rej = DV.parse_bracket(DEC['d03']['rejected']); d03 = TL.BYID['d03']
     rej_svg = DV.svg_tree(rej, d03, 'B')
+    d22 = TL.BYID['d22']
+    alt_A = DV.parse_bracket('[⿱ [⿰ n1 n2] [⿰ n3 n4]]')
+    alt_svg = DV.svg_tree(alt_A, d22, 'A')
     H = R['heights']
     n_n = AES['nswtWithN35'].get('M23_before_N35', 0); n_rev = AES['nswtWithN35'].get('N35_before_M23', 0)
     bj = AES['nswtBjtjFourSigns']; col = bj.get('M23-X1-L2-X1', 0); row = bj.get('M23-L2-X1-X1', 0); bj_all = sum(bj.values())
@@ -84,15 +87,15 @@ def pages(bi):
 <tr><th>{bi("導出", "Deriv.")}</th><th>{bi("問い", "Question")}</th><th>{bi("決定", "Decision")}</th><th>{bi("拠りどころ", "Resting on")}</th><th>{bi("残る未決", "Still OPEN")}</th></tr>
 <tr><td><a href="#d03">d03</a></td><td>{bi("ḥb「祭り」の W3 は、補音を伴う二子音記号か、綴りを閉じる限定符か", "ḥb 'festival': is W3 a biliteral with complements, or a determinative closing the spelling?")}</td><td>{bi("限定符（CLOSE の木）。補音の木は退ける", "determinative (the CLOSE tree); the complement tree is rejected")}</td><td>Gardiner 1957, p. 527; Allen 2010, p. 448</td><td>—</td></tr>
 <tr><td><a href="#d20">d20</a></td><td>{bi("本書の図の向き（記号列は右から左なのに、動物は左を向く？）", "orientation of the book's figure (sequence right to left, animals facing left?)")}</td><td>{bi("食い違いはない。図は右から左に読み、動物は右を向く", "no mismatch: the figure reads right to left and the animals face right")}</td><td>{bi("Gardiner 1957 §16, p. 25；図の観察", "Gardiner 1957, §16, p. 25; observation of the figure")}</td><td>{bi("土地の記号 N16 か N17 か", "land sign N16 or N17")}</td></tr>
-<tr><td><a href="#d22">d22</a></td><td>{bi("nswt-bjtj の並べ替えは敬意によるものか、書記上のものか", "nswt-bjtj: honorific or graphic reorder?")}</td><td>{bi("書記上（graphic）。Allen と Poe は対立していなかった", "graphic; Allen and Poe did not in fact disagree")}</td><td>Gardiner 1957 §§55–57; Allen 2010 §4.15; Poe 2010, pp. 6, 63; Peust 2007, pp. 93–94</td><td>{bi("2×2 の方形を行ごとに辿るか、列ごとに辿るか", "whether the 2×2 quadrat is walked by rows or by columns")}</td></tr>
+<tr><td><a href="#d22">d22</a></td><td>{bi("nswt-bjtj の並べ替えは敬意によるものか、書記上のものか。2×2 の方形は行か列か", "nswt-bjtj: honorific or graphic reorder? Is the 2×2 walked by rows or by columns?")}</td><td>{bi("既定の層 A は GRID(cols)。この木には TRANSPOSE を付けない。行ごとの別案は TRANSPOSE(graphic)。決定はグラントによる（2026年11月29日）", "Default layer A is GRID(cols); no TRANSPOSE on that tree. The rows alternative carries TRANSPOSE(graphic). Decision Grant's (29 Nov 2026)")}</td><td>AES 192/207; HieroJax 4/5; Gardiner 1957 §§16, 55–57; Allen 2010 §§1.7, 4.15; Poe 2010, pp. 6, 63; Peust 2007, pp. 93–94</td><td>—</td></tr>
 </table></div>'''
 
     body = f'''
-<p class="tag">{bi("探索・2026年11月27日", "Exploration · 27 Nov 2026")}</p>
+<p class="tag">{bi("探索・2026年11月27日；GRID ラベル・2026年11月29日", "Exploration · 27 Nov 2026; GRID label · 29 Nov 2026")}</p>
 <h1>{bi("未決の解決：d03・d20・d22", "Resolutions: d03, d20 and d22")}</h1>
 <p class="lede">{bi(
- "ラフマン再読の26の導出のうち、三つに未決（OPEN）の点が残っていた。d03 の機能の木をどちらにするか、d20 の図の向き、d22 の並べ替えが敬意によるものか書記上のものか、である。文法書の該当ページを一つずつ確かめて、三つとも決めた。d03 は限定符で閉じる木、d20 は食い違いなし、d22 は書記上の転置である。ただし d22 には、2×2 の方形を行ごとに辿るか列ごとに辿るかという、別の未決が一つ残る。",
- "Of the 26 derivations in the Rahman re-read, three still had OPEN points: which function tree d03 takes, the orientation of the d20 figure, and whether the d22 reorder is honorific or graphic. Each was checked against the relevant pages of the grammars, and all three are now decided: d03 is the tree closed by a determinative, d20 has no mismatch, and d22 is a graphic transposition. One further point stays OPEN in d22: whether its 2×2 quadrat is walked by rows or by columns.")}</p>
+ "ラフマン再読の26の導出のうち、三つに未決（OPEN）の点が残っていた。d03 の機能の木をどちらにするか、d20 の図の向き、d22 の並べ替えが敬意によるものか書記上のものか、である。文法書の該当ページを一つずつ確かめて、三つとも決めた。d03 は限定符で閉じる木、d20 は食い違いなし、d22 は行ごとの木を取る場合は書記上の転置である。2026年11月29日にグラントが、2×2 の方形のラベル GRID(cols)・GRID(rows)・GRID(OPEN) を承認し、d22 の既定を GRID(cols) とした。この既定の木では二つの歩きは一致し、TRANSPOSE は付けない。",
+ "Of the 26 derivations in the Rahman re-read, three still had OPEN points: which function tree d03 takes, the orientation of the d20 figure, and whether the d22 reorder is honorific or graphic. Each was checked against the relevant pages of the grammars, and all three were decided: d03 is the tree closed by a determinative, d20 has no mismatch, and d22, if the row tree is taken, is a graphic transposition. On 29 November 2026 Grant approved the 2×2 labels GRID(cols), GRID(rows) and GRID(OPEN), and took GRID(cols) as the default for d22. On that default tree the two walks coincide, and no TRANSPOSE is marked.")}</p>
 {summary}
 <p class="meta">{bi(
  f"決定・根拠・状態は <a href=\"{REPO}/blob/main/data/resolutions.json\">data/resolutions.json</a> に、計算は <code>tools/resolutions.py</code> にある。このスクリプトは、導出のデータ（<code>data/derivations/rahman.drv</code>）が決定どおりに書き換えられているかも確かめ、合わなければ失敗する。ラフマンの本は全権利保留なので、言い換えてページを示し、図は載せない。",
@@ -122,7 +125,7 @@ def pages(bi):
  "Two points stay OPEN. One is whether the land sign under ḏt is N16 or N17; the figure is too small to tell. The other is the layout on the Rosetta Stone itself (British Museum EA 24), which was not checked; the derivation follows the book's figure. The first would be decided by a larger image of the same cartouche or a facsimile of the stone (the BM record lists the facsimile drawing by Quirke & Andrews 1988).")}</p>
 {card('d20')}
 
-<h2 id="d22">{bi("3. d22 nswt-bjtj：書記上の転置", "3. d22 nswt-bjtj: graphic transposition")}</h2>
+<h2 id="d22">{bi("3. d22 nswt-bjtj：GRID(cols) と書記上の転置", "3. d22 nswt-bjtj: GRID(cols) and graphic transposition")}</h2>
 <p>{bi(
  "本書の図は、スゲ M23 とハチ L2 を上段に、t と t を下段に置いた 2×2 の方形である。配置の木を行ごとにとると、書き順の歩きは M23・L2・X1・X1、読みは M23・X1（nswt）、L2・X1（bjtj）となり、二つの歩きが食い違う。問いは、この食い違いを敬意による転置と呼ぶか、書記上の転置と呼ぶかであった。メモには「Allen は転置とみなしうるとし、Poe は書記上と呼ぶ」とあり、二人が対立しているように書いていた。",
  "The book's figure is a 2×2 quadrat: sedge M23 and bee L2 on top, t and t below. Taking the layout tree by rows, the writing walk is M23, L2, X1, X1 and the reading is M23·X1 (nswt), L2·X1 (bjtj), so the walks differ. The question was whether to call this honorific or graphic transposition. The notes said 'Allen suggests transposition; Poe calls it graphic', as if the two disagreed.")}</p>
@@ -141,9 +144,14 @@ def pages(bi):
  f"M.-J. Nederhof の HieroJax 符号化（このサイトで使っている6つの石碑）には、nswt-bjtj の組が{hj_n}か所ある。{hj_c}か所はスゲと t、ハチと t をそれぞれ縦の組にした二つの方形として符号化され（列ごと）、{hj_l}か所（EA 567 の1行目）はスゲ・ハチ・t・t を別々の組として一列に並べている。相対位置は編者の判断であり、石の写しではない。",
  f"M.-J. Nederhof's HieroJax encodings (the six stelae used on this site) contain the nswt-bjtj group {hj_n} times. {hj_c} are encoded as two quadrats, sedge over t and bee with t (by columns); {hj_l} (EA 567, line 1) lines up sedge, bee, t, t as separate groups in a row. Relative positions are the editor's judgement, not a facsimile.")}</p>
 <div class="table-scroll"><table><tr><th>{bi("石碑", "Stela")}</th><th>{bi("行", "line")}</th><th>{bi("向き", "orient.")}</th><th>{bi("符号列", "encoding")}</th><th>{bi("組み方", "grouping")}</th></tr>{hj_rows}</table></div>
-<div class="flag spec">{bi(
- "<b>OPEN：2×2 の方形の歩き。</b>本書の図は 2×2 の方形で、行ごとの木［⿱［⿰ M23 L2］［⿰ X1 X1］］にも、列ごとの木［⿰［⿱ M23 X1］［⿱ L2 X1］］にも合う。行ごとにとれば上の書記上の転置があり、列ごとにとれば二つの歩きは一致して並べ替えは消える。このサイトは今の木（行ごと、Gardiner §16 の「上は下に先立つ」を方形全体に当てたもの）を残し、列ごとの木を別案として記す。どちらにするかは、方形の中を列ごとに読む順のラベル（探索の項目5）の問題であり、グラントの承認があるまで規格には何も足さない。",
- "<b>OPEN: the walk of the 2×2 quadrat.</b> The book's figure is a 2×2 quadrat and fits both the row tree [⿱ [⿰ M23 L2] [⿰ X1 X1]] and the column tree [⿰ [⿱ M23 X1] [⿱ L2 X1]]. By rows there is the graphic transposition above; by columns the two walks coincide and the reorder disappears. This site keeps the present tree (by rows, applying Gardiner §16's 'upper before lower' to the whole quadrat) and records the column tree as the alternative. Which to use is the question of a label for column-wise reading order inside a quadrat (exploration item 5), and nothing is added to the standard until Grant approves.")}</div>
+<div class="flag ok">{bi(
+ "<b>決定（2026年11月29日、グラント）。</b>既定の層 A は GRID(cols)［⿰［⿱ M23 X1］［⿱ L2 X1］］である。この木の既定の歩き WALK_read(tree, LINE) は M23・X1・L2・X1 で、読みと一致する。よって TRANSPOSE は付けない。選択の根拠は読みの順そのものではなく、別に記録する。根拠は、AES の編者の並べ方 192/207、HieroJax の組み方 4/5 であり、本書の図だけでは決まらない。木そのものは、ほかの木と同じく HYPOTHESIS である。別案は GRID(rows)［⿱［⿰ M23 L2］［⿰ X1 X1］］で、その歩きは TRANSPOSE(graphic) を伴う。Gardiner §16 の「上は下に先立つ」を各列の積みの内部に読む解釈 (b) は、列ごとの木とも両立する。脚注1は、スキャンの欄外が切れており、頁画像では全文を確認できなかったので引用しない。",
+ "<b>Decision (29 November 2026, Grant).</b> The default layer A is GRID(cols) [⿰ [⿱ M23 X1] [⿱ L2 X1]]. The default walk WALK_read(tree, LINE) of this tree is M23, X1, L2, X1, which matches the reading, so no TRANSPOSE is marked. The basis of the choice is recorded separately from the reading order: AES encoder practice 192/207 and HieroJax grouping 4/5; it is not decided by the book's figure. The tree itself, like every tree here, is a HYPOTHESIS. The alternative is GRID(rows) [⿱ [⿰ M23 L2] [⿰ X1 X1]], whose walk carries TRANSPOSE(graphic). Gardiner §16's 'upper before lower', read inside each stacked pair (reading (b)), is compatible with the column tree. Footnote 1 is not cited: the sidenote is clipped in the scan, and the wording could not be verified in full on the page image.")}</div>
+<details><summary>{bi("別案：GRID(rows) と TRANSPOSE(graphic)", "Alternative: GRID(rows) with TRANSPOSE(graphic)")}</summary>
+<p class="meta">{bi("根拠とは別に残す別案である。行ごとの木では書き順の歩きは M23・L2・X1・X1 となり、読みと食い違う。", "Recorded as the alternative, separately from the basis of the default. On the row tree the writing walk is M23, L2, X1, X1, which differs from the reading.")}</p>
+<pre class="bracket">GRID(rows) [⿱ [⿰ M23 L2] [⿰ X1 X1]]</pre>
+<div class="svgscroll">{alt_svg}</div>
+</details>
 {card('d22')}
 
 <h2>{bi("4. ついでに確かめたこと", "4. Checked along the way")}</h2>

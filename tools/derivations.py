@@ -152,6 +152,8 @@ def check(d):
     if not differs and d['reorder'] != '-': errs.append('reorder label but walks coincide')
     if d['reorder'] != '-' and not re.fullmatch(r'TRANSPOSE\((honorific|graphic)\)', d['reorder']): errs.append('bad reorder label')
     if not d['status'].startswith('HYPOTHESIS'): errs.append('every tree carries HYPOTHESIS')
+    if d.get('grid') and d['grid'] not in ('cols', 'rows', 'OPEN'):
+        errs.append('bad GRID label (use cols, rows, or OPEN)')
     return errs
 
 def mismatches(A, B):
@@ -262,7 +264,7 @@ def load(path):
 
 def export(ds, out):
     keep = ['id', 'title.ja', 'title.en', 'book', 'cat', 'signs_list', 'A', 'B', 'B_alt', 'read_list', 'walk_write', 'reorder',
-            'status', 'mismatch', 'mismatch_alt', 'claim.ja', 'claim.en', 'std.ja', 'std.en', 'note.ja', 'note.en', 'refs_list', 'quadrats', 'cartouche']
+            'grid', 'grid.basis', 'status', 'mismatch', 'mismatch_alt', 'claim.ja', 'claim.en', 'std.ja', 'std.en', 'note.ja', 'note.en', 'refs_list', 'quadrats', 'cartouche']
     data = {'standard': 'SUBLEXICAL-DERIVATIONS-v1', 'generated_by': 'tools/derivations.py',
             'derivations': [{k: d.get(k) for k in keep} for d in ds]}
     Path(out).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf8')

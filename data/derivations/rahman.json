@@ -34,6 +34,8 @@
     "n2"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [],
    "mismatch_alt": [],
@@ -93,6 +95,8 @@
     "n3"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [],
    "mismatch_alt": [],
@@ -152,6 +156,8 @@
     "n3"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS; layer B decided 2026-11-27 from Gardiner 1957 p. 527 and Allen 2010 p. 448 (complement tree rejected)",
    "mismatch": [],
    "mismatch_alt": [],
@@ -212,6 +218,8 @@
     "n3"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [],
    "mismatch_alt": [],
@@ -271,6 +279,8 @@
     "n3"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [],
    "mismatch_alt": [],
@@ -321,6 +331,8 @@
     "n2"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [],
    "mismatch_alt": [],
@@ -387,6 +399,8 @@
     "n4"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [],
    "mismatch_alt": [],
@@ -439,6 +453,8 @@
     "n2"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [],
    "mismatch_alt": [],
@@ -504,6 +520,8 @@
     "n4"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [],
    "mismatch_alt": [],
@@ -579,6 +597,8 @@
     "n5"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [
     {
@@ -647,6 +667,8 @@
     "n3"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [],
    "mismatch_alt": [],
@@ -721,6 +743,8 @@
     "n5"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [
     {
@@ -798,6 +822,8 @@
     "n4"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [],
    "mismatch_alt": [],
@@ -858,6 +884,8 @@
     "n3"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [],
    "mismatch_alt": [],
@@ -932,6 +960,8 @@
     "n5"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS; identification of the stroke sign as Z2 from a small figure",
    "mismatch": [],
    "mismatch_alt": [],
@@ -1000,6 +1030,8 @@
     "n4"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [],
    "mismatch_alt": [],
@@ -1051,6 +1083,8 @@
     "n2"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS; Z3A identification provisional",
    "mismatch": [],
    "mismatch_alt": [],
@@ -1117,6 +1151,8 @@
     "n4"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [],
    "mismatch_alt": [],
@@ -1186,6 +1222,8 @@
     "n4"
    ],
    "reorder": "TRANSPOSE(honorific)",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS; role of O1 provisional",
    "mismatch": [
     {
@@ -1383,6 +1421,8 @@
     "n18"
    ],
    "reorder": "TRANSPOSE(honorific)",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS; figure orientation settled 2026-11-27 (right to left, signs facing right; Gardiner 1957 §16); N16 vs N17 in ḏt not distinguishable in the figure (OPEN)",
    "mismatch": [],
    "mismatch_alt": [],
@@ -1460,6 +1500,8 @@
     "n4"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [],
    "mismatch_alt": [],
@@ -1485,7 +1527,7 @@
    "title.ja": "nswt-bjtj「上下エジプトの王」：2×2 の方形と二つの称号",
    "title.en": "nswt-bjtj 'King of Upper and Lower Egypt': a 2×2 quadrat and two titles",
    "book": "81",
-   "cat": "TRANSPOSE",
+   "cat": "LAYOUT",
    "signs_list": [
     {
      "id": "n1",
@@ -1512,7 +1554,7 @@
      "glyph": "𓏏"
     }
    ],
-   "A": "[⿱ [⿰ n1 n2] [⿰ n3 n4]]",
+   "A": "[⿰ [⿱ n1 n3] [⿱ n2 n4]]",
    "B": "[COORD [INFL2 n1:LOGO n3:INFL] [INFL2 n2:LOGO n4:INFL]]",
    "B_alt": null,
    "read_list": [
@@ -1523,35 +1565,22 @@
    ],
    "walk_write": [
     "n1",
-    "n2",
     "n3",
+    "n2",
     "n4"
    ],
-   "reorder": "TRANSPOSE(graphic)",
-   "status": "HYPOTHESIS; reorder type graphic, decided 2026-11-27 (Gardiner 1957 §§55–57; Allen 2010 §4.15; Poe 2010 pp. 6, 63); row vs column walk of the 2×2 quadrat OPEN",
-   "mismatch": [
-    {
-     "op": "INFL2",
-     "leaves": [
-      "n1",
-      "n3"
-     ]
-    },
-    {
-     "op": "INFL2",
-     "leaves": [
-      "n2",
-      "n4"
-     ]
-    }
-   ],
+   "reorder": "-",
+   "grid": "cols",
+   "grid.basis": "AES encoder practice 192/207; HieroJax 4/5; not decided by the source picture",
+   "status": "HYPOTHESIS; layer A GRID(cols), approved by Grant 2026-11-29 (basis: AES encoder practice 192/207; HieroJax 4/5; not decided by the source picture); alternative GRID(rows) + TRANSPOSE(graphic); reorder type under the rows tree graphic, decided 2026-11-27 (Gardiner 1957 §§55–57; Allen 2010 §4.15; Poe 2010 pp. 6, 63)",
+   "mismatch": [],
    "mismatch_alt": [],
    "claim.ja": "本書はこの組を /swtnt-nt/「南と北の王」と読む（p. 81）。",
    "claim.en": "The book reads the group as /swtnt-nt/, 'King of the South and North' (p. 81).",
    "std.ja": "標準の読みは nswt-bjtj である。Gardiner はこの 2×2 の組（スゲとハチの下に t と t）を略記の例に挙げ、n-sw-bit と読む（Gardiner 1957 §55, p. 51）。nswt は n(j)-swt「スゲに属する者」から来ると説明され（Gardiner 1957 §54 注1, p. 50; Allen 2010 §4.15, p. 44）、n を書くときもスゲを先に書く。この並びについて Allen は、敬意による転置かもしれないとしつつ、語義が「スゲをもつ者」であれば、まとまった組を作るためだけの並びだと述べる（Allen 2010, p. 44）。Poe は書記上の転置と呼ぶ（Poe 2010, p. 63）。",
    "std.en": "The standard reading is nswt-bjtj. Gardiner lists this 2×2 group (sedge and bee over t and t) among abbreviations and reads it n-sw-bit (Gardiner 1957, §55, p. 51). nswt is explained from n(j)-swt 'he who belongs to the sedge' (Gardiner 1957, §54 n. 1, p. 50; Allen 2010, §4.15, p. 44), and even when the n is written the sedge comes first. Allen says this order may involve honorific transposition, but that if the phrase means 'he to whom the sedge belongs' the order just reflects the wish to make a compact group (Allen 2010, p. 44). Poe calls it graphic transposition (Poe 2010, p. 63).",
-   "note.ja": "方形の書き順（上段の左右、次に下段の左右）では M23・L2・X1・X1 となるが、読みは M23・X1（nswt）、L2・X1（bjtj）である。配置の構成素［M23 ⿰ L2］と機能の構成素｛M23, X1｝は交差する。2026年11月27日に、転置の種類を書記上（graphic）と決めた（「未決の解決」のページ）。敬意による転置は、神や王を表す語を、それと結びつく語より前に書くことである（Gardiner 1957 §57; Allen 2010 §4.15）。この組では、そのように前に出た語はない。食い違いは、ハチ L2 が nswt の t より先に来ることだけで、これは方形を埋めるための並び、つまり書記上の転置にあたる（Gardiner 1957 §56; Poe 2010, p. 6）。「Allen 対 Poe」は対立ではなかった。Allen も、自分の推す語義のもとでは、組をまとめるための並びとみる。本書の図には n が書かれていないので、n とスゲの順の問題はこの導出には現れない。残る未決は、2×2 の方形を行ごとに辿るか列ごとに辿るかである。列ごとの木をとれば、二つの歩きは一致し、並べ替えは消える。",
-   "note.en": "The quadrat's writing walk (top row left to right, then bottom row) gives M23, L2, X1, X1; the reading is M23·X1 (nswt), L2·X1 (bjtj). The layout constituent [M23 ⿰ L2] crosses the function constituent {M23, X1}. On 27 Nov 2026 the reorder type was decided as graphic (see the Resolutions page). Honorific transposition writes a word for a god or king ahead of a word it is bound to (Gardiner 1957, §57; Allen 2010, §4.15); no word in this group is brought forward in that way. The only difference is that the bee L2 comes before the t of nswt, an arrangement that fills the square, i.e. graphic transposition (Gardiner 1957, §56; Poe 2010, p. 6). 'Allen against Poe' was not a real disagreement: Allen too takes the order as a compact grouping under the meaning he prefers. The book's figure has no n, so the order of n and sedge does not arise in this derivation. What stays OPEN is whether the 2×2 quadrat is walked by rows or by columns; with the column tree the two walks coincide and the reorder disappears.",
+   "note.ja": "既定の層 A は GRID(cols)［⿰［⿱ n1 n3］［⿱ n2 n4］］である（2026年11月29日、グラントの決定）。既定の歩き WALK_read(tree, LINE) は M23・X1・L2・X1 で、読みと一致するため、TRANSPOSE は付けない。選択の根拠は読みの順そのものではなく、AES の編者の並べ方（四符号の nswt-bjtj 207例中192例が M23-X1-L2-X1）と HieroJax の組み方（5か所中4か所が列ごと）であり、本書の図だけでは決まらない。木そのものは HYPOTHESIS である。別案は GRID(rows)［⿱［⿰ n1 n2］［⿰ n3 n4］］で、その歩きは書記上の転置 TRANSPOSE(graphic) を伴う。行ごとの木では配置の構成素［M23 ⿰ L2］と機能の構成素｛M23, X1｝は交差するが、列ごとの木では両層の構成素は一致する。2026年11月27日に、行ごとの木を取る場合の転置の種類を書記上（graphic）と決めた（「未決の解決」のページ）。敬意による転置は、神や王を表す語を、それと結びつく語より前に書くことである（Gardiner 1957 §57; Allen 2010 §4.15）。この組では、そのように前に出た語はない。「Allen 対 Poe」は対立ではなかった。本書の図には n が書かれていない。Gardiner §16 の「上は下に先立つ」を各列の積みの内部に読む解釈 (b) は、列ごとの木とも両立する。",
+   "note.en": "The default layer A is GRID(cols) [⿰ [⿱ n1 n3] [⿱ n2 n4]] (Grant's decision, 29 Nov 2026). The default walk WALK_read(tree, LINE) is M23·X1·L2·X1, which matches the reading, so no TRANSPOSE is marked. The basis of the choice is recorded separately from the reading order: AES encoder practice (192 of 207 four-sign nswt-bjtj tokens listed M23-X1-L2-X1) and HieroJax grouping (4 of 5 by columns); it is not decided by the book's figure. The tree itself is a HYPOTHESIS. The alternative is GRID(rows) [⿱ [⿰ n1 n2] [⿰ n3 n4]], whose walk carries TRANSPOSE(graphic). Under the row tree the layout constituent [M23 ⿰ L2] crosses the function constituent {M23, X1}; under the column tree the constituents of the two layers coincide. On 27 Nov 2026 the reorder type, if the row tree is taken, was decided as graphic (see the Resolutions page). Honorific transposition writes a word for a god or king ahead of a word it is bound to (Gardiner 1957, §57; Allen 2010, §4.15); no word in this group is brought forward in that way. 'Allen against Poe' was not a real disagreement. The book's figure has no n. Gardiner §16's 'upper before lower', read inside each stacked pair (reading (b)), is compatible with the column tree.",
    "refs_list": [
     "Gardiner 1957",
     "Allen 2010",
@@ -1559,7 +1588,7 @@
     "Peust 2007"
    ],
    "quadrats": [
-    "𓇓𓐱𓆤𓐰𓏏𓐱𓏏"
+    "𓐷𓇓𓐰𓏏𓐸𓐱𓐷𓆤𓐰𓏏𓐸"
    ],
    "cartouche": false
   },
@@ -1587,6 +1616,8 @@
     "n1"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS; Gardiner references checked 2026-11-27 (§54 p. 50, §57 p. 51)",
    "mismatch": [],
    "mismatch_alt": [],
@@ -1636,6 +1667,8 @@
     "n2"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [],
    "mismatch_alt": [],
@@ -1725,6 +1758,8 @@
     "n7"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS; sign n1 unidentified; layer B OPEN",
    "mismatch": [],
    "mismatch_alt": [],
@@ -1850,6 +1885,8 @@
     "n11"
    ],
    "reorder": "-",
+   "grid": null,
+   "grid.basis": null,
    "status": "HYPOTHESIS",
    "mismatch": [
     {

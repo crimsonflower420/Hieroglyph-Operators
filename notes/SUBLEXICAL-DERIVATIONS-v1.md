@@ -8,3 +8,24 @@
 6. Status labels: HYPOTHESIS on every tree; attested facts labelled with source; OPEN for unresolved; no CONJECTURE; Grant's ideas credited as GRANT'S HYPOTHESIS.
 7. Not claimed: glyph trees are syntax / Merge / X-bar / θ; stroke or reading order is a psychological derivation; function tree = word morphology/semantics; the two levels are the same (any parallel goes in a "Parallel (for Grant to approve)" note).
 8. Interlinking: glyph pages link to ESD / syntax-semantics-notes pages where they match; optional shared notation glossary (SSI offers to host).
+
+## Local addition (hieroglyphs): GRID label, v1
+
+Approved by Grant, 2026-11-29. Status on individual trees remains HYPOTHESIS. Syntax · Semantics · Interface hosts the shared glossary entry; this file records the local label only.
+
+The default reading walk is written WALK_read(tree, LINE). It is a depth-first walk of layer A:
+
+- for ⿱, top before bottom (Gardiner 1957, §16, p. 25, main text, verified on the page image; Allen 2010, §1.7, p. 5);
+- for ⿰, the daughter nearer the line start comes first. That order depends on LINE(rtl|ltr). LINE is a property of the line, already recorded as LINE(row|column, rtl|ltr), not a property of the tree.
+
+A 2×2 grid is a layer-A choice, not a walk exception:
+
+- `GRID(cols)`: `[⿰ [⿱ a c] [⿱ b d]]`, walk a c b d;
+- `GRID(rows)`: `[⿱ [⿰ a b] [⿰ c d]]`, walk a b c d;
+- `GRID(OPEN)` when the source picture cannot decide; both trees are kept.
+
+The basis of each GRID choice is recorded separately from the reading order, so the choice is not circular. TRANSPOSE(graphic) is marked on the walk only when WALK_read(tree, LINE) of the chosen tree differs from the reading order.
+
+Default for d22 (nswt-bjtj): `GRID(cols)` `[⿰ [⿱ M23 X1] [⿱ L2 X1]]`. Basis: AES encoder practice 192/207; HieroJax 4/5; not decided by the source picture. The decision is Grant's. Alternative: `GRID(rows)` + TRANSPOSE(graphic). Gardiner §16, reading (b) — “upper before lower” applied inside each stacked pair — is compatible with the column tree; it is not the recorded basis.
+
+Gardiner 1957, §16, p. 25, footnote 1 is not cited (not verified on the page image; the sidenote is clipped in the scan).
