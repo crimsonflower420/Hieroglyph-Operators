@@ -15,10 +15,11 @@ import page_second_text as PS
 import page_resolutions as PR
 import page_hieratic as PH
 import page_ptolemy as PT
+import page_determinatives as PDT
 
 NAV = [('index', 'トップ', 'Top'), ('concept', '考え方', 'Concept'), ('operators', '演算子', 'Operators'),
        ('derivations', '二層の導出', 'Derivations'), ('notation', '記法', 'Notation'),
-       ('pilot', 'パイロット調査', 'Pilot'), ('rahman', 'ラフマン再読', 'Rahman'), ('ptolemy', 'd20 石で読む', 'd20 on the stone'), ('depth', '深さの在りか', 'Depth'), ('boundaries', '方形と語', 'Boundaries'), ('second-text', '二つ目のテキスト', 'Second texts'), ('resolutions', '未決の解決', 'Resolutions'), ('hieratic', 'ヒエラティックの筆', 'Hieratic'), ('sources', '出典', 'Sources')]
+       ('pilot', 'パイロット調査', 'Pilot'), ('rahman', 'ラフマン再読', 'Rahman'), ('ptolemy', 'd20 石で読む', 'd20 on the stone'), ('depth', '深さの在りか', 'Depth'), ('boundaries', '方形と語', 'Boundaries'), ('second-text', '二つ目のテキスト', 'Second texts'), ('resolutions', '未決の解決', 'Resolutions'), ('hieratic', 'ヒエラティックの筆', 'Hieratic'), ('determinatives', '限定符と CLOSE', 'Determinatives'), ('sources', '出典', 'Sources')]
 
 def bi(ja, en, tag='span', cls=''):
     c = f' {cls}' if cls else ''
@@ -140,6 +141,7 @@ index = f'''
 <a class="card" href="ptolemy"><strong>{bi("d20 石で読む", "d20 on the stone")}</strong><span>{bi("ロゼッタ・ストーンのカルトゥーシュを石そのもので読み直す：二つの転置、一つの木。", "The Rosetta Stone cartouche re-read from the stone itself: two transpositions, one tree.")}</span></a>
 <a class="card" href="resolutions"><strong>{bi("未決の解決", "Resolutions")}</strong><span>{bi("d03・d20・d22 の未決を文法書のページで決める：限定符の木、図の向き、書記上の転置。", "The open points of d03, d20 and d22 settled from the grammars: the determinative tree, the figure's orientation, graphic transposition.")}</span></a>
 <a class="card" href="hieratic"><strong>{bi("ヒエラティックの筆", "Hieratic strokes")}</strong><span>{bi("AKU-PAL の模写は筆ごとの輪郭を写すが、筆の順の欄はない。重なりから読める順と、歩きの層が OPEN である理由。", "AKU-PAL facsimiles outline single strokes but have no stroke-order field: what order the overlaps show, and why a walk layer stays OPEN.")}</span></a>
+<a class="card" href="determinatives"><strong>{bi("限定符と CLOSE", "Determinatives and CLOSE")}</strong><span>{bi("限定符は語を閉じる演算子か：ラフマンの26導出と EA 581 での分布、閉じられる語の項数。", "Determinatives as closure operators: their distribution over the 26 derivations and EA 581, and the arity of the closed word.")}</span></a>
 <a class="card" href="sources"><strong>{bi("出典", "Sources")}</strong><span>{bi("一次資料、コーパス、ライセンス。", "Primary sources, corpora, licences.")}</span></a>
 </div>
 <div class="flag spec">{bi(
@@ -458,6 +460,7 @@ SRC.append((bi('二つ目のテキスト（行と列）', 'Second texts (rows an
 SRC.append((bi('未決の解決（d03・d20・d22）', 'Resolutions (d03, d20, d22)'), PR.SOURCES))
 SRC.append((bi('ヒエラティックの筆（AKU-PAL）', 'Hieratic strokes (AKU-PAL)'), PH.SOURCES))
 SRC.append((bi('d20 石で読む（ロゼッタ・ストーン）', 'd20 on the stone (Rosetta Stone)'), PT.SOURCES))
+SRC.append((bi('限定符と CLOSE', 'Determinatives and CLOSE'), PDT.SOURCES))
 src_html = ''
 for head, items in SRC:
     src_html += f'<h2>{head}</h2><ul>' + ''.join(f'<li>{t}' + (f' <a href="{u}">{u}</a>' if u else '') + '</li>' for t, u in items) + '</ul>'
@@ -483,6 +486,7 @@ PAGES += [('derivations', '二層の導出', 'Two-layer derivations', _der), ('n
           ('second-text', '二つ目のテキスト', 'Second texts', PS.pages(bi)),
           ('resolutions', '未決の解決', 'Resolutions', PR.pages(bi)),
           ('hieratic', 'ヒエラティックの筆', 'Hieratic strokes', PH.pages(bi)),
+          ('determinatives', '限定符と CLOSE', 'Determinatives and CLOSE', PDT.pages(bi)),
           ('ptolemy', 'd20 プトレマイオスの称号を石で読む', "d20 Ptolemy's epithet on the stone", PT.pages(bi))]
 PAGES += PT.figure_pages(bi)
 for slug, tj, te, body in PAGES:
