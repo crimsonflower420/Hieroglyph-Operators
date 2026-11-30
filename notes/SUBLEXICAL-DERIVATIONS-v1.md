@@ -29,3 +29,12 @@ The basis of each GRID choice is recorded separately from the reading order, so 
 Default for d22 (nswt-bjtj): `GRID(cols)` `[⿰ [⿱ M23 X1] [⿱ L2 X1]]`. Basis: AES encoder practice 192/207; HieroJax 4/5; not decided by the source picture. The decision is Grant's. Alternative: `GRID(rows)` + TRANSPOSE(graphic). Gardiner §16, reading (b) — “upper before lower” applied inside each stacked pair — is compatible with the column tree; it is not the recorded basis.
 
 Gardiner 1957, §16, p. 25, footnote 1 is not cited (not verified on the page image; the sidenote is clipped in the scan).
+
+## Local addition (hieroglyphs): v1.x proposal, pending SSI
+
+Applied locally on 2026-11-30 for d20 only. Proposal text and the message for Syntax · Semantics · Interface: `proposals/d20-v1x-status-and-scoped-transpose.md` (outside the repo). Until SSI answers, nothing here changes the shared v1.
+
+1. **SETTLED (amends §6 locally).** A derivation may carry `status: SETTLED` only when it records `A.basis` (the object or image the layout was read from, not the reading order) and `B.basis` (grammar loci). SETTLED trees carry no HYPOTHESIS badge; the basis is shown instead. Grant, 2026-11-30: confident analysis offered in good faith need not be flagged. Everything else stays HYPOTHESIS; trees in a "Parallel (for Grant to approve)" box stay HYPOTHESIS.
+2. **Scoped TRANSPOSE (refines §5(b)).** `reorder: TRANSPOSE(k) [X] [Y]; TRANSPOSE(k) [X] [Y]` — each item swaps two adjacent blocks of the written walk; items apply left to right. The checker applies them to WALK(A, LINE) and requires the result to equal the layer-B leaf order. k ∈ {honorific, graphic}. One position, no movement.
+3. **A.book.** When a reference figure differs from the object, the reference's layout is kept as `A.book` (parsed and checked like A) for comparison; `A` is the object.
+4. **Naming.** The default depth-first walk of a layout tree is written `WALK(tree, LINE)` (the GRID addendum's `WALK_read(tree, LINE)`). `WALK_write = WALK(A, LINE)`; `WALK_read` = reading order = layer-B leaf order. TRANSPOSE is marked iff `WALK_write ≠ WALK_read`.

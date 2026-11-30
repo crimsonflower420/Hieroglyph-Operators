@@ -181,3 +181,11 @@ svg.dwalk .tr { font: italic 11px var(--font-serif); fill: var(--muted); }
 .study .qrow.cart { border: 2px solid var(--glyph); border-radius: 1.6em; padding: .15rem .7rem; width: max-content; max-width: 100%; position: relative; }
 .study .qrow.cart::after { content: ""; position: absolute; right: -6px; top: 10%; height: 80%; border-right: 2px solid var(--glyph); }
 .study .qrow svg.q text { fill: var(--glyph); }
+/* d20 study: prose at the measure, figures may use the full page width */
+main > .wrap > .study { max-width: 100%; }
+.study > * { max-width: var(--measure); }
+.study > .wide, .study > .tree-row, .study > details.wide { max-width: 100%; }
+.study .flag.wide > p, .study .flag.wide > h3, .study .flag.wide > .formula, .study .flag.wide > ul { max-width: var(--measure); }
+.study .tree-row.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: .8rem; }
+.study .tree-row.pair > .tree-figure { margin: .4rem 0; min-width: 0; }
+@media (max-width: 640px) { .study table.sem td.f { white-space: normal; min-width: 11rem; } .study .qcompare { grid-template-columns: 1fr; } .study .qcompare .qrow.cart { overflow-x: auto; } }

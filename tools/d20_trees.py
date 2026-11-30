@@ -96,7 +96,7 @@ def main():
         {'label': "Part'", 'children': [
             {'label': 'Part', 'head': True, 'id': 'part', 'leaf': '-y', 'lang': 'egy-Latn', 'gloss': 'PTCP.PASS.PFV'},
             {'label': 'vP', 'children': [
-                {'label': 'DP', 'id': 'agent', 'leaf': 'Ptḥ', 'lang': 'egy-Latn', 'gloss': 'Ptah', 'class': 'highlight'},
+                {'label': 'DP', 'id': 'agent', 'leaf': 'Ptḥ', 'lang': 'egy-Latn', 'class': 'highlight'},
                 {'label': "v'", 'children': [
                     {'label': 'v', 'head': True, 'id': 'vhead', 'empty': True},
                     {'label': 'VP', 'children': [

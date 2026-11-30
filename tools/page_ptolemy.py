@@ -64,15 +64,15 @@ def pages(bi):
      ('vP [Ptḥ v′]', f'λe. <i>Agent</i>(e, {ptah}) ∧ <i>love</i>(e) ∧ <i>Theme</i>(e, x<sub>1</sub>)', '⟨v,t⟩', 'FA。Ptḥ が動作主', 'FA; Ptḥ is the agent'),
      ('Part⁰ -y', 'λP. ∃e [P(e)]', '⟨⟨v,t⟩,t⟩', '受動分詞の主要部：事象を存在で閉じる（完了の時の情報は省く）', 'passive-participle head: closes the event existentially (the perfective time is left out)'),
      ('Part′', f'∃e [<i>love</i>(e) ∧ <i>Agent</i>(e, {ptah}) ∧ <i>Theme</i>(e, x<sub>1</sub>)]', 't', 'FA', 'FA'),
-     ('PartP mry Ptḥ', f'λx<sub>1</sub>. ∃e [<i>love</i>(e) ∧ <i>Agent</i>(e, {ptah}) ∧ <i>Theme</i>(e, x<sub>1</sub>)]', '⟨e,t⟩', '述語抽象（Op₁ を束ねる）。「プタハに愛された」', 'predicate abstraction (binding Op₁); ‘beloved of Ptah’'),
+     ('PartP mry Ptḥ', f'λx<sub>1</sub>. ∃e [<i>love</i>(e) ∧ <i>Agent</i>(e, {ptah}) ∧ <i>Theme</i>(e, x<sub>1</sub>)]', '⟨e,t⟩', '述語抽象：Op₁ を PartP で束ねる（Op の移動は図4 では描かない）。「プタハに愛された」', 'predicate abstraction: Op₁ is bound at PartP (Op’s movement is not drawn in Fig. 4); ‘beloved of Ptah’'),
      ('ꜥnḫ', 'λx λs. <i>live</i>(s) ∧ <i>Holder</i>(s, x)', '⟨e,⟨v,t⟩⟩', '状態（Parsons 1990）', 'state (Parsons 1990)'),
      ('ḏt', 'λR λx. ∀t [t ⪰ t<sub>0</sub> → ∃s [R(x)(s) ∧ t ⊆ τ(s)]]', '⟨⟨e,⟨v,t⟩⟩,⟨e,t⟩⟩', '時の全称：t₀ 以後のどの時にも、その状態が続いている', 'temporal universal: at every time from t₀ on, a state of that kind holds'),
      ('ꜥnḫ ḏt', 'λx. ∀t [t ⪰ t<sub>0</sub> → ∃s [<i>live</i>(s) ∧ <i>Holder</i>(s, x) ∧ t ⊆ τ(s)]]', '⟨e,t⟩', '「永遠に生きる」', '‘living forever’'),
      ('ptwlmys', f'{ptol}　→　λx. x = {ptol}', 'e → ⟨e,t⟩', '名（型の持ち上げ IDENT）', 'name (type shift IDENT)'),
-     ('名 + 二つの称号 / name + two epithets', f'λx. x = {ptol} ∧ [ꜥnḫ ḏt](x) ∧ [mry Ptḥ](x)', '⟨e,t⟩', '述語修飾（PM）：交差的な修飾', 'Predicate Modification: intersective'),
+     (bi('名＋二つの称号', 'name + two epithets'), f'λx. x = {ptol} ∧ [ꜥnḫ ḏt](x) ∧ [mry Ptḥ](x)', '⟨e,t⟩', '述語修飾（PM）：交差的な修飾', 'Predicate Modification: intersective'),
     ]
     sem_tbl = ''.join(f'<tr><td>{a}</td><td class="f">{b}</td><td class="f">{c}</td><td>{bi(dj, de)}</td></tr>' for a, b, c, dj, de in sem_rows)
-    final = (f'∀t [t ⪰ t<sub>0</sub> → ∃s [<i>live</i>(s) ∧ <i>Holder</i>(s, {ptol}) ∧ t ⊆ τ(s)]] ∧ '
+    final = (f'∀t [t ⪰ t<sub>0</sub> → ∃s [<i>live</i>(s) ∧ <i>Holder</i>(s, {ptol}) ∧ t ⊆ τ(s)]]<br>∧ '
              f'∃e [<i>love</i>(e) ∧ <i>Agent</i>(e, {ptah}) ∧ <i>Theme</i>(e, {ptol})]')
 
     return f'''<div class="study">
@@ -130,8 +130,8 @@ def pages(bi):
 <p>{bi(
  "層 A は石の配置をそのまま記す。主要部はなく、演算子はカルトゥーシュ（一項）、行（12の方形）、方形の中の ⿱ と ⿰ だけである。⿰ では行の始まりに近い記号を先に置く。行は右から左なので、ꜥnḫ が ⿰ の最初の娘になる。木の左から右は論理順（行の始まりが左）で、字形は Unicode の符号表の向き（左向き）で描く。石の上では、すべてが左右反転して右を向く <span class=\"cite\">(Unicode 16.0, §11.4)</span>。色を付けた方形が ꜥnḫ ḏt である。",
  "Layer A records the stone's layout as it is. It is headless; its operators are the cartouche (unary), the line (12 quadrats) and ⿱ and ⿰ inside quadrats. Under ⿰ the sign nearer the line start comes first; the line runs right to left, so ꜥnḫ is the first daughter of ⿰. Left to right in the tree is logical order (line start on the left), and the glyphs are drawn as in the Unicode code charts, facing left; on the stone everything is mirrored and faces right <span class=\"cite\">(Unicode 16.0, §11.4)</span>. The highlighted quadrat is ꜥnḫ ḏt.")}</p>
-{tree_fig(bi, "d20-a", "図1 層 A（石の配置）。根拠は石であって、読みの順ではない：DE V pl. 52 の第6・12・14行、写真二枚。", "Fig. 1 Layer A (the stone's layout). Its basis is the stone, not the reading order: DE V pl. 52, lines 6, 12 and 14, and two photographs.", ' wide')}
-<details><summary>{bi("本書の図の配置の木（比べるため）", "The book's layout as a tree (for comparison)")}</summary>
+{tree_fig(bi, "d20-a", "図1 層 A（石の配置）。根拠は石であって、読みの順ではない：DE V pl. 52 の第6・12・14行、写真二枚。", "Fig. 1 Layer A (the stone's layout). Its basis is the stone, not the reading order: DE V pl. 52, lines 6, 12 and 14, and two photographs.", ' wide', " wide")}
+<details class="wide"><summary>{bi("本書の図の配置の木（比べるため）", "The book's layout as a tree (for comparison)")}</summary>
 {tree_fig(bi, "d20-a-book", "図1b 本書の図の配置。ꜥnḫ を独立させ、ḏt の三つの記号を ⿳ で積む。名と mry の葦を組にする。", "Fig. 1b The book's layout: ꜥnḫ apart, the three signs of ḏt stacked with ⿳, and the reeds of the name and of mry paired.", ' wide')}
 </details>
 
@@ -139,14 +139,12 @@ def pages(bi):
 <p>{bi(
  "層 B は読みの順に記号のはたらきを組む。句は三つの部分からなる。名（八つの音の記号）、ꜥnḫ に ḏt が付いたもの（ḏt は二つの音の記号を土地の限定符 N17 が主要部として閉じる）、そして mry Ptḥ（mr に語尾 i i が付いた mry と、神名 Ptḥ の直接属格）である。",
  "Layer B builds the signs' functions in reading order. The phrase has three parts: the name (eight sound signs); ꜥnḫ with ḏt attached (ḏt is two sound signs closed by the land determinative N17 as head); and mry Ptḥ (mr with the ending i i, and the god's name, as a direct genitive).")}</p>
-<div class="tree-row">
+<div class="tree-row pair">
 {tree_fig(bi, "d20-b", "図2 層 B の全体。三角形は下の図で開く。", "Fig. 2 Layer B, overview; the triangles open in the figures below.")}
 {tree_fig(bi, "d20-b-ankh-djet", "図2b ꜥnḫ ḏt。DET_H は主要部。", "Fig. 2b ꜥnḫ ḏt; DET_H is the head.")}
 </div>
-<div class="tree-row">
 {tree_fig(bi, "d20-b-name", "図2a 名 ptwlmys。", "Fig. 2a The name ptwlmys.")}
 {tree_fig(bi, "d20-b-mry-ptah", "図2c mry Ptḥ（読みの順）。", "Fig. 2c mry Ptḥ (in reading order).")}
-</div>
 <p>{bi(
  "<b>二つの層は ḏt で食い違う。</b>層 B の語 ḏt（I10・t・N17）は、石の配置ではひとまとまりにならない。コブラが上を覆い、t と N17 は ꜥnḫ と並んで下の段にある。句の部分 ꜥnḫ ḏt はちょうど一つの方形に重なるが、その中の語は方形の中で割れている。本書の図の ⿳ では ḏt がまとまっていたので、この食い違いは図からは見えなかった。配置の木と機能の木は別のものであり、どこで食い違うかを記すことがこのサイトの規格の中心である <span class=\"cite\">(規格 v1 §3)</span>。",
  "<b>The two layers part ways at ḏt.</b> The layer-B word ḏt (I10, t, N17) is not a single unit in the stone's layout: the cobra runs across the top, while t and N17 sit in the lower tier beside ꜥnḫ. The phrase part ꜥnḫ ḏt coincides exactly with one quadrat, but the word inside it is split. With the book's ⿳, ḏt was a unit, so the figure hid this. The layout tree and the function tree are different things, and stating where they diverge is the core of this site's standard <span class=\"cite\">(standard v1 §3)</span>.")}</p>
@@ -172,7 +170,7 @@ def pages(bi):
  "版画の三つのカルトゥーシュでも写真でも、ライオン E23 とコブラ I10 は右を向き、カルトゥーシュの結びの縦線は左端にある。行は右から左に読む。人や動物の記号は銘文の始まりを向くという規則のとおりである <span class=\"cite\">(Gardiner 1957, §16, p. 25)</span>。Unicode も、顔に向かって読むとし、右から左の行では符号表の字形を左右反転して示すとする <span class=\"cite\">(Unicode 16.0, §11.4)</span>。本書の長いカルトゥーシュの図も同じ向きである。名だけの短いカルトゥーシュの図（p. 84）は左から右に描かれ、ライオンが左を向くが、石の第6行の短いカルトゥーシュは右から左で、ライオンは右を向く。本書のその図は、左右を反転した描き直しである。",
  "In all three cartouches of the engraving and in the photographs, the lion E23 and the cobra I10 face right and the tie bar closes the cartouche on the left: the line reads right to left, as the rule that signs of people and animals face the beginning of the inscription requires <span class=\"cite\">(Gardiner 1957, §16, p. 25)</span>. Unicode likewise has the reader face into the glyphs, and mirrors the code-chart glyphs for right-to-left display <span class=\"cite\">(Unicode 16.0, §11.4)</span>. The book's long-cartouche figure has the same orientation. Its short-cartouche figure (p. 84) runs left to right with the lion facing left, while the short cartouche in line 6 of the stone runs right to left with the lion facing right: that figure of the book is a mirrored redrawing.")}</p>
 
-<div class="flag spec" id="parallel">
+<div class="flag spec wide" id="parallel">
 <h3>{bi("並行（グラントの承認待ち）：話し言葉の木と、その真理条件", "Parallel (for Grant to approve): the spoken grammar and its truth conditions")}</h3>
 <p>{bi(
  "ここからは文字ではなく言語の話である。配置の木（図1）は統語ではなく、ここでもそう主張しない。比べるのは二つの別のもの、書かれた配置と、話される句の組み立てである。",
@@ -180,7 +178,7 @@ def pages(bi):
 <p>{bi(
  "<b>文法の確認。</b>mry Ptḥ の mry は「愛する」mrj の完了受動分詞で、愛する者（意味上の主語）は直接属格として後に続く。Gardiner は受動分詞の後の意味上の主語を jn で示すほか、直接属格でも表せるとし、mry nbt.f「その女主人に愛された者」を挙げる <span class=\"cite\">(Gardiner 1957, §379, 2, p. 295)</span>。Allen は王が神に「愛された」と言う mry X を、神名を主語とする完了関係形として読み、多くは敬意の転置で書かれるとする。受動分詞と属格で読む余地も認める <span class=\"cite\">(Allen 2010, §24.10, p. 365)</span>。どちらの読みでも、プタハが愛する者、プトレマイオスが愛される者であることは変わらない。ギリシア語も受動と動作主で訳す（ἠγαπημένου ὑπὸ τοῦ Φθᾶ）。以下は受動分詞の読みで組む。",
  "<b>Checking the grammar.</b> mry in mry Ptḥ is the perfective passive participle of mrj 'love', with the lover (the semantic subject) following as a direct genitive. Gardiner says the semantic subject after a passive participle can be given with jn, or by the direct genitive, citing mry nbt.f 'one beloved of his mistress' <span class=\"cite\">(Gardiner 1957, §379, 2, p. 295)</span>. Allen reads royal mry X 'beloved of X' as the perfective relative form with the god as subject, usually in honorific transposition, and allows a reading as passive participle plus genitive <span class=\"cite\">(Allen 2010, §24.10, p. 365)</span>. On either reading Ptah is the one who loves and Ptolemy the one loved; the Greek, too, uses a passive with an agent (ἠγαπημένου ὑπὸ τοῦ Φθᾶ). The tree below takes the passive-participle reading.")}</p>
-<div class="tree-row">
+<div class="tree-row pair">
 {tree_fig(bi, "d20-shell", "図4 話し言葉の mry Ptḥ：Larson の殻（VP shell）。Ptḥ は vP の指定部の動作主、Op は愛される者の位置。V は v へ、v は Part へ主要部移動し、話される順 mry Ptḥ になる <span class=\"cite\">(Larson 1988; Kratzer 1996)</span>。HYPOTHESIS。", "Fig. 4 Spoken mry Ptḥ as a Larson shell (VP shell). Ptḥ is the agent in the specifier of vP; Op holds the place of the one loved. V moves to v and v to Part, giving the spoken order mry Ptḥ <span class=\"cite\">(Larson 1988; Kratzer 1996)</span>. HYPOTHESIS.")}
 {tree_fig(bi, "d20-a-mry-ptah", "図5 書かれた配置（層 A の最後の五つの方形、図1から）。Ptḥ の [p t] と ḥ が mr より前にある。統語の木ではない。", "Fig. 5 The written layout (the last five quadrats of layer A, from Fig. 1): Ptḥ's [p t] and ḥ come before mr. Not a syntax tree.")}
 </div>
