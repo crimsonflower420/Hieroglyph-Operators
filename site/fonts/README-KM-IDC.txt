@@ -14,3 +14,8 @@ modification of Noto, and may be reused under the SIL Open Font License
 Regenerate with: python3 tools/build_idc_font.py
 
 Ported unchanged from the Kanji in Order site (site/fonts/KM-IDC-*.woff2, tools/build_idc_font.py) on 2026-11-30.
+
+Hieroglyph Operators uses the dotted style only (2026-11-30, at Grant's request: the conventional dotted look):
+KM-IDC-Dotted-Regular.woff2 and KM-IDC-Dotted-Bold.woff2, family "KM IDC Dotted", built with
+  python3 tools/build_idc_font.py --dotted
+Every line, the inner divisions included, is drawn as evenly spaced dashes (DASH/GAP in the tool).

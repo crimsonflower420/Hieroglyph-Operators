@@ -34,6 +34,25 @@ def stroke_rects(segments):
             raise ValueError("only axis-aligned segments")
     return rects
 
+# Dotted style (hieroglyph site, Grant 2026-11-30): the conventional Unicode-chart look, every line drawn as evenly
+# spaced dashes, inner division lines too. Sized for 14–16 px: at 15 px one unit is 0.015 px, so a 120-unit dash is
+# ~1.8 px and an 85-unit gap ~1.3 px, both above one device pixel. Each line starts and ends with a dash, so corners
+# and T-junctions stay closed and the frame reads as a box.
+DASH, GAP = 140, 80   # visible lengths; stroke_rects adds SW/2 caps, so centre-line gaps are GAP + SW
+
+def dashed(segments):
+    """Split centre-line segments into dash segments; the number of dashes is fitted so both ends are dashes."""
+    out = []
+    g = GAP + SW
+    for x0, y0, x1, y1 in segments:
+        L = abs(x1 - x0) + abs(y1 - y0)
+        n = max(2, round((L + g) / (DASH - SW + g)))
+        d = (L - (n - 1) * g) / n
+        for i in range(n):
+            a, b = i * (d + g) / L, (i * (d + g) + d) / L
+            out.append((x0 + (x1 - x0) * a, y0 + (y1 - y0) * a, x0 + (x1 - x0) * b, y0 + (y1 - y0) * b))
+    return out
+
 def union_path(pen, rects):
     """Draw each rect as a separate contour (overlapping strokes are fine)."""
     for x0, y0, x1, y1 in rects:
@@ -107,16 +126,18 @@ def diagonal_rects(x0, y0, x1, y1, n=7):
         rects.append((x - h, y - h, x + h, y + h))
     return rects
 
-def glyph(cp):
+def glyph(cp, dotted=False):
     pen = TTGlyphPen(None)
-    rects = stroke_rects(SHAPES[cp])
+    rects = stroke_rects(dashed(SHAPES[cp]) if dotted else SHAPES[cp])
     if cp == 0x2FFB:
-        rects += diagonal_rects(X0 + 80, Y0 + 80, X1 - 80, Y1 - 80)
-        rects += diagonal_rects(X0 + 80, Y1 - 80, X1 - 80, Y0 + 80)
+        d1 = diagonal_rects(X0 + 80, Y0 + 80, X1 - 80, Y1 - 80)
+        d2 = diagonal_rects(X0 + 80, Y1 - 80, X1 - 80, Y0 + 80)
+        if dotted: d1, d2 = d1[::2], d2[::2]   # every other step: a dotted diagonal
+        rects += d1 + d2
     union_path(pen, rects)
     return pen.glyph()
 
-def build(weight, os2_weight):
+def build(weight, os2_weight, dotted=False):
     cps = sorted(SHAPES)
     names = [".notdef"] + [f"u{cp:04X}" for cp in cps]
     fb = FontBuilder(EM, isTTF=True)
@@ -125,29 +146,30 @@ def build(weight, os2_weight):
     metrics = {".notdef": (EM, 0)}
     cmap = {}
     for cp, name in zip(cps, names[1:]):
-        glyphs[name] = glyph(cp)
+        glyphs[name] = glyph(cp, dotted)
         metrics[name] = (EM, 0)
         cmap[cp] = name
     fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=ASC, descent=DESC)
     fb.setupCharacterMap(cmap)
+    fam = "KM IDC Dotted" if dotted else "KM IDC"
     fb.setupNameTable({
-        "familyName": "KM IDC",
+        "familyName": fam,
         "styleName": weight,
-        "uniqueFontIdentifier": f"KM IDC {weight}",
-        "fullName": f"KM IDC {weight}",
-        "psName": f"KMIDC-{weight}",
+        "uniqueFontIdentifier": f"{fam} {weight}",
+        "fullName": f"{fam} {weight}",
+        "psName": f"{fam.replace(' ', '')}-{weight}",
         "version": "Version 1.000",
         "manufacturer": "Shibari, for the Kanji in Order site",
-        "description": "Solid-stroke Ideographic Description Characters U+2FF0–U+2FFB, drawn for small-size reading on the Kanji in Order site.",
+        "description": ("Dotted-outline" if dotted else "Solid-stroke") + " Ideographic Description Characters U+2FF0–U+2FFB, drawn for small-size reading on the Kanji in Order site.",
     })
     fb.setupOS2(sTypoAscender=ASC, sTypoDescender=DESC, sTypoLineGap=0,
                 usWinAscent=ASC, usWinDescent=-DESC, achVendID="KM  ",
                 fsSelection=1 << 6,  # REGULAR
                 usWeightClass=os2_weight)
     fb.setupPost()
-    out = OUT / f"KM-IDC-{weight}.woff2"
+    out = OUT / f"KM-IDC-{'Dotted-' if dotted else ''}{weight}.woff2"
     font = fb.font
     font.flavor = "woff2"
     OUT.mkdir(parents=True, exist_ok=True)
@@ -164,12 +186,15 @@ def preview(path, px, dest):
     print("preview", dest)
 
 def main():
-    build("Regular", 400)
-    build("Bold", 700)
-    # also a raw ttf for previews
-    # reload woff2 for PIL
-    preview(str(OUT / "KM-IDC-Regular.woff2"), 64, "/tmp/idc-test/custom-64.png")
-    preview(str(OUT / "KM-IDC-Regular.woff2"), 17, "/tmp/idc-test/custom-17.png")
+    """python3 tools/build_idc_font.py [--dotted]   (the hieroglyph site uses --dotted; the kanji site the solid default)"""
+    import sys
+    dotted = "--dotted" in sys.argv
+    build("Regular", 400, dotted)
+    build("Bold", 700, dotted)
+    Path("/tmp/idc-test").mkdir(parents=True, exist_ok=True)
+    base = OUT / f"KM-IDC-{'Dotted-' if dotted else ''}Regular.woff2"
+    for px in (64, 16, 14):
+        preview(str(base), px, f"/tmp/idc-test/{'dotted' if dotted else 'solid'}-{px}.png")
 
 if __name__ == "__main__":
     main()
