@@ -80,19 +80,19 @@ def box(bi):
 {op("⿰", "横に並べる。行の始まりに近い方から読む。", "set side by side; read the one nearer the line start first.")}
 {op("I10P", "差し込み：大きな記号の下の空いた隅に、小さな記号を入れる。ここではコブラの頭の下と胴の下。", "insertion: tuck small signs into the empty corners under a big sign; here under the cobra's head and under its body.")}
 {op("⿴", "囲む：カルトゥーシュの輪が王の名を囲む。", "enclose: the cartouche ring goes round a king's name.")}
-{op("LINE", "方形を行に並べる。", "line the quadrats up into a row.")}
+{op("L", "方形を行に並べる（LINE。図では L と略す）。", "line the quadrats up into a row (LINE, shortened to L in the figures).")}
 </ul></li>
 <li>{bi("<b>X-bar の読み方</b>：演算子を主要部 X⁰ とし、点線の箱は書かれない主要部である（中は組み方の記号、漢字のサイトと同じ）。主要部はまず一つの項（補部）と合わさって X′ になり、次にもう一つの項（指定部）と合わさって XP になる。各節の下の小さな絵が、そこまでにできた部分であり、点線の四角はまだ空いている場所である。丸の番号が組み立ての順で、図の下に一文ずつ説明がある。葉の下には、絵の名と音を「コブラ → ḏ」の形で書く。",
         "<b>Reading X-bar</b>: each operator is a head X⁰; a dashed box is a head that is not written (the joining mark is inside it, as on the kanji site). The head first merges with one argument (the complement) to make X′, then with another (the specifier) to make XP. The small picture under each node is the part built so far; a dashed square is a place still empty. The circled numbers give the order of building, with one sentence each below the figure. Under each leaf is the picture's name and its sound, as in 'cobra → ḏ'.")}</li>
 </ul>
 
-{fig(bi, "d20x-cart", "図1x カルトゥーシュ全体を X-bar で（方形は完成した姿で示す。中の組み立ては図1y–1z）。輪 Frame が指定部、行 LINEP が補部、書かれない ⿴ が主要部である。HYPOTHESIS。", "Fig. 1x The whole cartouche in X-bar notation (quadrats shown finished; their insides are in Figs. 1y–1z). The ring (Frame) is the specifier, the line LINEP the complement, an unwritten ⿴ the head. HYPOTHESIS.", " wide", True)}
+{fig(bi, "d20x-cart", "図1x カルトゥーシュ全体を X-bar で（方形は完成した姿で示す。中の組み立ては図1y–1z）。輪 Frame が指定部、行 LP が補部、書かれない ⿴ が主要部である。HYPOTHESIS。", "Fig. 1x The whole cartouche in X-bar notation (quadrats shown finished; their insides are in Figs. 1y–1z). The ring (Frame) is the specifier, the line LP the complement, an unwritten ⿴ the head. HYPOTHESIS.", " wide", True)}
 <p class="note">{bi(
  "行（12の方形）と、3つ以上の娘を持つ組は、表示のために二分した（前半を指定部、後半を補部とし、半分ずつに割る）。二分の順は表示の選択であり、データは何も決めない。コーパスでは 3つ以上の娘を持つ節が 4,793 あり、二分すると見分けのつかない括り方が 67,655 生じる。",
  "The line (12 quadrats) and any group with 3 or more members are binarised for display (front half as specifier, back half as complement, split in halves). The order of binarisation is a display choice; the data decide nothing. In the corpus 4,793 nodes have 3 or more members, and binarising them creates 67,655 bracketings that nothing can tell apart.")}</p>
 
 <h4>{bi("方形の中を拡大する", "Close-ups of three quadrats")}</h4>
-{fig(bi, "d20x-q7", "図1y 方形7 ꜥnḫ ḏt「永遠に生きる」。差し込みは主要部のある唯一の組み方なので、ここではコブラ I10 を書かれた主要部とする（宿主が主要部の読み）。石ではアンクがコブラの頭の下、t と土地が胴の下にある。二つの隅のどちらを補部とするかは表示の選択である（コーパスの二つの隅の80例は順序のない組）。図1と主データは ⿱ のままである。HYPOTHESIS。", "Fig. 1y Quadrat 7, ꜥnḫ ḏt 'living forever'. Insertion is the one way of joining that has a head, so here the cobra I10 is a written head (the host-headed reading). On the stone the ankh sits under the cobra's head and t over land under its body. Which corner counts as the complement is a display choice (the 80 two-corner nodes in the corpus form unordered sets). Fig. 1 and the main data keep ⿱. HYPOTHESIS.", " wide")}
+{fig(bi, "d20x-q7", "図1y 方形7 ꜥnḫ ḏt「永遠に生きる」。差し込みは主要部のある唯一の組み方なので、ここではコブラ I10 を書かれた主要部とする（宿主が主要部の読み）。石ではアンクがコブラの頭の下、t と土地が胴の下にある。二つの隅のどちらを補部とするかは表示の選択である（コーパスの二つの隅の80例は順序のない組）。図1と主データは ⿱ のままである。HYPOTHESIS。", "Fig. 1y Quadrat 7, ꜥnḫ ḏt 'living forever'. Insertion is the one way of joining that has a head, so here the cobra I10 is a written head (the host-headed reading). On the stone the ankh sits under the cobra's head and t over land under its body. Which corner counts as the complement is a display choice (the 80 two-corner nodes in the corpus form unordered sets). Fig. 1 and the main data keep ⿱. HYPOTHESIS.", " wide", True)}
 <div class="tree-row pair">
 {fig(bi, "d20x-pt", "図1z 方形1と8 p/t：腰掛け p の下にパン t。HYPOTHESIS。", "Fig. 1z Quadrats 1 and 8, p/t: the bread loaf t under the stool p. HYPOTHESIS.")}
 {fig(bi, "d20x-lm", "図1z′ 方形3 l/m：伏せたライオン l の下に平たい記号 m。HYPOTHESIS。", "Fig. 1z′ Quadrat 3, l/m: the flat sign m under the lying lion l. HYPOTHESIS.")}
@@ -112,11 +112,11 @@ def box(bi):
 def figure_pages(bi):
     from page_ptolemy import svgfile
     out = []
-    back = f'<p class="meta"><a href="ptolemy#xbar">{bi("← d20 石で読む に戻る", "← Back to d20 on the stone")}</a></p>'
-    for name in ['d20x-cart']:
+    back = lambda name: f'<p class="meta"><a href="ptolemy#fig-{name}">{bi("← d20 石で読む に戻る", "← Back to d20 on the stone")}</a></p>'
+    for name in ['d20x-cart', 'd20x-q7']:
         j, e = CAPS[name]
         pair = f'<span class="ja" lang="ja">{svg(name, "ja")}</span><span class="en" lang="en">{svg(name, "en")}</span>'
-        body = (f'<div class="study figpage">{back}<h1>{bi("d20 " + j, "d20 " + e)}</h1>'
+        body = (f'<div class="study figpage">{back(name)}<h1>{bi("d20 " + j, "d20 " + e)}</h1>'
                 f'<figure class="tree-figure full xbar" id="fig-{name}"><div class="tree-scroll" role="region" tabindex="0" aria-label="{html.escape(e)}">{pair}</div>'
                 f'{steps(bi, name, True)}{bracket(bi, name)}</figure></div>')
         out.append((f'fig-{name}', 'd20 ' + j, 'd20 ' + e, body))

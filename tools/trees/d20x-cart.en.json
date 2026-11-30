@@ -19,7 +19,7 @@
    {
     "label": "Frame",
     "id": "frame",
-    "leaf": "𓍹𓍺",
+    "leaf": "  ",
     "lang": "egy",
     "gloss": "name ring"
    },
@@ -1277,6 +1277,15 @@
      "X1"
     ]
    ]
+  ],
+  "frame": [
+   "cart",
+   [
+    "blank",
+    1.1,
+    0.7
+   ],
+   false
   ]
  }
 }

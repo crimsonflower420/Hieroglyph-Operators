@@ -69,6 +69,8 @@ def lay(g):
         w, h = nat(SIGN[g[1]][0]); return w, h, [('g', SIGN[g[1]][0], 0, 0, 1)]
     if t == 'slot':
         return g[1], g[2], [('slot', 0, 0, g[1], g[2])]
+    if t == 'blank':
+        return g[1], g[2], []
     if t in ('v', 'h', 'line'):
         parts = [lay(x) for x in g[1]]
         if t == 'line':   # every quadrat fits a 1-em cell height
@@ -206,17 +208,18 @@ def compact(lang):
         bar = {'label': "L'", 'id': b.nid('b'), 'children': [cjj, b.head('L')]}
         w, h, _ = lay(('line', sg[1]) if sg[0] == 'line' else sg)
         b.img[bar['id']] = line(('slot', w, min(1, h)), cg)
-        b.steps.append((bar['id'], f'方形 {rng(b0, b1)} が行の後ろの部分になる。前に空きの枠が残る。' if cj else f'Quadrats {rng(b0, b1)} become the back part of the line; a slot waits in front.'))
+        b.steps.append((bar['id'], f'方形 {rng(b0, b1)} が行の後ろの部分になる。前に空きの枠が残る。' if cj else (f'Quadrat {b0 + 1} becomes' if b0 == b1 else f'Quadrats {rng(b0, b1)} become') + ' the back part of the line; a slot waits in front.'))
         top = {'label': 'LP', 'id': b.nid('p'), 'children': [sj, bar]}
         g = line(sg, cg); b.img[top['id']] = g
-        b.steps.append((top['id'], f'方形 {rng(a0, a1)} が前に入り、方形 {a0 + 1}–{b1 + 1} の行ができる。' if cj else f'Quadrats {rng(a0, a1)} fill the front slot: the line now runs from quadrat {a0 + 1} to {b1 + 1}.'))
+        b.steps.append((top['id'], f'方形 {rng(a0, a1)} が前に入り、方形 {a0 + 1}–{b1 + 1} の行ができる。' if cj else (f'Quadrat {a0 + 1} fills' if a0 == a1 else f'Quadrats {rng(a0, a1)} fill') + f' the front slot: the line now runs from quadrat {a0 + 1} to {b1 + 1}.'))
         return top, g, (a0, b1)
     lp, lg, _ = build(items)
     lg = lg if lg[0] == 'line' else ('line', [lg])
     bar = {'label': "⿴'", 'id': b.nid('b'), 'children': [lp, b.head('⿴')]}
     b.img[bar['id']] = ('cart', lg, True)
     b.steps.append((bar['id'], '十二の方形の行全体が、枠を待つ。' if cj else 'The whole line of twelve quadrats waits for its frame.'))
-    frame = {'label': 'Frame', 'id': 'frame', 'leaf': '𓍹𓍺', 'lang': 'egy', 'gloss': '王名の輪' if cj else 'name ring'}
+    frame = {'label': 'Frame', 'id': 'frame', 'leaf': '\u2003\u2003', 'lang': 'egy', 'gloss': '王名の輪' if cj else 'name ring'}
+    b.leafimg['frame'] = ('cart', ('blank', 1.1, .7), False)
     top = {'label': '⿴P', 'id': b.nid('p'), 'children': [frame, bar]}
     b.img[top['id']] = ('cart', lg, False)
     b.steps.append((top['id'], 'カルトゥーシュの輪が行を囲む。中は王の名と称号である。' if cj else 'The cartouche ring closes round the line: inside is a king\'s name and titles.'))
@@ -258,8 +261,9 @@ def render(doc, b, pre, ih, lih):
         if errs: raise SystemExit(f"{doc['id']}: {errs}")
         svg = RT.render_svg(doc, prefix=pre)
         br = RT.bracket(doc, True)
-        for nid, g in b.leafimg.items():
-            br = br.replace('\u2003\u2003', ''.join(chr(c) for c in signs_of(g)), 1)
+        for n in walk(doc['tree']):
+            if n.get('id') in b.leafimg:
+                br = br.replace('\u2003\u2003', ''.join(chr(c) for c in signs_of(b.leafimg[n['id']])), 1)
     finally:
         undo()
     pos = {m.group(1): (float(m.group(2)), float(m.group(3)))
@@ -308,6 +312,7 @@ def signs_of(g):
     if g[0] == 's': return [SIGN[g[1]][0]]
     if g[0] == 'ins': return [SIGN[g[1]][0]] + [c for _, x in g[2] for c in signs_of(x)]
     if g[0] in ('v', 'h', 'line'): return [c for x in g[1] for c in signs_of(x)]
+    if g[0] == 'cart': return [0x13379] + signs_of(g[1]) + [0x1337A]
     return []
 
 def walk(n):

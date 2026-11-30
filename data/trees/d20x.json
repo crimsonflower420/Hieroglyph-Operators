@@ -28,28 +28,28 @@
     "十二の方形の行全体が、枠を待つ。",
     "カルトゥーシュの輪が行を囲む。中は王の名と称号である。"
    ],
-   "w": 1237.5
+   "w": 1244.4
   },
   "en": {
    "bracket": "[⿴P [Frame 𓍹𓍺] [⿴′ [LP [LP [LP [LP [⿱P 𓊪𓏏] [L′ [V4 𓍯] L⁰]] [L′ [⿱P 𓃭𓐝] L⁰]] [L′ [LP [LP [M17 𓇋] [L′ [M17 𓇋] L⁰]] [L′ [S29 𓋴] L⁰]] L⁰]] [L′ [LP [LP [LP [I10P 𓆓𓋹𓏏𓇿] [L′ [⿱P 𓊪𓏏] L⁰]] [L′ [V28 𓎛] L⁰]] [L′ [LP [LP [U7 𓌸] [L′ [M17 𓇋] L⁰]] [L′ [M17 𓇋] L⁰]] L⁰]] L⁰]] ⿴⁰]]",
    "steps": [
-    "Quadrats 2 become the back part of the line; a slot waits in front.",
-    "Quadrats 1 fill the front slot: the line now runs from quadrat 1 to 2.",
-    "Quadrats 3 become the back part of the line; a slot waits in front.",
+    "Quadrat 2 becomes the back part of the line; a slot waits in front.",
+    "Quadrat 1 fills the front slot: the line now runs from quadrat 1 to 2.",
+    "Quadrat 3 becomes the back part of the line; a slot waits in front.",
     "Quadrats 1–2 fill the front slot: the line now runs from quadrat 1 to 3.",
-    "Quadrats 5 become the back part of the line; a slot waits in front.",
-    "Quadrats 4 fill the front slot: the line now runs from quadrat 4 to 5.",
-    "Quadrats 6 become the back part of the line; a slot waits in front.",
+    "Quadrat 5 becomes the back part of the line; a slot waits in front.",
+    "Quadrat 4 fills the front slot: the line now runs from quadrat 4 to 5.",
+    "Quadrat 6 becomes the back part of the line; a slot waits in front.",
     "Quadrats 4–5 fill the front slot: the line now runs from quadrat 4 to 6.",
     "Quadrats 4–6 become the back part of the line; a slot waits in front.",
     "Quadrats 1–3 fill the front slot: the line now runs from quadrat 1 to 6.",
-    "Quadrats 8 become the back part of the line; a slot waits in front.",
-    "Quadrats 7 fill the front slot: the line now runs from quadrat 7 to 8.",
-    "Quadrats 9 become the back part of the line; a slot waits in front.",
+    "Quadrat 8 becomes the back part of the line; a slot waits in front.",
+    "Quadrat 7 fills the front slot: the line now runs from quadrat 7 to 8.",
+    "Quadrat 9 becomes the back part of the line; a slot waits in front.",
     "Quadrats 7–8 fill the front slot: the line now runs from quadrat 7 to 9.",
-    "Quadrats 11 become the back part of the line; a slot waits in front.",
-    "Quadrats 10 fill the front slot: the line now runs from quadrat 10 to 11.",
-    "Quadrats 12 become the back part of the line; a slot waits in front.",
+    "Quadrat 11 becomes the back part of the line; a slot waits in front.",
+    "Quadrat 10 fills the front slot: the line now runs from quadrat 10 to 11.",
+    "Quadrat 12 becomes the back part of the line; a slot waits in front.",
     "Quadrats 10–11 fill the front slot: the line now runs from quadrat 10 to 12.",
     "Quadrats 10–12 become the back part of the line; a slot waits in front.",
     "Quadrats 7–9 fill the front slot: the line now runs from quadrat 7 to 12.",
@@ -58,7 +58,7 @@
     "The whole line of twelve quadrats waits for its frame.",
     "The cartouche ring closes round the line: inside is a king's name and titles."
    ],
-   "w": 1265.3
+   "w": 1272.9
   }
  },
  "d20x-q7": {
