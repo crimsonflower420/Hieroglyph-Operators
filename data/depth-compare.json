@@ -7,13 +7,15 @@
    "n": 25,
    "hQ": {
     "0": 11,
-    "1": 13,
-    "2": 1
+    "1": 12,
+    "2": 1,
+    "3": 1
    },
    "hA": {
     "0": 1,
     "1": 12,
-    "2": 12
+    "2": 11,
+    "4": 1
    },
    "hB": {
     "0": 1,
@@ -22,11 +24,11 @@
     "3": 6,
     "4": 2
    },
-   "meanHQ": 0.6,
-   "meanHA": 1.44,
+   "meanHQ": 0.68,
+   "meanHA": 1.52,
    "meanHB": 2.08,
-   "B_gt_A": 13,
-   "B_eq_A": 12,
+   "B_gt_A": 12,
+   "B_eq_A": 13,
    "B_lt_A": 0,
    "B_gt_Q": 21,
    "B_eq_Q": 4,
@@ -41,12 +43,13 @@
    "hBin": {
     "0": 16,
     "1": 7,
-    "2": 2
+    "2": 1,
+    "3": 1
    },
    "meanHBx": 1.68,
-   "meanHBin": 0.44,
-   "Bx_gt_in": 18,
-   "Bx_eq_in": 4,
+   "meanHBin": 0.48,
+   "Bx_gt_in": 17,
+   "Bx_eq_in": 5,
    "Bx_lt_in": 3
   },
   "words": {
@@ -393,15 +396,15 @@
     "id": "d20",
     "cat": "TRANSPOSE",
     "signs": 18,
-    "quadrats": 11,
-    "hQ": 1,
-    "hA": 2,
+    "quadrats": 12,
+    "hQ": 3,
+    "hA": 4,
     "cartouche": true,
-    "reorder": "TRANSPOSE(honorific)",
-    "mismatch": 0,
+    "reorder": "TRANSPOSE(graphic) [n10] [n9]; TRANSPOSE(honorific) [n13 n14 n15] [n16 n17 n18]",
+    "mismatch": 2,
     "hB": 4,
     "hBx": 3,
-    "hBin": 2,
+    "hBin": 3,
     "unit": "multi"
    },
    {
@@ -421,14 +424,14 @@
    },
    {
     "id": "d22",
-    "cat": "TRANSPOSE",
+    "cat": "LAYOUT",
     "signs": 4,
     "quadrats": 1,
     "hQ": 2,
     "hA": 2,
     "cartouche": false,
-    "reorder": "TRANSPOSE(graphic)",
-    "mismatch": 2,
+    "reorder": "-",
+    "mismatch": 0,
     "hB": 2,
     "hBx": 0,
     "hBin": 2,

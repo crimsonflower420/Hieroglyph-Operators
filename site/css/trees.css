@@ -1,0 +1,128 @@
+/* Vendored copy of /workspace/syntax-trees/trees.css (syntax-trees renderer v0.4.0, Syntax · Semantics · Interface). Do not edit here; site overrides live in main.css. */
+/* syntax-trees shared stylesheet v0.1. Based on Web Designer's tree-tokens.css (2026-11-04), copied, not referenced.
+   Additions at the end: chips incl. hypothesis, disputed node, highlight, compare row, word-box tag. */
+@layer tokens, base, components, site;
+
+@layer tokens {
+  :root {
+    /* ESD operation inks (light), reused 1:1 */
+    --op-merge: #0c6b32;  --op-agree: #0a6570;  --op-move: #5c348c;
+    --op-merge-wash: #c6ebd4; --op-agree-wash: #c3e7ea; --op-move-wash: #e0ccf6;
+    --op-merge-tag: #0c3d22;  --op-agree-tag: #08383c;  --op-move-tag: #3a2158;
+    /* geometry (px in SVG user units; 1 unit = 1 CSS px at scale 1) */
+    --tree-branch-w: 1.5; --tree-op-w: 2; --tree-box-w: 1.5;
+    --tree-dash-agree: 1 4;      /* dots, round caps */
+    --tree-dash-box: 6 4;        /* dashed word/spell-out box */
+    --tree-label-size: 17px;  --tree-leaf-size: 17px;  --tree-tag-size: 15px;
+    --tree-min-scale: 0.8;    /* never below 80%: labels >= 13.6px, tags >= 12px; scroll instead */
+    --font-tree-label: var(--font-ui, "Source Sans 3", system-ui, sans-serif);
+    --font-tree-leaf:  var(--font-text, "Gentium Book Plus", "Noto Serif", Georgia, serif);
+  }
+}
+:root[data-theme="dark"] {
+  --op-merge: #6fcf97; --op-agree: #5cc8d0; --op-move: #c3a2f0;
+  --op-merge-wash: #173826; --op-agree-wash: #123539; --op-move-wash: #2f2347;
+  --op-merge-tag: #bfeccf; --op-agree-tag: #bdebee; --op-move-tag: #e4d6f8;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --op-merge: #6fcf97; --op-agree: #5cc8d0; --op-move: #c3a2f0;
+  --op-merge-wash: #173826; --op-agree-wash: #123539; --op-move-wash: #2f2347;
+  --op-merge-tag: #bfeccf; --op-agree-tag: #bdebee; --op-move-tag: #e4d6f8;
+} }
+
+@layer components {
+  /* derived per figure so a themed ancestor (data-theme on any element) re-resolves them */
+  .tree-figure { --tree-ink: var(--text, #1d1a16); --tree-muted: var(--text-muted, #5c5448); --tree-bg: var(--surface, #fffdf8); }
+  .tree-figure { margin: 1.5rem 0; color: var(--tree-ink); }
+  .tree-scroll { overflow-x: auto; overscroll-behavior-x: contain; background: var(--tree-bg); border: 1px solid var(--border, #d9d0bf); border-radius: 8px; padding: .25rem; }
+  .tree-scroll:focus-visible { outline: 3px solid var(--focus, #1f4f8a); outline-offset: 2px; }
+  /* uniform scale: SVG fills width down to min-scale, then the region scrolls */
+  .tree-svg { display: block; inline-size: 100%; block-size: auto; min-inline-size: calc(var(--w) * var(--tree-min-scale) * 1px); max-inline-size: calc(var(--w) * 1px); margin-inline: auto; overflow: visible; }
+
+  .tree-svg text { fill: currentColor; font-synthesis: none; }
+  .tree-svg .lbl { font: 600 var(--tree-label-size)/1 var(--font-tree-label); }
+  .tree-svg .lbl.head { font-weight: 400; }
+  .tree-svg .leaf { font: 400 var(--tree-leaf-size)/1 var(--font-tree-leaf); }
+  .tree-svg .leaf.placeholder { font-style: italic; fill: var(--tree-muted); }
+  .tree-svg .sub { font-size: .7em; }              /* index: dy=+.3em, then dy=-.3em to return */
+  .tree-svg .tag { font: 600 var(--tree-tag-size)/1 var(--font-tree-label); letter-spacing: .02em; }
+
+  .tree-svg .branch, .tree-svg .tri { stroke: currentColor; stroke-width: var(--tree-branch-w); fill: none; stroke-linecap: round; }
+  .tree-svg .copy { fill: var(--tree-muted); }      /* + <line class="strike"> through it, not text-decoration */
+  .tree-svg .strike { stroke: var(--tree-muted); stroke-width: 1.5; }
+  .tree-svg .op { fill: none; stroke-width: var(--tree-op-w); stroke-linecap: round; }
+  .tree-svg .op-agree { stroke: var(--op-agree); stroke-dasharray: var(--tree-dash-agree); stroke-width: 2.5; }
+  .tree-svg .op-move  { stroke: var(--op-move); }
+  .tree-svg .op-head  { stroke: var(--op-move); stroke-width: 3; }
+  .tree-svg .wordbox  { fill: none; stroke: var(--tree-muted); stroke-width: var(--tree-box-w); stroke-dasharray: var(--tree-dash-box); }
+  .tree-svg .mk-agree { fill: none; stroke: var(--op-agree); stroke-width: 2; }   /* open chevron */
+  .tree-svg .mk-move  { fill: var(--op-move); }                                   /* filled triangle */
+  .tree-svg .mk-head  { fill: var(--op-move); }                                   /* filled triangle + tail bar */
+  .tree-svg .tagbox-agree { fill: var(--op-agree-wash); stroke: var(--op-agree); }
+  .tree-svg .tagbox-move  { fill: var(--op-move-wash);  stroke: var(--op-move); }
+  .tree-svg .tag-agree { fill: var(--op-agree-tag); } .tree-svg .tag-move { fill: var(--op-move-tag); }
+  .tree-svg .tagbox-word { fill: var(--tree-bg); stroke: none; } .tree-svg .tag-word { fill: var(--tree-muted); }
+
+  .tree-figure figcaption { font: .95rem/1.45 var(--font-ui, system-ui); margin-top: .5rem; }
+  .tree-figure figcaption .src { color: var(--tree-muted); }
+  .tree-alt summary { cursor: pointer; box-sizing: border-box; min-block-size: 2.75rem; display: list-item; padding-block: .6rem; font: 600 .9rem var(--font-ui, system-ui); }
+  .tree-bracket { font: .95rem/1.5 "Noto Sans Mono", ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; margin-block: .25rem .75rem; }
+  .print-only { display: none; }
+  .tree-list, .tree-list ul { list-style: none; padding-inline-start: 1.1rem; border-inline-start: 1px solid var(--border, #d9d0bf); margin: .2rem 0; }
+  .tree-list { border: 0; padding: 0; }
+  :lang(nv) { font-family: var(--font-tree-leaf); hyphens: none; font-synthesis: none; font-variant-ligatures: none; }
+}
+
+/* Forced colours: drop hue, keep dashes/markers/tags. */
+@media (forced-colors: active) {
+  .tree-svg text, .tree-svg .tag-agree, .tree-svg .tag-move, .tree-svg .tag-word, .tree-svg .copy { fill: CanvasText; }
+  .tree-svg .branch, .tree-svg .tri, .tree-svg .op, .tree-svg .strike, .tree-svg .wordbox, .tree-svg .mk-agree { stroke: CanvasText; }
+  .tree-svg .mk-move, .tree-svg .mk-head { fill: CanvasText; }
+  .tree-svg [class^="tagbox"] { fill: Canvas; stroke: CanvasText; }
+  .tree-svg .tagbox-word { stroke: none; }
+  .tree-svg .hl { fill: Canvas; stroke: Highlight; }
+}
+/* Print: black on white, patterns carry meaning. */
+@media print {
+  .tree-figure { --op-merge:#000; --op-agree:#000; --op-move:#000; --op-agree-wash:#fff; --op-move-wash:#fff;
+                 --op-agree-tag:#000; --op-move-tag:#000; --tree-ink:#000; --tree-muted:#444; --tree-bg:#fff; color:#000; break-inside: avoid; }
+  .tree-scroll { overflow: visible; border: 0; padding: 0; }
+  .tree-svg { min-inline-size: 0; max-inline-size: min(100%, calc(var(--w) * 1px)); }
+  .tree-alt { display: none; } .print-only { display: block !important; }
+}
+
+/* ---- additions (syntax-trees renderer) ---- */
+:root { --chip-hypothesis: #8a4b08; }
+:root[data-theme="dark"] { --chip-hypothesis: #f0c27a; --chip-settled: #7fd39b; --chip-analogy: #e6c36a; --chip-open: #f0a77a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --chip-hypothesis: #f0c27a; --chip-settled: #7fd39b; --chip-analogy: #e6c36a; --chip-open: #f0a77a; } }
+@layer components {
+  .tree-figure .chip { display: inline-flex; align-items: baseline; gap: .35ch; padding: .05em .55em; border: 1px solid currentColor; border-radius: 999px; font: 600 .85em var(--font-ui, system-ui); }
+  .tree-figure .chip[data-status="settled"]  { color: var(--chip-settled, #1f6b3a); }  .tree-figure .chip[data-status="settled"]::before  { content: "●"; }
+  .tree-figure .chip[data-status="analogy"]  { color: var(--chip-analogy, #7a5a00); }  .tree-figure .chip[data-status="analogy"]::before  { content: "◐"; }
+  .tree-figure .chip[data-status="open"]     { color: var(--chip-open, #8a3b12); }     .tree-figure .chip[data-status="open"]::before     { content: "○"; }
+  .tree-figure .chip[data-status="draft"]    { color: var(--tree-muted); border-style: dashed; } .tree-figure .chip[data-status="draft"]::before { content: "✎"; }
+  .tree-figure .chip[data-status="hypothesis"] { color: var(--chip-hypothesis, #8a4b08); border-style: dashed; } .tree-figure .chip[data-status="hypothesis"]::before { content: "◇"; }
+  .tree-figure .fig-num { font-variant-numeric: tabular-nums; margin-right: .4ch; font-weight: 600; }
+  .tree-svg .disputed { fill: none; stroke: var(--tree-muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .tree-svg .flag { font: 600 13px var(--font-tree-label); fill: var(--chip-hypothesis, #8a4b08); }
+  .tree-svg .hl { fill: var(--op-merge-wash); stroke: var(--op-merge); stroke-width: 1.5; }
+  .tree-svg .feat { font: 400 14px var(--font-tree-label); fill: var(--tree-muted); }
+  .tree-svg .gloss { font: 400 14px var(--font-tree-label); fill: var(--tree-muted); letter-spacing: .03em; }
+  .tree-svg .callout { font: 700 13px var(--font-tree-label); }
+  .tree-compare { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .tree-compare > .tree-panel { flex: 1 1 18rem; min-width: 0; }
+  .tree-panel h4 { font: 600 .95rem var(--font-ui, system-ui); margin: .25rem 0; }
+}
+@media (forced-colors: active) { .tree-figure .chip { border-color: CanvasText; color: CanvasText; } .tree-svg .flag, .tree-svg .feat, .tree-svg .gloss { fill: CanvasText; } .tree-svg .disputed { stroke: CanvasText; } }
+@media print { .tree-figure { --chip-hypothesis: #000; } .tree-svg .hl { fill: #fff; stroke: #000; } }
+
+/* ---- NOTATION v2 (2026-11-21; /workspace/nd-handoff/NOTATION-STANDARD.md §4): co-indexed Move chains and
+   labelled bracketing as printed in the papers ([TP …] with the label subscripted; ⟨DPi⟩ lower copies). */
+.tree-svg .nt-ix { font-style: italic; font-weight: 400; }
+.tree-bracket sub, .nt-brk sub { font-size: .72em; line-height: 0; }
+.tree-bracket sub.nt-cat, .nt-brk sub.nt-cat { font-weight: 600; letter-spacing: .01em; margin-right: .08em; }
+.tree-bracket sub.nt-cat sub, .nt-brk sub.nt-cat sub { font-size: 1em; vertical-align: baseline; }
+.tree-bracket .nt-ix, .nt-brk .nt-ix, .tree-list .nt-ix, sub.nt-ix { font-style: italic; font-weight: 400; }
+.nt-us { font-size: 0; }
+.tree-bracket .nt-copy, .nt-copy { color: var(--tree-muted, inherit); }
+pre .nt-brk sub.nt-cat, .nt-pre .nt-brk sub.nt-cat { font-size: inherit; vertical-align: -.22em; }

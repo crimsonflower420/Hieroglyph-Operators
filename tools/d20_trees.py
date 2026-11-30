@@ -63,7 +63,7 @@ def render(docs):
         svg = re.sub(r'(<text class="gloss" x="[^"]+" y=")([\d.]+)(")', shift, svg)
         svg = re.sub(r'viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"',
                      lambda m: f'viewBox="{m.group(1)} {m.group(2)} {m.group(3)} {float(m.group(4)) + SHIFT + 6:g}"', svg, count=1)
-        out[d['id']] = (svg, RT.bracket(d, False))
+        out[d['id']] = (svg, RT.bracket(d, d['params'].get('show-bar-levels', False)))
     return out
 
 def main():
@@ -86,6 +86,27 @@ def main():
                            ['The name: eight sound signs joined by SPELL_8.', 'ankh (logogram) modified by djet, which is spelled with two sound signs and closed by the land determinative as head.',
                             'mry Ptah: the participle mry (mr plus two reed endings) and the god name, a direct genitive.']):
         docs.append(doc(nm, f'd20 layer B: {nm[8:]}', summ, to_json(k, d, 'B'), 'settled'))
+    line = d['A_tree']['kids'][0]
+    part = {'label': 'LINE_12 (q8–q12)', 'children': [to_json(k, d, 'A') for k in line['kids'][7:]]}
+    docs.append(doc('d20-a-mry-ptah', 'd20 layer A: the last five quadrats (Ptah, then mry)', 'The last five quadrats of the line in written order: p over t, h, mr, i, i.', part, 'settled'))
+    # Parallel (for Grant to approve): the spoken phrase mry Ptḥ as a Larson shell (VP shell) in X-bar notation.
+    # Language side only; the layout tree above is not syntax. Gardiner 1957 §379, 2 (p. 295): the semantic subject of a
+    # passive participle can follow as a direct genitive; Allen 2010 §24.10 (p. 365): mry X 'beloved of X'.
+    shell = {'label': 'PartP', 'children': [
+        {'label': "Part'", 'children': [
+            {'label': 'Part', 'head': True, 'id': 'part', 'leaf': '-y', 'lang': 'egy-Latn', 'gloss': 'PTCP.PASS.PFV'},
+            {'label': 'vP', 'children': [
+                {'label': 'DP', 'id': 'agent', 'leaf': 'Ptḥ', 'lang': 'egy-Latn', 'gloss': 'Ptah', 'class': 'highlight'},
+                {'label': "v'", 'children': [
+                    {'label': 'v', 'head': True, 'id': 'vhead', 'empty': True},
+                    {'label': 'VP', 'children': [
+                        {'label': 'DP', 'id': 'op', 'leaf': 'Op', 'lang': 'en', 'gloss': '(= the one loved)'},
+                        {'label': "V'", 'children': [{'label': 'V', 'head': True, 'id': 'vroot', 'leaf': 'mr', 'lang': 'egy-Latn', 'gloss': 'love'}]}]}]}]}]}]}
+    sd = doc('d20-shell', 'Parallel (for Grant to approve): mry Ptḥ as a Larson shell', 'Participle phrase: Part head -y over vP; Ptah in the specifier of vP; v over VP, whose specifier is the null operator for the one loved and whose head is mr. V moves to v and v to Part, giving the spoken order mry Ptḥ.', shell, 'hypothesis')
+    sd['params'] = {'show-bar-levels': True, 'sibling-gap': 18, 'level-gap': 58}
+    sd['ops'] = [{'type': 'head-move', 'from': 'vroot', 'to': 'vhead'}, {'type': 'head-move', 'from': 'vhead', 'to': 'part'}]
+    sd['word-boxes'] = [{'at': 'part', 'contains': ['vroot', 'vhead', 'part'], 'label': 'mry'}]
+    docs.append(sd)
     JS.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
     for x in docs: (JS / f"{x['id']}.json").write_text(json.dumps(x, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
     if not (ST / 'render_tree.py').exists():

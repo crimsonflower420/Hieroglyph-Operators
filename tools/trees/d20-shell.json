@@ -1,0 +1,105 @@
+{
+ "id": "d20-shell",
+ "title": "Parallel (for Grant to approve): mry Ptḥ as a Larson shell",
+ "status": "hypothesis",
+ "lang": "en",
+ "source": "data/derivations/rahman.drv (d20)",
+ "params": {
+  "show-bar-levels": true,
+  "sibling-gap": 18,
+  "level-gap": 58
+ },
+ "alt": {
+  "summary": "Participle phrase: Part head -y over vP; Ptah in the specifier of vP; v over VP, whose specifier is the null operator for the one loved and whose head is mr. V moves to v and v to Part, giving the spoken order mry Ptḥ."
+ },
+ "tree": {
+  "label": "PartP",
+  "children": [
+   {
+    "label": "Part'",
+    "children": [
+     {
+      "label": "Part",
+      "head": true,
+      "id": "part",
+      "leaf": "-y",
+      "lang": "egy-Latn",
+      "gloss": "PTCP.PASS.PFV"
+     },
+     {
+      "label": "vP",
+      "children": [
+       {
+        "label": "DP",
+        "id": "agent",
+        "leaf": "Ptḥ",
+        "lang": "egy-Latn",
+        "gloss": "Ptah",
+        "class": "highlight"
+       },
+       {
+        "label": "v'",
+        "children": [
+         {
+          "label": "v",
+          "head": true,
+          "id": "vhead",
+          "empty": true
+         },
+         {
+          "label": "VP",
+          "children": [
+           {
+            "label": "DP",
+            "id": "op",
+            "leaf": "Op",
+            "lang": "en",
+            "gloss": "(= the one loved)"
+           },
+           {
+            "label": "V'",
+            "children": [
+             {
+              "label": "V",
+              "head": true,
+              "id": "vroot",
+              "leaf": "mr",
+              "lang": "egy-Latn",
+              "gloss": "love"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "ops": [
+  {
+   "type": "head-move",
+   "from": "vroot",
+   "to": "vhead"
+  },
+  {
+   "type": "head-move",
+   "from": "vhead",
+   "to": "part"
+  }
+ ],
+ "word-boxes": [
+  {
+   "at": "part",
+   "contains": [
+    "vroot",
+    "vhead",
+    "part"
+   ],
+   "label": "mry"
+  }
+ ]
+}

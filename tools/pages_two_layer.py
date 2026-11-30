@@ -38,6 +38,17 @@ def qrow(d, size='3.2em'):
     cls = 'qrow cart' if d['cartouche'] else 'qrow'
     return f'<div class="{cls}">' + ''.join(f'<span data-q="{q}" data-size="{size}"></span>' for q in d['quadrats']) + '</div>'
 
+def status_line(d, bi, sig):
+    st = d['status']; head = st.split(';')[0]
+    if head == 'SETTLED':  # v1.x proposal (pending SSI): confident analysis stated plainly, with its basis
+        return (f'<p class="meta">{bi("本書", "book")} p. {esc(d["book"])} · {sig}</p>'
+                f'<p class="meta">{bi("層 A の根拠", "Layer A basis")}: {esc(d.get("A.basis", ""))}<br>{bi("層 B の根拠", "Layer B basis")}: {esc(d.get("B.basis", ""))}</p>')
+    return f'<p class="meta"><b>{head}</b>{esc(st[len(head):])} · {bi("本書", "book")} p. {esc(d["book"])} · {sig}</p>'
+
+def study_link(d, bi):
+    if not d.get('study'): return ''
+    return f'<p><a href="{d["study"]}">{bi("→ 石と照らした詳しい検討（図版・木・論証・出典）", "→ The full study against the stone (plates, trees, argument, references)")}</a></p>'
+
 def card(d, bi):
     sig = ' '.join(f"{s['id']}={s['code']}" for s in d['signs_list'])
     A = d['A_tree']; B = d['B_tree']; Balt = d['B_alt_tree']
@@ -54,10 +65,17 @@ def card(d, bi):
         lay.append(f'<div class="layer"><div class="lab">{bi("層 B", "Layer B")}</div><p><b>OPEN</b> — {bi("未決。理由は下の注を見よ。", "unresolved; see the note below.")}</p></div>')
     if Balt:
         lay.append(f'<div class="layer"><div class="lab">{bi("層 B（別案）", "Layer B (alternative)")}</div><pre class="bracket">{esc(d["B_alt"])}</pre><div class="svgscroll">{DV.svg_tree(Balt, d, "B")}</div></div>')
+    if d.get('study'):  # shared syntax-trees figures (tools/d20_trees.py)
+        T = ROOT / 'data/trees'; did = d['id']; bk = "The book's figure (comparison)"
+        lay = [f'<div class="layer"><div class="lab">{a_lab} · {bi("石の配置", "the stone")}</div><pre class="bracket">{esc(d["A"])}</pre><div class="tree-figure"><div class="tree-scroll" role="region" tabindex="0" aria-label="layer A">{(T / f"{did}-a.svg").read_text(encoding="utf8")}</div></div></div>']
+        if d.get('A.book'):
+            lay.append(f'<div class="layer"><div class="lab">{bi("本書の図の配置（比較）", bk)}</div><pre class="bracket">{esc(d["A.book"])}</pre></div>')
+        lay.append(f'<div class="layer"><div class="lab">{bi("層 B：型付きの機能（主要部 _H）", "Layer B: typed function (heads _H)")}</div><pre class="bracket">{esc(d["B"])}</pre>'
+                   f'<div class="tree-row">' + ''.join(f'<div class="tree-figure"><div class="tree-scroll" role="region" tabindex="0" aria-label="layer B">{(T / f"{did}-{n}.svg").read_text(encoding="utf8")}</div></div>' for n in ('b', 'b-name', 'b-ankh-djet', 'b-mry-ptah')) + '</div></div>')
     walk = ''
     if d['reorder'] != '-':
         walk = (f'<div class="layer"><div class="lab">WALK_write ≠ WALK_read · {esc(d["reorder"])}</div>'
-                f'<div class="svgscroll">{DV.svg_walk(d)}</div></div>')
+                f'<div class="svgscroll">{DV.svg_walk(d, ("WALK(tree, LINE)", "WALK_read") if d.get("study") else None)}</div></div>')
     else:
         seq = ' '.join(d['read_list'])
         if d.get('grid'):
@@ -72,7 +90,7 @@ def card(d, bi):
     refs = ' · '.join(esc(r) for r in d['refs_list'])
     return f'''<section class="drv" id="{d['id']}">
 <h3>{d['id']} · {bi(esc(d['title.ja']), esc(d['title.en']))}</h3>
-<p class="meta"><b>{d['status'].split(';')[0]}</b>{esc(d['status'][len(d['status'].split(';')[0]):])} · {bi("本書", "book")} p. {esc(d['book'])} · {sig}</p>
+{status_line(d, bi, sig)}
 {qrow(d)}
 <div class="layers{' one' if len(d['signs_list']) > 8 else ''}">{''.join(lay)}</div>
 {walk}{mm}
@@ -80,7 +98,7 @@ def card(d, bi):
 <p><span class="k">{bi("標準", "Standard")}</span>{bi(esc(d['std.ja']), esc(d['std.en']))}</p>
 <p><span class="k">{bi("注", "Note")}</span>{bi(esc(d['note.ja']), esc(d['note.en']))}</p>
 <p class="meta">{bi("出典", "Refs")}: {refs}</p>
-</section>'''
+{study_link(d, bi)}</section>'''
 
 def op_table(bi, layer):
     if layer == 'A':

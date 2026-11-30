@@ -273,20 +273,38 @@ def svg_tree(t, d, layer):
     o.append('</svg>')
     return ''.join(o)
 
-def svg_walk(d):
+def svg_walk(d, labels=None):
+    """Two rows: the walk over layer A (WALK_write = WALK(tree, LINE)) and the reading (WALK_read).
+    A line joins each sign's two places. With scoped reorders, each swap's lines and bracket take the swap's kind
+    (graphic: dashed; honorific: solid), and the swap is named above its span. labels = (top, bottom) row labels."""
     sg = {s['id']: s for s in d['signs_list']}; order = [s['id'] for s in d['signs_list']]
-    w, r = yield_ids(d['A_tree']), d['read_list']; DX = 40; W = DX * len(w) + 150; Ht = 112
+    w, r = yield_ids(d['A_tree']), d['read_list']; DX = 40; X0 = 168
+    swaps = [x for x in (d.get('reorder_list') or []) if x.get('x')]
+    kind_of = {}
+    for sw in swaps:
+        for a in sw['x'] + sw['y']: kind_of[a] = sw['kind']
+    top = 36 if swaps else 8
+    W = X0 + DX * len(w) + 8; Ht = top + 132
+    lt, lb = labels or ('WALK_write', 'WALK_read')
     o = [f'<svg class="dwalk" viewBox="0 0 {W} {Ht}" width="{W}" height="{Ht}" role="img" aria-label="WALK_write {" ".join(w)}; WALK_read {" ".join(r)}">']
-    o.append(f'<text x="4" y="30" class="wlab">WALK_write</text><text x="4" y="98" class="wlab">WALK_read</text>')
+    for sw in swaps:
+        idx = [w.index(a) for a in sw['x'] + sw['y']]
+        x1 = X0 + DX * min(idx) + 4; x2 = X0 + DX * (max(idx) + 1) - 4; cls = 'sw-' + sw['kind']
+        o.append(f'<path class="swb {cls}" d="M{x1} {top - 4} v-8 H{x2} v8"/>')
+        o.append(f'<text class="swl {cls}" x="{(x1 + x2) / 2}" y="{top - 16}" text-anchor="middle">TRANSPOSE({sw["kind"]})</text>')
+    o.append(f'<text x="4" y="{top + 26}" class="wlab">{lt}</text><text x="4" y="{top + 104}" class="wlab">{lb}</text>')
     for i, a in enumerate(w):
-        j = r.index(a); x1 = 150 + DX * i + DX / 2; x2 = 150 + DX * j + DX / 2
-        moved = i != j
-        o.append(f'<line x1="{x1}" y1="40" x2="{x2}" y2="70" class="wl{" moved" if moved else ""}"/>')
-    for row, seq, y in (('w', w, 32), ('r', r, 100)):
+        j = r.index(a); x1 = X0 + DX * i + DX / 2; x2 = X0 + DX * j + DX / 2
+        k = kind_of.get(a) if swaps else ('moved' if i != j else None)
+        cls = 'wl' + (f' moved sw-{k}' if k and k != 'moved' and i != j else (' moved' if i != j else ''))
+        o.append(f'<line x1="{x1}" y1="{top + 40}" x2="{x2}" y2="{top + 72}" class="{cls}"/>')
+    for seq, y in ((w, top + 30), (r, top + 104)):
         for i, a in enumerate(seq):
-            x = 150 + DX * i + DX / 2; s = sg[a]; c = hue(order.index(a), len(order))
-            o.append(f'<circle cx="{x}" cy="{y - 8}" r="16" class="leafbg" style="--h:{c}"/>')
+            x = X0 + DX * i + DX / 2; s = sg[a]; c = hue(order.index(a), len(order))
+            o.append(f'<circle cx="{x}" cy="{y - 9}" r="17" class="leafbg" style="--h:{c}"/>')
             o.append(f'<text x="{x}" y="{y}" class="hg sm" text-anchor="middle">{s["glyph"] or "?"}</text>')
+    for i, a in enumerate(r):
+        o.append(f'<text x="{X0 + DX * i + DX / 2}" y="{top + 128}" class="tr" text-anchor="middle">{esc(sg[a]["value"])}</text>')
     o.append('</svg>')
     return ''.join(o)
 
