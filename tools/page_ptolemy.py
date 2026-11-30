@@ -56,6 +56,15 @@ def pages(bi):
     refs = ''.join(f'<li id="ref-{re.sub(r"[^a-z0-9]+", "-", k.lower())}"><b>{html.escape(k)}</b>. {t}' + (f' <a href="{u}">{u}</a>' if u else '') + '</li>' for k, t, u in REFS)
     walk = DV.svg_walk(D, ('WALK(tree, LINE)', 'WALK_read'))
     ptah = '<b class="c">ptah</b>'; ptol = '<b class="c">p</b>'
+    sg = {x['id']: x for x in D['signs_list']}
+    def st(L):
+        head, _, rest = D[L + '.status'].partition(' ')
+        return f'{L}: <b>{head}</b> {html.escape(rest)}'
+    status = (f'<p class="status-line">{st("A")} · {st("B")} <span class="cite">({bi("規格 §6", "standard §6")})</span><br>'
+              + bi('「並行」の囲み（§7）は HYPOTHESIS のままである。', 'The Parallel box (§7) stays HYPOTHESIS.') + '</p>')
+    bdiff = ''.join(f'<li><code>BOOK≠STONE</code> {html.escape(m["op"])} [{" ".join(sg[i]["code"] for i in m["leaves"])}] — '
+                    + (bi('本書の図だけ', 'only in A.book') if m['only_in'] == 'A.book' else bi('石だけ', 'only in A (the stone)')) + '</li>'
+                    for m in D['mismatch_A_book'])
     sem_rows = [
      ('V⁰ mr', 'λx λe. <i>love</i>(e) ∧ <i>Theme</i>(e, x)', '⟨e,⟨v,t⟩⟩', '語彙', 'lexicon'),
      ('VP [Op<sub>1</sub> mr]', 'λe. <i>love</i>(e) ∧ <i>Theme</i>(e, x<sub>1</sub>)', '⟨v,t⟩', '関数適用（FA）。Op は変項 x₁ を残す', 'Functional Application; Op leaves the variable x₁'),
@@ -89,6 +98,8 @@ def pages(bi):
 <li>{bi("<b>読みの順は石が自分で示す。</b>同じ石のギリシア語は Πτολεμαίου αἰωνοβίου, ἠγαπημένου ὑπὸ τοῦ Φθᾶ と、話し言葉の順で書く。", "<b>The stone gives its own reading order:</b> its Greek text has Πτολεμαίου αἰωνοβίου, ἠγαπημένου ὑπὸ τοῦ Φθᾶ, in spoken order.")}</li>
 <li>{bi("<b>記号はすべて右、行の始まりを向く。</b>行は右から左に読む。", "<b>Every sign faces right, towards the start of the line;</b> the line reads right to left.")}</li>
 </ul>
+
+{status}
 
 <h2 id="book">{bi("1. 本書の主張", "1. What the book claims")}</h2>
 <p>{bi(
@@ -131,8 +142,10 @@ def pages(bi):
  "層 A は石の配置をそのまま記す。主要部はなく、演算子はカルトゥーシュ（一項）、行（12の方形）、方形の中の ⿱ と ⿰ だけである。⿰ では行の始まりに近い記号を先に置く。行は右から左なので、ꜥnḫ が ⿰ の最初の娘になる。木の左から右は論理順（行の始まりが左）で、字形は Unicode の符号表の向き（左向き）で描く。石の上では、すべてが左右反転して右を向く <span class=\"cite\">(Unicode 16.0, §11.4)</span>。色を付けた方形が ꜥnḫ ḏt である。",
  "Layer A records the stone's layout as it is. It is headless; its operators are the cartouche (unary), the line (12 quadrats) and ⿱ and ⿰ inside quadrats. Under ⿰ the sign nearer the line start comes first; the line runs right to left, so ꜥnḫ is the first daughter of ⿰. Left to right in the tree is logical order (line start on the left), and the glyphs are drawn as in the Unicode code charts, facing left; on the stone everything is mirrored and faces right <span class=\"cite\">(Unicode 16.0, §11.4)</span>. The highlighted quadrat is ꜥnḫ ḏt.")}</p>
 {tree_fig(bi, "d20-a", "図1 層 A（石の配置）。根拠は石であって、読みの順ではない：DE V pl. 52 の第6・12・14行、写真二枚。", "Fig. 1 Layer A (the stone's layout). Its basis is the stone, not the reading order: DE V pl. 52, lines 6, 12 and 14, and two photographs.", ' wide', " wide")}
-<details class="wide"><summary>{bi("本書の図の配置の木（比べるため）", "The book's layout as a tree (for comparison)")}</summary>
+<details class="wide"><summary>{bi("A.book：本書の図の配置の木（Rahman 2023, pp. 65, 84；Loy 2000 による）", "A.book: the book's layout as a tree (Rahman 2023, pp. 65, 84, after Loy 2000)")}</summary>
 {tree_fig(bi, "d20-a-book", "図1b 本書の図の配置。ꜥnḫ を独立させ、ḏt の三つの記号を ⿳ で積む。名と mry の葦を組にする。", "Fig. 1b The book's layout: ꜥnḫ apart, the three signs of ḏt stacked with ⿳, and the reeds of the name and of mry paired.", ' wide')}
+<p>{bi("A と A.book の違い（規格 §9。§3 の層の食い違いと同じ形で記す）：", "A vs A.book (standard §9, recorded like the §3 layer mismatches):")}</p>
+<ul class="mm">{bdiff}</ul>
 </details>
 
 <h2 id="layerB">{bi("4. 層 B：記号のはたらきの木", "4. Layer B: the sign-function tree")}</h2>
@@ -154,7 +167,7 @@ def pages(bi):
  "上の段は、層 A の木の既定の歩き WALK(tree, LINE) である。深さ優先で、⿱ では上を先に、⿰ では行の始まりに近いほうを先に取る <span class=\"cite\">(Gardiner 1957, §16, p. 25)</span>。下の段は読みの順 WALK_read で、ギリシア語と文法書が与える <span class=\"cite\">(OGIS 90, ll. 3–4; Gardiner 1957, §57, p. 51; Allen 2010, §4.15, p. 44)</span>。二つの段の違いは、ちょうど二つの入れ替えに分かれる。",
  "The top row is the default walk over the layer-A tree, WALK(tree, LINE): depth first, top before bottom under ⿱, and under ⿰ the daughter nearer the line start first <span class=\"cite\">(Gardiner 1957, §16, p. 25)</span>. The bottom row is the reading, WALK_read, given by the Greek and the grammars <span class=\"cite\">(OGIS 90, ll. 3–4; Gardiner 1957, §57, p. 51; Allen 2010, §4.15, p. 44)</span>. The difference between the rows splits into exactly two swaps.")}</p>
 <figure class="wide"><div class="svgscroll" role="region" tabindex="0" aria-label="walks">{walk}</div>
-<figcaption>{bi("図3 歩き。TRANSPOSE(graphic) [I10] [ꜥnḫ]、TRANSPOSE(honorific) [p t ḥ] [mr i i]。左から順に当てると、上の段が下の段になる（tools/derivations.py が検査する）。", "Fig. 3 The walks. TRANSPOSE(graphic) [I10] [ꜥnḫ]; TRANSPOSE(honorific) [p t ḥ] [mr i i]. Applied left to right, they turn the top row into the bottom row (checked by tools/derivations.py).")}</figcaption></figure>
+<figcaption>{bi("図3 歩き。TRANSPOSE(graphic) [I10] [ꜥnḫ]、TRANSPOSE(honorific) [p t ḥ] [mr i i]。左から順に、その時点で隣り合うかたまりの間で当てると、上の段が下の段になる。どちらか一方を欠いても、余計な入れ替えを足しても、検査器は止まる（規格 §9；tools/derivations.py）。", "Fig. 3 The walks. TRANSPOSE(graphic) [I10] [ꜥnḫ]; TRANSPOSE(honorific) [p t ḥ] [mr i i]. Applied in sequence, left to right, each between blocks adjacent at that point, they turn the top row into the bottom row; the checker fails if either is missing or if a swap that changes nothing is added (standard §9; tools/derivations.py).")}</figcaption></figure>
 <p>{bi(
  "<b>敬意による転置。</b>Ptḥ は mry の前に書かれ、後に読まれる。神や王を表す語を前に書く規則で、Gardiner は mry Imn、Allen は mry-jmn を例に挙げる <span class=\"cite\">(Gardiner 1957, §57, p. 51; Allen 2010, §4.15, p. 44)</span>。同じ石のギリシア語は ἠγαπημένου ὑπὸ τοῦ Φθᾶ「プタハに愛された」と、話し言葉の順で書く <span class=\"cite\">(OGIS 90, ll. 3–4, 8, 9)</span>。",
  "<b>Honorific transposition.</b> Ptḥ is written before mry and read after it, by the rule that writes a word for a god or king first; Gardiner gives mry Imn and Allen mry-jmn <span class=\"cite\">(Gardiner 1957, §57, p. 51; Allen 2010, §4.15, p. 44)</span>. The Greek on the same stone has ἠγαπημένου ὑπὸ τοῦ Φθᾶ, 'beloved by Ptah', in spoken order <span class=\"cite\">(OGIS 90, ll. 3–4, 8, 9)</span>.")}</p>
@@ -202,7 +215,7 @@ def pages(bi):
 <h2 id="matters">{bi("7. この例がサイトの議論で担うもの", "7. What this case carries for the rest of the site")}</h2>
 <ul>
 <li>{bi("<a href=\"derivations\">二層の導出</a>：「一つの木、二つの歩き」の主要な例である。ここでは一つの輪に二種類の入れ替えがあり、どちらも木を変えない。", "<a href=\"derivations\">Two-layer derivations</a>: the main case of 'one tree, two walks'. Here one ring holds two kinds of swap, and neither changes the tree.")}</li>
-<li>{bi("<a href=\"notation\">記法</a>：TRANSPOSE を区切られた入れ替えとして書く提案（v1.x、Syntax · Semantics · Interface の確認待ち）は、この例から出た。", "<a href=\"notation\">Notation</a>: the proposal to write TRANSPOSE as scoped swaps (v1.x, pending Syntax · Semantics · Interface) comes from this case.")}</li>
+<li>{bi("<a href=\"notation\">記法</a>：TRANSPOSE を区切られた入れ替えとして書く規則（規格 §9）と、層ごとの SETTLED（§6）は、この例から出て、Syntax · Semantics · Interface が共有の規格に取り込んだ。", "<a href=\"notation\">Notation</a>: scoped TRANSPOSE (standard §9) and per-layer SETTLED (§6) came from this case and were taken into the shared standard by Syntax · Semantics · Interface.")}</li>
 <li>{bi("<a href=\"concept\">考え方</a>と<a href=\"" + KANJI + "walk-permutation\">漢字のサイトの「書き順と歩き順の置換」</a>：敬意の転置は reorder の型にあたる。", "<a href=\"concept\">Concept</a> and the kanji site's <a href=\"" + KANJI + "walk-permutation\">written order vs walk order</a>: honorific transposition is of the reorder type.")}</li>
 <li>{bi("<a href=\"boundaries\">方形と語</a>：ꜥnḫ ḏt の方形は句の部分と重なるが、語 ḏt はその中で割れる。方形は語の単位ではない。", "<a href=\"boundaries\">Quadrats and words</a>: the ꜥnḫ ḏt quadrat matches a phrase part, but the word ḏt is split inside it; a quadrat is not a word unit.")}</li>
 <li>{bi("<a href=\"depth\">深さの在りか</a>：石の配置では ꜥnḫ ḏt の方形の高さが3になる。数は再計算した。", "<a href=\"depth\">Where the depth sits</a>: on the stone's layout the ꜥnḫ ḏt quadrat has height 3; the counts were recomputed.")}</li>

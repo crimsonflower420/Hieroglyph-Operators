@@ -59,8 +59,13 @@ def render(docs):
         def shift(m):
             y = float(m.group(2)) + SHIFT
             return f'{m.group(1)}{y:g}{m.group(3)}'
+        # only hieroglyph leaves and the gloss under each of them move; other glosses keep the routed layout
+        xs = set(re.findall(r'<text class="leaf" x="([^"]+)" y="[\d.]+"[^>]*lang="egy"', svg))
+        if not xs:
+            out[d['id']] = (svg, RT.bracket(d, d['params'].get('show-bar-levels', False))); continue
         svg = re.sub(r'(<text class="leaf" x="[^"]+" y=")([\d.]+)("[^>]*lang="egy")', shift, svg)
-        svg = re.sub(r'(<text class="gloss" x="[^"]+" y=")([\d.]+)(")', shift, svg)
+        svg = re.sub(r'(<text class="gloss" x="([^"]+)" y=")([\d.]+)(")',
+                     lambda m: f'{m.group(1)}{float(m.group(3)) + SHIFT:g}{m.group(4)}' if m.group(2) in xs else m.group(0), svg)
         svg = re.sub(r'viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"',
                      lambda m: f'viewBox="{m.group(1)} {m.group(2)} {m.group(3)} {float(m.group(4)) + SHIFT + 6:g}"', svg, count=1)
         out[d['id']] = (svg, RT.bracket(d, d['params'].get('show-bar-levels', False)))
@@ -96,7 +101,7 @@ def main():
         {'label': "Part'", 'children': [
             {'label': 'Part', 'head': True, 'id': 'part', 'leaf': '-y', 'lang': 'egy-Latn', 'gloss': 'PTCP.PASS.PFV'},
             {'label': 'vP', 'children': [
-                {'label': 'DP', 'id': 'agent', 'leaf': 'Ptḥ', 'lang': 'egy-Latn', 'class': 'highlight'},
+                {'label': 'DP', 'id': 'agent', 'leaf': 'Ptḥ', 'lang': 'egy-Latn', 'gloss': 'Ptah', 'class': 'highlight'},
                 {'label': "v'", 'children': [
                     {'label': 'v', 'head': True, 'id': 'vhead', 'empty': True},
                     {'label': 'VP', 'children': [

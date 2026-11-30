@@ -85,17 +85,18 @@
      "finding": "mry-jmn \"beloved of Amun\": the god's name is often put first."
     }
    ],
-   "status": "HYPOTHESIS (the tree); orientation settled from the figure and Gardiner 1957 §16.",
-   "open": [
-    "N16 vs N17 under ḏt cannot be told apart in the figure.",
-    "The layout on the Rosetta Stone itself (BM EA 24) was not checked; the derivation follows the book's figure."
+   "status": "A: SETTLED (BM EA 24; Description pl. 52) · B: SETTLED (Gardiner 1957 §§56–57; Allen 2010 §4.15) (standard v1 §6); orientation settled from the figure, Gardiner 1957 §16, and the stone.",
+   "open": [],
+   "closed_2026_11_30": [
+    "N16 vs N17: the stone has N17 (Description de l'Égypte V pl. 52, ll. 6, 12, 14; photographs Todd 2017, Nolde16 2016); Gardiner 1957 p. 486 (sign list N16–N17) and p. 602 (vocabulary, ḏt).",
+    "Layout on the stone: ꜥnḫ ḏt is one quadrat [⿱ I10 [⿰ S34 [⿱ X1 N17]]]; layer A now follows the stone, the book's figure (Rahman 2023, pp. 65, 84, after Loy 2000) is kept as A.book. Two scoped swaps: TRANSPOSE(graphic) [I10] [S34]; TRANSPOSE(honorific) [p t ḥ] [mr i i]. See /ptolemy."
    ],
-   "would_decide": "N16/N17: a larger image of the same cartouche, or a facsimile of the stone (the BM record lists Quirke & Andrews 1988, \"The Rosetta Stone: facsimile drawing\")."
+   "would_decide": "Quirke & Andrews 1988 (facsimile drawing) for the remaining two Budge occurrences."
   },
   {
    "id": "d22",
    "question": "nswt-bjtj written as a 2×2 group (M23 L2 over X1 X1): is the order difference honorific or graphic transposition (\"Allen against Poe\"), and is the 2×2 walked by rows or by columns?",
-   "decision": "Default layer A is GRID(cols) [⿰ [⿱ M23 X1] [⿱ L2 X1]], approved by Grant 2026-11-29. WALK_read(tree, LINE) of that tree is M23 X1 L2 X1 and matches the reading, so no TRANSPOSE is marked. Basis of the GRID choice (recorded separately from the reading order): AES encoder practice 192/207; HieroJax 4/5; not decided by the source picture. Alternative: GRID(rows) [⿱ [⿰ M23 L2] [⿰ X1 X1]] + TRANSPOSE(graphic). Under the rows tree the reorder type is graphic, decided 2026-11-27: Allen and Poe do not disagree; Allen too reads the sedge-first order of nswt as making a compact group under the meaning he prefers. Gardiner §16 reading (b) (upper before lower inside each stacked pair) is compatible with the column tree; it is not the recorded basis.",
+   "decision": "Default layer A is GRID(cols) [⿰ [⿱ M23 X1] [⿱ L2 X1]], approved by Grant 2026-11-29. WALK(tree, LINE) of that tree is M23 X1 L2 X1 and matches the reading, so no TRANSPOSE is marked. Basis of the GRID choice (recorded separately from the reading order): AES encoder practice 192/207; HieroJax 4/5; not decided by the source picture. Alternative: GRID(rows) [⿱ [⿰ M23 L2] [⿰ X1 X1]] + TRANSPOSE(graphic). Under the rows tree the reorder type is graphic, decided 2026-11-27: Allen and Poe do not disagree; Allen too reads the sedge-first order of nswt as making a compact group under the meaning he prefers. Gardiner §16 reading (b) (upper before lower inside each stacked pair) is compatible with the column tree; it is not the recorded basis.",
    "outcome": "DECIDED (default GRID(cols), Grant 2026-11-29; type graphic under the rows tree, 2026-11-27)",
    "evidence": [
     {

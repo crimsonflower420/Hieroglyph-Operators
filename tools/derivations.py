@@ -90,8 +90,10 @@ def bracket(t):
     return '[' + ' '.join([t['op']] + [bracket(k) for k in t['kids']]) + ']'
 def height(t): return 0 if 'id' in t else 1 + max(height(k) for k in t['kids'])
 
-# ---------------------------------------------------------------- scoped reorders (v1.x proposal, pending SSI)
-RE_SWAP = re.compile(r'TRANSPOSE\((honorific|graphic)\)\s*(?:\[([^\]]*)\]\s*\[([^\]]*)\])?')
+# ---------------------------------------------------------------- scoped reorders (standard v1 §9)
+# k is a closed list until a new case argues for another value (agreed with SSI, 2026-11-30)
+TRANSPOSE_KINDS = ('honorific', 'graphic')
+RE_SWAP = re.compile(r'TRANSPOSE\(([A-Za-z_]+)\)\s*(?:\[([^\]]*)\]\s*\[([^\]]*)\])?')
 def parse_reorders(s):
     """'-' -> []. 'TRANSPOSE(k)' -> [{kind, x: None, y: None}] (v1: unscoped).
     'TRANSPOSE(k) [a b] [c]; TRANSPOSE(k2) [d] [e]' -> scoped block swaps: the written blocks X Y (adjacent, in this
@@ -101,17 +103,19 @@ def parse_reorders(s):
     for part in s.split(';'):
         m = RE_SWAP.fullmatch(part.strip())
         if not m: out.append({'kind': None, 'raw': part.strip(), 'x': None, 'y': None}); continue
-        out.append({'kind': m.group(1), 'raw': part.strip(),
+        out.append({'kind': m.group(1), 'raw': part.strip(), 'bad_kind': m.group(1) not in TRANSPOSE_KINDS,
                     'x': m.group(2).split() if m.group(2) is not None else None,
                     'y': m.group(3).split() if m.group(3) is not None else None})
     return out
 
 def apply_swaps(walk, swaps):
-    """Apply scoped block swaps to a walk; return (new walk, errors)."""
+    """Apply scoped block swaps to a walk in sequence, left to right; each swap must be between blocks that are
+    adjacent (X then Y) in the walk as it stands at that point. Return (new walk, errors)."""
     w = list(walk); errs = []
     for sw in swaps:
         x, y = sw['x'], sw['y']
         if not x or not y: errs.append(f"swap {sw['raw']!r}: both blocks must be non-empty"); continue
+        if set(x) & set(y): errs.append(f"swap {sw['raw']!r}: blocks overlap"); continue
         try: i = w.index(x[0])
         except ValueError: errs.append(f"swap {sw['raw']!r}: {x[0]} not in walk"); continue
         if w[i:i + len(x) + len(y)] != x + y: errs.append(f"swap {sw['raw']!r}: blocks are not adjacent in this order"); continue
@@ -140,6 +144,9 @@ def parse_file(path):
         d.setdefault('reorder', '-'); d.setdefault('status', 'HYPOTHESIS')
         d['reorder_list'] = parse_reorders(d['reorder'])
         d['refs_list'] = [r.strip() for r in d.get('refs', '').split('|') if r.strip()]
+        # standard v1 §6: SETTLED is per layer. 'A.status' / 'B.status' = 'SETTLED (short basis)' or 'HYPOTHESIS'
+        if d.get('A.status') or d.get('B.status'):
+            d['status'] = ' · '.join(f"{L}: {d.get(L + '.status', 'HYPOTHESIS')}" for L in ('A', 'B'))
     return out
 
 # ---------------------------------------------------------------- checks
@@ -183,18 +190,61 @@ def check(d):
     if not differs and d['reorder'] != '-': errs.append('reorder label but walks coincide')
     rl = d.get('reorder_list') or []
     if any(r['kind'] is None for r in rl): errs.append('bad reorder label')
+    e2 = []
     scoped = [r for r in rl if r['x'] is not None]
     if scoped:
         if len(scoped) != len(rl): errs.append('mix of scoped and unscoped reorders')
-        w2, e2 = apply_swaps(ya, scoped); errs += e2
-        if not e2 and w2 != d['read_list']: errs.append('scoped swaps applied to the layout walk do not give WALK_read')
+        _, e2 = apply_swaps(ya, scoped); errs += e2
     elif len(rl) > 1: errs.append('several reorders must be scoped ([X] [Y])')
-    # v1: HYPOTHESIS on every tree. v1.x proposal (pending SSI; Grant 2026-11-30 t133u): SETTLED when the basis is recorded.
-    if not (d['status'].startswith('HYPOTHESIS') or d['status'].startswith('SETTLED')): errs.append('status must be HYPOTHESIS or SETTLED')
-    if d['status'].startswith('SETTLED') and not (d.get('A.basis') and (d.get('B.basis') or d['B'] == 'OPEN')): errs.append('SETTLED needs A.basis and B.basis')
+    for r in rl:
+        if r.get('bad_kind'): errs.append(f"TRANSPOSE kind {r['kind']!r} is not in the closed list {TRANSPOSE_KINDS}")
+    if scoped and len(scoped) == len(rl) and not e2:
+        w2, _ = apply_swaps(ya, scoped)
+        if w2 == d['read_list'] and len(scoped) <= 10:
+            # declared but changes nothing: some swaps can be dropped and the rest still give WALK_read
+            from itertools import combinations
+            for k in range(1, len(scoped)):
+                drop = next((c for c in combinations(range(len(scoped)), k)
+                             if apply_swaps(ya, [x for j, x in enumerate(scoped) if j not in c]) == (d['read_list'], [])), None)
+                if drop:
+                    errs.append('declared but changes nothing: ' + '; '.join(repr(scoped[j]['raw']) for j in drop)); break
+        if w2 != d['read_list']:
+            k = next(j for j in range(len(w2)) if w2[j] != d['read_list'][j])
+            errs.append(f"a TRANSPOSE is needed but missing: after the declared swaps the walk first differs from WALK_read at {w2[k]} (read {d['read_list'][k]})")
+    # v1: HYPOTHESIS on every tree. standard v1 §6 (2026-11-30): SETTLED per layer, with a recorded basis;
+    # B may be SETTLED only when its basis is a standard reference.
+    if d.get('A.status') or d.get('B.status'):
+        for L in ('A', 'B'):
+            st = d.get(L + '.status', 'HYPOTHESIS')
+            m = re.fullmatch(r'SETTLED \((.+)\)', st)
+            if st == 'HYPOTHESIS': continue
+            if not m: errs.append(f'{L}.status must be HYPOTHESIS or SETTLED (short basis)'); continue
+            if not d.get(L + '.basis'): errs.append(f'{L}: SETTLED needs {L}.basis')
+            if L == 'B' and not any(m.group(1).startswith(r) for r in STANDARD_REFS):
+                errs.append(f'B: SETTLED only when its basis is a standard reference ({", ".join(STANDARD_REFS)})')
+    elif not d['status'].startswith('HYPOTHESIS'): errs.append('status must be HYPOTHESIS, or per-layer A.status / B.status')
+    if d.get('A.book') and not d.get('A.book.source'): errs.append('A.book needs A.book.source (where the alternative layout comes from)')
     if d.get('grid') and d['grid'] not in ('cols', 'rows', 'OPEN'):
         errs.append('bad GRID label (use cols, rows, or OPEN)')
     return errs
+
+STANDARD_REFS = ('Gardiner 1957', 'Allen 2010', 'Allen 2014', 'Loprieno 1995', 'Faulkner 1962', 'Erman & Grapow')
+
+def layout_diffs(A, Ab):
+    """A vs A.book, recorded like the layer mismatches of §3: layout constituents (internal nodes below the line) that
+    one layout has and the other does not."""
+    def cons(t):
+        out = {}
+        for n in internal(t):
+            if n['op'] == 'CARTOUCHE' or op_base(n['op']) == 'LINE': continue
+            out[frozenset(yield_ids(n))] = n
+        return out
+    a, b = cons(A), cons(Ab); res = []
+    for k, n in b.items():
+        if k not in a: res.append({'op': n['op'], 'leaves': yield_ids(n), 'only_in': 'A.book'})
+    for k, n in a.items():
+        if k not in b: res.append({'op': n['op'], 'leaves': yield_ids(n), 'only_in': 'A'})
+    return res
 
 def mismatches(A, B):
     """Function nodes whose leaf set is neither a layout node's leaf set nor a contiguous run of one layout node's children."""
@@ -317,6 +367,7 @@ def load(path):
         d['mismatch_alt'] = mismatches(d['A_tree'], d['B_alt_tree']) if d['B_alt_tree'] else []
         d['walk_write'] = yield_ids(d['A_tree'])
         d['mismatch_book'] = mismatches(d['A_book_tree'], d['B_tree']) if d.get('A_book_tree') and d['B_tree'] else []
+        d['mismatch_A_book'] = layout_diffs(d['A_tree'], d['A_book_tree']) if d.get('A_book_tree') else []
         g = {s['id']: s['glyph'] for s in d['signs_list']}
         d['cartouche'], d['quadrats'] = quadrats(d['A_tree'], g)
     return ds
@@ -324,7 +375,7 @@ def load(path):
 def export(ds, out):
     keep = ['id', 'title.ja', 'title.en', 'book', 'cat', 'signs_list', 'A', 'B', 'B_alt', 'read_list', 'walk_write', 'reorder',
             'grid', 'grid.basis', 'status', 'mismatch', 'mismatch_alt', 'claim.ja', 'claim.en', 'std.ja', 'std.en', 'note.ja', 'note.en', 'refs_list', 'quadrats', 'cartouche',
-            'A.book', 'A.basis', 'B.basis', 'reorder_list', 'mismatch_book']
+            'A.book', 'A.book.source', 'A.basis', 'B.basis', 'A.status', 'B.status', 'reorder_list', 'mismatch_book', 'mismatch_A_book']
     data = {'standard': 'SUBLEXICAL-DERIVATIONS-v1', 'generated_by': 'tools/derivations.py',
             'derivations': [{k: d.get(k) for k in keep} for d in ds]}
     Path(out).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf8')

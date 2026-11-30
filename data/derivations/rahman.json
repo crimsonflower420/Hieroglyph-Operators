@@ -55,10 +55,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d02",
@@ -121,10 +125,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d03",
@@ -188,10 +196,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d04",
@@ -254,10 +266,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d05",
@@ -319,10 +335,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d06",
@@ -376,10 +396,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d07",
@@ -451,10 +475,14 @@
    ],
    "cartouche": true,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d08",
@@ -507,10 +535,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d09",
@@ -581,10 +613,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d10",
@@ -672,10 +708,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d11",
@@ -737,10 +777,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d12",
@@ -829,10 +873,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d13",
@@ -904,10 +952,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d14",
@@ -969,10 +1021,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d15",
@@ -1052,10 +1108,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d16",
@@ -1126,10 +1186,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d17",
@@ -1183,10 +1247,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d18",
@@ -1259,10 +1327,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d19",
@@ -1351,17 +1423,22 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [
     {
      "kind": "honorific",
      "raw": "TRANSPOSE(honorific)",
+     "bad_kind": false,
      "x": null,
      "y": null
     }
    ],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d20",
@@ -1525,7 +1602,7 @@
    "reorder": "TRANSPOSE(graphic) [n10] [n9]; TRANSPOSE(honorific) [n13 n14 n15] [n16 n17 n18]",
    "grid": null,
    "grid.basis": null,
-   "status": "SETTLED; layout checked against the stone (Description de l'Égypte pl. 52, ll. 6, 12, 14; two photographs); reading from Gardiner §57, Allen §4.15 and the Greek (OGIS 90)",
+   "status": "A: SETTLED (BM EA 24; Description pl. 52) · B: SETTLED (Gardiner 1957 §§56–57; Allen 2010 §4.15)",
    "mismatch": [
     {
      "op": "CLOSE",
@@ -1575,12 +1652,16 @@
    ],
    "cartouche": true,
    "A.book": "[CARTOUCHE [LINE11 [⿱ n1 n2] n3 [⿱ n4 n5] [⿰ n6 n7] n8 n9 [⿳ n10 n11 n12] [⿱ n13 n14] n15 n16 [⿰ n17 n18]]]",
+   "A.book.source": "Rahman 2023, pp. 65 and 84 (one 265×49 px figure, after Loy 2000)",
    "A.basis": "the stone, not the reading order: Description de l'Égypte, Antiquités V, pl. 52 (life size), long cartouche in ll. 6, 12 and 14, all three alike; photographs Todd 2017 (CC0) and Nolde16 2016 (CC BY-SA 4.0) of one long cartouche agree",
    "B.basis": "reading ptwlmys ꜥnḫ ḏt mry Ptḥ: Gardiner 1957 §57, p. 51; Allen 2010 §4.15, p. 44; the Greek on the same stone, OGIS 90, ll. 3–4, 8, 9; N17 in ḏt: Gardiner 1957, sign list N16–N17, p. 486, and vocabulary, p. 602",
+   "A.status": "SETTLED (BM EA 24; Description pl. 52)",
+   "B.status": "SETTLED (Gardiner 1957 §§56–57; Allen 2010 §4.15)",
    "reorder_list": [
     {
      "kind": "graphic",
      "raw": "TRANSPOSE(graphic) [n10] [n9]",
+     "bad_kind": false,
      "x": [
       "n10"
      ],
@@ -1591,6 +1672,7 @@
     {
      "kind": "honorific",
      "raw": "TRANSPOSE(honorific) [n13 n14 n15] [n16 n17 n18]",
+     "bad_kind": false,
      "x": [
       "n13",
       "n14",
@@ -1603,7 +1685,61 @@
      ]
     }
    ],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": [
+    {
+     "op": "⿰",
+     "leaves": [
+      "n6",
+      "n7"
+     ],
+     "only_in": "A.book"
+    },
+    {
+     "op": "⿳",
+     "leaves": [
+      "n10",
+      "n11",
+      "n12"
+     ],
+     "only_in": "A.book"
+    },
+    {
+     "op": "⿰",
+     "leaves": [
+      "n17",
+      "n18"
+     ],
+     "only_in": "A.book"
+    },
+    {
+     "op": "⿱",
+     "leaves": [
+      "n10",
+      "n9",
+      "n11",
+      "n12"
+     ],
+     "only_in": "A"
+    },
+    {
+     "op": "⿰",
+     "leaves": [
+      "n9",
+      "n11",
+      "n12"
+     ],
+     "only_in": "A"
+    },
+    {
+     "op": "⿱",
+     "leaves": [
+      "n11",
+      "n12"
+     ],
+     "only_in": "A"
+    }
+   ]
   },
   {
    "id": "d21",
@@ -1675,10 +1811,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d22",
@@ -1750,10 +1890,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d23",
@@ -1798,10 +1942,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d24",
@@ -1854,10 +2002,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d25",
@@ -1954,10 +2106,14 @@
    ],
    "cartouche": false,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   },
   {
    "id": "d26",
@@ -2107,10 +2263,14 @@
    ],
    "cartouche": true,
    "A.book": null,
+   "A.book.source": null,
    "A.basis": null,
    "B.basis": null,
+   "A.status": null,
+   "B.status": null,
    "reorder_list": [],
-   "mismatch_book": []
+   "mismatch_book": [],
+   "mismatch_A_book": []
   }
  ]
 }

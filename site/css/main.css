@@ -189,3 +189,5 @@ main > .wrap > .study { max-width: 100%; }
 .study .tree-row.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: .8rem; }
 .study .tree-row.pair > .tree-figure { margin: .4rem 0; min-width: 0; }
 @media (max-width: 640px) { .study table.sem td.f { white-space: normal; min-width: 11rem; } .study .qcompare { grid-template-columns: 1fr; } .study .qcompare .qrow.cart { overflow-x: auto; } }
+.study .status-line { font-family: var(--font-sans); font-size: .9rem; border-left: 3px solid var(--accent, #2f6f4f); padding: .35rem .7rem; background: var(--bg-2); }
+.study ul.mm, .drv ul.mm { font-family: var(--font-sans); font-size: .85rem; margin: .3rem 0 .6rem; }
