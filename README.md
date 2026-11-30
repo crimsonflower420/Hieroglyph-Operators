@@ -25,6 +25,7 @@ This repository holds a research-notes website that reads Egyptian hieroglyphs t
 | `tools/depth_compare.py` | Layout height vs function height for the Rahman derivations, with EA 581 and kanji beside them; writes `data/depth-compare.json` (page `depth`) |
 | `tools/second_text.py` | Horizontal-join share by line orientation on EA 581, 614, 567, 162 and 101 (HieroJax, pinned commit); `--fetch` rebuilds `data/second-text-lines.json`; writes `data/second-text.json` (page `second-text`) |
 | `tools/quadrat_word_align.py` | Aligns TLA word division (via AES, CC BY-SA 4.0) with Nederhof's quadrats for EA 581 and EA 162; `--fetch` rebuilds `data/ea581-tla-words.json`, `data/ea162-tla-words.json`, `data/ea162-lines.json` from pinned commits; writes `data/quadrat-word.json` (page `boundaries`) |
+| `tools/determinatives.py` | CLOSE (word + determinative) in the 26 Rahman derivations and determinative-final words in EA 581, with the arity of the closed word defined three ways; Gardiner 1957 sign-list pages recorded in the script; writes `data/determinatives.json` (page `determinatives`) |
 | `data/kanji-arity-reference.json` | Kanji arity census numbers, pinned to Kanji-Morphology 3e3ba46 and KanjiVG 70a0b7ae |
 | `notes/` | Research notes with sources |
 
