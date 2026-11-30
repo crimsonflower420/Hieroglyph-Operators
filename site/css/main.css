@@ -242,3 +242,4 @@ main > .wrap > .study { max-width: 100%; }
 .study .xsteps ol { margin: .3rem 0 .3rem 1.4rem; font-size: .9rem; }
 .study table.diag td:first-child { white-space: nowrap; font-weight: 600; }
 @media (max-width: 640px) { .study table.diag td:first-child { white-space: normal; } }
+.study .tree-figure.xbar:not(.full) { --tree-min-scale: 0; }

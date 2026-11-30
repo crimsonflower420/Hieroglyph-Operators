@@ -61,7 +61,7 @@ GAP = .07
 def nat(cp):
     x0, y0, x1, y1 = bbox(cp); return (x1 - x0) / 1000, (y1 - y0) / 1000
 # group: ('s', code) | ('v', [g]) | ('h', [g]) | ('slot', w, h) | ('ins', code, [(pos, g)]) | ('line', [g]) | ('cart', g, dashed)
-INS_REGION = {('I10', 'bs'): (.02, .38, .36, 1.0), ('I10', 'b'): (.38, .38, .78, 1.0)}  # x0,y0,x1,y1 in em of the host box (Noto I10)
+INS_REGION = {('I10', 'bs'): (.02, .36, .34, 1.0), ('I10', 'b'): (.32, .30, .82, 1.0)}  # x0,y0,x1,y1 in em of the host box (Noto I10)
 def lay(g):
     """-> (w, h, items); items: ('g', cp, x, y, k) glyph with its bbox top-left at x,y scaled k; ('slot', x, y, w, h); ('cart', x, y, w, h, dashed)."""
     t = g[0]
@@ -104,7 +104,8 @@ def move(items, dx, dy):
 
 def picture(g, px_h, pre, used, max_w=None):
     """Composed SVG <g> for group g, height px_h px, top-left at (0,0). Returns (svg, w_px, h_px)."""
-    w, h, items = lay(g); k = px_h / h
+    w, h, items = lay(g); k = px_h            # px_h = pixels per em (same scale at every node)
+    if h * k > px_h * 1.15: k = px_h * 1.15 / h
     if max_w and w * k > max_w: k = max_w / w
     o = []
     for i in items:
@@ -193,7 +194,7 @@ def compact(lang):
             nid = f'q{k + 1}'; g = quad_group(k)
             lab = {'Q7': 'I10P'}.get(c, '⿱P')
             j = {'label': lab, 'id': nid, 'leaf': '\u2003\u2003', 'lang': 'egy',
-                 'gloss': ('方形 ' if cj else 'quadrat ') + names[k]}
+                 'gloss': names[k]}
             b.leafimg[nid] = g
         items.append((j, g, k))
     def build(seq):
@@ -202,11 +203,11 @@ def compact(lang):
         sj, sg, (a0, a1) = build(seq[:m]); cjj, cg, (b0, b1) = build(seq[m:])
         line = lambda x, y: ('line', (x[1] if x[0] == 'line' else [x]) + (y[1] if y[0] == 'line' else [y]))
         rng = lambda a, z: (f'{a + 1}' if a == z else f'{a + 1}–{z + 1}')
-        bar = {'label': "LINE'", 'id': b.nid('b'), 'children': [cjj, b.head('LINE')]}
+        bar = {'label': "L'", 'id': b.nid('b'), 'children': [cjj, b.head('L')]}
         w, h, _ = lay(('line', sg[1]) if sg[0] == 'line' else sg)
         b.img[bar['id']] = line(('slot', w, min(1, h)), cg)
         b.steps.append((bar['id'], f'方形 {rng(b0, b1)} が行の後ろの部分になる。前に空きの枠が残る。' if cj else f'Quadrats {rng(b0, b1)} become the back part of the line; a slot waits in front.'))
-        top = {'label': 'LINEP', 'id': b.nid('p'), 'children': [sj, bar]}
+        top = {'label': 'LP', 'id': b.nid('p'), 'children': [sj, bar]}
         g = line(sg, cg); b.img[top['id']] = g
         b.steps.append((top['id'], f'方形 {rng(a0, a1)} が前に入り、方形 {a0 + 1}–{b1 + 1} の行ができる。' if cj else f'Quadrats {rng(a0, a1)} fill the front slot: the line now runs from quadrat {a0 + 1} to {b1 + 1}.'))
         return top, g, (a0, b1)
@@ -215,7 +216,7 @@ def compact(lang):
     bar = {'label': "⿴'", 'id': b.nid('b'), 'children': [lp, b.head('⿴')]}
     b.img[bar['id']] = ('cart', lg, True)
     b.steps.append((bar['id'], '十二の方形の行全体が、枠を待つ。' if cj else 'The whole line of twelve quadrats waits for its frame.'))
-    frame = {'label': 'Frame', 'id': 'frame', 'leaf': '𓍹 𓍺', 'lang': 'egy', 'gloss': '名の輪 → 王名' if cj else 'name ring → royal name'}
+    frame = {'label': 'Frame', 'id': 'frame', 'leaf': '𓍹𓍺', 'lang': 'egy', 'gloss': '王名の輪' if cj else 'name ring'}
     top = {'label': '⿴P', 'id': b.nid('p'), 'children': [frame, bar]}
     b.img[top['id']] = ('cart', lg, False)
     b.steps.append((top['id'], 'カルトゥーシュの輪が行を囲む。中は王の名と称号である。' if cj else 'The cartouche ring closes round the line: inside is a king\'s name and titles.'))
@@ -257,6 +258,8 @@ def render(doc, b, pre, ih, lih):
         if errs: raise SystemExit(f"{doc['id']}: {errs}")
         svg = RT.render_svg(doc, prefix=pre)
         br = RT.bracket(doc, True)
+        for nid, g in b.leafimg.items():
+            br = br.replace('\u2003\u2003', ''.join(chr(c) for c in signs_of(g)), 1)
     finally:
         undo()
     pos = {m.group(1): (float(m.group(2)), float(m.group(3)))
@@ -284,7 +287,7 @@ def render(doc, b, pre, ih, lih):
     for nid, g in b.leafimg.items():
         x, y = pos[nid]; ly = y - 6
         s, pw, ph = picture(g, lih, pre, used)
-        add.append(f'<g class="qpic" transform="translate({x - pw / 2:.2f} {ly + 24 + SHIFT / 2 + (34 - ph) / 2:.2f})">{s}</g>')
+        add.append(f'<g class="qpic" transform="translate({x - pw / 2:.2f} {ly + 30 + (28 - ph) / 2:.2f})">{s}</g>')
     # covert heads: dashed box round the IDC glyph (as on the kanji site)
     heads = {n['id'] for n in walk(doc['tree']) if n.get('empty') and n.get('head')}
     def hb(m):
@@ -301,6 +304,12 @@ def render(doc, b, pre, ih, lih):
     svg = svg.replace(vb.group(0), f'viewBox="{vb.group(1)} {vb.group(2)} {vb.group(3)} {float(vb.group(4)) + SHIFT + 8:g}"', 1)
     return svg, br
 
+def signs_of(g):
+    if g[0] == 's': return [SIGN[g[1]][0]]
+    if g[0] == 'ins': return [SIGN[g[1]][0]] + [c for _, x in g[2] for c in signs_of(x)]
+    if g[0] in ('v', 'h', 'line'): return [c for x in g[1] for c in signs_of(x)]
+    return []
+
 def walk(n):
     yield n
     for c in n.get('children') or []: yield from walk(c)
@@ -311,14 +320,14 @@ def main():
         for key, title, summary, mk, ih, lih, params in [
             ('d20x-cart', 'd20 layer A in X-bar notation: the whole cartouche, assembling merge by merge (Parallel, HYPOTHESIS)',
              'Cartouche frame as specifier of a covert ⿴ head over the line; the line of 12 quadrats binarised for display; each intermediate node shows the partial group built so far.',
-             lambda: compact(lang), 30, 34, {'show-bar-levels': True, 'sibling-gap': 8, 'level-gap': 92}),
+             lambda: compact(lang), 30, 26, {'show-bar-levels': True, 'sibling-gap': 3, 'level-gap': 92}),
             ('d20x-q7', 'd20 quadrat 7 (ꜥnḫ ḏt) in X-bar notation, host-headed insertion (Parallel, HYPOTHESIS)',
              'I10P: the cobra I10 is the head; t over land fills the corner under its body, then the ankh fills the corner under its head.',
-             lambda: closeup(lang, 'q7'), 52, 0, {'show-bar-levels': True, 'sibling-gap': 22, 'level-gap': 116}),
+             lambda: closeup(lang, 'q7'), 42, 0, {'show-bar-levels': True, 'sibling-gap': 22, 'level-gap': 104}),
             ('d20x-pt', 'd20 quadrat p/t in X-bar notation (Parallel, HYPOTHESIS)', '⿱P: stool p over bread loaf t, with a covert ⿱ head.',
-             lambda: closeup(lang, 'pt'), 52, 0, {'show-bar-levels': True, 'sibling-gap': 22, 'level-gap': 116}),
+             lambda: closeup(lang, 'pt'), 42, 0, {'show-bar-levels': True, 'sibling-gap': 22, 'level-gap': 104}),
             ('d20x-lm', 'd20 quadrat l/m in X-bar notation (Parallel, HYPOTHESIS)', '⿱P: lying lion l over the flat sign m, with a covert ⿱ head.',
-             lambda: closeup(lang, 'lm'), 52, 0, {'show-bar-levels': True, 'sibling-gap': 22, 'level-gap': 116})]:
+             lambda: closeup(lang, 'lm'), 42, 0, {'show-bar-levels': True, 'sibling-gap': 22, 'level-gap': 104})]:
             b, tree = mk()
             doc = {'id': key, 'title': title, 'status': 'hypothesis', 'lang': lang,
                    'source': 'data/derivations/rahman.drv (d20, layer A); quadrat 7 as host-headed insertion (Parallel only)',

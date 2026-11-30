@@ -6,7 +6,7 @@
  "source": "data/derivations/rahman.drv (d20, layer A); quadrat 7 as host-headed insertion (Parallel only)",
  "params": {
   "show-bar-levels": true,
-  "sibling-gap": 8,
+  "sibling-gap": 3,
   "level-gap": 92
  },
  "alt": {
@@ -19,28 +19,28 @@
    {
     "label": "Frame",
     "id": "frame",
-    "leaf": "𓍹 𓍺",
+    "leaf": "𓍹𓍺",
     "lang": "egy",
-    "gloss": "name ring → royal name"
+    "gloss": "name ring"
    },
    {
     "label": "⿴'",
     "id": "b34",
     "children": [
      {
-      "label": "LINEP",
+      "label": "LP",
       "id": "p33",
       "children": [
        {
-        "label": "LINEP",
+        "label": "LP",
         "id": "p15",
         "children": [
          {
-          "label": "LINEP",
+          "label": "LP",
           "id": "p6",
           "children": [
            {
-            "label": "LINEP",
+            "label": "LP",
             "id": "p3",
             "children": [
              {
@@ -48,10 +48,10 @@
               "id": "q1",
               "leaf": "  ",
               "lang": "egy",
-              "gloss": "quadrat p/t"
+              "gloss": "p/t"
              },
              {
-              "label": "LINE'",
+              "label": "L'",
               "id": "b1",
               "children": [
                {
@@ -62,7 +62,7 @@
                 "gloss": "lasso → wꜣ"
                },
                {
-                "label": "LINE⁰",
+                "label": "L⁰",
                 "id": "h2",
                 "head": true,
                 "empty": true
@@ -72,7 +72,7 @@
             ]
            },
            {
-            "label": "LINE'",
+            "label": "L'",
             "id": "b4",
             "children": [
              {
@@ -80,10 +80,10 @@
               "id": "q3",
               "leaf": "  ",
               "lang": "egy",
-              "gloss": "quadrat l/m"
+              "gloss": "l/m"
              },
              {
-              "label": "LINE⁰",
+              "label": "L⁰",
               "id": "h5",
               "head": true,
               "empty": true
@@ -93,15 +93,15 @@
           ]
          },
          {
-          "label": "LINE'",
+          "label": "L'",
           "id": "b13",
           "children": [
            {
-            "label": "LINEP",
+            "label": "LP",
             "id": "p12",
             "children": [
              {
-              "label": "LINEP",
+              "label": "LP",
               "id": "p9",
               "children": [
                {
@@ -112,7 +112,7 @@
                 "gloss": "reed → i"
                },
                {
-                "label": "LINE'",
+                "label": "L'",
                 "id": "b7",
                 "children": [
                  {
@@ -123,7 +123,7 @@
                   "gloss": "reed → i"
                  },
                  {
-                  "label": "LINE⁰",
+                  "label": "L⁰",
                   "id": "h8",
                   "head": true,
                   "empty": true
@@ -133,7 +133,7 @@
               ]
              },
              {
-              "label": "LINE'",
+              "label": "L'",
               "id": "b10",
               "children": [
                {
@@ -144,7 +144,7 @@
                 "gloss": "cloth → s"
                },
                {
-                "label": "LINE⁰",
+                "label": "L⁰",
                 "id": "h11",
                 "head": true,
                 "empty": true
@@ -154,7 +154,7 @@
             ]
            },
            {
-            "label": "LINE⁰",
+            "label": "L⁰",
             "id": "h14",
             "head": true,
             "empty": true
@@ -164,19 +164,19 @@
         ]
        },
        {
-        "label": "LINE'",
+        "label": "L'",
         "id": "b31",
         "children": [
          {
-          "label": "LINEP",
+          "label": "LP",
           "id": "p30",
           "children": [
            {
-            "label": "LINEP",
+            "label": "LP",
             "id": "p21",
             "children": [
              {
-              "label": "LINEP",
+              "label": "LP",
               "id": "p18",
               "children": [
                {
@@ -184,10 +184,10 @@
                 "id": "q7",
                 "leaf": "  ",
                 "lang": "egy",
-                "gloss": "quadrat ꜥnḫ ḏt"
+                "gloss": "ꜥnḫ ḏt"
                },
                {
-                "label": "LINE'",
+                "label": "L'",
                 "id": "b16",
                 "children": [
                  {
@@ -195,10 +195,10 @@
                   "id": "q8",
                   "leaf": "  ",
                   "lang": "egy",
-                  "gloss": "quadrat p/t"
+                  "gloss": "p/t"
                  },
                  {
-                  "label": "LINE⁰",
+                  "label": "L⁰",
                   "id": "h17",
                   "head": true,
                   "empty": true
@@ -208,7 +208,7 @@
               ]
              },
              {
-              "label": "LINE'",
+              "label": "L'",
               "id": "b19",
               "children": [
                {
@@ -219,7 +219,7 @@
                 "gloss": "wick → ḥ"
                },
                {
-                "label": "LINE⁰",
+                "label": "L⁰",
                 "id": "h20",
                 "head": true,
                 "empty": true
@@ -229,15 +229,15 @@
             ]
            },
            {
-            "label": "LINE'",
+            "label": "L'",
             "id": "b28",
             "children": [
              {
-              "label": "LINEP",
+              "label": "LP",
               "id": "p27",
               "children": [
                {
-                "label": "LINEP",
+                "label": "LP",
                 "id": "p24",
                 "children": [
                  {
@@ -248,7 +248,7 @@
                   "gloss": "hoe → mr"
                  },
                  {
-                  "label": "LINE'",
+                  "label": "L'",
                   "id": "b22",
                   "children": [
                    {
@@ -259,7 +259,7 @@
                     "gloss": "reed → i"
                    },
                    {
-                    "label": "LINE⁰",
+                    "label": "L⁰",
                     "id": "h23",
                     "head": true,
                     "empty": true
@@ -269,7 +269,7 @@
                 ]
                },
                {
-                "label": "LINE'",
+                "label": "L'",
                 "id": "b25",
                 "children": [
                  {
@@ -280,7 +280,7 @@
                   "gloss": "reed → i"
                  },
                  {
-                  "label": "LINE⁰",
+                  "label": "L⁰",
                   "id": "h26",
                   "head": true,
                   "empty": true
@@ -290,7 +290,7 @@
               ]
              },
              {
-              "label": "LINE⁰",
+              "label": "L⁰",
               "id": "h29",
               "head": true,
               "empty": true
@@ -300,7 +300,7 @@
           ]
          },
          {
-          "label": "LINE⁰",
+          "label": "L⁰",
           "id": "h32",
           "head": true,
           "empty": true

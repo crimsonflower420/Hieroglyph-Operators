@@ -1,7 +1,7 @@
 {
  "d20x-cart": {
   "ja": {
-   "bracket": "[⿴P [Frame 𓍹 𓍺] [⿴′ [LINEP [LINEP [LINEP [LINEP [⿱P   ] [LINE′ [V4 𓍯] LINE⁰]] [LINE′ [⿱P   ] LINE⁰]] [LINE′ [LINEP [LINEP [M17 𓇋] [LINE′ [M17 𓇋] LINE⁰]] [LINE′ [S29 𓋴] LINE⁰]] LINE⁰]] [LINE′ [LINEP [LINEP [LINEP [I10P   ] [LINE′ [⿱P   ] LINE⁰]] [LINE′ [V28 𓎛] LINE⁰]] [LINE′ [LINEP [LINEP [U7 𓌸] [LINE′ [M17 𓇋] LINE⁰]] [LINE′ [M17 𓇋] LINE⁰]] LINE⁰]] LINE⁰]] ⿴⁰]]",
+   "bracket": "[⿴P [Frame 𓍹𓍺] [⿴′ [LP [LP [LP [LP [⿱P 𓊪𓏏] [L′ [V4 𓍯] L⁰]] [L′ [⿱P 𓃭𓐝] L⁰]] [L′ [LP [LP [M17 𓇋] [L′ [M17 𓇋] L⁰]] [L′ [S29 𓋴] L⁰]] L⁰]] [L′ [LP [LP [LP [I10P 𓆓𓋹𓏏𓇿] [L′ [⿱P 𓊪𓏏] L⁰]] [L′ [V28 𓎛] L⁰]] [L′ [LP [LP [U7 𓌸] [L′ [M17 𓇋] L⁰]] [L′ [M17 𓇋] L⁰]] L⁰]] L⁰]] ⿴⁰]]",
    "steps": [
     "方形 2 が行の後ろの部分になる。前に空きの枠が残る。",
     "方形 1 が前に入り、方形 1–2 の行ができる。",
@@ -28,10 +28,10 @@
     "十二の方形の行全体が、枠を待つ。",
     "カルトゥーシュの輪が行を囲む。中は王の名と称号である。"
    ],
-   "w": 1560.6
+   "w": 1237.5
   },
   "en": {
-   "bracket": "[⿴P [Frame 𓍹 𓍺] [⿴′ [LINEP [LINEP [LINEP [LINEP [⿱P   ] [LINE′ [V4 𓍯] LINE⁰]] [LINE′ [⿱P   ] LINE⁰]] [LINE′ [LINEP [LINEP [M17 𓇋] [LINE′ [M17 𓇋] LINE⁰]] [LINE′ [S29 𓋴] LINE⁰]] LINE⁰]] [LINE′ [LINEP [LINEP [LINEP [I10P   ] [LINE′ [⿱P   ] LINE⁰]] [LINE′ [V28 𓎛] LINE⁰]] [LINE′ [LINEP [LINEP [U7 𓌸] [LINE′ [M17 𓇋] LINE⁰]] [LINE′ [M17 𓇋] LINE⁰]] LINE⁰]] LINE⁰]] ⿴⁰]]",
+   "bracket": "[⿴P [Frame 𓍹𓍺] [⿴′ [LP [LP [LP [LP [⿱P 𓊪𓏏] [L′ [V4 𓍯] L⁰]] [L′ [⿱P 𓃭𓐝] L⁰]] [L′ [LP [LP [M17 𓇋] [L′ [M17 𓇋] L⁰]] [L′ [S29 𓋴] L⁰]] L⁰]] [L′ [LP [LP [LP [I10P 𓆓𓋹𓏏𓇿] [L′ [⿱P 𓊪𓏏] L⁰]] [L′ [V28 𓎛] L⁰]] [L′ [LP [LP [U7 𓌸] [L′ [M17 𓇋] L⁰]] [L′ [M17 𓇋] L⁰]] L⁰]] L⁰]] ⿴⁰]]",
    "steps": [
     "Quadrats 2 become the back part of the line; a slot waits in front.",
     "Quadrats 1 fill the front slot: the line now runs from quadrat 1 to 2.",
@@ -58,7 +58,7 @@
     "The whole line of twelve quadrats waits for its frame.",
     "The cartouche ring closes round the line: inside is a king's name and titles."
    ],
-   "w": 1670.3
+   "w": 1265.3
   }
  },
  "d20x-q7": {
@@ -80,7 +80,7 @@
     "The cobra I10 is the head here. It takes t-over-land into the corner under its body ⟨b⟩; the corner under its head ⟨bs⟩ is still empty.",
     "The ankh ꜥnḫ goes under the cobra's head ⟨bs⟩: the quadrat ꜥnḫ ḏt, \"living forever\", is complete."
    ],
-   "w": 545.8
+   "w": 539.5
   }
  },
  "d20x-pt": {
