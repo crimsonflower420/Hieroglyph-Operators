@@ -1,3 +1,8 @@
+/* Ideographic Description Characters (U+2FF0–2FFB): KM IDC, original solid-stroke glyphs ported from the
+   Kanji in Order site (tools/build_idc_font.py; fonts/README-KM-IDC.txt, OFL 1.1). Noto CJK draws them as
+   hairline dashed boxes that read as missing glyphs. unicode-range keeps the face to these characters only. */
+@font-face { font-family: "KM IDC"; src: url("../fonts/KM-IDC-Regular.woff2") format("woff2"); unicode-range: U+2FF0-2FFF; font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "KM IDC"; src: url("../fonts/KM-IDC-Bold.woff2") format("woff2"); unicode-range: U+2FF0-2FFF; font-weight: 600 700; font-style: normal; font-display: swap; }
 @font-face {
   font-family: "Noto Sans Egyptian Hieroglyphs";
   src: url("../fonts/NotoSansEgyptianHieroglyphs-Regular.woff2") format("woff2");
@@ -5,10 +10,13 @@
 }
 :root {
   --ochre: #b8742f; --lapis: #2f5d8c; --malachite: #3f8a6b; --carnelian: #b2432f;
-  --font-serif: "Source Serif 4", "Iowan Old Style", Palatino, Georgia, serif;
-  --font-sans: "Source Sans 3", "Helvetica Neue", system-ui, sans-serif;
-  --font-jp: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif CJK JP", serif;
+  --font-serif: "KM IDC", "Source Serif 4", "Iowan Old Style", Palatino, Georgia, serif;
+  --font-sans: "KM IDC", "Source Sans 3", "Helvetica Neue", system-ui, sans-serif;
+  --font-jp: "KM IDC", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif CJK JP", serif;
   --font-hiero: "Noto Sans Egyptian Hieroglyphs", "Segoe UI Historic", sans-serif;
+  --font-mono: "KM IDC", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-tree-label: "KM IDC", "Source Sans 3", system-ui, sans-serif;
+  --font-tree-leaf: "KM IDC", "Gentium Book Plus", "Noto Serif", Georgia, serif;
   --page: 60rem; --measure: 68ch;
 }
 html[data-theme="light"] {
@@ -59,7 +67,7 @@ h3 { font-size: 1.08rem; margin: 1.4rem 0 .4rem; }
 .flag.spec { border-color: var(--ochre); }
 .flag.ok { border-color: var(--malachite); }
 .tag { font-family: var(--font-sans); font-size: .72rem; letter-spacing: .03em; text-transform: uppercase; color: var(--ochre); font-weight: 700; }
-code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .88em; background: var(--code); padding: 0 .25em; border-radius: 2px; }
+code, .mono { font-family: var(--font-mono); font-size: .88em; background: var(--code); padding: 0 .25em; border-radius: 2px; }
 .h { font-family: var(--font-hiero); font-size: 1.6em; line-height: 1; color: var(--glyph); }
 .table-scroll { overflow-x: auto; max-width: 100%; }
 table { border-collapse: collapse; font-size: .9rem; margin: .8rem 0; font-family: var(--font-sans); }
@@ -73,7 +81,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: .6rem; margin: 1rem 0; }
 .qcell { border: 1px solid var(--border); border-radius: 4px; padding: .4rem; text-align: center; background: var(--bg-2); }
 .qcell .q { display: block; margin: 0 auto .3rem; }
-.qcell .x { font-family: ui-monospace, Menlo, monospace; font-size: .68rem; color: var(--muted); word-break: break-word; }
+.qcell .x { font-family: var(--font-mono); font-size: .68rem; color: var(--muted); word-break: break-word; }
 .qcell .ln { font-family: var(--font-sans); font-size: .68rem; color: var(--muted); }
 svg.q text { fill: var(--glyph); font-family: var(--font-hiero); }
 svg.q .miss { fill: none; stroke: var(--muted); stroke-dasharray: 3 2; }
@@ -102,7 +110,7 @@ figcaption { font-size: .85rem; color: var(--muted); }
 .layer { background: var(--bg); border: 1px solid var(--border); border-radius: 3px; padding: .4rem; min-width: 0; }
 .layer > .lab { font-family: var(--font-sans); font-size: .74rem; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
 .svgscroll { overflow-x: auto; }
-pre.bracket { font: .78rem/1.5 ui-monospace, Menlo, monospace; background: var(--code); padding: .35rem .5rem; margin: .3rem 0; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 3px; }
+pre.bracket { font: .78rem/1.5 var(--font-mono); background: var(--code); padding: .35rem .5rem; margin: .3rem 0; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 3px; }
 svg.dtree, svg.dwalk { display: block; max-width: none; }
 svg.dtree .edge { stroke: var(--muted); stroke-width: 1.2; }
 svg.dtree .op { font: 700 12px var(--font-sans); fill: var(--accent); }
@@ -210,10 +218,14 @@ main > .wrap > .study { max-width: 100%; }
   .study .table-scroll:has(table.sem) { overflow-x: visible; }
   .study .formula { white-space: normal; overflow-wrap: anywhere; }
 }
-.study .tree-bracket, .drv pre.bracket { font-family: "Noto Sans Mono", ui-monospace, var(--font-hiero), monospace; }
+.study .tree-bracket, .drv pre.bracket { font-family: "KM IDC", "Noto Sans Mono", ui-monospace, var(--font-hiero), monospace; }
 .study .formula .fl { white-space: nowrap; }
 @media (max-width: 640px) {
   .study .formula .fl { display: block; white-space: normal; }
   .study .formula .fl.i1 { padding-left: 1.2em; }
   .study .formula br { display: none; }
 }
+
+/* IDC everywhere in tree figures (trees.css stacks are layered; these unlayered rules win) */
+.tree-bracket { font-family: "KM IDC", "Noto Sans Mono", ui-monospace, var(--font-hiero), monospace; }
+.tree-figure { --font-ui: var(--font-sans); }
