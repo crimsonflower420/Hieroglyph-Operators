@@ -1,0 +1,76 @@
+{
+ "id": "d20-b-name",
+ "title": "d20 layer B: me",
+ "status": "settled",
+ "lang": "en",
+ "source": "data/derivations/rahman.drv (d20)",
+ "params": {
+  "show-bar-levels": false,
+  "sibling-gap": 10,
+  "level-gap": 58
+ },
+ "alt": {
+  "summary": "The name: eight sound signs joined by SPELL_8."
+ },
+ "tree": {
+  "label": "SPELL_8",
+  "children": [
+   {
+    "label": "PHON1",
+    "id": "n1",
+    "leaf": "𓊪",
+    "lang": "egy",
+    "gloss": "p"
+   },
+   {
+    "label": "PHON1",
+    "id": "n2",
+    "leaf": "𓏏",
+    "lang": "egy",
+    "gloss": "t"
+   },
+   {
+    "label": "PHON2",
+    "id": "n3",
+    "leaf": "𓍯",
+    "lang": "egy",
+    "gloss": "wꜣ"
+   },
+   {
+    "label": "PHON1",
+    "id": "n4",
+    "leaf": "𓃭",
+    "lang": "egy",
+    "gloss": "l"
+   },
+   {
+    "label": "PHON1",
+    "id": "n5",
+    "leaf": "𓐝",
+    "lang": "egy",
+    "gloss": "m"
+   },
+   {
+    "label": "PHON1",
+    "id": "n6",
+    "leaf": "𓇋",
+    "lang": "egy",
+    "gloss": "i"
+   },
+   {
+    "label": "PHON1",
+    "id": "n7",
+    "leaf": "𓇋",
+    "lang": "egy",
+    "gloss": "i"
+   },
+   {
+    "label": "PHON1",
+    "id": "n8",
+    "leaf": "𓋴",
+    "lang": "egy",
+    "gloss": "s"
+   }
+  ]
+ }
+}

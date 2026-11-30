@@ -14,10 +14,11 @@ import page_boundaries as PB
 import page_second_text as PS
 import page_resolutions as PR
 import page_hieratic as PH
+import page_ptolemy as PT
 
 NAV = [('index', 'トップ', 'Top'), ('concept', '考え方', 'Concept'), ('operators', '演算子', 'Operators'),
        ('derivations', '二層の導出', 'Derivations'), ('notation', '記法', 'Notation'),
-       ('pilot', 'パイロット調査', 'Pilot'), ('rahman', 'ラフマン再読', 'Rahman'), ('depth', '深さの在りか', 'Depth'), ('boundaries', '方形と語', 'Boundaries'), ('second-text', '二つ目のテキスト', 'Second texts'), ('resolutions', '未決の解決', 'Resolutions'), ('hieratic', 'ヒエラティックの筆', 'Hieratic'), ('sources', '出典', 'Sources')]
+       ('pilot', 'パイロット調査', 'Pilot'), ('rahman', 'ラフマン再読', 'Rahman'), ('ptolemy', 'd20 石で読む', 'd20 on the stone'), ('depth', '深さの在りか', 'Depth'), ('boundaries', '方形と語', 'Boundaries'), ('second-text', '二つ目のテキスト', 'Second texts'), ('resolutions', '未決の解決', 'Resolutions'), ('hieratic', 'ヒエラティックの筆', 'Hieratic'), ('sources', '出典', 'Sources')]
 
 def bi(ja, en, tag='span', cls=''):
     c = f' {cls}' if cls else ''
@@ -40,6 +41,7 @@ def page(slug, title_ja, title_en, body):
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <link rel="preload" href="fonts/NotoSansEgyptianHieroglyphs-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/trees.css">
 <link rel="stylesheet" href="css/main.css">
 <script>
 (function () {{
@@ -135,6 +137,7 @@ index = f'''
 <a class="card" href="depth"><strong>{bi("深さの在りか", "Where the depth sits")}</strong><span>{bi("同じ語の配置の木と機能の木の高さ、漢字の字の中の木との比較。", "Layout height against function height for the same words, beside the tree inside a kanji.")}</span></a>
 <a class="card" href="boundaries"><strong>{bi("方形の境目と語の境目", "Quadrat and word boundaries")}</strong><span>{bi("EA 581 と EA 162 で、方形が TLA の語の境目をまたぐ頻度。", "How often a quadrat crosses a TLA word boundary, in EA 581 and EA 162.")}</span></a>
 <a class="card" href="second-text"><strong>{bi("二つ目のテキスト", "Second texts")}</strong><span>{bi("列で横の結合が増えるか：EA 614・EA 567・EA 162 で EA 581 の観察を確かめる。", "Do horizontal joins rise in columns? The EA 581 observation checked on EA 614, EA 567 and EA 162.")}</span></a>
+<a class="card" href="ptolemy"><strong>{bi("d20 石で読む", "d20 on the stone")}</strong><span>{bi("ロゼッタ・ストーンのカルトゥーシュを石そのもので読み直す：二つの転置、一つの木。", "The Rosetta Stone cartouche re-read from the stone itself: two transpositions, one tree.")}</span></a>
 <a class="card" href="resolutions"><strong>{bi("未決の解決", "Resolutions")}</strong><span>{bi("d03・d20・d22 の未決を文法書のページで決める：限定符の木、図の向き、書記上の転置。", "The open points of d03, d20 and d22 settled from the grammars: the determinative tree, the figure's orientation, graphic transposition.")}</span></a>
 <a class="card" href="hieratic"><strong>{bi("ヒエラティックの筆", "Hieratic strokes")}</strong><span>{bi("AKU-PAL の模写は筆ごとの輪郭を写すが、筆の順の欄はない。重なりから読める順と、歩きの層が OPEN である理由。", "AKU-PAL facsimiles outline single strokes but have no stroke-order field: what order the overlaps show, and why a walk layer stays OPEN.")}</span></a>
 <a class="card" href="sources"><strong>{bi("出典", "Sources")}</strong><span>{bi("一次資料、コーパス、ライセンス。", "Primary sources, corpora, licences.")}</span></a>
@@ -192,8 +195,8 @@ concept = f'''
  "方形の木は配置を書くだけで、記号が何をしているか（表音・補音・限定符・語尾）は書かない。そこで、同じ記号の上に第二の木を立てる。層 A は配置で主要部をもたず、層 B は型付きのはたらきで、限定符を主要部とする。二つは葉の番号でつながる。漢字のサイトの「意符・音符」の区別に近いのは層 B の方である（推論）。",
  "A quadrat tree records arrangement only; it says nothing about what the signs do (phonogram, complement, determinative, ending). So a second tree is built over the same signs. Layer A is layout and has no heads; layer B is typed function, with the determinative as head. The two are linked by leaf ids. The kanji site's semantic/phonetic distinction is closer to layer B (inference).")}</p>
 <p>{bi(
- "二つの層はしばしば食い違う。方形は機能の構成素を横切ることがあり（例：nfrt、クレオパトラ）、書き順と読み順が離れることもある（敬意による転置）。後者は、漢字のサイトの「書き順と歩き順」の語彙でいう reorder の型に当たる。詳しくは<a href=\"derivations\">二層の導出</a>と<a href=\"rahman\">ラフマン再読</a>を見よ。",
- "The two layers often disagree. A quadrat can cut across function constituents (e.g. nfrt, Cleopatra), and writing order can part from reading order (honorific transposition). The latter is the reorder type in the kanji site's vocabulary of written order vs walk order. See <a href=\"derivations\">Two-layer derivations</a> and <a href=\"rahman\">Rahman re-read</a>.")}</p>
+ "二つの層はしばしば食い違う。方形は機能の構成素を横切ることがあり（例：nfrt、クレオパトラ）、書き順と読み順が離れることもある（敬意による転置）。後者は、漢字のサイトの「書き順と歩き順」の語彙でいう reorder の型に当たる。詳しくは<a href=\"derivations\">二層の導出</a>と<a href=\"rahman\">ラフマン再読</a>を見よ。石で確かめた例は<a href=\"ptolemy\">d20 石で読む</a>にある。",
+ "The two layers often disagree. A quadrat can cut across function constituents (e.g. nfrt, Cleopatra), and writing order can part from reading order (honorific transposition). The latter is the reorder type in the kanji site's vocabulary of written order vs walk order. See <a href=\"derivations\">Two-layer derivations</a> and <a href=\"rahman\">Rahman re-read</a>; a case checked on the stone is <a href=\"ptolemy\">d20 on the stone</a>.")}</p>
 
 <h2>{bi("まとめ", "Summary")}</h2>
 <div class="table-scroll"><table>
@@ -454,6 +457,7 @@ SRC.append((bi('方形の境目と語の境目（語の区切り）', 'Quadrat a
 SRC.append((bi('二つ目のテキスト（行と列）', 'Second texts (rows and columns)'), PS.SOURCES))
 SRC.append((bi('未決の解決（d03・d20・d22）', 'Resolutions (d03, d20, d22)'), PR.SOURCES))
 SRC.append((bi('ヒエラティックの筆（AKU-PAL）', 'Hieratic strokes (AKU-PAL)'), PH.SOURCES))
+SRC.append((bi('d20 石で読む（ロゼッタ・ストーン）', 'd20 on the stone (Rosetta Stone)'), PT.SOURCES))
 src_html = ''
 for head, items in SRC:
     src_html += f'<h2>{head}</h2><ul>' + ''.join(f'<li>{t}' + (f' <a href="{u}">{u}</a>' if u else '') + '</li>' for t, u in items) + '</ul>'
@@ -478,7 +482,8 @@ PAGES += [('derivations', '二層の導出', 'Two-layer derivations', _der), ('n
           ('boundaries', '方形の境目と語の境目', 'Quadrat and word boundaries', PB.pages(bi)),
           ('second-text', '二つ目のテキスト', 'Second texts', PS.pages(bi)),
           ('resolutions', '未決の解決', 'Resolutions', PR.pages(bi)),
-          ('hieratic', 'ヒエラティックの筆', 'Hieratic strokes', PH.pages(bi))]
+          ('hieratic', 'ヒエラティックの筆', 'Hieratic strokes', PH.pages(bi)),
+          ('ptolemy', 'd20 プトレマイオスの称号を石で読む', "d20 Ptolemy's epithet on the stone", PT.pages(bi))]
 for slug, tj, te, body in PAGES:
     (ROOT / 'site' / f'{slug}.html').write_text(page(slug, tj, te, body), encoding='utf8')
 print('built', [p[0] for p in PAGES])

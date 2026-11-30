@@ -1,0 +1,67 @@
+{
+ "id": "d20-a-mry-ptah",
+ "title": "d20 layer A: the last five quadrats (Ptah, then mry)",
+ "status": "settled",
+ "lang": "en",
+ "source": "data/derivations/rahman.drv (d20)",
+ "params": {
+  "show-bar-levels": false,
+  "sibling-gap": 10,
+  "level-gap": 58
+ },
+ "alt": {
+  "summary": "The last five quadrats of the line in written order: p over t, h, mr, i, i."
+ },
+ "tree": {
+  "label": "LINE_12 (q8–q12)",
+  "children": [
+   {
+    "label": "⿱",
+    "children": [
+     {
+      "label": "Q3",
+      "id": "n13",
+      "leaf": "𓊪",
+      "lang": "egy",
+      "gloss": "p"
+     },
+     {
+      "label": "X1",
+      "id": "n14",
+      "leaf": "𓏏",
+      "lang": "egy",
+      "gloss": "t"
+     }
+    ]
+   },
+   {
+    "label": "V28",
+    "id": "n15",
+    "leaf": "𓎛",
+    "lang": "egy",
+    "gloss": "ḥ"
+   },
+   {
+    "label": "U7",
+    "id": "n16",
+    "leaf": "𓌻",
+    "lang": "egy",
+    "gloss": "mr"
+   },
+   {
+    "label": "M17",
+    "id": "n17",
+    "leaf": "𓇋",
+    "lang": "egy",
+    "gloss": "i"
+   },
+   {
+    "label": "M17",
+    "id": "n18",
+    "leaf": "𓇋",
+    "lang": "egy",
+    "gloss": "i"
+   }
+  ]
+ }
+}

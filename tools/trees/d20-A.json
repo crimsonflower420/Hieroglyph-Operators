@@ -1,0 +1,182 @@
+{
+ "id": "d20-A",
+ "title": "d20 layer A: the stone's layout",
+ "status": "settled",
+ "lang": "en",
+ "source": "data/derivations/rahman.drv (d20)",
+ "params": {
+  "show-bar-levels": false,
+  "sibling-gap": 10,
+  "level-gap": 58
+ },
+ "alt": {
+  "summary": "Cartouche around one line of 12 quadrats. The seventh quadrat is the cobra I10 over (ankh S34 beside (t X1 over land N17))."
+ },
+ "tree": {
+  "label": "CARTOUCHE",
+  "children": [
+   {
+    "label": "LINE_12",
+    "children": [
+     {
+      "label": "⿱",
+      "children": [
+       {
+        "label": "Q3",
+        "id": "n1",
+        "leaf": "𓊪",
+        "lang": "egy",
+        "gloss": "p"
+       },
+       {
+        "label": "X1",
+        "id": "n2",
+        "leaf": "𓏏",
+        "lang": "egy",
+        "gloss": "t"
+       }
+      ]
+     },
+     {
+      "label": "V4",
+      "id": "n3",
+      "leaf": "𓍯",
+      "lang": "egy",
+      "gloss": "wꜣ"
+     },
+     {
+      "label": "⿱",
+      "children": [
+       {
+        "label": "E23",
+        "id": "n4",
+        "leaf": "𓃭",
+        "lang": "egy",
+        "gloss": "l"
+       },
+       {
+        "label": "Aa15",
+        "id": "n5",
+        "leaf": "𓐝",
+        "lang": "egy",
+        "gloss": "m"
+       }
+      ]
+     },
+     {
+      "label": "M17",
+      "id": "n6",
+      "leaf": "𓇋",
+      "lang": "egy",
+      "gloss": "i"
+     },
+     {
+      "label": "M17",
+      "id": "n7",
+      "leaf": "𓇋",
+      "lang": "egy",
+      "gloss": "i"
+     },
+     {
+      "label": "S29",
+      "id": "n8",
+      "leaf": "𓋴",
+      "lang": "egy",
+      "gloss": "s"
+     },
+     {
+      "label": "⿱",
+      "children": [
+       {
+        "label": "I10",
+        "id": "n10",
+        "leaf": "𓆓",
+        "lang": "egy",
+        "gloss": "ḏ"
+       },
+       {
+        "label": "⿰",
+        "children": [
+         {
+          "label": "S34",
+          "id": "n9",
+          "leaf": "𓋹",
+          "lang": "egy",
+          "gloss": "ꜥnḫ"
+         },
+         {
+          "label": "⿱",
+          "children": [
+           {
+            "label": "X1",
+            "id": "n11",
+            "leaf": "𓏏",
+            "lang": "egy",
+            "gloss": "t"
+           },
+           {
+            "label": "N17",
+            "id": "n12",
+            "leaf": "𓇿",
+            "lang": "egy",
+            "gloss": "det."
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "class": "highlight"
+     },
+     {
+      "label": "⿱",
+      "children": [
+       {
+        "label": "Q3",
+        "id": "n13",
+        "leaf": "𓊪",
+        "lang": "egy",
+        "gloss": "p"
+       },
+       {
+        "label": "X1",
+        "id": "n14",
+        "leaf": "𓏏",
+        "lang": "egy",
+        "gloss": "t"
+       }
+      ]
+     },
+     {
+      "label": "V28",
+      "id": "n15",
+      "leaf": "𓎛",
+      "lang": "egy",
+      "gloss": "ḥ"
+     },
+     {
+      "label": "U7",
+      "id": "n16",
+      "leaf": "𓌻",
+      "lang": "egy",
+      "gloss": "mr"
+     },
+     {
+      "label": "M17",
+      "id": "n17",
+      "leaf": "𓇋",
+      "lang": "egy",
+      "gloss": "i"
+     },
+     {
+      "label": "M17",
+      "id": "n18",
+      "leaf": "𓇋",
+      "lang": "egy",
+      "gloss": "i"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -134,3 +134,58 @@ td.nw, th.nw { white-space: nowrap; }
   nav.primary ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; padding-bottom: 2px; }
   nav.primary ul::-webkit-scrollbar { display: none; }
 }
+
+/* Shared tree template (syntax-trees v0.4.0) on this site: map tokens, hieroglyph leaves, highlight in ochre */
+.tree-figure { --surface: var(--bg); --text-muted: var(--muted); --font-ui: var(--font-sans); --font-text: var(--font-serif); margin: 1rem 0; max-width: 100% !important; }
+.tree-figure .tree-scroll { background: var(--bg); border-color: var(--border); }
+.tree-svg .leaf[lang="egy"] { font-family: var(--font-hiero); font-size: 30px; fill: var(--glyph); }
+.tree-svg .leaf[lang="egy-Latn"] { font-style: italic; }
+.tree-figure .tree-svg .hl { fill: color-mix(in srgb, var(--ochre) 18%, transparent); stroke: var(--ochre); }
+.tree-figure figcaption { font-size: .88rem; color: var(--muted); }
+.tree-row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: flex-start; }
+.tree-row > .tree-figure { flex: 1 1 16rem; min-width: 0; margin: .4rem 0; }
+.tree-figure .tree-svg .empty-head { fill: none; stroke: var(--muted); stroke-dasharray: 3 2; }
+/* walk diagram with scoped swaps */
+svg.dwalk .swb { fill: none; stroke-width: 1.6; }
+svg.dwalk .swl { font: 700 11px var(--font-sans); }
+svg.dwalk .sw-graphic { stroke: var(--accent); fill: var(--accent); }
+svg.dwalk .swb.sw-graphic { fill: none; }
+svg.dwalk .sw-honorific { stroke: var(--accent-2); fill: var(--accent-2); }
+svg.dwalk .swb.sw-honorific { fill: none; }
+svg.dwalk .wl.moved.sw-graphic { stroke: var(--accent); stroke-dasharray: 5 3; }
+svg.dwalk .wl.moved.sw-honorific { stroke: var(--accent-2); stroke-dasharray: none; stroke-width: 2; }
+svg.dwalk .tr { font: italic 11px var(--font-serif); fill: var(--muted); }
+/* the study page */
+.study .plate { margin: 1rem 0; max-width: 100% !important; }
+.study .plate img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 3px; background: #fff; }
+.study .plates2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; max-width: 100% !important; }
+.study .plates2 figure { margin: 0; }
+.study .plates2 img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 3px; }
+.study .keys { border: 1px solid var(--border); background: var(--bg-2); border-radius: 4px; padding: .6rem 1rem; }
+.study .keys li { margin: .25rem 0; }
+.study table.cmp { border-collapse: collapse; font-size: .9rem; width: 100%; }
+.study table.cmp th, .study table.cmp td { border-bottom: 1px solid var(--border); padding: .3rem .4rem; text-align: left; vertical-align: top; }
+.study .cite { font-family: var(--font-sans); font-size: .82em; color: var(--muted); }
+.study ol.refs li { margin: .3rem 0; font-size: .92rem; }
+.study .formula { font-family: var(--font-serif); font-size: 1.02rem; line-height: 1.7; background: var(--bg); border: 1px solid var(--border); border-radius: 3px; padding: .45rem .7rem; margin: .4rem 0; overflow-x: auto; white-space: nowrap; }
+.study .formula i { font-style: italic; }
+.study .formula .c { font-family: var(--font-sans); font-variant: small-caps; letter-spacing: .02em; }
+.study .formula .ty { color: var(--muted); font-size: .85em; }
+.study table.sem { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.study table.sem td, .study table.sem th { border-bottom: 1px solid var(--border); padding: .3rem .4rem; vertical-align: top; text-align: left; }
+.study table.sem td.f { font-family: var(--font-serif); white-space: nowrap; }
+.study .flag.spec h3 { margin-top: .2rem; }
+.study .qcompare { display: grid; grid-template-columns: max-content 1fr; gap: .3rem .8rem; align-items: center; font-family: var(--font-sans); font-size: .85rem; }
+.study .qcompare .qrow { margin: 0; }
+.study .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem; margin: .3rem 0; }
+.study .qrow.cart { border: 2px solid var(--glyph); border-radius: 1.6em; padding: .15rem .7rem; width: max-content; max-width: 100%; position: relative; }
+.study .qrow.cart::after { content: ""; position: absolute; right: -6px; top: 10%; height: 80%; border-right: 2px solid var(--glyph); }
+.study .qrow svg.q text { fill: var(--glyph); }
+/* d20 study: prose at the measure, figures may use the full page width */
+main > .wrap > .study { max-width: 100%; }
+.study > * { max-width: var(--measure); }
+.study > .wide, .study > .tree-row, .study > details.wide { max-width: 100%; }
+.study .flag.wide > p, .study .flag.wide > h3, .study .flag.wide > .formula, .study .flag.wide > ul { max-width: var(--measure); }
+.study .tree-row.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: .8rem; }
+.study .tree-row.pair > .tree-figure { margin: .4rem 0; min-width: 0; }
+@media (max-width: 640px) { .study table.sem td.f { white-space: normal; min-width: 11rem; } .study .qcompare { grid-template-columns: 1fr; } .study .qcompare .qrow.cart { overflow-x: auto; } }

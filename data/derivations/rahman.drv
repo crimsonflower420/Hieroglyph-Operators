@@ -1,6 +1,8 @@
 # Two-layer sub-lexical derivations for sign combinations discussed in
 # Md. Ridwanur Rahman, "Ancient Egyptian Hieroglyph as the Pictorial Scrutiny of Modern Linguistics".
-# Format: SUBLEXICAL-DERIVATIONS-v1 (drafted with Syntax · Semantics · Interface; approved by Grant 2026-11-21).
+# Format: SUBLEXICAL-DERIVATIONS-v1 (drafted with Syntax · Semantics · Interface; approved by Grant 2026-11-21),
+# with the v1.x proposal (pending SSI): status SETTLED with A.basis/B.basis; scoped reorders 'TRANSPOSE(k) [X] [Y]; …';
+# A.book = the book's own layout where it differs from the object.
 # The bracket lines (A:, B:, B_alt:) are the source of truth. Every figure on the site is generated from them by
 # tools/derivations.py. Leaf ids n1, n2 … are shared by both layers. Layout trees are headless; heads (_H) occur
 # only in layer B. "read:" is WALK_read; WALK_write is the left-to-right yield of layer A (top before bottom).
@@ -336,23 +338,27 @@ status: HYPOTHESIS; role of O1 provisional
 refs: Gardiner 1957 | Peust 2007 | Hierolyte
 
 === d20
-title.ja: プトレマイオスの称号「永遠に生きる、プタハに愛された」：転置と文字の向き
-title.en: Ptolemy's epithet 'ever-living, beloved of Ptah': transposition and sign orientation
+title.ja: プトレマイオスの称号「永遠に生きる、プタハに愛された」：二つの転置と文字の向き
+title.en: Ptolemy's epithet 'ever-living, beloved of Ptah': two transpositions and sign orientation
 book: 65–66, 84
 cat: TRANSPOSE
-signs: n1 Q3 p | n2 X1 t | n3 V4 wꜣ | n4 E23 l | n5 Aa15 m | n6 M17 i | n7 M17 i | n8 S29 s | n9 S34 ꜥnḫ | n10 I10 ḏ | n11 X1 t | n12 N16 土地 | n13 Q3 p | n14 X1 t | n15 V28 ḥ | n16 U7 mr | n17 M17 i | n18 M17 i
-A: [CARTOUCHE [LINE11 [⿱ n1 n2] n3 [⿱ n4 n5] [⿰ n6 n7] n8 n9 [⿳ n10 n11 n12] [⿱ n13 n14] n15 n16 [⿰ n17 n18]]]
+study: ptolemy
+signs: n1 Q3 p | n2 X1 t | n3 V4 wꜣ | n4 E23 l | n5 Aa15 m | n6 M17 i | n7 M17 i | n8 S29 s | n9 S34 ꜥnḫ | n10 I10 ḏ | n11 X1 t | n12 N17 det. | n13 Q3 p | n14 X1 t | n15 V28 ḥ | n16 U7 mr | n17 M17 i | n18 M17 i
+A: [CARTOUCHE [LINE12 [⿱ n1 n2] n3 [⿱ n4 n5] n6 n7 n8 [⿱ n10 [⿰ n9 [⿱ n11 n12]]] [⿱ n13 n14] n15 n16 n17 n18]]
+A.basis: the stone, not the reading order: Description de l'Égypte, Antiquités V, pl. 52 (life size), long cartouche in ll. 6, 12 and 14, all three alike; photographs Todd 2017 (CC0) and Nolde16 2016 (CC BY-SA 4.0) of one long cartouche agree
+A.book: [CARTOUCHE [LINE11 [⿱ n1 n2] n3 [⿱ n4 n5] [⿰ n6 n7] n8 n9 [⿳ n10 n11 n12] [⿱ n13 n14] n15 n16 [⿰ n17 n18]]]
 B: [PHRASE3 [SPELL8 n1:PHON1 n2:PHON1 n3:PHON2 n4:PHON1 n5:PHON1 n6:PHON1 n7:PHON1 n8:PHON1] [ATTR n9:LOGO [CLOSE [SPELL2 n10:PHON1 n11:PHON1] n12:DET_H]] [GEN [INFL3 n16:PHON2 n17:INFL n18:INFL] [SPELL3 n13:PHON1 n14:PHON1 n15:PHON1]]]
+B.basis: reading ptwlmys ꜥnḫ ḏt mry Ptḥ: Gardiner 1957 §57, p. 51; Allen 2010 §4.15, p. 44; the Greek on the same stone, OGIS 90, ll. 3–4, 8, 9; N17 in ḏt: Gardiner 1957, sign list N16–N17, p. 486, and vocabulary, p. 602
 read: n1 n2 n3 n4 n5 n6 n7 n8 n9 n10 n11 n12 n16 n17 n18 n13 n14 n15
-reorder: TRANSPOSE(honorific)
-claim.ja: 本書は Loy を引き、ロゼッタ・ストーンのカルトゥーシュを /ptwlmjs-ɑnx-ʤttɑ:-pth-mrj/「プトレマイオス、永遠に生きる、プタハに愛された」と読む（pp. 65–66, 84）。
-claim.en: Citing Loy, the book reads the Rosetta Stone cartouche as /ptwlmjs-ɑnx-ʤttɑ:-pth-mrj/, 'Ptolemy, the ever-living, beloved of Ptah' (pp. 65–66, 84).
-std.ja: 書き順では Ptḥ が mry の前に来るが、読みは mry Ptḥ「プタハに愛された」である。神名を前に書く敬意の転置で、Gardiner は mry Imn を例に挙げ（Gardiner 1957 §57, p. 51）、Allen も mry-jmn「アメンに愛された」を挙げる（Allen 2010 §4.15, p. 44）。
-std.en: Ptḥ is written before mry but read mry Ptḥ 'beloved of Ptah': honorific transposition of the god's name. Gardiner gives mry Imn as an example (Gardiner 1957, §57, p. 51), and Allen gives mry-jmn 'beloved of Amun' (Allen 2010, §4.15, p. 44).
-note.ja: 本書の音写は書き順の pth-mrj を保ち、訳は話し言葉の順になっている。書き順と読み順の差は、まさに WALK_write ≠ WALK_read で記すものである。図の向きは2026年11月27日に決めた（「未決の解決」のページ）。本書の図（pp. 65 と 84 に同じ画像）は右から左に読む。右端から p・t・wꜣ・l・m・i・i・s と名の綴りが並び、ライオン E23 とコブラ I10 は右、つまり行の始まりを向く。人や動物の記号は行の始まりを向くという規則（Gardiner 1957 §16, p. 25）と合うので、向きの食い違いはない。以前この注に「動物の記号は左を向く」と書いたのは、小さな図の読み誤りであった。
-note.en: The book's transcription keeps the written order pth-mrj while its translation follows spoken order; that gap is exactly what WALK_write ≠ WALK_read records. The figure's orientation was settled on 27 Nov 2026 (see the Resolutions page). The book's figure (the same image on pp. 65 and 84) reads right to left: from the right end the name runs p, t, wꜣ, l, m, i, i, s, and the lion E23 and the cobra I10 face right, towards the start of the line. That agrees with the rule that signs of people and animals face the beginning of the inscription (Gardiner 1957, §16, p. 25), so there is no mismatch. The earlier note here, that the animal signs face left, was a misreading of the small figure.
-status: HYPOTHESIS; figure orientation settled 2026-11-27 (right to left, signs facing right; Gardiner 1957 §16); N16 vs N17 in ḏt not distinguishable in the figure (OPEN)
-refs: Gardiner 1957 | Allen 2010 | Rosetta Stone (BM EA 24)
+reorder: TRANSPOSE(graphic) [n10] [n9]; TRANSPOSE(honorific) [n13 n14 n15] [n16 n17 n18]
+claim.ja: 本書は Loy（2000）を引き、ロゼッタ・ストーンのカルトゥーシュを /ptwlmjs-ɑnx-ʤttɑ:-pth-mrj/ と音写し、「プトレマイオス、永遠に生きる、プタハに愛された」と訳す（pp. 65–66, 84）。音写は書かれた順のまま、訳は話し言葉の順である。図は小さな画像一つ（265×49 px）で、二つの頁に同じものが使われている。
+claim.en: Citing Loy (2000), the book transcribes the Rosetta Stone cartouche as /ptwlmjs-ɑnx-ʤttɑ:-pth-mrj/ and translates it 'Ptolemy, the ever-living, beloved of Ptah' (pp. 65–66, 84). The transcription keeps written order; the translation follows spoken order. The figure is one small image (265×49 px), used on both pages.
+std.ja: 読みは ptwlmys ꜥnḫ ḏt mry Ptḥ「プトレマイオス、永遠に生きる、プタハに愛された」である。Ptḥ は mry の前に書かれ、後に読まれる。神名を前に書く敬意の転置で、Gardiner は mry Imn を（Gardiner 1957, §57, p. 51）、Allen は mry-jmn を挙げる（Allen 2010, §4.15, p. 44）。読みの順は同じ石のギリシア語が示している。Πτολεμαίου αἰωνοβίου, ἠγαπημένου ὑπὸ τοῦ Φθᾶ（OGIS 90, ll. 3–4）。
+std.en: The reading is ptwlmys ꜥnḫ ḏt mry Ptḥ, 'Ptolemy, living forever, beloved of Ptah'. Ptḥ is written before mry and read after it: honorific transposition of a god's name, as in Gardiner's mry Imn (Gardiner 1957, §57, p. 51) and Allen's mry-jmn (Allen 2010, §4.15, p. 44). The Greek on the same stone gives the reading order: Πτολεμαίου αἰωνοβίου, ἠγαπημένου ὑπὸ τοῦ Φθᾶ (OGIS 90, ll. 3–4).
+note.ja: 石そのもの（『エジプト誌』図版 52 の原寸の版画にある第6・12・14行の三つのカルトゥーシュと、二枚の写真）と照らすと、本書の図とは配置が二か所で違う。第一に、ꜥnḫ ḏt は一つの方形である。コブラ I10 が上を覆い、その頭の下に ꜥnḫ、尾の下に t と土地の記号が収まる。本書の図は ꜥnḫ を独立させ、I10・t・土地を三段に積む。第二に、名の二本の葦は s と同じ間隔で立つ縦長の記号であり、組になっていない。ḏt の土地の記号は粒のない N17 である。層 A は石の配置をとり、本書の配置は比べるために残す。石の配置では、配置の歩きと読みの食い違いが二つある。ꜥnḫ をコブラの下に置く書記上の転置と、Ptḥ を前に出す敬意の転置である。どちらも、木は一つのまま、歩きの上の区切られた入れ替えとして記す。記号はすべて右、つまり行の始まりを向く（Gardiner 1957, §16, p. 25）。
+note.en: Set against the stone itself (the three long cartouches in lines 6, 12 and 14 of the life-size engraving in the Description de l'Égypte, pl. 52, and two photographs), the book's figure differs in layout at two points. First, ꜥnḫ ḏt is one quadrat: the cobra I10 runs across the top, with ꜥnḫ under its head and t over the land sign under its tail. The book's figure sets ꜥnḫ apart and stacks I10, t and land three high. Second, the two reeds of the name are tall signs spaced like s, not a pair. The land sign in ḏt is the plain N17, without grains. Layer A takes the stone's layout; the book's is kept for comparison. On the stone's layout, the walk over the layout and the reading differ at two points: graphic transposition, with ꜥnḫ set under the cobra, and honorific transposition, with Ptḥ written first. Both are recorded as scoped swaps on the walk over one tree. All signs face right, towards the start of the line (Gardiner 1957, §16, p. 25).
+status: SETTLED; layout checked against the stone (Description de l'Égypte pl. 52, ll. 6, 12, 14; two photographs); reading from Gardiner §57, Allen §4.15 and the Greek (OGIS 90)
+refs: Gardiner 1957 | Allen 2010 | Description de l'Égypte pl. 52 | OGIS 90 | Todd 2017 | Nolde16 2016 | Rosetta Stone (BM EA 24)
 
 === d21
 title.ja: ラメセス（Rꜥ-ms-sw）：神名が先でも転置ではない例
