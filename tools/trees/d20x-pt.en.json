@@ -1,0 +1,76 @@
+{
+ "id": "d20x-pt",
+ "title": "d20 quadrat p/t in X-bar notation (Parallel, HYPOTHESIS)",
+ "status": "hypothesis",
+ "lang": "en",
+ "source": "data/derivations/rahman.drv (d20, layer A); quadrat 7 as host-headed insertion (Parallel only)",
+ "params": {
+  "show-bar-levels": true,
+  "sibling-gap": 22,
+  "level-gap": 116
+ },
+ "alt": {
+  "summary": "⿱P: stool p over bread loaf t, with a covert ⿱ head."
+ },
+ "tree": {
+  "label": "⿱P",
+  "id": "p3",
+  "children": [
+   {
+    "label": "Q3",
+    "id": "n1",
+    "leaf": "𓊪",
+    "lang": "egy",
+    "gloss": "stool → p"
+   },
+   {
+    "label": "⿱'",
+    "id": "b1",
+    "children": [
+     {
+      "label": "X1",
+      "id": "n2",
+      "leaf": "𓏏",
+      "lang": "egy",
+      "gloss": "bread loaf → t"
+     },
+     {
+      "label": "⿱⁰",
+      "id": "h2",
+      "head": true,
+      "empty": true
+     }
+    ]
+   }
+  ]
+ },
+ "images": {
+  "b1": [
+   "v",
+   [
+    [
+     "slot",
+     0.305,
+     0.369
+    ],
+    [
+     "s",
+     "X1"
+    ]
+   ]
+  ],
+  "p3": [
+   "v",
+   [
+    [
+     "s",
+     "Q3"
+    ],
+    [
+     "s",
+     "X1"
+    ]
+   ]
+  ]
+ }
+}

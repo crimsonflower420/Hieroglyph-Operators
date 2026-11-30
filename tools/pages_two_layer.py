@@ -234,6 +234,9 @@ def pages(bi):
 <tr><td>7</td><td>{bi("主張しないこと：記号の木は統語・Merge・X バー・θ ではない。書き順・読み順は心理的な導出ではない。機能の木は語の形態・意味そのものではない。二つの水準が同じだとは言わない。並行関係は「グラントの承認待ち」の注に置く。", "Not claimed: glyph trees are syntax / Merge / X-bar / θ; stroke or reading order is a psychological derivation; function tree = word morphology/semantics; the two levels are the same. Any parallel goes in a 'Parallel (for Grant to approve)' note.")}</td><td>{bi("<a href=\"derivations\">二層の導出</a>の最後に明記する。", "Stated at the end of <a href=\"derivations\">Two-layer derivations</a>.")}</td></tr>
 <tr><td>8</td><td>{bi("相互リンク：一致する箇所では関連ページへリンクする。用語集の共有は任意。", "Interlinking: link matching pages; an optional shared glossary.")}</td><td>{bi(f"漢字のサイトの<a href=\"{KANJI}walk-permutation\">書き順と歩き順</a>へリンクする。", f"Links to the kanji site's <a href=\"{KANJI}walk-permutation\">written order vs walk order</a>.")}</td></tr>
 </table></div>
+<div class="flag spec"><p>{bi(
+ "<b>並行（グラントの承認待ち）。</b>d20 の層 A を X-bar の記法で描き直し、途中の段ごとにできた部分の絵を添えた図がある（<a href=\"ptolemy#xbar\">d20 石で読む §3「X-bar で見る、カルトゥーシュの組み立て」</a>）。図の配置についての記法であって、統語ではない。§7 は変わらない。コーパスは ⿱・⿰ には平らな木を、差し込みには宿主を主要部とする木を支持する。HYPOTHESIS。",
+ "<b>Parallel (for Grant to approve).</b> d20's layer A is redrawn in X-bar notation, with a picture of the part built so far at each intermediate node (<a href=\"ptolemy#xbar\">d20 on the stone, §3, 'X-bar view: watching the cartouche assemble'</a>). It is notation over graphic layout, not syntax; §7 is unchanged. The corpus favours flat trees for ⿱ and ⿰ and host-headed trees for insertion. HYPOTHESIS.")}</p></div>
 
 <h2>{bi("ヒエログリフでの具体化", "The hieroglyph profile")}</h2>
 <p>{bi(

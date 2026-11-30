@@ -1,0 +1,162 @@
+{
+ "id": "d20x-q7",
+ "title": "d20 quadrat 7 (ꜥnḫ ḏt) in X-bar notation, host-headed insertion (Parallel, HYPOTHESIS)",
+ "status": "hypothesis",
+ "lang": "ja",
+ "source": "data/derivations/rahman.drv (d20, layer A); quadrat 7 as host-headed insertion (Parallel only)",
+ "params": {
+  "show-bar-levels": true,
+  "sibling-gap": 22,
+  "level-gap": 116
+ },
+ "alt": {
+  "summary": "I10P: the cobra I10 is the head; t over land fills the corner under its body, then the ankh fills the corner under its head."
+ },
+ "tree": {
+  "label": "I10P",
+  "id": "p5",
+  "children": [
+   {
+    "label": "S34",
+    "id": "n9",
+    "leaf": "𓋹",
+    "lang": "egy",
+    "gloss": "サンダルの紐（アンク） → ꜥnḫ"
+   },
+   {
+    "label": "I10'",
+    "id": "b4",
+    "children": [
+     {
+      "label": "⿱P",
+      "id": "p3",
+      "children": [
+       {
+        "label": "X1",
+        "id": "n11",
+        "leaf": "𓏏",
+        "lang": "egy",
+        "gloss": "パン → t"
+       },
+       {
+        "label": "⿱'",
+        "id": "b1",
+        "children": [
+         {
+          "label": "N17",
+          "id": "n12",
+          "leaf": "𓇿",
+          "lang": "egy",
+          "gloss": "細長い土地 → 決定詞"
+         },
+         {
+          "label": "⿱⁰",
+          "id": "h2",
+          "head": true,
+          "empty": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "I10⁰",
+      "id": "n10",
+      "head": true,
+      "leaf": "𓆓",
+      "lang": "egy",
+      "gloss": "コブラ → ḏ"
+     }
+    ]
+   }
+  ]
+ },
+ "images": {
+  "b1": [
+   "v",
+   [
+    [
+     "slot",
+     0.535,
+     0.264
+    ],
+    [
+     "s",
+     "N17"
+    ]
+   ]
+  ],
+  "p3": [
+   "v",
+   [
+    [
+     "s",
+     "X1"
+    ],
+    [
+     "s",
+     "N17"
+    ]
+   ]
+  ],
+  "b4": [
+   "ins",
+   "I10",
+   [
+    [
+     "bs",
+     [
+      "slot",
+      0.459,
+      1.035
+     ]
+    ],
+    [
+     "b",
+     [
+      "v",
+      [
+       [
+        "s",
+        "X1"
+       ],
+       [
+        "s",
+        "N17"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "p5": [
+   "ins",
+   "I10",
+   [
+    [
+     "bs",
+     [
+      "s",
+      "S34"
+     ]
+    ],
+    [
+     "b",
+     [
+      "v",
+      [
+       [
+        "s",
+        "X1"
+       ],
+       [
+        "s",
+        "N17"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ }
+}

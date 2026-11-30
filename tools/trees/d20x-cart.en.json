@@ -1,0 +1,1282 @@
+{
+ "id": "d20x-cart",
+ "title": "d20 layer A in X-bar notation: the whole cartouche, assembling merge by merge (Parallel, HYPOTHESIS)",
+ "status": "hypothesis",
+ "lang": "en",
+ "source": "data/derivations/rahman.drv (d20, layer A); quadrat 7 as host-headed insertion (Parallel only)",
+ "params": {
+  "show-bar-levels": true,
+  "sibling-gap": 8,
+  "level-gap": 92
+ },
+ "alt": {
+  "summary": "Cartouche frame as specifier of a covert ⿴ head over the line; the line of 12 quadrats binarised for display; each intermediate node shows the partial group built so far."
+ },
+ "tree": {
+  "label": "⿴P",
+  "id": "p36",
+  "children": [
+   {
+    "label": "Frame",
+    "id": "frame",
+    "leaf": "𓍹 𓍺",
+    "lang": "egy",
+    "gloss": "name ring → royal name"
+   },
+   {
+    "label": "⿴'",
+    "id": "b34",
+    "children": [
+     {
+      "label": "LINEP",
+      "id": "p33",
+      "children": [
+       {
+        "label": "LINEP",
+        "id": "p15",
+        "children": [
+         {
+          "label": "LINEP",
+          "id": "p6",
+          "children": [
+           {
+            "label": "LINEP",
+            "id": "p3",
+            "children": [
+             {
+              "label": "⿱P",
+              "id": "q1",
+              "leaf": "  ",
+              "lang": "egy",
+              "gloss": "quadrat p/t"
+             },
+             {
+              "label": "LINE'",
+              "id": "b1",
+              "children": [
+               {
+                "label": "V4",
+                "id": "n3",
+                "leaf": "𓍯",
+                "lang": "egy",
+                "gloss": "lasso → wꜣ"
+               },
+               {
+                "label": "LINE⁰",
+                "id": "h2",
+                "head": true,
+                "empty": true
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "label": "LINE'",
+            "id": "b4",
+            "children": [
+             {
+              "label": "⿱P",
+              "id": "q3",
+              "leaf": "  ",
+              "lang": "egy",
+              "gloss": "quadrat l/m"
+             },
+             {
+              "label": "LINE⁰",
+              "id": "h5",
+              "head": true,
+              "empty": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "label": "LINE'",
+          "id": "b13",
+          "children": [
+           {
+            "label": "LINEP",
+            "id": "p12",
+            "children": [
+             {
+              "label": "LINEP",
+              "id": "p9",
+              "children": [
+               {
+                "label": "M17",
+                "id": "n6",
+                "leaf": "𓇋",
+                "lang": "egy",
+                "gloss": "reed → i"
+               },
+               {
+                "label": "LINE'",
+                "id": "b7",
+                "children": [
+                 {
+                  "label": "M17",
+                  "id": "n7",
+                  "leaf": "𓇋",
+                  "lang": "egy",
+                  "gloss": "reed → i"
+                 },
+                 {
+                  "label": "LINE⁰",
+                  "id": "h8",
+                  "head": true,
+                  "empty": true
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "label": "LINE'",
+              "id": "b10",
+              "children": [
+               {
+                "label": "S29",
+                "id": "n8",
+                "leaf": "𓋴",
+                "lang": "egy",
+                "gloss": "cloth → s"
+               },
+               {
+                "label": "LINE⁰",
+                "id": "h11",
+                "head": true,
+                "empty": true
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "label": "LINE⁰",
+            "id": "h14",
+            "head": true,
+            "empty": true
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "LINE'",
+        "id": "b31",
+        "children": [
+         {
+          "label": "LINEP",
+          "id": "p30",
+          "children": [
+           {
+            "label": "LINEP",
+            "id": "p21",
+            "children": [
+             {
+              "label": "LINEP",
+              "id": "p18",
+              "children": [
+               {
+                "label": "I10P",
+                "id": "q7",
+                "leaf": "  ",
+                "lang": "egy",
+                "gloss": "quadrat ꜥnḫ ḏt"
+               },
+               {
+                "label": "LINE'",
+                "id": "b16",
+                "children": [
+                 {
+                  "label": "⿱P",
+                  "id": "q8",
+                  "leaf": "  ",
+                  "lang": "egy",
+                  "gloss": "quadrat p/t"
+                 },
+                 {
+                  "label": "LINE⁰",
+                  "id": "h17",
+                  "head": true,
+                  "empty": true
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "label": "LINE'",
+              "id": "b19",
+              "children": [
+               {
+                "label": "V28",
+                "id": "n15",
+                "leaf": "𓎛",
+                "lang": "egy",
+                "gloss": "wick → ḥ"
+               },
+               {
+                "label": "LINE⁰",
+                "id": "h20",
+                "head": true,
+                "empty": true
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "label": "LINE'",
+            "id": "b28",
+            "children": [
+             {
+              "label": "LINEP",
+              "id": "p27",
+              "children": [
+               {
+                "label": "LINEP",
+                "id": "p24",
+                "children": [
+                 {
+                  "label": "U7",
+                  "id": "n16",
+                  "leaf": "𓌸",
+                  "lang": "egy",
+                  "gloss": "hoe → mr"
+                 },
+                 {
+                  "label": "LINE'",
+                  "id": "b22",
+                  "children": [
+                   {
+                    "label": "M17",
+                    "id": "n17",
+                    "leaf": "𓇋",
+                    "lang": "egy",
+                    "gloss": "reed → i"
+                   },
+                   {
+                    "label": "LINE⁰",
+                    "id": "h23",
+                    "head": true,
+                    "empty": true
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "label": "LINE'",
+                "id": "b25",
+                "children": [
+                 {
+                  "label": "M17",
+                  "id": "n18",
+                  "leaf": "𓇋",
+                  "lang": "egy",
+                  "gloss": "reed → i"
+                 },
+                 {
+                  "label": "LINE⁰",
+                  "id": "h26",
+                  "head": true,
+                  "empty": true
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "label": "LINE⁰",
+              "id": "h29",
+              "head": true,
+              "empty": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "label": "LINE⁰",
+          "id": "h32",
+          "head": true,
+          "empty": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "⿴⁰",
+      "id": "h35",
+      "head": true,
+      "empty": true
+     }
+    ]
+   }
+  ]
+ },
+ "images": {
+  "b1": [
+   "line",
+   [
+    [
+     "slot",
+     0.535,
+     0.7030000000000001
+    ],
+    [
+     "s",
+     "V4"
+    ]
+   ]
+  ],
+  "p3": [
+   "line",
+   [
+    [
+     "v",
+     [
+      [
+       "s",
+       "Q3"
+      ],
+      [
+       "s",
+       "X1"
+      ]
+     ]
+    ],
+    [
+     "s",
+     "V4"
+    ]
+   ]
+  ],
+  "b4": [
+   "line",
+   [
+    [
+     "slot",
+     1.7107016683022573,
+     1
+    ],
+    [
+     "v",
+     [
+      [
+       "s",
+       "E23"
+      ],
+      [
+       "s",
+       "Aa15"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "p6": [
+   "line",
+   [
+    [
+     "v",
+     [
+      [
+       "s",
+       "Q3"
+      ],
+      [
+       "s",
+       "X1"
+      ]
+     ]
+    ],
+    [
+     "s",
+     "V4"
+    ],
+    [
+     "v",
+     [
+      [
+       "s",
+       "E23"
+      ],
+      [
+       "s",
+       "Aa15"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "b7": [
+   "line",
+   [
+    [
+     "slot",
+     0.244,
+     1
+    ],
+    [
+     "s",
+     "M17"
+    ]
+   ]
+  ],
+  "p9": [
+   "line",
+   [
+    [
+     "s",
+     "M17"
+    ],
+    [
+     "s",
+     "M17"
+    ]
+   ]
+  ],
+  "b10": [
+   "line",
+   [
+    [
+     "slot",
+     0.6475124875124875,
+     1
+    ],
+    [
+     "s",
+     "S29"
+    ]
+   ]
+  ],
+  "p12": [
+   "line",
+   [
+    [
+     "s",
+     "M17"
+    ],
+    [
+     "s",
+     "M17"
+    ],
+    [
+     "s",
+     "S29"
+    ]
+   ]
+  ],
+  "b13": [
+   "line",
+   [
+    [
+     "slot",
+     3.132701668302257,
+     1
+    ],
+    [
+     "s",
+     "M17"
+    ],
+    [
+     "s",
+     "M17"
+    ],
+    [
+     "s",
+     "S29"
+    ]
+   ]
+  ],
+  "p15": [
+   "line",
+   [
+    [
+     "v",
+     [
+      [
+       "s",
+       "Q3"
+      ],
+      [
+       "s",
+       "X1"
+      ]
+     ]
+    ],
+    [
+     "s",
+     "V4"
+    ],
+    [
+     "v",
+     [
+      [
+       "s",
+       "E23"
+      ],
+      [
+       "s",
+       "Aa15"
+      ]
+     ]
+    ],
+    [
+     "s",
+     "M17"
+    ],
+    [
+     "s",
+     "M17"
+    ],
+    [
+     "s",
+     "S29"
+    ]
+   ]
+  ],
+  "b16": [
+   "line",
+   [
+    [
+     "slot",
+     0.972,
+     1
+    ],
+    [
+     "v",
+     [
+      [
+       "s",
+       "Q3"
+      ],
+      [
+       "s",
+       "X1"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "p18": [
+   "line",
+   [
+    [
+     "ins",
+     "I10",
+     [
+      [
+       "bs",
+       [
+        "s",
+        "S34"
+       ]
+      ],
+      [
+       "b",
+       [
+        "v",
+        [
+         [
+          "s",
+          "X1"
+         ],
+         [
+          "s",
+          "N17"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "v",
+     [
+      [
+       "s",
+       "Q3"
+      ],
+      [
+       "s",
+       "X1"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "b19": [
+   "line",
+   [
+    [
+     "slot",
+     1.6554743083003953,
+     1
+    ],
+    [
+     "s",
+     "V28"
+    ]
+   ]
+  ],
+  "p21": [
+   "line",
+   [
+    [
+     "ins",
+     "I10",
+     [
+      [
+       "bs",
+       [
+        "s",
+        "S34"
+       ]
+      ],
+      [
+       "b",
+       [
+        "v",
+        [
+         [
+          "s",
+          "X1"
+         ],
+         [
+          "s",
+          "N17"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "v",
+     [
+      [
+       "s",
+       "Q3"
+      ],
+      [
+       "s",
+       "X1"
+      ]
+     ]
+    ],
+    [
+     "s",
+     "V28"
+    ]
+   ]
+  ],
+  "b22": [
+   "line",
+   [
+    [
+     "slot",
+     0.706,
+     1
+    ],
+    [
+     "s",
+     "M17"
+    ]
+   ]
+  ],
+  "p24": [
+   "line",
+   [
+    [
+     "s",
+     "U7"
+    ],
+    [
+     "s",
+     "M17"
+    ]
+   ]
+  ],
+  "b25": [
+   "line",
+   [
+    [
+     "slot",
+     1.0562516226841552,
+     1
+    ],
+    [
+     "s",
+     "M17"
+    ]
+   ]
+  ],
+  "p27": [
+   "line",
+   [
+    [
+     "s",
+     "U7"
+    ],
+    [
+     "s",
+     "M17"
+    ],
+    [
+     "s",
+     "M17"
+    ]
+   ]
+  ],
+  "b28": [
+   "line",
+   [
+    [
+     "slot",
+     2.1541197266270884,
+     1
+    ],
+    [
+     "s",
+     "U7"
+    ],
+    [
+     "s",
+     "M17"
+    ],
+    [
+     "s",
+     "M17"
+    ]
+   ]
+  ],
+  "p30": [
+   "line",
+   [
+    [
+     "ins",
+     "I10",
+     [
+      [
+       "bs",
+       [
+        "s",
+        "S34"
+       ]
+      ],
+      [
+       "b",
+       [
+        "v",
+        [
+         [
+          "s",
+          "X1"
+         ],
+         [
+          "s",
+          "N17"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "v",
+     [
+      [
+       "s",
+       "Q3"
+      ],
+      [
+       "s",
+       "X1"
+      ]
+     ]
+    ],
+    [
+     "s",
+     "V28"
+    ],
+    [
+     "s",
+     "U7"
+    ],
+    [
+     "s",
+     "M17"
+    ],
+    [
+     "s",
+     "M17"
+    ]
+   ]
+  ],
+  "b31": [
+   "line",
+   [
+    [
+     "slot",
+     4.354991225878439,
+     1
+    ],
+    [
+     "ins",
+     "I10",
+     [
+      [
+       "bs",
+       [
+        "s",
+        "S34"
+       ]
+      ],
+      [
+       "b",
+       [
+        "v",
+        [
+         [
+          "s",
+          "X1"
+         ],
+         [
+          "s",
+          "N17"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "v",
+     [
+      [
+       "s",
+       "Q3"
+      ],
+      [
+       "s",
+       "X1"
+      ]
+     ]
+    ],
+    [
+     "s",
+     "V28"
+    ],
+    [
+     "s",
+     "U7"
+    ],
+    [
+     "s",
+     "M17"
+    ],
+    [
+     "s",
+     "M17"
+    ]
+   ]
+  ],
+  "p33": [
+   "line",
+   [
+    [
+     "v",
+     [
+      [
+       "s",
+       "Q3"
+      ],
+      [
+       "s",
+       "X1"
+      ]
+     ]
+    ],
+    [
+     "s",
+     "V4"
+    ],
+    [
+     "v",
+     [
+      [
+       "s",
+       "E23"
+      ],
+      [
+       "s",
+       "Aa15"
+      ]
+     ]
+    ],
+    [
+     "s",
+     "M17"
+    ],
+    [
+     "s",
+     "M17"
+    ],
+    [
+     "s",
+     "S29"
+    ],
+    [
+     "ins",
+     "I10",
+     [
+      [
+       "bs",
+       [
+        "s",
+        "S34"
+       ]
+      ],
+      [
+       "b",
+       [
+        "v",
+        [
+         [
+          "s",
+          "X1"
+         ],
+         [
+          "s",
+          "N17"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "v",
+     [
+      [
+       "s",
+       "Q3"
+      ],
+      [
+       "s",
+       "X1"
+      ]
+     ]
+    ],
+    [
+     "s",
+     "V28"
+    ],
+    [
+     "s",
+     "U7"
+    ],
+    [
+     "s",
+     "M17"
+    ],
+    [
+     "s",
+     "M17"
+    ]
+   ]
+  ],
+  "b34": [
+   "cart",
+   [
+    "line",
+    [
+     [
+      "v",
+      [
+       [
+        "s",
+        "Q3"
+       ],
+       [
+        "s",
+        "X1"
+       ]
+      ]
+     ],
+     [
+      "s",
+      "V4"
+     ],
+     [
+      "v",
+      [
+       [
+        "s",
+        "E23"
+       ],
+       [
+        "s",
+        "Aa15"
+       ]
+      ]
+     ],
+     [
+      "s",
+      "M17"
+     ],
+     [
+      "s",
+      "M17"
+     ],
+     [
+      "s",
+      "S29"
+     ],
+     [
+      "ins",
+      "I10",
+      [
+       [
+        "bs",
+        [
+         "s",
+         "S34"
+        ]
+       ],
+       [
+        "b",
+        [
+         "v",
+         [
+          [
+           "s",
+           "X1"
+          ],
+          [
+           "s",
+           "N17"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "v",
+      [
+       [
+        "s",
+        "Q3"
+       ],
+       [
+        "s",
+        "X1"
+       ]
+      ]
+     ],
+     [
+      "s",
+      "V28"
+     ],
+     [
+      "s",
+      "U7"
+     ],
+     [
+      "s",
+      "M17"
+     ],
+     [
+      "s",
+      "M17"
+     ]
+    ]
+   ],
+   true
+  ],
+  "p36": [
+   "cart",
+   [
+    "line",
+    [
+     [
+      "v",
+      [
+       [
+        "s",
+        "Q3"
+       ],
+       [
+        "s",
+        "X1"
+       ]
+      ]
+     ],
+     [
+      "s",
+      "V4"
+     ],
+     [
+      "v",
+      [
+       [
+        "s",
+        "E23"
+       ],
+       [
+        "s",
+        "Aa15"
+       ]
+      ]
+     ],
+     [
+      "s",
+      "M17"
+     ],
+     [
+      "s",
+      "M17"
+     ],
+     [
+      "s",
+      "S29"
+     ],
+     [
+      "ins",
+      "I10",
+      [
+       [
+        "bs",
+        [
+         "s",
+         "S34"
+        ]
+       ],
+       [
+        "b",
+        [
+         "v",
+         [
+          [
+           "s",
+           "X1"
+          ],
+          [
+           "s",
+           "N17"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "v",
+      [
+       [
+        "s",
+        "Q3"
+       ],
+       [
+        "s",
+        "X1"
+       ]
+      ]
+     ],
+     [
+      "s",
+      "V28"
+     ],
+     [
+      "s",
+      "U7"
+     ],
+     [
+      "s",
+      "M17"
+     ],
+     [
+      "s",
+      "M17"
+     ]
+    ]
+   ],
+   false
+  ],
+  "q1": [
+   "v",
+   [
+    [
+     "s",
+     "Q3"
+    ],
+    [
+     "s",
+     "X1"
+    ]
+   ]
+  ],
+  "q3": [
+   "v",
+   [
+    [
+     "s",
+     "E23"
+    ],
+    [
+     "s",
+     "Aa15"
+    ]
+   ]
+  ],
+  "q7": [
+   "ins",
+   "I10",
+   [
+    [
+     "bs",
+     [
+      "s",
+      "S34"
+     ]
+    ],
+    [
+     "b",
+     [
+      "v",
+      [
+       [
+        "s",
+        "X1"
+       ],
+       [
+        "s",
+        "N17"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "q8": [
+   "v",
+   [
+    [
+     "s",
+     "Q3"
+    ],
+    [
+     "s",
+     "X1"
+    ]
+   ]
+  ]
+ }
+}
