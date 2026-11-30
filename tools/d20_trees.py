@@ -21,7 +21,9 @@ ST = Path(os.environ.get('SYNTAX_TREES', '/workspace/syntax-trees'))
 OUT = ROOT / 'data/trees'; JS = ROOT / 'tools/trees'
 EGY = re.compile('[\U00013000-\U0001345F]')
 GLYPH_PX = 30          # drawn size of a hieroglyph leaf (CSS .tree-svg .leaf[lang=egy]); layout reserves this width
-SHIFT = 13             # move hieroglyph leaves and their gloss down so the taller glyph clears the branch
+SHIFT = 20             # move hieroglyph leaves and their gloss down so the taller glyph clears the branch
+
+OPNAME = {'⿱': 'TB ⿱', '⿰': 'LR ⿰', '⿳': 'TB3 ⿳', '⿲': 'LR3 ⿲'}
 
 def to_json(t, d, layer, hl=()):
     sg = {s['id']: s for s in d['signs_list']}
@@ -31,6 +33,7 @@ def to_json(t, d, layer, hl=()):
         return {'label': lab, 'id': t['id'], 'leaf': s['glyph'], 'lang': 'egy', 'gloss': s['value']}
     op = t['op']; m = re.fullmatch(r'([A-Z]+)(\d+)', op)
     lab = f'{m.group(1)}_{m.group(2)}' if m and m.group(1) in {**DV.LAYOUT_FAMILY, **DV.FUNC_FAMILY} else op
+    lab = OPNAME.get(lab, lab)   # standard §1: small-caps name + Unicode symbol
     n = {'label': lab, 'children': [to_json(k, d, layer, hl) for k in t['kids']]}
     if frozenset(DV.yield_ids(t)) in hl: n['class'] = 'highlight'
     return n
@@ -59,8 +62,13 @@ def render(docs):
         def shift(m):
             y = float(m.group(2)) + SHIFT
             return f'{m.group(1)}{y:g}{m.group(3)}'
+        # only hieroglyph leaves and the gloss under each of them move; other glosses keep the routed layout
+        xs = set(re.findall(r'<text class="leaf" x="([^"]+)" y="[\d.]+"[^>]*lang="egy"', svg))
+        if not xs:
+            out[d['id']] = (svg, RT.bracket(d, d['params'].get('show-bar-levels', False))); continue
         svg = re.sub(r'(<text class="leaf" x="[^"]+" y=")([\d.]+)("[^>]*lang="egy")', shift, svg)
-        svg = re.sub(r'(<text class="gloss" x="[^"]+" y=")([\d.]+)(")', shift, svg)
+        svg = re.sub(r'(<text class="gloss" x="([^"]+)" y=")([\d.]+)(")',
+                     lambda m: f'{m.group(1)}{float(m.group(3)) + SHIFT:g}{m.group(4)}' if m.group(2) in xs else m.group(0), svg)
         svg = re.sub(r'viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"',
                      lambda m: f'viewBox="{m.group(1)} {m.group(2)} {m.group(3)} {float(m.group(4)) + SHIFT + 6:g}"', svg, count=1)
         out[d['id']] = (svg, RT.bracket(d, d['params'].get('show-bar-levels', False)))
@@ -96,7 +104,7 @@ def main():
         {'label': "Part'", 'children': [
             {'label': 'Part', 'head': True, 'id': 'part', 'leaf': '-y', 'lang': 'egy-Latn', 'gloss': 'PTCP.PASS.PFV'},
             {'label': 'vP', 'children': [
-                {'label': 'DP', 'id': 'agent', 'leaf': 'Ptḥ', 'lang': 'egy-Latn', 'class': 'highlight'},
+                {'label': 'DP', 'id': 'agent', 'leaf': 'Ptḥ', 'lang': 'egy-Latn', 'gloss': 'Ptah', 'class': 'highlight'},
                 {'label': "v'", 'children': [
                     {'label': 'v', 'head': True, 'id': 'vhead', 'empty': True},
                     {'label': 'VP', 'children': [

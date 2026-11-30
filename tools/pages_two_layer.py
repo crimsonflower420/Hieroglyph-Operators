@@ -38,11 +38,33 @@ def qrow(d, size='3.2em'):
     cls = 'qrow cart' if d['cartouche'] else 'qrow'
     return f'<div class="{cls}">' + ''.join(f'<span data-q="{q}" data-size="{size}"></span>' for q in d['quadrats']) + '</div>'
 
+def status_html(d, bi):
+    """Per-layer status (standard v1 §6, 2026-11-30): 'A: SETTLED (basis) · B: SETTLED (basis)'."""
+    if not (d.get('A.status') or d.get('B.status')): return None
+    parts = []
+    for L in ('A', 'B'):
+        st = d.get(L + '.status') or 'HYPOTHESIS'
+        head, _, rest = st.partition(' ')
+        parts.append(f'<span class="lst">{L}: <b>{head}</b>{(" " + esc(rest)) if rest else ""}</span>')
+    return ' · '.join(parts) + f' <span class="v1x">{bi("（規格 §6）", "(standard §6)")}</span>'
+
+def book_diff_html(d, bi):
+    """A vs A.book, recorded like the layer mismatches of §3."""
+    sg = {x['id']: x for x in d['signs_list']}
+    items = []
+    for m in d.get('mismatch_A_book') or []:
+        codes = ' '.join(sg[i]['code'] for i in m['leaves'])
+        where = bi("本書の図だけ", "only in A.book") if m['only_in'] == 'A.book' else bi("石だけ", "only in A (the stone)")
+        items.append(f'<li><code>BOOK≠STONE</code> {esc(m["op"])} [{codes}] — {where}</li>')
+    return f'<ul class="mm">{"".join(items)}</ul>' if items else ''
+
 def status_line(d, bi, sig):
-    st = d['status']; head = st.split(';')[0]
-    if head == 'SETTLED':  # v1.x proposal (pending SSI): confident analysis stated plainly, with its basis
+    sh = status_html(d, bi)
+    if sh:
         return (f'<p class="meta">{bi("本書", "book")} p. {esc(d["book"])} · {sig}</p>'
+                f'<p class="meta">{sh}</p>'
                 f'<p class="meta">{bi("層 A の根拠", "Layer A basis")}: {esc(d.get("A.basis", ""))}<br>{bi("層 B の根拠", "Layer B basis")}: {esc(d.get("B.basis", ""))}</p>')
+    st = d['status']; head = st.split(';')[0]
     return f'<p class="meta"><b>{head}</b>{esc(st[len(head):])} · {bi("本書", "book")} p. {esc(d["book"])} · {sig}</p>'
 
 def study_link(d, bi):
@@ -69,7 +91,7 @@ def card(d, bi):
         T = ROOT / 'data/trees'; did = d['id']; bk = "The book's figure (comparison)"
         lay = [f'<div class="layer"><div class="lab">{a_lab} · {bi("石の配置", "the stone")}</div><pre class="bracket">{esc(d["A"])}</pre><div class="tree-figure"><div class="tree-scroll" role="region" tabindex="0" aria-label="layer A">{(T / f"{did}-a.svg").read_text(encoding="utf8")}</div></div></div>']
         if d.get('A.book'):
-            lay.append(f'<div class="layer"><div class="lab">{bi("本書の図の配置（比較）", bk)}</div><pre class="bracket">{esc(d["A.book"])}</pre></div>')
+            lay.append(f'<div class="layer"><div class="lab">A.book · {bi("本書の図の配置（比較）", bk)} · {esc(d.get("A.book.source", ""))}</div><pre class="bracket">{esc(d["A.book"])}</pre>{book_diff_html(d, bi)}</div>')
         lay.append(f'<div class="layer"><div class="lab">{bi("層 B：型付きの機能（主要部 _H）", "Layer B: typed function (heads _H)")}</div><pre class="bracket">{esc(d["B"])}</pre>'
                    f'<div class="tree-row">' + ''.join(f'<div class="tree-figure"><div class="tree-scroll" role="region" tabindex="0" aria-label="layer B">{(T / f"{did}-{n}.svg").read_text(encoding="utf8")}</div></div>' for n in ('b', 'b-name', 'b-ankh-djet', 'b-mry-ptah')) + '</div></div>')
     walk = ''
@@ -79,7 +101,7 @@ def card(d, bi):
     else:
         seq = ' '.join(d['read_list'])
         if d.get('grid'):
-            walk = f'<p class="meta">WALK_read(tree, LINE) = {seq} · WALK_write = WALK_read</p>'
+            walk = f'<p class="meta">WALK(tree, LINE) = {seq} · WALK_write = WALK_read</p>'
         else:
             walk = f'<p class="meta">WALK_write = WALK_read = {seq}</p>'
 
@@ -169,8 +191,8 @@ def pages(bi):
 
 <h2>{bi("4. 順序：木と歩き", "4. Order: trees and walks")}</h2>
 <p>{bi(
- "木は階層だけを表す。順序は木の上の線形化として別に書く。読む順の既定の歩きは WALK_read(tree, LINE) と書き、層 A を深さ優先で辿る。⿱ は上を下より先にし（Gardiner 1957 §16, p. 25；Allen 2010 §1.7, p. 5）、⿰ は行の始まりに近い娘を先にする。⿰ の順は LINE(rtl|ltr) に依存する。LINE は行の性質であり、木の性質ではない。このサイトの WALK_write は、選んだ層 A のその既定の歩きである。本書（pp. 60–61）が Bruaw から引く「上の記号が先」という規則は、⿱ についてのこの既定そのものである（<a href=\"rahman#d25\">d25</a>）。層 B の葉の並びは、読む順の WALK_read と一致しなければならない。",
- "A tree records hierarchy only; order is written separately as linearizations over it. The default reading walk is written WALK_read(tree, LINE): a depth-first walk of layer A, with ⿱ read top before bottom (Gardiner 1957, §16, p. 25; Allen 2010, §1.7, p. 5) and ⿰ read from the daughter nearer the line start. The ⿰ order depends on LINE(rtl|ltr). LINE is a property of the line, not of the tree. WALK_write on this site is that default walk of the chosen layer-A tree. The rule the book takes from Bruaw (pp. 60–61), signs above come first, is exactly this default for ⿱ (<a href=\"rahman#d25\">d25</a>). The leaf order of layer B must equal the reading-order WALK_read.")}</p>
+ "木は階層だけを表す。順序は木の上の線形化として別に書く。配置の木の既定の歩きは WALK(tree, LINE) と書き（規格 §9）、層 A を深さ優先で辿る。⿱ は上を下より先にし（Gardiner 1957 §16, p. 25；Allen 2010 §1.7, p. 5）、⿰ は行の始まりに近い娘を先にする。⿰ の順は LINE(rtl|ltr) に依存する。LINE は行の性質であり、木の性質ではない。WALK_write = WALK(A, LINE) である。本書（pp. 60–61）が Bruaw から引く「上の記号が先」という規則は、⿱ についてのこの既定そのものである（<a href=\"rahman#d25\">d25</a>）。WALK_read は読みの順だけを指し、層 B の葉の並びはそれと一致しなければならない。",
+ "A tree records hierarchy only; order is written separately as linearizations over it. The default walk of a layout tree is written WALK(tree, LINE) (standard §9): a depth-first walk of layer A, with ⿱ read top before bottom (Gardiner 1957, §16, p. 25; Allen 2010, §1.7, p. 5) and ⿰ read from the daughter nearer the line start. The ⿰ order depends on LINE(rtl|ltr). LINE is a property of the line, not of the tree. WALK_write = WALK(A, LINE). The rule the book takes from Bruaw (pp. 60–61), signs above come first, is exactly this default for ⿱ (<a href=\"rahman#d25\">d25</a>). WALK_read means the reading order only, and the leaf order of layer B must equal it.")}</p>
 <p>{bi(
  f"二つの歩きが食い違うときは、木は一つのまま、歩きの上に並べ替えを記す（規格の既定 (b)）。ラベルは TRANSPOSE(honorific) または TRANSPOSE(graphic) である。漢字のサイトの<a href=\"{KANJI}walk-permutation\">「書き順と歩き順の置換」</a>の語彙でいえば、敬意による転置は reorder の型に当たる。尊ぶ語のかたまりが、それが追い越すかたまりより先に書かれる。今回の例には return の型に当たるものはない。",
  f"When the two walks differ, the tree stays single and the reorder is marked on the walk (the standard's default (b)), labelled TRANSPOSE(honorific) or TRANSPOSE(graphic). In the vocabulary of the kanji site's <a href=\"{KANJI}walk-permutation\">written order vs walk order</a>, honorific transposition is of the reorder type: the honoured block is written ahead of the block it passes. No case of the return type occurs here.")}</p>
@@ -206,7 +228,7 @@ def pages(bi):
 <tr><td>1</td><td>{bi("根のある順序木。節点は演算子のラベル・項数・娘から成る。葉は字形と語釈。ブラケット形式が正本で、図はそこから生成する。項数は演算子が決め、娘の数が違えば検査器が落とす。", "Rooted ordered tree; node = operator label + arity + daughters; leaves = glyph + gloss. Bracket form is the source of truth; figures are generated from it. Arity is fixed by the operator; a wrong daughter count fails the checker.")}</td><td>{bi("<code>data/derivations/rahman.drv</code> の A・B の行。図は <code>tools/derivations.py</code> が生成する。", "The A and B lines of <code>data/derivations/rahman.drv</code>; figures from <code>tools/derivations.py</code>.")}</td></tr>
 <tr><td>2</td><td>{bi("主要部は機能の木にだけ置き、_H で示す。配置の木には主要部がない。", "Heads only in the function tree, marked _H; layout trees are headless.")}</td><td>{bi("限定符（DET）にだけ _H を付ける。", "Only determinatives (DET) carry _H.")}</td></tr>
 <tr><td>3</td><td>{bi("二つの層：A 配置、B 型付きの機能。葉の番号でつなぎ、食い違いは明記する。", "Two layers: A layout, B typed function; linked by node ids; mismatches stated.")}</td><td>{bi("方形の木と記号のはたらきの木。食い違いは MISMATCH として自動で報告する。", "Quadrat tree and sign-function tree; mismatches reported automatically as MISMATCH.")}</td></tr>
-<tr><td>4</td><td>{bi("木は階層、順序は木の上の名前付きの線形化（WALK）。例外は記録し、木には組み込まない。", "Tree = hierarchy; order = named linearizations (WALK). Exceptions are recorded, not built into the tree.")}</td><td>WALK_write, WALK_read(tree, LINE)</td></tr>
+<tr><td>4</td><td>{bi("木は階層、順序は木の上の名前付きの線形化（WALK）。例外は記録し、木には組み込まない。", "Tree = hierarchy; order = named linearizations (WALK). Exceptions are recorded, not built into the tree.")}</td><td>WALK_write, WALK(tree, LINE)</td></tr>
 <tr><td>5</td><td>{bi("並べ替え：(a) 移動（層 B が支持するときだけ）、(b) 線形化の並べ替え。既定は (b) で、WALK_write ≠ WALK_read と記し、TRANSPOSE(honorific) のラベルを付ける。", "Reordering: (a) movement, only if layer B argues for it; (b) linearization reorder, marked WALK_write ≠ WALK_read with TRANSPOSE(honorific). Default (b).")}</td><td>{bi("すべて (b)。書記上の並べ替えには TRANSPOSE(graphic) も使う。", "All (b); TRANSPOSE(graphic) is also used for graphic reorders.")}</td></tr>
 <tr><td>6</td><td>{bi("どの木にも HYPOTHESIS。確かな事実には出典。未決は OPEN。CONJECTURE は使わない。グラントの考えは GRANT'S HYPOTHESIS（グラントの仮説）と明記する。", "HYPOTHESIS on every tree; attested facts with source; OPEN for unresolved; no CONJECTURE; Grant's ideas credited as GRANT'S HYPOTHESIS.")}</td><td>{bi("各導出の見出しに表示する。", "Shown in each derivation's header line.")}</td></tr>
 <tr><td>7</td><td>{bi("主張しないこと：記号の木は統語・Merge・X バー・θ ではない。書き順・読み順は心理的な導出ではない。機能の木は語の形態・意味そのものではない。二つの水準が同じだとは言わない。並行関係は「グラントの承認待ち」の注に置く。", "Not claimed: glyph trees are syntax / Merge / X-bar / θ; stroke or reading order is a psychological derivation; function tree = word morphology/semantics; the two levels are the same. Any parallel goes in a 'Parallel (for Grant to approve)' note.")}</td><td>{bi("<a href=\"derivations\">二層の導出</a>の最後に明記する。", "Stated at the end of <a href=\"derivations\">Two-layer derivations</a>.")}</td></tr>
@@ -230,18 +252,21 @@ read: n1 n2 n3</pre>
  "2×2 の格子は歩きの例外ではなく、層 A の選択である。GRID(cols) は［⿰［⿱ a c］［⿱ b d］］で、歩きは a・c・b・d である。GRID(rows) は［⿱［⿰ a b］［⿰ c d］］で、歩きは a・b・c・d である。出典の図が決められないときは GRID(OPEN) とし、両方の木を残す。",
  "A 2×2 grid is a layer-A choice, not a walk exception. GRID(cols) is [⿰ [⿱ a c] [⿱ b d]] and walks a, c, b, d. GRID(rows) is [⿱ [⿰ a b] [⿰ c d]] and walks a, b, c, d. When the source picture cannot decide, the label is GRID(OPEN) and both trees are kept.")}</p>
 <p>{bi(
- "各 GRID の選択の根拠は、読みの順とは別に記録する。根拠と読みを循環させないためである。選んだ木の WALK_read(tree, LINE) が読みの順と異なるときにだけ、歩きの上に TRANSPOSE(graphic) を付ける。",
- "The basis of each GRID choice is recorded separately from the reading order, so the choice is not circular. TRANSPOSE(graphic) is marked on the walk only when WALK_read(tree, LINE) of the chosen tree differs from the reading order.")}</p>
+ "各 GRID の選択の根拠は、読みの順とは別に記録する。根拠と読みを循環させないためである。選んだ木の WALK(tree, LINE) が読みの順と異なるときにだけ、歩きの上に TRANSPOSE(graphic) を付ける。",
+ "The basis of each GRID choice is recorded separately from the reading order, so the choice is not circular. TRANSPOSE(graphic) is marked on the walk only when WALK(tree, LINE) of the chosen tree differs from the reading order.")}</p>
 <p>{bi(
  "d22（nswt-bjtj）の既定は GRID(cols) である。根拠は AES の編者の並べ方 192/207、HieroJax の組み方 4/5 であり、本書の図だけでは決まらない。別案は GRID(rows) に TRANSPOSE(graphic) を付けたものである。決定はグラントによる。詳しくは<a href=\"resolutions#d22\">未決の解決</a>を見よ。",
  "The default for d22 (nswt-bjtj) is GRID(cols). The basis is AES encoder practice, 192/207, and HieroJax grouping, 4/5; it is not decided by the book's figure. The alternative is GRID(rows) with TRANSPOSE(graphic). The decision is Grant's. See <a href=\"resolutions#d22\">Resolutions</a>.")}</p>
-<h2 id="v1x">{bi("v1.x の提案（SSI の確認待ち）", "v1.x proposal, pending SSI")}</h2>
+<h2 id="v1x">{bi("規格 v1.x：層ごとの SETTLED（§6）と、歩き・転置・A.book（§9）", "Standard v1.x: per-layer SETTLED (§6), and walks, transposition and A.book (§9)")}</h2>
 <p>{bi(
- "d20 を石で確かめる中で、記法に三つの追加が要った。このサイトではすでに使うが、共有の規格に入るのは SSI が確かめてからである。（1）状態 SETTLED。層 A と層 B のそれぞれに根拠（A.basis・B.basis）を記したときにだけ付けられ、そのときは HYPOTHESIS の札を付けない。根拠のない木は従来どおり HYPOTHESIS である。（2）範囲を限った転置。TRANSPOSE(k) [X] [Y] は、隣り合うかたまり X と Y を入れ替える。いくつも並べてよく（; で区切る）、検査器は、配置の木の既定の歩きに順に当てた結果が読みの順に一致することを確かめる。（3）A.book。参考書の図が石と違うとき、本の配置を別の層 A として残し、比べられるようにする。",
- "Checking d20 against the stone needed three additions to the notation. This site already uses them; they enter the shared standard only after SSI has checked them. (1) Status SETTLED, allowed only when a basis is recorded for layer A and for layer B (A.basis, B.basis); such a derivation carries no HYPOTHESIS badge. A tree without a recorded basis stays HYPOTHESIS. (2) Scoped transposition. TRANSPOSE(k) [X] [Y] swaps the adjacent blocks X and Y; several may be listed, separated by ;, and the checker confirms that applying them in turn to the layout tree's default walk gives the reading order. (3) A.book: when a reference's figure differs from the stone, the book's layout is kept as a second layer A for comparison.")}</p>
+ "d20 を石で確かめる中で出した提案を、Syntax · Semantics · Interface が2026年11月30日に共有の規格に取り込んだ。§6 では、状態は層ごとに決まる。SETTLED は根拠を記したときだけ付けられる。層 A の根拠は物そのものかその像であり、読みの順であってはならない。層 B の根拠は標準の文法書の該当箇所であり、自分たちの推論ではない。根拠は札の代わりに示す。表示は <code>A: SETTLED (BM EA 24; Description pl. 52) · B: SETTLED (Gardiner 1957 §§56–57; Allen 2010 §4.15)</code> のようになる。それ以外の木と、「並行（グラントの承認待ち）」の囲みの中の木はすべて HYPOTHESIS のままである。",
+ "The proposal that came out of checking d20 on the stone was taken into the shared standard by Syntax · Semantics · Interface on 30 November 2026. Under §6, status is per layer. SETTLED is allowed only with a recorded basis: for layer A the object or an image of it, never the reading order; for layer B a locus in a standard reference grammar, not our own reasoning. The basis is shown in place of the badge, for example <code>A: SETTLED (BM EA 24; Description pl. 52) · B: SETTLED (Gardiner 1957 §§56–57; Allen 2010 §4.15)</code>. Every other tree, and every tree in a \"Parallel (for Grant to approve)\" box, stays HYPOTHESIS.")}</p>
 <p>{bi(
- "名前の整理も一つ加える。上の 4 節では、層 A の既定の歩きを WALK_read(tree, LINE) と書いたが、これは読みの順 WALK_read と名前がぶつかる。提案では既定の歩きを WALK(tree, LINE) と書く。WALK_write は書かれた順で、WALK(A, LINE) に等しい。WALK_read は読みの順で、層 B の葉の並びに等しい。二つが違うときにだけ TRANSPOSE を付け、木は一つのまま、移動は使わない。例は <a href=\"ptolemy\">d20 石で読む</a>。",
- "One naming clarification is added. Section 4 above writes the default walk of layer A as WALK_read(tree, LINE), which clashes with WALK_read, the reading order. The proposal writes the default walk as WALK(tree, LINE). WALK_write is the written order and equals WALK(A, LINE); WALK_read is the reading order and equals the leaf order of layer B. TRANSPOSE is marked only when they differ; the tree stays single and no movement is used. Worked case: <a href=\"ptolemy\">d20 on the stone</a>.")}</p>
+ "§9 は三つを定める。（1）名前。WALK(tree, LINE) は配置の木の既定の歩きで（以前は WALK_read(tree, LINE) と書いていたもの）、WALK_write = WALK(A, LINE)、WALK_read は読みの順だけを指す。TRANSPOSE は WALK_write ≠ WALK_read のときにだけ付ける。（2）範囲を限った転置 <code>TRANSPOSE(k) [X] [Y]; …</code>。入れ替えは左から順に当て、どれもその時点で隣り合うかたまりの間でなければならない。k は閉じた一覧（honorific・graphic）で、新しい例が別の値を論じるまで増やさない。検査器は、宣言されていても何も変えない TRANSPOSE と、必要なのに欠けている TRANSPOSE の両方で止まる。（3）A.book。参考書の図が物と違うときは、出典を添えて本の配置を別の層 A として残し、A との違いを §3 の層の食い違いと同じように記す。",
+ "§9 fixes three things. (1) Names: WALK(tree, LINE) is the default walk of a layout tree (earlier written WALK_read(tree, LINE)); WALK_write = WALK(A, LINE), and WALK_read means the reading order only. TRANSPOSE is marked only when WALK_write ≠ WALK_read. (2) Scoped transposition, <code>TRANSPOSE(k) [X] [Y]; …</code>: swaps apply in sequence, left to right, each between blocks that are adjacent at that point. k is a closed list (honorific, graphic) until a new case argues for another value. The checker fails a TRANSPOSE that is declared but changes nothing, and one that is needed but missing. (3) A.book: when a reference's figure differs from the object, the book's layout is kept as a second layer A, labelled with its source, and its differences from A are recorded the way §3 records layer mismatches.")}</p>
+<p>{bi(
+ "このサイトでの実装は <code>tools/derivations.py</code>（検査）と <code>tools/test_transpose.py</code>（規則ごとの試験）にある。例は <a href=\"ptolemy\">d20 石で読む</a>。",
+ "On this site the rules are enforced in <code>tools/derivations.py</code>, with one test per rule in <code>tools/test_transpose.py</code>. Worked case: <a href=\"ptolemy\">d20 on the stone</a>.")}</p>
 <p class="meta">{bi("クレジット：規格 v1 は Syntax · Semantics · Interface とともに起草し、2026年11月21日にグラントが承認した。GRID ラベル（v1）は2026年11月29日にグラントが承認した。", "Credit: standard v1 drafted with Syntax · Semantics · Interface; approved by Grant Golland on 21 November 2026. The GRID label (v1) was approved by Grant on 29 November 2026.")}</p>
 '''
 

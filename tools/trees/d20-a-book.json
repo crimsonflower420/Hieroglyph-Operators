@@ -19,7 +19,7 @@
     "label": "LINE_11",
     "children": [
      {
-      "label": "⿱",
+      "label": "TB ⿱",
       "children": [
        {
         "label": "Q3",
@@ -45,7 +45,7 @@
       "gloss": "wꜣ"
      },
      {
-      "label": "⿱",
+      "label": "TB ⿱",
       "children": [
        {
         "label": "E23",
@@ -64,7 +64,7 @@
       ]
      },
      {
-      "label": "⿰",
+      "label": "LR ⿰",
       "children": [
        {
         "label": "M17",
@@ -97,7 +97,7 @@
       "gloss": "ꜥnḫ"
      },
      {
-      "label": "⿳",
+      "label": "TB3 ⿳",
       "children": [
        {
         "label": "I10",
@@ -124,7 +124,7 @@
       "class": "highlight"
      },
      {
-      "label": "⿱",
+      "label": "TB ⿱",
       "children": [
        {
         "label": "Q3",
@@ -157,7 +157,7 @@
       "gloss": "mr"
      },
      {
-      "label": "⿰",
+      "label": "LR ⿰",
       "children": [
        {
         "label": "M17",
