@@ -1,0 +1,72 @@
+{
+ "id": "d20-b-mry-ptah",
+ "title": "d20 layer B: y-ptah",
+ "status": "settled",
+ "lang": "en",
+ "source": "data/derivations/rahman.drv (d20)",
+ "params": {
+  "show-bar-levels": false,
+  "sibling-gap": 10,
+  "level-gap": 58
+ },
+ "alt": {
+  "summary": "mry Ptah: the participle mry (mr plus two reed endings) and the god name, a direct genitive."
+ },
+ "tree": {
+  "label": "GEN",
+  "children": [
+   {
+    "label": "INFL_3",
+    "children": [
+     {
+      "label": "PHON2",
+      "id": "n16",
+      "leaf": "𓌻",
+      "lang": "egy",
+      "gloss": "mr"
+     },
+     {
+      "label": "INFL",
+      "id": "n17",
+      "leaf": "𓇋",
+      "lang": "egy",
+      "gloss": "i"
+     },
+     {
+      "label": "INFL",
+      "id": "n18",
+      "leaf": "𓇋",
+      "lang": "egy",
+      "gloss": "i"
+     }
+    ]
+   },
+   {
+    "label": "SPELL_3",
+    "children": [
+     {
+      "label": "PHON1",
+      "id": "n13",
+      "leaf": "𓊪",
+      "lang": "egy",
+      "gloss": "p"
+     },
+     {
+      "label": "PHON1",
+      "id": "n14",
+      "leaf": "𓏏",
+      "lang": "egy",
+      "gloss": "t"
+     },
+     {
+      "label": "PHON1",
+      "id": "n15",
+      "leaf": "𓎛",
+      "lang": "egy",
+      "gloss": "ḥ"
+     }
+    ]
+   }
+  ]
+ }
+}

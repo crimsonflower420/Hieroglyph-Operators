@@ -1,0 +1,58 @@
+{
+ "id": "d20-b-ankh-djet",
+ "title": "d20 layer B: kh-djet",
+ "status": "settled",
+ "lang": "en",
+ "source": "data/derivations/rahman.drv (d20)",
+ "params": {
+  "show-bar-levels": false,
+  "sibling-gap": 10,
+  "level-gap": 58
+ },
+ "alt": {
+  "summary": "ankh (logogram) modified by djet, which is spelled with two sound signs and closed by the land determinative as head."
+ },
+ "tree": {
+  "label": "ATTR",
+  "children": [
+   {
+    "label": "LOGO",
+    "id": "n9",
+    "leaf": "𓋹",
+    "lang": "egy",
+    "gloss": "ꜥnḫ"
+   },
+   {
+    "label": "CLOSE",
+    "children": [
+     {
+      "label": "SPELL_2",
+      "children": [
+       {
+        "label": "PHON1",
+        "id": "n10",
+        "leaf": "𓆓",
+        "lang": "egy",
+        "gloss": "ḏ"
+       },
+       {
+        "label": "PHON1",
+        "id": "n11",
+        "leaf": "𓏏",
+        "lang": "egy",
+        "gloss": "t"
+       }
+      ]
+     },
+     {
+      "label": "DET_H",
+      "id": "n12",
+      "leaf": "𓇿",
+      "lang": "egy",
+      "gloss": "det."
+     }
+    ]
+   }
+  ]
+ }
+}

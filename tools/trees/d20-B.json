@@ -1,0 +1,182 @@
+{
+ "id": "d20-B",
+ "title": "d20 layer B: sign function",
+ "status": "settled",
+ "lang": "en",
+ "source": "data/derivations/rahman.drv (d20)",
+ "params": {
+  "show-bar-levels": false,
+  "sibling-gap": 10,
+  "level-gap": 58
+ },
+ "alt": {
+  "summary": "Phrase of three: the name (eight sound signs), ankh modified by djet (closed by the land determinative), and mry Ptah as a direct genitive."
+ },
+ "tree": {
+  "label": "PHRASE_3",
+  "children": [
+   {
+    "label": "SPELL_8",
+    "children": [
+     {
+      "label": "PHON1",
+      "id": "n1",
+      "leaf": "𓊪",
+      "lang": "egy",
+      "gloss": "p"
+     },
+     {
+      "label": "PHON1",
+      "id": "n2",
+      "leaf": "𓏏",
+      "lang": "egy",
+      "gloss": "t"
+     },
+     {
+      "label": "PHON2",
+      "id": "n3",
+      "leaf": "𓍯",
+      "lang": "egy",
+      "gloss": "wꜣ"
+     },
+     {
+      "label": "PHON1",
+      "id": "n4",
+      "leaf": "𓃭",
+      "lang": "egy",
+      "gloss": "l"
+     },
+     {
+      "label": "PHON1",
+      "id": "n5",
+      "leaf": "𓐝",
+      "lang": "egy",
+      "gloss": "m"
+     },
+     {
+      "label": "PHON1",
+      "id": "n6",
+      "leaf": "𓇋",
+      "lang": "egy",
+      "gloss": "i"
+     },
+     {
+      "label": "PHON1",
+      "id": "n7",
+      "leaf": "𓇋",
+      "lang": "egy",
+      "gloss": "i"
+     },
+     {
+      "label": "PHON1",
+      "id": "n8",
+      "leaf": "𓋴",
+      "lang": "egy",
+      "gloss": "s"
+     }
+    ]
+   },
+   {
+    "label": "ATTR",
+    "children": [
+     {
+      "label": "LOGO",
+      "id": "n9",
+      "leaf": "𓋹",
+      "lang": "egy",
+      "gloss": "ꜥnḫ"
+     },
+     {
+      "label": "CLOSE",
+      "children": [
+       {
+        "label": "SPELL_2",
+        "children": [
+         {
+          "label": "PHON1",
+          "id": "n10",
+          "leaf": "𓆓",
+          "lang": "egy",
+          "gloss": "ḏ"
+         },
+         {
+          "label": "PHON1",
+          "id": "n11",
+          "leaf": "𓏏",
+          "lang": "egy",
+          "gloss": "t"
+         }
+        ]
+       },
+       {
+        "label": "DET_H",
+        "id": "n12",
+        "leaf": "𓇿",
+        "lang": "egy",
+        "gloss": "det."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "GEN",
+    "children": [
+     {
+      "label": "INFL_3",
+      "children": [
+       {
+        "label": "PHON2",
+        "id": "n16",
+        "leaf": "𓌻",
+        "lang": "egy",
+        "gloss": "mr"
+       },
+       {
+        "label": "INFL",
+        "id": "n17",
+        "leaf": "𓇋",
+        "lang": "egy",
+        "gloss": "i"
+       },
+       {
+        "label": "INFL",
+        "id": "n18",
+        "leaf": "𓇋",
+        "lang": "egy",
+        "gloss": "i"
+       }
+      ]
+     },
+     {
+      "label": "SPELL_3",
+      "children": [
+       {
+        "label": "PHON1",
+        "id": "n13",
+        "leaf": "𓊪",
+        "lang": "egy",
+        "gloss": "p"
+       },
+       {
+        "label": "PHON1",
+        "id": "n14",
+        "leaf": "𓏏",
+        "lang": "egy",
+        "gloss": "t"
+       },
+       {
+        "label": "PHON1",
+        "id": "n15",
+        "leaf": "𓎛",
+        "lang": "egy",
+        "gloss": "ḥ"
+       }
+      ]
+     }
+    ],
+    "class": "highlight"
+   }
+  ]
+ }
+}

@@ -90,6 +90,34 @@ def bracket(t):
     return '[' + ' '.join([t['op']] + [bracket(k) for k in t['kids']]) + ']'
 def height(t): return 0 if 'id' in t else 1 + max(height(k) for k in t['kids'])
 
+# ---------------------------------------------------------------- scoped reorders (v1.x proposal, pending SSI)
+RE_SWAP = re.compile(r'TRANSPOSE\((honorific|graphic)\)\s*(?:\[([^\]]*)\]\s*\[([^\]]*)\])?')
+def parse_reorders(s):
+    """'-' -> []. 'TRANSPOSE(k)' -> [{kind, x: None, y: None}] (v1: unscoped).
+    'TRANSPOSE(k) [a b] [c]; TRANSPOSE(k2) [d] [e]' -> scoped block swaps: the written blocks X Y (adjacent, in this
+    order in the walk over layer A) are read Y X. Swaps apply left to right."""
+    if not s or s.strip() == '-': return []
+    out = []
+    for part in s.split(';'):
+        m = RE_SWAP.fullmatch(part.strip())
+        if not m: out.append({'kind': None, 'raw': part.strip(), 'x': None, 'y': None}); continue
+        out.append({'kind': m.group(1), 'raw': part.strip(),
+                    'x': m.group(2).split() if m.group(2) is not None else None,
+                    'y': m.group(3).split() if m.group(3) is not None else None})
+    return out
+
+def apply_swaps(walk, swaps):
+    """Apply scoped block swaps to a walk; return (new walk, errors)."""
+    w = list(walk); errs = []
+    for sw in swaps:
+        x, y = sw['x'], sw['y']
+        if not x or not y: errs.append(f"swap {sw['raw']!r}: both blocks must be non-empty"); continue
+        try: i = w.index(x[0])
+        except ValueError: errs.append(f"swap {sw['raw']!r}: {x[0]} not in walk"); continue
+        if w[i:i + len(x) + len(y)] != x + y: errs.append(f"swap {sw['raw']!r}: blocks are not adjacent in this order"); continue
+        w[i:i + len(x) + len(y)] = y + x
+    return w, errs
+
 # ---------------------------------------------------------------- file parser
 def parse_file(path):
     out = []; cur = None
@@ -107,8 +135,10 @@ def parse_file(path):
         d['A_tree'] = parse_bracket(d['A'])
         d['B_tree'] = None if d['B'] == 'OPEN' else parse_bracket(d['B'])
         d['B_alt_tree'] = parse_bracket(d['B_alt']) if d.get('B_alt') else None
+        d['A_book_tree'] = parse_bracket(d['A.book']) if d.get('A.book') else None
         d['read_list'] = d['read'].split()
         d.setdefault('reorder', '-'); d.setdefault('status', 'HYPOTHESIS')
+        d['reorder_list'] = parse_reorders(d['reorder'])
         d['refs_list'] = [r.strip() for r in d.get('refs', '').split('|') if r.strip()]
     return out
 
@@ -140,6 +170,7 @@ def check(d):
                 if not ('id' in last and last['role'] == 'DET' and last['head']): errs.append(f'{layer}: CLOSE must end in a DET_H leaf')
         for k in t['kids']: walk(k, layer)
     walk(d['A_tree'], 'A')
+    if d.get('A_book_tree'): walk(d['A_book_tree'], 'A')
     for key, lay in (('B_tree', 'B'), ('B_alt_tree', 'B_alt')):
         if d[key]: walk(d[key], lay)
     ya = yield_ids(d['A_tree'])
@@ -150,8 +181,17 @@ def check(d):
     differs = ya != d['read_list']
     if differs and d['reorder'] == '-': errs.append('WALK_write ≠ WALK_read but no reorder label')
     if not differs and d['reorder'] != '-': errs.append('reorder label but walks coincide')
-    if d['reorder'] != '-' and not re.fullmatch(r'TRANSPOSE\((honorific|graphic)\)', d['reorder']): errs.append('bad reorder label')
-    if not d['status'].startswith('HYPOTHESIS'): errs.append('every tree carries HYPOTHESIS')
+    rl = d.get('reorder_list') or []
+    if any(r['kind'] is None for r in rl): errs.append('bad reorder label')
+    scoped = [r for r in rl if r['x'] is not None]
+    if scoped:
+        if len(scoped) != len(rl): errs.append('mix of scoped and unscoped reorders')
+        w2, e2 = apply_swaps(ya, scoped); errs += e2
+        if not e2 and w2 != d['read_list']: errs.append('scoped swaps applied to the layout walk do not give WALK_read')
+    elif len(rl) > 1: errs.append('several reorders must be scoped ([X] [Y])')
+    # v1: HYPOTHESIS on every tree. v1.x proposal (pending SSI; Grant 2026-11-30 t133u): SETTLED when the basis is recorded.
+    if not (d['status'].startswith('HYPOTHESIS') or d['status'].startswith('SETTLED')): errs.append('status must be HYPOTHESIS or SETTLED')
+    if d['status'].startswith('SETTLED') and not (d.get('A.basis') and (d.get('B.basis') or d['B'] == 'OPEN')): errs.append('SETTLED needs A.basis and B.basis')
     if d.get('grid') and d['grid'] not in ('cols', 'rows', 'OPEN'):
         errs.append('bad GRID label (use cols, rows, or OPEN)')
     return errs
@@ -258,13 +298,15 @@ def load(path):
         d['mismatch'] = mismatches(d['A_tree'], d['B_tree']) if d['B_tree'] else []
         d['mismatch_alt'] = mismatches(d['A_tree'], d['B_alt_tree']) if d['B_alt_tree'] else []
         d['walk_write'] = yield_ids(d['A_tree'])
+        d['mismatch_book'] = mismatches(d['A_book_tree'], d['B_tree']) if d.get('A_book_tree') and d['B_tree'] else []
         g = {s['id']: s['glyph'] for s in d['signs_list']}
         d['cartouche'], d['quadrats'] = quadrats(d['A_tree'], g)
     return ds
 
 def export(ds, out):
     keep = ['id', 'title.ja', 'title.en', 'book', 'cat', 'signs_list', 'A', 'B', 'B_alt', 'read_list', 'walk_write', 'reorder',
-            'grid', 'grid.basis', 'status', 'mismatch', 'mismatch_alt', 'claim.ja', 'claim.en', 'std.ja', 'std.en', 'note.ja', 'note.en', 'refs_list', 'quadrats', 'cartouche']
+            'grid', 'grid.basis', 'status', 'mismatch', 'mismatch_alt', 'claim.ja', 'claim.en', 'std.ja', 'std.en', 'note.ja', 'note.en', 'refs_list', 'quadrats', 'cartouche',
+            'A.book', 'A.basis', 'B.basis', 'reorder_list', 'mismatch_book']
     data = {'standard': 'SUBLEXICAL-DERIVATIONS-v1', 'generated_by': 'tools/derivations.py',
             'derivations': [{k: d.get(k) for k in keep} for d in ds]}
     Path(out).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf8')

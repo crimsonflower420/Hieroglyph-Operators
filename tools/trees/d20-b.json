@@ -1,0 +1,35 @@
+{
+ "id": "d20-b",
+ "title": "d20 layer B: sign function (overview)",
+ "status": "settled",
+ "lang": "en",
+ "source": "data/derivations/rahman.drv (d20)",
+ "params": {
+  "show-bar-levels": false,
+  "sibling-gap": 10,
+  "level-gap": 58
+ },
+ "alt": {
+  "summary": "Phrase of three: the name, ankh modified by djet, and mry Ptah."
+ },
+ "tree": {
+  "label": "PHRASE_3",
+  "children": [
+   {
+    "label": "SPELL_8",
+    "triangle": "ptwlmys",
+    "lang": "egy-Latn"
+   },
+   {
+    "label": "ATTR",
+    "triangle": "ꜥnḫ ḏt",
+    "lang": "egy-Latn"
+   },
+   {
+    "label": "GEN",
+    "triangle": "mry Ptḥ",
+    "lang": "egy-Latn"
+   }
+  ]
+ }
+}
