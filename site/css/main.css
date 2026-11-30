@@ -229,3 +229,18 @@ main > .wrap > .study { max-width: 100%; }
 /* IDC everywhere in tree figures (trees.css stacks are layered; these unlayered rules win) */
 .tree-bracket { font-family: "KM IDC", "Noto Sans Mono", ui-monospace, var(--font-hiero), monospace; }
 .tree-figure { --font-ui: var(--font-sans); }
+/* X-bar Parallel box (d20x figures): composed partial-group pictures */
+.tree-figure .tree-svg .qpic { fill: var(--glyph, currentColor); }
+.tree-figure .tree-svg .qslot { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 2; }
+.tree-figure .tree-svg .qcart { fill: none; stroke: var(--glyph, currentColor); stroke-width: 1.6; }
+.tree-figure .tree-svg .qcart.qslot { stroke: var(--muted); stroke-width: 1; }
+.tree-figure .tree-svg .stepno circle { fill: var(--bg-2); stroke: var(--ochre); stroke-width: 1.2; }
+.tree-figure .tree-svg .stepno text { fill: var(--text); font: 600 11px var(--font-sans); }
+.study .badge.hyp { font: 600 .7rem var(--font-sans); letter-spacing: .04em; border: 1px solid var(--ochre); color: var(--ochre); border-radius: 3px; padding: .05rem .35rem; vertical-align: middle; }
+.study .flag.wide > h4, .study .flag.wide > .primer, .study .flag.wide > .note { max-width: var(--measure); }
+.study .primer .idc { display: inline-block; min-width: 2.2em; font-family: "KM IDC", var(--font-sans); font-weight: 600; }
+.study .xsteps ol { margin: .3rem 0 .3rem 1.4rem; font-size: .9rem; }
+.study table.diag td:first-child { white-space: nowrap; font-weight: 600; }
+@media (max-width: 640px) { .study table.diag td:first-child { white-space: normal; } }
+.study .tree-figure.xbar:not(.full) { --tree-min-scale: 0; }
+.tree-figure.xbar span[lang="ja"] .tree-svg .gloss { font-family: "Source Sans 3", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; letter-spacing: 0; }

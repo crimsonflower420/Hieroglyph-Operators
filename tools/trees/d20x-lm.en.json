@@ -1,0 +1,76 @@
+{
+ "id": "d20x-lm",
+ "title": "d20 quadrat l/m in X-bar notation (Parallel, HYPOTHESIS)",
+ "status": "hypothesis",
+ "lang": "en",
+ "source": "data/derivations/rahman.drv (d20, layer A); quadrat 7 as host-headed insertion (Parallel only)",
+ "params": {
+  "show-bar-levels": true,
+  "sibling-gap": 22,
+  "level-gap": 104
+ },
+ "alt": {
+  "summary": "⿱P: lying lion l over the flat sign m, with a covert ⿱ head."
+ },
+ "tree": {
+  "label": "⿱P",
+  "id": "p3",
+  "children": [
+   {
+    "label": "E23",
+    "id": "n4",
+    "leaf": "𓃭",
+    "lang": "egy",
+    "gloss": "lying lion → l"
+   },
+   {
+    "label": "⿱'",
+    "id": "b1",
+    "children": [
+     {
+      "label": "Aa15",
+      "id": "n5",
+      "leaf": "𓐝",
+      "lang": "egy",
+      "gloss": "unidentified sign → m"
+     },
+     {
+      "label": "⿱⁰",
+      "id": "h2",
+      "head": true,
+      "empty": true
+     }
+    ]
+   }
+  ]
+ },
+ "images": {
+  "b1": [
+   "v",
+   [
+    [
+     "slot",
+     1.262,
+     0.511
+    ],
+    [
+     "s",
+     "Aa15"
+    ]
+   ]
+  ],
+  "p3": [
+   "v",
+   [
+    [
+     "s",
+     "E23"
+    ],
+    [
+     "s",
+     "Aa15"
+    ]
+   ]
+  ]
+ }
+}

@@ -4,6 +4,7 @@ Imported by build_pages.py."""
 import html, json, re
 from pathlib import Path
 import derivations as DV
+import page_xbar as XB
 ROOT = Path(__file__).resolve().parent.parent
 KANJI = 'https://kanji-morphology.pages.dev/'
 REPO = 'https://github.com/crimsonflower420/Hieroglyph-Operators'
@@ -20,14 +21,18 @@ REFS = [
  ('Heim & Kratzer 1998', 'Heim, I., and A. Kratzer. <i>Semantics in Generative Grammar</i>. Oxford: Blackwell, 1998. Functional Application: ch. 3, p. 44; Predicate Modification: ch. 4, p. 65; Predicate Abstraction: ch. 5, p. 114.', ''),
  ('Kratzer 1996', 'Kratzer, A. “Severing the external argument from its verb.” In J. Rooryck and L. Zaring (eds.), <i>Phrase Structure and the Lexicon</i>, 109–137. Dordrecht: Kluwer, 1996 (Voice, Event Identification, and the Holder role for states).', ''),
  ('Larson 1988', 'Larson, R. K. “On the double object construction.” <i>Linguistic Inquiry</i> 19 (1988): 335–391 (VP shells).', ''),
+ ('Nederhof, Polis & Rosmorduc 2023', 'Nederhof, M.-J., S. Polis and S. Rosmorduc. “Unicode Control Characters for Ancient Egyptian.” Proof preprint, January 2023 (ORBi 2268/254893). Locus: §4. Final venue and page numbers not checked.', 'https://hdl.handle.net/2268/254893'),
+ ('HieroJax', 'Nederhof, M.-J. HieroJax: texts in Unicode Egyptian with format controls (122 texts; GPL-3.0), repository nederhof/hierojax at commit 0f75507 (23 Nov 2026). Counts for the X-bar box.', 'https://github.com/nederhof/hierojax'),
  ('Nolde16 2016', 'Nolde16. “Cartouche 2.jpg” (photograph of a long cartouche of Ptolemy V on BM EA 24), 14 Dec 2016. CC BY-SA 4.0, Wikimedia Commons.', 'https://commons.wikimedia.org/wiki/File:Cartouche_2.jpg'),
  ('OGIS 90', 'Dittenberger, W. <i>Orientis Graeci Inscriptiones Selectae</i> I. Leipzig, 1903, no. 90 (the Greek text of the Rosetta Stone). Loci: ll. 3–4, 8, 9. Text via PHI Greek Inscriptions.', 'https://epigraphy.packhum.org/text/219956'),
  ('Parsons 1990', 'Parsons, T. <i>Events in the Semantics of English: A Study in Subatomic Semantics</i>. Cambridge, MA: MIT Press, 1990 (thematic roles as relations between eventualities and participants; states that hold at times).', ''),
  ('Peust 2007', 'Peust, C. “Die honorative Transposition in der ägyptischen Schrift.” <i>Lingua Aegyptia</i> 15 (2007): 93–135. Locus: pp. 93–94.', 'https://doi.org/10.11588/propylaeumdok.00003221'),
  ('Rahman 2023', 'Rahman, Md. R. <i>Ancient Egyptian Hieroglyph as the Pictorial Scrutiny of Modern Linguistics</i>. Dhaka: ILIM Press, 2023. Loci: pp. 65–66, 84 (paraphrased; figures not reproduced). The book cites Loy 2000 for the reading.', ''),
+ ('Sproat 2000', 'Sproat, R. <i>A Computational Theory of Writing Systems</i>. Cambridge University Press, 2000. Locus: §2.1, pp. 35–36 (planar catenation is associative within one operator).', ''),
  ('BM EA 24', 'British Museum, EA 24, the Rosetta Stone (collection record): hieroglyphic text of 14 lines; facsimile Quirke & Andrews 1988 listed.', 'https://www.britishmuseum.org/collection/object/Y_EA24'),
  ('Todd 2017', 'Todd, G. “Egyptian Hieroglyphics with Royal Cartouche from Rosetta Stone” (photograph), 2017. CC0, Wikimedia Commons.', 'https://commons.wikimedia.org/wiki/File:Egyptian_Hieroglyphics_with_Royal_Cartouche_from_Rosetta_Stone_(35483685014).jpg'),
  ('Unicode 16.0', 'The Unicode Consortium. <i>The Unicode Standard, Version 16.0 – Core Specification</i>, ch. 11, §11.4 Egyptian Hieroglyphs (Directionality; Mirroring).', 'https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-11/'),
+ ('Unicode 17.0', 'The Unicode Consortium. <i>The Unicode Standard, Version 17.0 – Core Specification</i>, §11.4.3 (Egyptian quadrat format controls: container and contained).', 'https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-11/'),
  ('Digital Rosetta Stone', 'Digital Rosetta Stone (Leipzig), alignment of the hieroglyphic, Demotic and Greek texts on Ugarit, synopsis HDG 6 (used as a pointer).', 'https://ugarit.ialigner.com/text.php?id=25690'),
 ]
 SOURCES = [(t, u) for _, t, u in REFS]
@@ -154,6 +159,7 @@ def pages(bi):
 <p>{bi("A と A.book の違い（規格 §9。§3 の層の食い違いと同じ形で記す）：", "A vs A.book (standard §9, recorded like the §3 layer mismatches):")}</p>
 <ul class="mm">{bdiff}</ul>
 </details>
+{XB.box(bi)}
 
 <h2 id="layerB">{bi("4. 層 B：記号のはたらきの木", "4. Layer B: the sign-function tree")}</h2>
 <p>{bi(
@@ -262,4 +268,4 @@ def figure_pages(bi):
     out.append(('fig-d20-walks', 'd20 二つの歩き', 'd20 the two walks',
                 f'<div class="study figpage">{back("walks")}<h1>{bi("d20 二つの歩きと二つの転置", "d20 two walks, two transpositions")}</h1>'
                 f'<figure class="full walkfig"><div class="svgscroll" role="region" tabindex="0" aria-label="walks">{walk}</div></figure></div>'))
-    return out
+    return out + XB.figure_pages(bi)
