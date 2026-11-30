@@ -191,3 +191,29 @@ main > .wrap > .study { max-width: 100%; }
 @media (max-width: 640px) { .study table.sem td.f { white-space: normal; min-width: 11rem; } .study .qcompare { grid-template-columns: 1fr; } .study .qcompare .qrow.cart { overflow-x: auto; } }
 .study .status-line { font-family: var(--font-sans); font-size: .9rem; border-left: 3px solid var(--accent, #2f6f4f); padding: .35rem .7rem; background: var(--bg-2); }
 .study ul.mm, .drv ul.mm { font-family: var(--font-sans); font-size: .85rem; margin: .3rem 0 .6rem; }
+/* finish pass: full-size links, narrow screens */
+.study .enlarge { font-family: var(--font-sans); font-size: .85rem; white-space: nowrap; }
+.study .sem .sl { display: none; }
+.study.figpage .tree-figure.full .tree-svg { min-inline-size: calc(var(--w) * 1px); }
+.study.figpage .walkfig svg.dwalk { max-width: none; }
+@media (max-width: 640px) {
+  .study { --tree-min-scale: 0; }
+  .study .tree-figure:not(.full) .tree-svg { min-inline-size: 0; }
+  .study .walkfig:not(.full) svg.dwalk { width: 100%; height: auto; }
+  .study table.sem, .study table.sem tbody, .study table.sem tr, .study table.sem td { display: block; width: auto; }
+  .study table.sem tr:first-child { display: none; }
+  .study table.sem tr { border-bottom: 1px solid var(--border); padding: .45rem 0; }
+  .study table.sem td { border: 0; padding: .1rem 0; }
+  .study table.sem td.n { font-weight: 600; }
+  .study table.sem td.f { white-space: normal; min-width: 0; overflow-wrap: anywhere; }
+  .study table.sem .sl { display: inline-block; min-width: 3.2em; color: var(--muted); font-family: var(--font-sans); font-size: .8em; }
+  .study .table-scroll:has(table.sem) { overflow-x: visible; }
+  .study .formula { white-space: normal; overflow-wrap: anywhere; }
+}
+.study .tree-bracket, .drv pre.bracket { font-family: "Noto Sans Mono", ui-monospace, var(--font-hiero), monospace; }
+.study .formula .fl { white-space: nowrap; }
+@media (max-width: 640px) {
+  .study .formula .fl { display: block; white-space: normal; }
+  .study .formula .fl.i1 { padding-left: 1.2em; }
+  .study .formula br { display: none; }
+}

@@ -1,10 +1,10 @@
 {
- "d20-a": "[CARTOUCHE [LINE_12 [⿱ [Q3 𓊪] [X1 𓏏]] [V4 𓍯] [⿱ [E23 𓃭] [Aa15 𓐝]] [M17 𓇋] [M17 𓇋] [S29 𓋴] [⿱ [I10 𓆓] [⿰ [S34 𓋹] [⿱ [X1 𓏏] [N17 𓇿]]]] [⿱ [Q3 𓊪] [X1 𓏏]] [V28 𓎛] [U7 𓌻] [M17 𓇋] [M17 𓇋]]]",
- "d20-a-book": "[CARTOUCHE [LINE_11 [⿱ [Q3 𓊪] [X1 𓏏]] [V4 𓍯] [⿱ [E23 𓃭] [Aa15 𓐝]] [⿰ [M17 𓇋] [M17 𓇋]] [S29 𓋴] [S34 𓋹] [⿳ [I10 𓆓] [X1 𓏏] [N17 𓇿]] [⿱ [Q3 𓊪] [X1 𓏏]] [V28 𓎛] [U7 𓌻] [⿰ [M17 𓇋] [M17 𓇋]]]]",
+ "d20-a": "[CARTOUCHE [LINE_12 [TB ⿱ [Q3 𓊪] [X1 𓏏]] [V4 𓍯] [TB ⿱ [E23 𓃭] [Aa15 𓐝]] [M17 𓇋] [M17 𓇋] [S29 𓋴] [TB ⿱ [I10 𓆓] [LR ⿰ [S34 𓋹] [TB ⿱ [X1 𓏏] [N17 𓇿]]]] [TB ⿱ [Q3 𓊪] [X1 𓏏]] [V28 𓎛] [U7 𓌻] [M17 𓇋] [M17 𓇋]]]",
+ "d20-a-book": "[CARTOUCHE [LINE_11 [TB ⿱ [Q3 𓊪] [X1 𓏏]] [V4 𓍯] [TB ⿱ [E23 𓃭] [Aa15 𓐝]] [LR ⿰ [M17 𓇋] [M17 𓇋]] [S29 𓋴] [S34 𓋹] [TB3 ⿳ [I10 𓆓] [X1 𓏏] [N17 𓇿]] [TB ⿱ [Q3 𓊪] [X1 𓏏]] [V28 𓎛] [U7 𓌻] [LR ⿰ [M17 𓇋] [M17 𓇋]]]]",
  "d20-b": "[PHRASE_3 [SPELL_8 ptwlmys] [ATTR ꜥnḫ ḏt] [GEN mry Ptḥ]]",
  "d20-b-name": "[SPELL_8 [PHON1 𓊪] [PHON1 𓏏] [PHON2 𓍯] [PHON1 𓃭] [PHON1 𓐝] [PHON1 𓇋] [PHON1 𓇋] [PHON1 𓋴]]",
  "d20-b-ankh-djet": "[ATTR [LOGO 𓋹] [CLOSE [SPELL_2 [PHON1 𓆓] [PHON1 𓏏]] [DET_H 𓇿]]]",
  "d20-b-mry-ptah": "[GEN [INFL_3 [PHON2 𓌻] [INFL 𓇋] [INFL 𓇋]] [SPELL_3 [PHON1 𓊪] [PHON1 𓏏] [PHON1 𓎛]]]",
- "d20-a-mry-ptah": "[LINE_12 (q8–q12) [⿱ [Q3 𓊪] [X1 𓏏]] [V28 𓎛] [U7 𓌻] [M17 𓇋] [M17 𓇋]]",
+ "d20-a-mry-ptah": "[LINE_12 (q8–q12) [TB ⿱ [Q3 𓊪] [X1 𓏏]] [V28 𓎛] [U7 𓌻] [M17 𓇋] [M17 𓇋]]",
  "d20-shell": "[PartP [Part′ [Part -y] [vP [DP Ptḥ] [v′ v [VP [DP Op] [V′ [V mr]]]]]]]"
 }

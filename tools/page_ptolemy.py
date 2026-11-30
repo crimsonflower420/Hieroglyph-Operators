@@ -17,12 +17,12 @@ REFS = [
  ('Davidson 1967', 'Davidson, D. “The logical form of action sentences.” In N. Rescher (ed.), <i>The Logic of Decision and Action</i>, 81–95. Pittsburgh: University of Pittsburgh Press, 1967.', ''),
  ('DE V pl. 52', '<i>Description de l’Égypte</i>, Antiquités, vol. V, pl. 52: “Pierre trouvée à Rosette (partie supérieure, en écriture hiéroglyphique)”, life size (“grandeur naturelle”). Paris: Imprimerie impériale (NYPL dates the print 1809). NYPL Digital Collections b14212718-1268220; public domain, via Wikimedia Commons.', 'https://commons.wikimedia.org/wiki/File:Papyrus,_hi%C3%A9roglyphes,_inscriptions_et_m%C3%A9dailles._Pierre_trouv%C3%A9e_%C3%A0_Rosette,_(partie_sup%C3%A9rieure,_en_%C3%A9criture_hi%C3%A9roglyphique)_(NYPL_b14212718-1268220).tiff'),
  ('Gardiner 1957', 'Gardiner, A. H. <i>Egyptian Grammar</i>. 3rd ed., revised. Oxford: Griffith Institute, 1957. Loci: §16 (p. 25); §§56–57 (p. 51); §379, 2 (p. 295); sign list N16–N17 (p. 486); vocabulary, ḏt (p. 602).', ''),
- ('Heim & Kratzer 1998', 'Heim, I., and A. Kratzer. <i>Semantics in Generative Grammar</i>. Oxford: Blackwell, 1998. Functional Application (ch. 3), Predicate Modification (ch. 4), predicate abstraction (ch. 5).', ''),
- ('Kratzer 1996', 'Kratzer, A. “Severing the external argument from its verb.” In J. Rooryck and L. Zaring (eds.), <i>Phrase Structure and the Lexicon</i>, 109–137. Dordrecht: Kluwer, 1996 (Voice and Event Identification).', ''),
+ ('Heim & Kratzer 1998', 'Heim, I., and A. Kratzer. <i>Semantics in Generative Grammar</i>. Oxford: Blackwell, 1998. Functional Application: ch. 3, p. 44; Predicate Modification: ch. 4, p. 65; Predicate Abstraction: ch. 5, p. 114.', ''),
+ ('Kratzer 1996', 'Kratzer, A. “Severing the external argument from its verb.” In J. Rooryck and L. Zaring (eds.), <i>Phrase Structure and the Lexicon</i>, 109–137. Dordrecht: Kluwer, 1996 (Voice, Event Identification, and the Holder role for states).', ''),
  ('Larson 1988', 'Larson, R. K. “On the double object construction.” <i>Linguistic Inquiry</i> 19 (1988): 335–391 (VP shells).', ''),
  ('Nolde16 2016', 'Nolde16. “Cartouche 2.jpg” (photograph of a long cartouche of Ptolemy V on BM EA 24), 14 Dec 2016. CC BY-SA 4.0, Wikimedia Commons.', 'https://commons.wikimedia.org/wiki/File:Cartouche_2.jpg'),
  ('OGIS 90', 'Dittenberger, W. <i>Orientis Graeci Inscriptiones Selectae</i> I. Leipzig, 1903, no. 90 (the Greek text of the Rosetta Stone). Loci: ll. 3–4, 8, 9. Text via PHI Greek Inscriptions.', 'https://epigraphy.packhum.org/text/219956'),
- ('Parsons 1990', 'Parsons, T. <i>Events in the Semantics of English: A Study in Subatomic Semantics</i>. Cambridge, MA: MIT Press, 1990 (thematic roles as relations between events and participants).', ''),
+ ('Parsons 1990', 'Parsons, T. <i>Events in the Semantics of English: A Study in Subatomic Semantics</i>. Cambridge, MA: MIT Press, 1990 (thematic roles as relations between eventualities and participants; states that hold at times).', ''),
  ('Peust 2007', 'Peust, C. “Die honorative Transposition in der ägyptischen Schrift.” <i>Lingua Aegyptia</i> 15 (2007): 93–135. Locus: pp. 93–94.', 'https://doi.org/10.11588/propylaeumdok.00003221'),
  ('Rahman 2023', 'Rahman, Md. R. <i>Ancient Egyptian Hieroglyph as the Pictorial Scrutiny of Modern Linguistics</i>. Dhaka: ILIM Press, 2023. Loci: pp. 65–66, 84 (paraphrased; figures not reproduced). The book cites Loy 2000 for the reading.', ''),
  ('BM EA 24', 'British Museum, EA 24, the Rosetta Stone (collection record): hieroglyphic text of 14 lines; facsimile Quirke & Andrews 1988 listed.', 'https://www.britishmuseum.org/collection/object/Y_EA24'),
@@ -34,11 +34,16 @@ SOURCES = [(t, u) for _, t, u in REFS]
 
 def svgfile(name): return (ROOT / f'data/trees/{name}.svg').read_text(encoding='utf8').strip()
 
+FULL = {'d20-a', 'd20-a-book', 'd20-b-name', 'd20-b-mry-ptah', 'd20-shell', 'd20-a-mry-ptah'}   # trees wider than a phone
+
+def enlarge(bi, slug):
+    return f'<a class="enlarge" href="fig-{slug}">{bi("⤢ 原寸で見る", "⤢ View full size")}</a>'
+
 def tree_fig(bi, name, cap_ja, cap_en, extra_cls='', uid=None):
     svg = svgfile(name); fid = uid or name
     if uid: svg = svg.replace(f'"{name}-', f'"{uid}-').replace(f' {name}-desc', f' {uid}-desc').replace(f'#{name}-', f'#{uid}-')
     return (f'<figure class="tree-figure{extra_cls}" id="fig-{fid}"><div class="tree-scroll" role="region" tabindex="0" aria-labelledby="cap-{fid}">{svg}</div>'
-            f'<figcaption id="cap-{fid}">{bi(cap_ja, cap_en)}</figcaption>'
+            f'<figcaption id="cap-{fid}">{bi(cap_ja, cap_en)}{(" " + enlarge(bi, name)) if name in FULL else ""}</figcaption>'
             f'<details class="tree-alt"><summary>{bi("括弧表記", "Bracket notation")}</summary><p class="tree-bracket" translate="no">{html.escape(BR[name])}</p></details></figure>')
 
 def qrow(qs, cart=True):
@@ -74,15 +79,17 @@ def pages(bi):
      ('Part⁰ -y', 'λP. ∃e [P(e)]', '⟨⟨v,t⟩,t⟩', '受動分詞の主要部：事象を存在で閉じる（完了の時の情報は省く）', 'passive-participle head: closes the event existentially (the perfective time is left out)'),
      ('Part′', f'∃e [<i>love</i>(e) ∧ <i>Agent</i>(e, {ptah}) ∧ <i>Theme</i>(e, x<sub>1</sub>)]', 't', 'FA', 'FA'),
      ('PartP mry Ptḥ', f'λx<sub>1</sub>. ∃e [<i>love</i>(e) ∧ <i>Agent</i>(e, {ptah}) ∧ <i>Theme</i>(e, x<sub>1</sub>)]', '⟨e,t⟩', '述語抽象：Op₁ を PartP で束ねる（Op の移動は図4 では描かない）。「プタハに愛された」', 'predicate abstraction: Op₁ is bound at PartP (Op’s movement is not drawn in Fig. 4); ‘beloved of Ptah’'),
-     ('ꜥnḫ', 'λx λs. <i>live</i>(s) ∧ <i>Holder</i>(s, x)', '⟨e,⟨v,t⟩⟩', '状態（Parsons 1990）', 'state (Parsons 1990)'),
+     ('ꜥnḫ', 'λx λs. <i>live</i>(s) ∧ <i>Holder</i>(s, x)', '⟨e,⟨v,t⟩⟩', '状態（Parsons 1990）。Holder の役割は Kratzer 1996', 'state (Parsons 1990); the Holder role as in Kratzer 1996'),
      ('ḏt', 'λR λx. ∀t [t ⪰ t<sub>0</sub> → ∃s [R(x)(s) ∧ t ⊆ τ(s)]]', '⟨⟨e,⟨v,t⟩⟩,⟨e,t⟩⟩', '時の全称：t₀ 以後のどの時にも、その状態が続いている', 'temporal universal: at every time from t₀ on, a state of that kind holds'),
      ('ꜥnḫ ḏt', 'λx. ∀t [t ⪰ t<sub>0</sub> → ∃s [<i>live</i>(s) ∧ <i>Holder</i>(s, x) ∧ t ⊆ τ(s)]]', '⟨e,t⟩', '「永遠に生きる」', '‘living forever’'),
      ('ptwlmys', f'{ptol}　→　λx. x = {ptol}', 'e → ⟨e,t⟩', '名（型の持ち上げ IDENT）', 'name (type shift IDENT)'),
      (bi('名＋二つの称号', 'name + two epithets'), f'λx. x = {ptol} ∧ [ꜥnḫ ḏt](x) ∧ [mry Ptḥ](x)', '⟨e,t⟩', '述語修飾（PM）：交差的な修飾', 'Predicate Modification: intersective'),
     ]
-    sem_tbl = ''.join(f'<tr><td>{a}</td><td class="f">{b}</td><td class="f">{c}</td><td>{bi(dj, de)}</td></tr>' for a, b, c, dj, de in sem_rows)
-    final = (f'∀t [t ⪰ t<sub>0</sub> → ∃s [<i>live</i>(s) ∧ <i>Holder</i>(s, {ptol}) ∧ t ⊆ τ(s)]]<br>∧ '
-             f'∃e [<i>love</i>(e) ∧ <i>Agent</i>(e, {ptah}) ∧ <i>Theme</i>(e, {ptol})]')
+    sl = lambda j, e: f'<span class="sl">{bi(j, e)}</span>'
+    sem_tbl = ''.join(f'<tr><td class="n">{a}</td><td class="f">{sl("⟦·⟧", "⟦·⟧")}{b}</td><td class="f ty">{sl("型", "type")}{c}</td><td class="r">{sl("規則", "rule")}{bi(dj, de)}</td></tr>' for a, b, c, dj, de in sem_rows)
+    fl = lambda t, ind=0: f'<span class="fl i{ind}">{t}</span>'
+    final = (fl('∀t [t ⪰ t<sub>0</sub> →') + ' ' + fl(f'∃s [<i>live</i>(s) ∧ <i>Holder</i>(s, {ptol}) ∧ t ⊆ τ(s)]]', 1) + '<br>'
+             + fl('∧ ∃e [<i>love</i>(e) ∧') + ' ' + fl(f'<i>Agent</i>(e, {ptah}) ∧ <i>Theme</i>(e, {ptol})]', 1))
 
     return f'''<div class="study">
 <p class="meta"><a href="rahman#d20">{bi("ラフマン再読", "Rahman re-read")}</a> › d20</p>
@@ -141,7 +148,7 @@ def pages(bi):
 <p>{bi(
  "層 A は石の配置をそのまま記す。主要部はなく、演算子はカルトゥーシュ（一項）、行（12の方形）、方形の中の ⿱ と ⿰ だけである。⿰ では行の始まりに近い記号を先に置く。行は右から左なので、ꜥnḫ が ⿰ の最初の娘になる。木の左から右は論理順（行の始まりが左）で、字形は Unicode の符号表の向き（左向き）で描く。石の上では、すべてが左右反転して右を向く <span class=\"cite\">(Unicode 16.0, §11.4)</span>。色を付けた方形が ꜥnḫ ḏt である。",
  "Layer A records the stone's layout as it is. It is headless; its operators are the cartouche (unary), the line (12 quadrats) and ⿱ and ⿰ inside quadrats. Under ⿰ the sign nearer the line start comes first; the line runs right to left, so ꜥnḫ is the first daughter of ⿰. Left to right in the tree is logical order (line start on the left), and the glyphs are drawn as in the Unicode code charts, facing left; on the stone everything is mirrored and faces right <span class=\"cite\">(Unicode 16.0, §11.4)</span>. The highlighted quadrat is ꜥnḫ ḏt.")}</p>
-{tree_fig(bi, "d20-a", "図1 層 A（石の配置）。根拠は石であって、読みの順ではない：DE V pl. 52 の第6・12・14行、写真二枚。", "Fig. 1 Layer A (the stone's layout). Its basis is the stone, not the reading order: DE V pl. 52, lines 6, 12 and 14, and two photographs.", ' wide', " wide")}
+{tree_fig(bi, "d20-a", "図1 層 A（石の配置）。根拠は石であって、読みの順ではない：DE V pl. 52 の第6・12・14行、写真二枚。", "Fig. 1 Layer A (the stone's layout). Its basis is the stone, not the reading order: DE V pl. 52, lines 6, 12 and 14, and two photographs.", " wide")}
 <details class="wide"><summary>{bi("A.book：本書の図の配置の木（Rahman 2023, pp. 65, 84；Loy 2000 による）", "A.book: the book's layout as a tree (Rahman 2023, pp. 65, 84, after Loy 2000)")}</summary>
 {tree_fig(bi, "d20-a-book", "図1b 本書の図の配置。ꜥnḫ を独立させ、ḏt の三つの記号を ⿳ で積む。名と mry の葦を組にする。", "Fig. 1b The book's layout: ꜥnḫ apart, the three signs of ḏt stacked with ⿳, and the reeds of the name and of mry paired.", ' wide')}
 <p>{bi("A と A.book の違い（規格 §9。§3 の層の食い違いと同じ形で記す）：", "A vs A.book (standard §9, recorded like the §3 layer mismatches):")}</p>
@@ -166,8 +173,8 @@ def pages(bi):
 <p>{bi(
  "上の段は、層 A の木の既定の歩き WALK(tree, LINE) である。深さ優先で、⿱ では上を先に、⿰ では行の始まりに近いほうを先に取る <span class=\"cite\">(Gardiner 1957, §16, p. 25)</span>。下の段は読みの順 WALK_read で、ギリシア語と文法書が与える <span class=\"cite\">(OGIS 90, ll. 3–4; Gardiner 1957, §57, p. 51; Allen 2010, §4.15, p. 44)</span>。二つの段の違いは、ちょうど二つの入れ替えに分かれる。",
  "The top row is the default walk over the layer-A tree, WALK(tree, LINE): depth first, top before bottom under ⿱, and under ⿰ the daughter nearer the line start first <span class=\"cite\">(Gardiner 1957, §16, p. 25)</span>. The bottom row is the reading, WALK_read, given by the Greek and the grammars <span class=\"cite\">(OGIS 90, ll. 3–4; Gardiner 1957, §57, p. 51; Allen 2010, §4.15, p. 44)</span>. The difference between the rows splits into exactly two swaps.")}</p>
-<figure class="wide"><div class="svgscroll" role="region" tabindex="0" aria-label="walks">{walk}</div>
-<figcaption>{bi("図3 歩き。TRANSPOSE(graphic) [I10] [ꜥnḫ]、TRANSPOSE(honorific) [p t ḥ] [mr i i]。左から順に、その時点で隣り合うかたまりの間で当てると、上の段が下の段になる。どちらか一方を欠いても、余計な入れ替えを足しても、検査器は止まる（規格 §9；tools/derivations.py）。", "Fig. 3 The walks. TRANSPOSE(graphic) [I10] [ꜥnḫ]; TRANSPOSE(honorific) [p t ḥ] [mr i i]. Applied in sequence, left to right, each between blocks adjacent at that point, they turn the top row into the bottom row; the checker fails if either is missing or if a swap that changes nothing is added (standard §9; tools/derivations.py).")}</figcaption></figure>
+<figure class="wide walkfig"><div class="svgscroll" role="region" tabindex="0" aria-label="walks">{walk}</div>
+<figcaption>{enlarge(bi, "d20-walks")} {bi("図3 歩き。TRANSPOSE(graphic) [I10] [ꜥnḫ]、TRANSPOSE(honorific) [p t ḥ] [mr i i]。左から順に、その時点で隣り合うかたまりの間で当てると、上の段が下の段になる。どちらか一方を欠いても、余計な入れ替えを足しても、検査器は止まる（規格 §9；tools/derivations.py）。", "Fig. 3 The walks. TRANSPOSE(graphic) [I10] [ꜥnḫ]; TRANSPOSE(honorific) [p t ḥ] [mr i i]. Applied in sequence, left to right, each between blocks adjacent at that point, they turn the top row into the bottom row; the checker fails if either is missing or if a swap that changes nothing is added (standard §9; tools/derivations.py).")}</figcaption></figure>
 <p>{bi(
  "<b>敬意による転置。</b>Ptḥ は mry の前に書かれ、後に読まれる。神や王を表す語を前に書く規則で、Gardiner は mry Imn、Allen は mry-jmn を例に挙げる <span class=\"cite\">(Gardiner 1957, §57, p. 51; Allen 2010, §4.15, p. 44)</span>。同じ石のギリシア語は ἠγαπημένου ὑπὸ τοῦ Φθᾶ「プタハに愛された」と、話し言葉の順で書く <span class=\"cite\">(OGIS 90, ll. 3–4, 8, 9)</span>。",
  "<b>Honorific transposition.</b> Ptḥ is written before mry and read after it, by the rule that writes a word for a god or king first; Gardiner gives mry Imn and Allen mry-jmn <span class=\"cite\">(Gardiner 1957, §57, p. 51; Allen 2010, §4.15, p. 44)</span>. The Greek on the same stone has ἠγαπημένου ὑπὸ τοῦ Φθᾶ, 'beloved by Ptah', in spoken order <span class=\"cite\">(OGIS 90, ll. 3–4, 8, 9)</span>.")}</p>
@@ -199,8 +206,8 @@ def pages(bi):
  "<b>食い違いが発見である。</b>話し言葉の木では、分詞の主要部が動作主より先に来て mry Ptḥ となる。書かれた配置では Ptḥ が先に来る。敬意の転置は書くときの歩き WALK_write だけにあり、話し言葉の組み立ては文法が作るとおりのままである。二つの木を並べると、その差が一か所にまとまって見える。",
  "<b>The gap is the finding.</b> In the spoken tree the participle head precedes the agent: mry Ptḥ. In the written layout Ptḥ comes first. Honorific transposition lives only in the writing walk, WALK_write; the spoken phrase stays as the grammar builds it. Side by side, the two trees show the difference in one place.")}</p>
 <p>{bi(
- "<b>合成の意味論。</b>型は e（個体）、v（事象・状態）、t（真理値）。規則は関数適用・述語修飾・述語抽象 <span class=\"cite\">(Heim &amp; Kratzer 1998, chs. 3–5)</span>、事象の同定 <span class=\"cite\">(Kratzer 1996)</span>、新デイヴィドソン流の役割 <span class=\"cite\">(Davidson 1967; Parsons 1990)</span> である。",
- "<b>Compositional semantics.</b> Types: e (individuals), v (events and states), t (truth values). Rules: Functional Application, Predicate Modification and predicate abstraction <span class=\"cite\">(Heim &amp; Kratzer 1998, chs. 3–5)</span>, Event Identification <span class=\"cite\">(Kratzer 1996)</span>, and neo-Davidsonian roles <span class=\"cite\">(Davidson 1967; Parsons 1990)</span>.")}</p>
+ "<b>合成の意味論。</b>型は e（個体）、v（事象・状態）、t（真理値）。規則は関数適用・述語修飾・述語抽象 <span class=\"cite\">(Heim &amp; Kratzer 1998, ch. 3, p. 44; ch. 4, p. 65; ch. 5, p. 114)</span>、事象の同定 <span class=\"cite\">(Kratzer 1996)</span>、新デイヴィドソン流の役割 <span class=\"cite\">(Davidson 1967; Parsons 1990)</span> である。",
+ "<b>Compositional semantics.</b> Types: e (individuals), v (events and states), t (truth values). Rules: Functional Application, Predicate Modification and predicate abstraction <span class=\"cite\">(Heim &amp; Kratzer 1998, ch. 3, p. 44; ch. 4, p. 65; ch. 5, p. 114)</span>, Event Identification <span class=\"cite\">(Kratzer 1996)</span>, and neo-Davidsonian roles <span class=\"cite\">(Davidson 1967; Parsons 1990)</span>.")}</p>
 <div class="table-scroll"><table class="sem"><tr><th>{bi("節", "Node")}</th><th>⟦·⟧</th><th>{bi("型", "Type")}</th><th>{bi("規則・注", "Rule / note")}</th></tr>{sem_tbl}</table></div>
 <p>{bi("プトレマイオス（p）について述べた全体の論理式（t₀ は布告の時）：", "The whole, as said of Ptolemy (p), in first-order form (t₀ is the time of the decree):")}</p>
 {F(final)}
@@ -234,3 +241,25 @@ def pages(bi):
 <p class="meta">{bi("著者・年・箇所で引く。後で文献管理に移せる形にしてある。", "Cited by author, year and locus, in a form ready to move to a reference manager.")}</p>
 <ol class="refs">{refs}</ol>
 </div>'''
+
+
+def figure_pages(bi):
+    """Full-size pages for the trees that are wider than a phone (the "View full size" links)."""
+    caps = {'d20-a': ('層 A：石の配置', "Layer A: the stone's layout"),
+            'd20-a-book': ('A.book：本書の図の配置', "A.book: the book's figure"),
+            'd20-b-name': ('層 B：名 ptwlmys', 'Layer B: the name ptwlmys'),
+            'd20-b-mry-ptah': ('層 B：mry Ptḥ', 'Layer B: mry Ptḥ'),
+            'd20-shell': ('並行（HYPOTHESIS）：mry Ptḥ の Larson の殻', 'Parallel (HYPOTHESIS): mry Ptḥ as a Larson shell'),
+            'd20-a-mry-ptah': ('層 A の最後の五つの方形', 'The last five quadrats of layer A')}
+    out = []
+    back = lambda anchor: f'<p class="meta"><a href="ptolemy#{anchor}">{bi("← d20 石で読む に戻る", "← Back to d20 on the stone")}</a></p>'
+    for name, (j, e) in caps.items():
+        body = (f'<div class="study figpage">{back("fig-" + name)}<h1>{bi("d20 " + j, "d20 " + e)}</h1>'
+                f'<figure class="tree-figure full" id="fig-{name}"><div class="tree-scroll" role="region" tabindex="0" aria-label="{html.escape(e)}">{svgfile(name)}</div>'
+                f'<details class="tree-alt" open><summary>{bi("括弧表記", "Bracket notation")}</summary><p class="tree-bracket" translate="no">{html.escape(BR[name])}</p></details></figure></div>')
+        out.append((f'fig-{name}', 'd20 ' + j, 'd20 ' + e, body))
+    walk = DV.svg_walk(D, ('WALK(tree, LINE)', 'WALK_read'))
+    out.append(('fig-d20-walks', 'd20 二つの歩き', 'd20 the two walks',
+                f'<div class="study figpage">{back("walks")}<h1>{bi("d20 二つの歩きと二つの転置", "d20 two walks, two transpositions")}</h1>'
+                f'<figure class="full walkfig"><div class="svgscroll" role="region" tabindex="0" aria-label="walks">{walk}</div></figure></div>'))
+    return out

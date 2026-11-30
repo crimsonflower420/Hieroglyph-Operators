@@ -21,7 +21,9 @@ ST = Path(os.environ.get('SYNTAX_TREES', '/workspace/syntax-trees'))
 OUT = ROOT / 'data/trees'; JS = ROOT / 'tools/trees'
 EGY = re.compile('[\U00013000-\U0001345F]')
 GLYPH_PX = 30          # drawn size of a hieroglyph leaf (CSS .tree-svg .leaf[lang=egy]); layout reserves this width
-SHIFT = 13             # move hieroglyph leaves and their gloss down so the taller glyph clears the branch
+SHIFT = 20             # move hieroglyph leaves and their gloss down so the taller glyph clears the branch
+
+OPNAME = {'⿱': 'TB ⿱', '⿰': 'LR ⿰', '⿳': 'TB3 ⿳', '⿲': 'LR3 ⿲'}
 
 def to_json(t, d, layer, hl=()):
     sg = {s['id']: s for s in d['signs_list']}
@@ -31,6 +33,7 @@ def to_json(t, d, layer, hl=()):
         return {'label': lab, 'id': t['id'], 'leaf': s['glyph'], 'lang': 'egy', 'gloss': s['value']}
     op = t['op']; m = re.fullmatch(r'([A-Z]+)(\d+)', op)
     lab = f'{m.group(1)}_{m.group(2)}' if m and m.group(1) in {**DV.LAYOUT_FAMILY, **DV.FUNC_FAMILY} else op
+    lab = OPNAME.get(lab, lab)   # standard §1: small-caps name + Unicode symbol
     n = {'label': lab, 'children': [to_json(k, d, layer, hl) for k in t['kids']]}
     if frozenset(DV.yield_ids(t)) in hl: n['class'] = 'highlight'
     return n

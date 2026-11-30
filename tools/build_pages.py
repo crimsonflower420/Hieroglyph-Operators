@@ -484,6 +484,7 @@ PAGES += [('derivations', '二層の導出', 'Two-layer derivations', _der), ('n
           ('resolutions', '未決の解決', 'Resolutions', PR.pages(bi)),
           ('hieratic', 'ヒエラティックの筆', 'Hieratic strokes', PH.pages(bi)),
           ('ptolemy', 'd20 プトレマイオスの称号を石で読む', "d20 Ptolemy's epithet on the stone", PT.pages(bi))]
+PAGES += PT.figure_pages(bi)
 for slug, tj, te, body in PAGES:
     (ROOT / 'site' / f'{slug}.html').write_text(page(slug, tj, te, body), encoding='utf8')
 print('built', [p[0] for p in PAGES])
