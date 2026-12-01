@@ -26,6 +26,7 @@ This repository holds a research-notes website that reads Egyptian hieroglyphs t
 | `tools/second_text.py` | Horizontal-join share by line orientation on EA 581, 614, 567, 162 and 101 (HieroJax, pinned commit); `--fetch` rebuilds `data/second-text-lines.json`; writes `data/second-text.json` (page `second-text`) |
 | `tools/quadrat_word_align.py` | Aligns TLA word division (via AES, CC BY-SA 4.0) with Nederhof's quadrats for EA 581 and EA 162; `--fetch` rebuilds `data/ea581-tla-words.json`, `data/ea162-tla-words.json`, `data/ea162-lines.json` from pinned commits; writes `data/quadrat-word.json` (page `boundaries`) |
 | `tools/determinatives.py` | CLOSE (word + determinative) in the 26 Rahman derivations and determinative-final words in EA 581, with the arity of the closed word defined three ways; Gardiner 1957 sign-list pages recorded in the script; writes `data/determinatives.json` (page `determinatives`) |
+| `tools/variation.py` | Same spelling, different layout: 14 fixed sign sequences (ḥr D2 Z1, ḥtp R4 X1 Q3 …) in 65 HieroJax texts grouped by encoding line (Nederhof manual / St Andrews RES / Rosmorduc JSesh), period and kind of copy, with the printed transcription each RES text follows; Westcar RES vs JSesh alignment as an encoder control; `--fetch` gets the pages at commit da318801; writes `data/variation.json` (page `variation`) |
 | `data/kanji-arity-reference.json` | Kanji arity census numbers, pinned to Kanji-Morphology 3e3ba46 and KanjiVG 70a0b7ae |
 | `notes/` | Research notes with sources |
 
@@ -38,6 +39,7 @@ python3 tools/quadrat_census.py
 python3 tools/depth_compare.py
 python3 tools/quadrat_word_align.py   # add --fetch to rebuild its inputs
 python3 tools/second_text.py         # add --fetch to rebuild data/second-text-lines.json
+python3 tools/variation.py --fetch   # HieroJax pages at da318801 into /tmp, writes data/variation.json
 python3 tools/build_pages.py
 WRANGLER_CACHE_DIR=/tmp/wrangler-cache npx wrangler pages deploy site --project-name hieroglyph-operators --branch main --commit-hash "$(git rev-parse HEAD)"
 ```
@@ -46,6 +48,7 @@ WRANGLER_CACHE_DIR=/tmp/wrangler-cache npx wrangler pages deploy site --project-
 
 - Code and the site's own text: CC BY-SA 4.0 for text, MIT for code, unless a file says otherwise.
 - `data/ea581-lines.json` and `data/ea162-lines.json` come from HieroJax and stay under GPL-3.0.
+- `data/variation.json` holds only counts and short layout signatures derived from HieroJax pages (GPL-3.0; JSesh files by S. Rosmorduc, CC BY); it keeps those licences.
 - `data/ea581-tla-words.json` and `data/ea162-tla-words.json` are extracts of Thesaurus Linguae Aegyptiae texts via AES (S. D. Schweitzer) and stay under CC BY-SA 4.0.
 - `site/fonts/`: Noto Sans Egyptian Hieroglyphs v2.002, SIL OFL 1.1 (see `site/fonts/OFL.txt`).
 - Kanji numbers come from Kanji in Order (KanjiVG, CC BY-SA 3.0).
