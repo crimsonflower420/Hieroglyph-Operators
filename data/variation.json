@@ -1,0 +1,4359 @@
+{
+ "texts": {
+  "BritishMuseumEA101": {
+   "group": "stelaeMK",
+   "label": "BM EA 101",
+   "title": "British Museum EA101",
+   "kind": "manual",
+   "sha256": "6bac0ca0ff52f9b46beb7ae8724a7f123be0edcd1a3724741abaad3c1717f68a",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/BritishMuseumEA101.html",
+   "follows": null,
+   "stAndrews": null,
+   "record": "https://www.britishmuseum.org/collection/object/Y_EA101",
+   "lines": 38,
+   "linesFailed": 0,
+   "signs": 769,
+   "groups": 391,
+   "multiSignGroups": 277,
+   "relations": {
+    "apart": 353,
+    "⿰": 122,
+    "⿱": 235,
+    "enc": 4,
+    "ins": 17
+   }
+  },
+  "BritishMuseumEA162": {
+   "group": "stelaeMK",
+   "label": "BM EA 162",
+   "title": "British Museum EA162",
+   "kind": "manual",
+   "sha256": "3ebfed6b6fa486aae48b3a01ef2d955f991ee5a3f382b8026c8ce97797656dd7",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/BritishMuseumEA162.html",
+   "follows": null,
+   "stAndrews": null,
+   "record": "https://www.britishmuseum.org/collection/object/Y_EA162",
+   "lines": 18,
+   "linesFailed": 0,
+   "signs": 385,
+   "groups": 223,
+   "multiSignGroups": 132,
+   "relations": {
+    "apart": 205,
+    "⿱": 112,
+    "⿰": 40,
+    "ins": 10
+   }
+  },
+  "BritishMuseumEA562": {
+   "group": "stelaeMK",
+   "label": "BM EA 562",
+   "title": "British Museum EA562",
+   "kind": "manual",
+   "sha256": "e3784770e3472fc29f30cef9857c34bcf6475338c3c187ea1886d80202a4854b",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/BritishMuseumEA562.html",
+   "follows": null,
+   "stAndrews": null,
+   "record": "https://www.britishmuseum.org/collection/object/Y_EA562",
+   "lines": 16,
+   "linesFailed": 0,
+   "signs": 500,
+   "groups": 288,
+   "multiSignGroups": 142,
+   "relations": {
+    "⿱": 169,
+    "apart": 272,
+    "ins": 12,
+    "⿰": 27,
+    "enc": 4
+   }
+  },
+  "BritishMuseumEA567": {
+   "group": "stelaeMK",
+   "label": "BM EA 567",
+   "title": "British Museum EA567",
+   "kind": "manual",
+   "sha256": "e564dfb16a323d3707d97ea8ef92e10104be63d9973c0b3eb3a7ab7add74d7ab",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/BritishMuseumEA567.html",
+   "follows": null,
+   "stAndrews": null,
+   "record": "https://www.britishmuseum.org/collection/object/Y_EA567",
+   "lines": 28,
+   "linesFailed": 0,
+   "signs": 929,
+   "groups": 537,
+   "multiSignGroups": 242,
+   "relations": {
+    "apart": 509,
+    "⿱": 289,
+    "enc": 2,
+    "ins": 28,
+    "⿰": 73
+   }
+  },
+  "BritishMuseumEA574": {
+   "group": "stelaeMK",
+   "label": "BM EA 574",
+   "title": "British Museum EA574",
+   "kind": "manual",
+   "sha256": "497f371c68c315fcfbe20fdf490f93e715750097e06fe204bf68931b454a4571",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/BritishMuseumEA574.html",
+   "follows": null,
+   "stAndrews": null,
+   "record": "https://www.britishmuseum.org/collection/object/Y_EA574",
+   "lines": 25,
+   "linesFailed": 0,
+   "signs": 660,
+   "groups": 376,
+   "multiSignGroups": 196,
+   "relations": {
+    "⿱": 196,
+    "apart": 351,
+    "enc": 1,
+    "⿰": 49,
+    "ins": 38
+   }
+  },
+  "BritishMuseumEA581": {
+   "group": "stelaeMK",
+   "label": "BM EA 581",
+   "title": "British Museum EA581",
+   "kind": "manual",
+   "sha256": "6702b5c2a22fca26fa2a37960249118f4af6264f6a42edc5187f56418536668d",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/BritishMuseumEA581.html",
+   "follows": null,
+   "stAndrews": null,
+   "record": "https://www.britishmuseum.org/collection/object/Y_EA581",
+   "lines": 27,
+   "linesFailed": 0,
+   "signs": 697,
+   "groups": 294,
+   "multiSignGroups": 229,
+   "relations": {
+    "apart": 267,
+    "⿱": 246,
+    "⿰": 132,
+    "ins": 25
+   }
+  },
+  "BritishMuseumEA586": {
+   "group": "stelaeMK",
+   "label": "BM EA 586",
+   "title": "British Museum EA586",
+   "kind": "manual",
+   "sha256": "79f7b1fccdbc8a0277a31194239f6f12e860454c6eeb84564f14d485fc5a3452",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/BritishMuseumEA586.html",
+   "follows": null,
+   "stAndrews": null,
+   "record": "https://www.britishmuseum.org/collection/object/Y_EA586",
+   "lines": 12,
+   "linesFailed": 0,
+   "signs": 208,
+   "groups": 101,
+   "multiSignGroups": 66,
+   "relations": {
+    "⿰": 36,
+    "⿱": 61,
+    "apart": 89,
+    "enc": 2,
+    "ins": 8
+   }
+  },
+  "BritishMuseumEA614": {
+   "group": "stelaeMK",
+   "label": "BM EA 614",
+   "title": "British Museum EA614",
+   "kind": "manual",
+   "sha256": "597be10217054e5f68a6ae59a7f3cf1e6415d255817f00f51131e14e6689303b",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/BritishMuseumEA614.html",
+   "follows": null,
+   "stAndrews": null,
+   "record": "https://www.britishmuseum.org/collection/object/Y_EA614",
+   "lines": 29,
+   "linesFailed": 0,
+   "signs": 1646,
+   "groups": 743,
+   "multiSignGroups": 528,
+   "relations": {
+    "apart": 714,
+    "⿰": 206,
+    "⿱": 645,
+    "ins": 46,
+    "enc": 6
+   }
+  },
+  "TutankhamunCoffin": {
+   "group": "tutNK",
+   "label": "Tutankhamun, sarcophagus",
+   "title": "Sarcophagus of Tutankhamun",
+   "kind": "manual",
+   "sha256": "a5d9c6e643642f61655a5c834be4467a59cfdd8901a4dcdc2789d74bb54d8567",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/TutankhamunCoffin.html",
+   "follows": null,
+   "stAndrews": null,
+   "record": null,
+   "lines": 40,
+   "linesFailed": 0,
+   "signs": 1109,
+   "groups": 462,
+   "multiSignGroups": 352,
+   "relations": {
+    "ins": 100,
+    "⿱": 296,
+    "apart": 422,
+    "⿰": 197,
+    "enc": 54
+   }
+  },
+  "TutankhamunGoldMask": {
+   "group": "tutNK",
+   "label": "Tutankhamun, golden mask",
+   "title": "Golden mask of Tutankhamun",
+   "kind": "manual",
+   "sha256": "af60501d85858c1d1e1e19fd4ac629103d92bed87fad1c545721ffbc106a4a0e",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/TutankhamunGoldMask.html",
+   "follows": null,
+   "stAndrews": null,
+   "record": null,
+   "lines": 12,
+   "linesFailed": 0,
+   "signs": 260,
+   "groups": 128,
+   "multiSignGroups": 90,
+   "relations": {
+    "⿰": 45,
+    "apart": 116,
+    "ins": 16,
+    "⿱": 69,
+    "enc": 2
+   }
+  },
+  "StelaBerlin1157": {
+   "group": "stelaMKres",
+   "label": "Berlin 1157 (Semna)",
+   "title": "Stela Berlin 1157",
+   "kind": "RES",
+   "sha256": "842e5b4da48e6a2d670567b42a3c34e2e8c77870e116dd870310bf23f8450dde",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/StelaBerlin1157.html",
+   "follows": "Lepsius, Denkmäler II (1849-1859), p. 136",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/SecondSemnehSesostrisIII.pdf",
+   "record": null,
+   "lines": 21,
+   "linesFailed": 0,
+   "signs": 736,
+   "groups": 411,
+   "multiSignGroups": 206,
+   "relations": {
+    "apart": 390,
+    "ins": 20,
+    "⿰": 61,
+    "⿱": 243,
+    "enc": 1
+   }
+  },
+  "PWestcar": {
+   "group": "hieraticRES",
+   "label": "P. Westcar (Berlin 3033)",
+   "title": "P. Westcar",
+   "kind": "RES",
+   "sha256": "0fd9221169128669208d3c93df869ebfecdfaae2024acf9d484fc19698947499",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/PWestcar.html",
+   "follows": "Blackman 1988",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/Westcar.pdf",
+   "record": null,
+   "lines": 309,
+   "linesFailed": 0,
+   "signs": 10081,
+   "groups": 6550,
+   "multiSignGroups": 2658,
+   "relations": {
+    "apart": 6241,
+    "ins": 125,
+    "⿱": 2261,
+    "⿰": 1145
+   }
+  },
+  "PBerlin3023": {
+   "group": "hieraticRES",
+   "label": "P. Berlin 3023 (Peasant B1)",
+   "title": "P. Berlin 3023",
+   "kind": "RES",
+   "sha256": "bd604f0869b50cafeb3fd5225a7215e350a04c1abb0bcbc6830737a0273279ed",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/PBerlin3023.html",
+   "follows": "Parkinson 1991 (B1, from line 33)",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/Peasant.pdf",
+   "record": null,
+   "lines": 335,
+   "linesFailed": 0,
+   "signs": 8710,
+   "groups": 6073,
+   "multiSignGroups": 1986,
+   "relations": {
+    "apart": 5738,
+    "⿱": 1834,
+    "⿰": 714,
+    "ins": 88,
+    "ovl": 1
+   }
+  },
+  "PBerlin3025": {
+   "group": "hieraticRES",
+   "label": "P. Berlin 3025 (Peasant B2)",
+   "title": "P. Berlin 3025",
+   "kind": "RES",
+   "sha256": "3569629a6fe6cb2f26a33bf5385f4213f840bf3280bb2290f3db4eeac8b2fa5e",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/PBerlin3025.html",
+   "follows": "Parkinson 1991 (B2, from line 91)",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/Peasant.pdf",
+   "record": null,
+   "lines": 53,
+   "linesFailed": 0,
+   "signs": 1143,
+   "groups": 806,
+   "multiSignGroups": 251,
+   "relations": {
+    "apart": 753,
+    "⿱": 219,
+    "⿰": 100,
+    "ins": 18
+   }
+  },
+  "PBerlin3024": {
+   "group": "hieraticRES",
+   "label": "P. Berlin 3024 (Man and his Ba)",
+   "title": "P. Berlin 3024",
+   "kind": "RES",
+   "sha256": "2a6539b20bf48303ee049997615d53412ba32b25d01ce1b1fc017c5fee289866",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/PBerlin3024.html",
+   "follows": "photographs in Erman 1896, on the basis of Faulkner 1956 and Allen 2011",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/Dispute.pdf",
+   "record": null,
+   "lines": 156,
+   "linesFailed": 0,
+   "signs": 3400,
+   "groups": 1983,
+   "multiSignGroups": 1030,
+   "relations": {
+    "⿰": 672,
+    "apart": 1827,
+    "⿱": 705,
+    "ins": 40
+   }
+  },
+  "PHermitage1115": {
+   "group": "hieraticRES",
+   "label": "P. Hermitage 1115 (Shipwrecked Sailor)",
+   "title": "P. Hermitage 1115",
+   "kind": "RES",
+   "sha256": "efd36939f97eb5a8392ca80912eaa65ee6e2e61f5cc99c482afefd5ca092f072",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/PHermitage1115.html",
+   "follows": "Blackman 1932, pp. 41-48 (\"For the relative positioning of signs, the encoding requires further checking against a facsimile.\")",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/Shipwrecked.pdf",
+   "record": null,
+   "lines": 213,
+   "linesFailed": 0,
+   "signs": 3468,
+   "groups": 2471,
+   "multiSignGroups": 833,
+   "relations": {
+    "ins": 27,
+    "apart": 2258,
+    "⿱": 835,
+    "⿰": 135
+   }
+  },
+  "PPrisseTeachingPtahhotep": {
+   "group": "hieraticRES",
+   "label": "P. Prisse, Ptahhotep",
+   "title": "P. Prisse: Teaching of Ptahhotep",
+   "kind": "RES",
+   "sha256": "ba101c90f0460d82a4b6bdedc4b0d2ffa0c9d9310457b30809c407223b62b97e",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/PPrisseTeachingPtahhotep.html",
+   "follows": "Zába 1956",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/Ptahhotep.pdf",
+   "record": null,
+   "lines": 259,
+   "linesFailed": 0,
+   "signs": 8455,
+   "groups": 5889,
+   "multiSignGroups": 1933,
+   "relations": {
+    "⿰": 830,
+    "apart": 5630,
+    "⿱": 1634,
+    "ins": 99,
+    "ovl": 3
+   }
+  },
+  "PBerlin10499": {
+   "group": "hieraticRES",
+   "label": "P. Berlin 10499",
+   "title": "P. Berlin 10499",
+   "kind": "RES",
+   "sha256": "027855a64d958c27e75c726e2f96d0806e4153dbb17d130d7cc02b4326fae7a0",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/PBerlin10499.html",
+   "follows": "not checked (OPEN)",
+   "stAndrews": null,
+   "record": null,
+   "lines": 66,
+   "linesFailed": 0,
+   "signs": 1088,
+   "groups": 711,
+   "multiSignGroups": 261,
+   "relations": {
+    "⿱": 258,
+    "⿰": 102,
+    "apart": 645,
+    "ins": 17
+   }
+  },
+  "PEbers": {
+   "group": "ebersNK",
+   "label": "P. Ebers (parts)",
+   "title": "P. Ebers",
+   "kind": "RES",
+   "sha256": "bb005c4254c1420615fbdaf3a2fa60af9c3c951e515e7ef10f263bde4eddb4a6",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/PEbers.html",
+   "follows": "Möller 1927, pp. 23-25",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/Ebers.pdf",
+   "record": null,
+   "lines": 89,
+   "linesFailed": 0,
+   "signs": 1816,
+   "groups": 878,
+   "multiSignGroups": 615,
+   "relations": {
+    "⿰": 451,
+    "apart": 789,
+    "⿱": 478,
+    "ins": 9
+   }
+  },
+  "PBerlin3033": {
+   "group": "controlJSesh",
+   "label": "P. Berlin 3033 (Westcar), JSesh",
+   "title": "P. Berlin 3033",
+   "kind": "JSesh",
+   "sha256": "c784e994bcb1db6d121eb370d414355d5b38d9102f256de2b64c618dd32c9c0a",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/PBerlin3033.html",
+   "follows": "not stated on the page",
+   "stAndrews": null,
+   "record": null,
+   "lines": 250,
+   "linesFailed": 60,
+   "signs": 7902,
+   "groups": 5740,
+   "multiSignGroups": 1818,
+   "relations": {
+    "apart": 5490,
+    "ins": 119,
+    "⿱": 1785,
+    "enc": 31,
+    "⿰": 223,
+    "ovl": 4
+   }
+  },
+  "PPrisseTeachingKagemni": {
+   "group": "controlJSesh",
+   "label": "P. Prisse, Kagemni, JSesh",
+   "title": "P. Prisse: Teaching of Kagemni",
+   "kind": "JSesh",
+   "sha256": "53196edc9d2740a80d562b53ce3814626f2c11664234366c74fb3d977ad013a3",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/PPrisseTeachingKagemni.html",
+   "follows": "Sethe, Lesestücke (page subtitle)",
+   "stAndrews": null,
+   "record": null,
+   "lines": 28,
+   "linesFailed": 0,
+   "signs": 792,
+   "groups": 583,
+   "multiSignGroups": 180,
+   "relations": {
+    "apart": 555,
+    "⿱": 181,
+    "⿰": 26,
+    "ins": 2
+   }
+  },
+  "UrkIV1": {
+   "group": "urkNK",
+   "label": "Urk. IV 1",
+   "title": "Urkunden IV 1",
+   "kind": "RES",
+   "sha256": "98c8b7ba97a6d98f570bd25608e1bc9c866c9647d251a32668c47e94f3810bf9",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV1.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-001.pdf",
+   "record": null,
+   "lines": 67,
+   "linesFailed": 0,
+   "signs": 2620,
+   "groups": 1397,
+   "multiSignGroups": 772,
+   "relations": {
+    "⿱": 643,
+    "apart": 1330,
+    "⿰": 554,
+    "ins": 20,
+    "enc": 6
+   }
+  },
+  "UrkIV2": {
+   "group": "urkNK",
+   "label": "Urk. IV 2",
+   "title": "Urkunden IV 2",
+   "kind": "RES",
+   "sha256": "e249d7ddc5239ec79191f0624eeed3f13f3b5d01634eaf9110b45ec7a7cc95fb",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV2.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-002.pdf",
+   "record": null,
+   "lines": 8,
+   "linesFailed": 0,
+   "signs": 288,
+   "groups": 146,
+   "multiSignGroups": 94,
+   "relations": {
+    "⿰": 65,
+    "⿱": 63,
+    "apart": 138,
+    "ins": 11,
+    "enc": 3
+   }
+  },
+  "UrkIV3": {
+   "group": "urkNK",
+   "label": "Urk. IV 3",
+   "title": "Urkunden IV 3",
+   "kind": "RES",
+   "sha256": "86608c914f8110234a4b12943dd602aec5b2cac7e2f6c97de3e0fb56ddd0b350",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV3.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-003.pdf",
+   "record": null,
+   "lines": 2,
+   "linesFailed": 0,
+   "signs": 33,
+   "groups": 15,
+   "multiSignGroups": 10,
+   "relations": {
+    "ins": 3,
+    "apart": 13,
+    "⿱": 7,
+    "⿰": 7,
+    "enc": 1
+   }
+  },
+  "UrkIV4": {
+   "group": "urkNK",
+   "label": "Urk. IV 4",
+   "title": "Urkunden IV 4",
+   "kind": "RES",
+   "sha256": "0d13772d117b2c965f13f2cfafbec972730d89730858430ac7051002b875509f",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV4.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-004.pdf",
+   "record": null,
+   "lines": 1,
+   "linesFailed": 0,
+   "signs": 46,
+   "groups": 25,
+   "multiSignGroups": 18,
+   "relations": {
+    "⿰": 8,
+    "apart": 24,
+    "⿱": 8,
+    "ins": 5
+   }
+  },
+  "UrkIV5": {
+   "group": "urkNK",
+   "label": "Urk. IV 5",
+   "title": "Urkunden IV 5",
+   "kind": "RES",
+   "sha256": "ca127362aa65381355f315d810ac8d020e7cd0245d93231a4326d9e3ff0179ce",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV5.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-005.pdf",
+   "record": null,
+   "lines": 33,
+   "linesFailed": 0,
+   "signs": 2110,
+   "groups": 1076,
+   "multiSignGroups": 638,
+   "relations": {
+    "apart": 1043,
+    "⿰": 471,
+    "⿱": 543,
+    "enc": 4,
+    "ins": 16
+   }
+  },
+  "UrkIV6A": {
+   "group": "urkNK",
+   "label": "Urk. IV 6A",
+   "title": "Urkunden IV 6A",
+   "kind": "RES",
+   "sha256": "f77898976e253c03d441fd508b3db059d19743df421ddec351993dbd2c2d1265",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV6A.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-006A.pdf",
+   "record": null,
+   "lines": 8,
+   "linesFailed": 0,
+   "signs": 92,
+   "groups": 42,
+   "multiSignGroups": 27,
+   "relations": {
+    "⿱": 23,
+    "apart": 34,
+    "enc": 3,
+    "⿰": 19,
+    "ins": 5
+   }
+  },
+  "UrkIV6B": {
+   "group": "urkNK",
+   "label": "Urk. IV 6B",
+   "title": "Urkunden IV 6B",
+   "kind": "RES",
+   "sha256": "c5c0ca81571a0a4c4158d52d9b2967b829044b507232cc010260ddea430cdce9",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV6B.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-006B.pdf",
+   "record": null,
+   "lines": 8,
+   "linesFailed": 0,
+   "signs": 194,
+   "groups": 94,
+   "multiSignGroups": 58,
+   "relations": {
+    "⿰": 42,
+    "⿱": 51,
+    "apart": 86,
+    "ins": 6,
+    "enc": 1
+   }
+  },
+  "UrkIV7": {
+   "group": "urkNK",
+   "label": "Urk. IV 7",
+   "title": "Urkunden IV 7",
+   "kind": "RES",
+   "sha256": "702e7d3e4cd4661971bb0a79baec90de9373fb4e38ee8bf5299e5ca6a39aaec3",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV7.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-007.pdf",
+   "record": null,
+   "lines": 19,
+   "linesFailed": 0,
+   "signs": 721,
+   "groups": 360,
+   "multiSignGroups": 222,
+   "relations": {
+    "apart": 341,
+    "enc": 10,
+    "⿰": 157,
+    "⿱": 178,
+    "ins": 16
+   }
+  },
+  "UrkIV8": {
+   "group": "urkNK",
+   "label": "Urk. IV 8",
+   "title": "Urkunden IV 8",
+   "kind": "RES",
+   "sha256": "b95d4f0c288a9a17e8d29abb43b16612604824ac1f32d1009fa6692cb29ca90a",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV8.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-008.pdf",
+   "record": null,
+   "lines": 16,
+   "linesFailed": 0,
+   "signs": 521,
+   "groups": 258,
+   "multiSignGroups": 167,
+   "relations": {
+    "⿰": 114,
+    "⿱": 129,
+    "apart": 242,
+    "enc": 10,
+    "ins": 10
+   }
+  },
+  "UrkIV9": {
+   "group": "urkNK",
+   "label": "Urk. IV 9",
+   "title": "Urkunden IV 9",
+   "kind": "RES",
+   "sha256": "e016b373f59304fc05c010ae93c854bbec9521ecc265c3f487520aff39c462dc",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV9.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-009.pdf",
+   "record": null,
+   "lines": 50,
+   "linesFailed": 0,
+   "signs": 1334,
+   "groups": 626,
+   "multiSignGroups": 428,
+   "relations": {
+    "apart": 576,
+    "⿱": 359,
+    "⿰": 299,
+    "ins": 23,
+    "enc": 27
+   }
+  },
+  "UrkIV10": {
+   "group": "urkNK",
+   "label": "Urk. IV 10",
+   "title": "Urkunden IV 10",
+   "kind": "RES",
+   "sha256": "3bf23302bb29c708600c9076ed6cc077e4694cc85706fb70f3937b396bdfbbb8",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV10.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-010.pdf",
+   "record": null,
+   "lines": 14,
+   "linesFailed": 0,
+   "signs": 453,
+   "groups": 199,
+   "multiSignGroups": 135,
+   "relations": {
+    "apart": 185,
+    "⿱": 131,
+    "enc": 9,
+    "⿰": 107,
+    "ins": 7
+   }
+  },
+  "UrkIV12": {
+   "group": "urkNK",
+   "label": "Urk. IV 12",
+   "title": "Urkunden IV 12",
+   "kind": "RES",
+   "sha256": "42f6f0c72b7ed7ba5e5d5f4971624a2ef68a4744131ec20fb43c851352ee9f73",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV12.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-012.pdf",
+   "record": null,
+   "lines": 3,
+   "linesFailed": 0,
+   "signs": 228,
+   "groups": 112,
+   "multiSignGroups": 71,
+   "relations": {
+    "apart": 109,
+    "⿱": 61,
+    "⿰": 48,
+    "enc": 3,
+    "ins": 4
+   }
+  },
+  "UrkIV14": {
+   "group": "urkNK",
+   "label": "Urk. IV 14",
+   "title": "Urkunden IV 14",
+   "kind": "RES",
+   "sha256": "79e74b4652df2e79cceceb8e9f632515fe5dae94323bca70b22ae3993a1706b2",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV14.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-014.pdf",
+   "record": null,
+   "lines": 21,
+   "linesFailed": 0,
+   "signs": 889,
+   "groups": 466,
+   "multiSignGroups": 272,
+   "relations": {
+    "⿰": 177,
+    "⿱": 223,
+    "apart": 445,
+    "enc": 3,
+    "ins": 20
+   }
+  },
+  "UrkIV15": {
+   "group": "urkNK",
+   "label": "Urk. IV 15",
+   "title": "Urkunden IV 15",
+   "kind": "RES",
+   "sha256": "9b10a8809bc282d43b404b82e7b952f369150cb2ba8d8c31c68f49931c7b2a8e",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV15.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-015.pdf",
+   "record": null,
+   "lines": 1,
+   "linesFailed": 0,
+   "signs": 7,
+   "groups": 4,
+   "multiSignGroups": 2,
+   "relations": {
+    "⿰": 2,
+    "apart": 3,
+    "⿱": 1
+   }
+  },
+  "UrkIV16": {
+   "group": "urkNK",
+   "label": "Urk. IV 16",
+   "title": "Urkunden IV 16",
+   "kind": "RES",
+   "sha256": "22e240a92d06fefb932594015ebbd2b430aa833b7f92893b646c74ce7533ec8c",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV16.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-016.pdf",
+   "record": null,
+   "lines": 3,
+   "linesFailed": 0,
+   "signs": 25,
+   "groups": 9,
+   "multiSignGroups": 6,
+   "relations": {
+    "⿱": 6,
+    "apart": 6,
+    "⿰": 8,
+    "enc": 2
+   }
+  },
+  "UrkIV17": {
+   "group": "urkNK",
+   "label": "Urk. IV 17",
+   "title": "Urkunden IV 17",
+   "kind": "RES",
+   "sha256": "439baad698d08c52ae65d63bb51a82ccf2d47cf8ae56c152556f4dc7b7717bd1",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV17.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-017.pdf",
+   "record": null,
+   "lines": 3,
+   "linesFailed": 0,
+   "signs": 201,
+   "groups": 93,
+   "multiSignGroups": 65,
+   "relations": {
+    "⿰": 47,
+    "apart": 90,
+    "⿱": 55,
+    "enc": 2,
+    "ins": 4
+   }
+  },
+  "UrkIV18": {
+   "group": "urkNK",
+   "label": "Urk. IV 18",
+   "title": "Urkunden IV 18",
+   "kind": "RES",
+   "sha256": "32b56e1853b497138fcb57ed370465199f73293be1bbf76c844b810a6defad91",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV18.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-018.pdf",
+   "record": null,
+   "lines": 6,
+   "linesFailed": 0,
+   "signs": 72,
+   "groups": 35,
+   "multiSignGroups": 23,
+   "relations": {
+    "ins": 3,
+    "apart": 29,
+    "⿰": 18,
+    "enc": 5,
+    "⿱": 11
+   }
+  },
+  "UrkIV19": {
+   "group": "urkNK",
+   "label": "Urk. IV 19",
+   "title": "Urkunden IV 19",
+   "kind": "RES",
+   "sha256": "7c7039932784a3a2c39a1575667397c78fbbb9d0d938337a9d5e729af0bab5a4",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV19.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-019.pdf",
+   "record": null,
+   "lines": 2,
+   "linesFailed": 0,
+   "signs": 138,
+   "groups": 64,
+   "multiSignGroups": 41,
+   "relations": {
+    "⿰": 33,
+    "apart": 62,
+    "⿱": 37,
+    "ins": 4
+   }
+  },
+  "UrkIV20": {
+   "group": "urkNK",
+   "label": "Urk. IV 20",
+   "title": "Urkunden IV 20",
+   "kind": "RES",
+   "sha256": "deb06a7f9fa4a6e46d59f0aecf88a64e191a586bfdc7a15d3f0946a3d9084b4b",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV20.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-020.pdf",
+   "record": null,
+   "lines": 20,
+   "linesFailed": 0,
+   "signs": 2023,
+   "groups": 1013,
+   "multiSignGroups": 598,
+   "relations": {
+    "apart": 993,
+    "⿰": 492,
+    "⿱": 481,
+    "ins": 34,
+    "enc": 3
+   }
+  },
+  "UrkIV21": {
+   "group": "urkNK",
+   "label": "Urk. IV 21",
+   "title": "Urkunden IV 21",
+   "kind": "RES",
+   "sha256": "6141303d3c2ba7a62e46d46aa67a2ac47656c234da255904d25daddedd8fc98f",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV21.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-021.pdf",
+   "record": null,
+   "lines": 9,
+   "linesFailed": 0,
+   "signs": 642,
+   "groups": 317,
+   "multiSignGroups": 197,
+   "relations": {
+    "apart": 308,
+    "ins": 8,
+    "⿱": 169,
+    "⿰": 148
+   }
+  },
+  "UrkIV22": {
+   "group": "urkNK",
+   "label": "Urk. IV 22",
+   "title": "Urkunden IV 22",
+   "kind": "RES",
+   "sha256": "24b303b9f3aa8d8c94a426d29b1dac84266ff0bf2e1976d11a2ca1d933c24c46",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV22.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-022.pdf",
+   "record": null,
+   "lines": 1,
+   "linesFailed": 0,
+   "signs": 142,
+   "groups": 73,
+   "multiSignGroups": 46,
+   "relations": {
+    "⿰": 23,
+    "apart": 72,
+    "⿱": 43,
+    "ins": 3
+   }
+  },
+  "UrkIV23": {
+   "group": "urkNK",
+   "label": "Urk. IV 23",
+   "title": "Urkunden IV 23",
+   "kind": "RES",
+   "sha256": "cad3bf23d44e2653a1ebe5e365836e3fc65ce7351d499a7a7675f049835863bb",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV23.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-023.pdf",
+   "record": null,
+   "lines": 6,
+   "linesFailed": 0,
+   "signs": 319,
+   "groups": 156,
+   "multiSignGroups": 109,
+   "relations": {
+    "⿱": 93,
+    "apart": 150,
+    "⿰": 60,
+    "ins": 10
+   }
+  },
+  "UrkIV24": {
+   "group": "urkNK",
+   "label": "Urk. IV 24",
+   "title": "Urkunden IV 24",
+   "kind": "RES",
+   "sha256": "6197594251608893baf408628e9d0eba392892df3e329ebc6878e83baed81d0d",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV24.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-024.pdf",
+   "record": null,
+   "lines": 54,
+   "linesFailed": 0,
+   "signs": 798,
+   "groups": 344,
+   "multiSignGroups": 210,
+   "relations": {
+    "⿱": 175,
+    "apart": 290,
+    "⿰": 269,
+    "enc": 2,
+    "ins": 7,
+    "ovl": 1
+   }
+  },
+  "UrkIV25": {
+   "group": "urkNK",
+   "label": "Urk. IV 25",
+   "title": "Urkunden IV 25",
+   "kind": "RES",
+   "sha256": "4eb5df7d557232ed20542a77f8c688ae2b39c5541be095c497e3e19a9996c3b1",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV25.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-025.pdf",
+   "record": null,
+   "lines": 8,
+   "linesFailed": 0,
+   "signs": 184,
+   "groups": 104,
+   "multiSignGroups": 57,
+   "relations": {
+    "⿰": 26,
+    "apart": 96,
+    "⿱": 53,
+    "ins": 1
+   }
+  },
+  "UrkIV26": {
+   "group": "urkNK",
+   "label": "Urk. IV 26",
+   "title": "Urkunden IV 26",
+   "kind": "RES",
+   "sha256": "9a65bae3460311c820b4f234a0d3485aae471e2aeb7d0ceda4d7e4f8a0de9170",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV26.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-026.pdf",
+   "record": null,
+   "lines": 2,
+   "linesFailed": 0,
+   "signs": 97,
+   "groups": 46,
+   "multiSignGroups": 27,
+   "relations": {
+    "⿰": 22,
+    "apart": 44,
+    "⿱": 28,
+    "ins": 1
+   }
+  },
+  "UrkIV27": {
+   "group": "urkNK",
+   "label": "Urk. IV 27",
+   "title": "Urkunden IV 27",
+   "kind": "RES",
+   "sha256": "c1fe0302c592da6f6aa1d76ac325b670cd21ce2f69f8c1a7e2332d8fe172b7ef",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV27.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-027.pdf",
+   "record": null,
+   "lines": 9,
+   "linesFailed": 0,
+   "signs": 296,
+   "groups": 153,
+   "multiSignGroups": 84,
+   "relations": {
+    "⿰": 65,
+    "apart": 144,
+    "⿱": 74,
+    "ins": 4
+   }
+  },
+  "UrkIV28": {
+   "group": "urkNK",
+   "label": "Urk. IV 28",
+   "title": "Urkunden IV 28",
+   "kind": "RES",
+   "sha256": "4bfd84e516b0a903808b70c38a7286ea939369809b78673a9d1107cd3f221b63",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV28.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-028.pdf",
+   "record": null,
+   "lines": 2,
+   "linesFailed": 0,
+   "signs": 45,
+   "groups": 19,
+   "multiSignGroups": 16,
+   "relations": {
+    "⿱": 15,
+    "apart": 17,
+    "⿰": 8,
+    "enc": 3
+   }
+  },
+  "UrkIV29": {
+   "group": "urkNK",
+   "label": "Urk. IV 29",
+   "title": "Urkunden IV 29",
+   "kind": "RES",
+   "sha256": "e391b54d006093f22c17c24dffc79bd11b5b1bf72ada3650d0b0f0c75383bdb6",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV29.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-029.pdf",
+   "record": null,
+   "lines": 3,
+   "linesFailed": 0,
+   "signs": 76,
+   "groups": 32,
+   "multiSignGroups": 22,
+   "relations": {
+    "⿰": 17,
+    "⿱": 22,
+    "apart": 29,
+    "enc": 1,
+    "ins": 4
+   }
+  },
+  "UrkIV30": {
+   "group": "urkNK",
+   "label": "Urk. IV 30",
+   "title": "Urkunden IV 30",
+   "kind": "RES",
+   "sha256": "5175ed36b9b2fa319dababca3e5a6ffd315f214611c97a52bc30b744b6431f52",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV30.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-030.pdf",
+   "record": null,
+   "lines": 11,
+   "linesFailed": 0,
+   "signs": 373,
+   "groups": 179,
+   "multiSignGroups": 114,
+   "relations": {
+    "⿱": 88,
+    "⿰": 89,
+    "apart": 168,
+    "enc": 9,
+    "ins": 7,
+    "ovl": 1
+   }
+  },
+  "UrkIV31": {
+   "group": "urkNK",
+   "label": "Urk. IV 31",
+   "title": "Urkunden IV 31",
+   "kind": "RES",
+   "sha256": "02757ce1b66269e79b58396dbc100ce65f714a89a28474a437e88f8ee216a3ee",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV31.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-031.pdf",
+   "record": null,
+   "lines": 4,
+   "linesFailed": 0,
+   "signs": 70,
+   "groups": 31,
+   "multiSignGroups": 20,
+   "relations": {
+    "⿱": 19,
+    "⿰": 17,
+    "apart": 27,
+    "ins": 2,
+    "enc": 1
+   }
+  },
+  "UrkIV32": {
+   "group": "urkNK",
+   "label": "Urk. IV 32",
+   "title": "Urkunden IV 32",
+   "kind": "RES",
+   "sha256": "b55b0381e0853f22d680335ef05927a6c29ac32a11f643ee20346f26dd1bc9ae",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV32.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-032.pdf",
+   "record": null,
+   "lines": 18,
+   "linesFailed": 0,
+   "signs": 1442,
+   "groups": 728,
+   "multiSignGroups": 422,
+   "relations": {
+    "⿰": 309,
+    "⿱": 381,
+    "apart": 710,
+    "ins": 19,
+    "enc": 4,
+    "ovl": 1
+   }
+  },
+  "UrkIV33": {
+   "group": "urkNK",
+   "label": "Urk. IV 33",
+   "title": "Urkunden IV 33",
+   "kind": "RES",
+   "sha256": "8dc248db2f307b8ba3ab12a0c0f50ae9138fffc56052f46a48b26fc25bb4dd86",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV33.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-033.pdf",
+   "record": null,
+   "lines": 16,
+   "linesFailed": 0,
+   "signs": 175,
+   "groups": 86,
+   "multiSignGroups": 52,
+   "relations": {
+    "apart": 70,
+    "enc": 8,
+    "⿰": 43,
+    "⿱": 35,
+    "ins": 3
+   }
+  },
+  "UrkIV34": {
+   "group": "urkNK",
+   "label": "Urk. IV 34",
+   "title": "Urkunden IV 34",
+   "kind": "RES",
+   "sha256": "7b0aeaeb41d9f9faed8dbada3547f70671c418f2b73aab050fac88950f4e697f",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV34.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-034.pdf",
+   "record": null,
+   "lines": 17,
+   "linesFailed": 0,
+   "signs": 293,
+   "groups": 135,
+   "multiSignGroups": 93,
+   "relations": {
+    "⿰": 65,
+    "⿱": 78,
+    "apart": 118,
+    "enc": 8,
+    "ins": 7
+   }
+  },
+  "UrkIV35": {
+   "group": "urkNK",
+   "label": "Urk. IV 35",
+   "title": "Urkunden IV 35",
+   "kind": "RES",
+   "sha256": "c3929eca7fecc251677cba7f1ca885a65a2d713e74625e4bc8d92d9f815823c0",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV35.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-035.pdf",
+   "record": null,
+   "lines": 1,
+   "linesFailed": 0,
+   "signs": 26,
+   "groups": 14,
+   "multiSignGroups": 7,
+   "relations": {
+    "⿰": 6,
+    "apart": 13,
+    "⿱": 5,
+    "enc": 1
+   }
+  },
+  "UrkIV36": {
+   "group": "urkNK",
+   "label": "Urk. IV 36",
+   "title": "Urkunden IV 36",
+   "kind": "RES",
+   "sha256": "0385741dcce93923bfa0254c0a9701dc7e57ec001bcab7f1c3f55a358147d144",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV36.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-036.pdf",
+   "record": null,
+   "lines": 2,
+   "linesFailed": 0,
+   "signs": 100,
+   "groups": 46,
+   "multiSignGroups": 29,
+   "relations": {
+    "⿰": 19,
+    "⿱": 25,
+    "apart": 44,
+    "enc": 3,
+    "ins": 7
+   }
+  },
+  "UrkIV37": {
+   "group": "urkNK",
+   "label": "Urk. IV 37",
+   "title": "Urkunden IV 37",
+   "kind": "RES",
+   "sha256": "fbba60dc45a727fb2611bab20a64b826dabed4a0c2c08b2a6c48eb9899206633",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV37.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-037.pdf",
+   "record": null,
+   "lines": 1,
+   "linesFailed": 0,
+   "signs": 79,
+   "groups": 32,
+   "multiSignGroups": 24,
+   "relations": {
+    "⿰": 16,
+    "apart": 31,
+    "⿱": 26,
+    "enc": 3,
+    "ins": 2
+   }
+  },
+  "UrkIV38": {
+   "group": "urkNK",
+   "label": "Urk. IV 38",
+   "title": "Urkunden IV 38",
+   "kind": "RES",
+   "sha256": "c084fba685699e6d47fa92ae7666ab7811c6e40626daa11dce9dc86d85cb175b",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV38.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-038.pdf",
+   "record": null,
+   "lines": 4,
+   "linesFailed": 0,
+   "signs": 317,
+   "groups": 133,
+   "multiSignGroups": 82,
+   "relations": {
+    "apart": 129,
+    "⿰": 75,
+    "enc": 26,
+    "⿱": 77,
+    "ins": 6
+   }
+  },
+  "UrkIV39": {
+   "group": "urkNK",
+   "label": "Urk. IV 39",
+   "title": "Urkunden IV 39",
+   "kind": "RES",
+   "sha256": "4557f9931fdbb8bbd2d2d2833f40dce7c1b1c15a133ed88c5f956b4d566f54c8",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV39.html",
+   "follows": "Sethe 1927; layout after Mariette 1880, pl. 31",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-039.pdf",
+   "record": null,
+   "lines": 22,
+   "linesFailed": 0,
+   "signs": 1846,
+   "groups": 834,
+   "multiSignGroups": 538,
+   "relations": {
+    "apart": 812,
+    "⿰": 408,
+    "⿱": 578,
+    "ins": 24,
+    "enc": 2
+   }
+  },
+  "UrkIV40": {
+   "group": "urkNK",
+   "label": "Urk. IV 40",
+   "title": "Urkunden IV 40",
+   "kind": "RES",
+   "sha256": "870788ad7ce54367df7e868512495e6c96e7104ebef2a254096404f92d1bc6a6",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV40.html",
+   "follows": "Sethe 1927; layout after Naville 1898, pl. 80",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-040.pdf",
+   "record": null,
+   "lines": 9,
+   "linesFailed": 0,
+   "signs": 274,
+   "groups": 128,
+   "multiSignGroups": 80,
+   "relations": {
+    "apart": 119,
+    "⿰": 68,
+    "⿱": 74,
+    "enc": 2,
+    "ins": 2
+   }
+  },
+  "UrkIV41": {
+   "group": "urkNK",
+   "label": "Urk. IV 41",
+   "title": "Urkunden IV 41",
+   "kind": "RES",
+   "sha256": "14e54df72b580b9c931588cfaf072f48884292b7a2c17d1047d1feb93081d131",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV41.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-041.pdf",
+   "record": null,
+   "lines": 1,
+   "linesFailed": 0,
+   "signs": 129,
+   "groups": 59,
+   "multiSignGroups": 38,
+   "relations": {
+    "apart": 58,
+    "ins": 2,
+    "⿱": 42,
+    "enc": 2,
+    "⿰": 24
+   }
+  },
+  "UrkIV42": {
+   "group": "urkNK",
+   "label": "Urk. IV 42",
+   "title": "Urkunden IV 42",
+   "kind": "RES",
+   "sha256": "5e85f7e48873c159ab4cadbe462fa7da0ad37dbb539e1f8e8a3c29471017c5da",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV42.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-042.pdf",
+   "record": null,
+   "lines": 9,
+   "linesFailed": 0,
+   "signs": 166,
+   "groups": 91,
+   "multiSignGroups": 50,
+   "relations": {
+    "apart": 82,
+    "ins": 2,
+    "⿱": 39,
+    "⿰": 31,
+    "enc": 2,
+    "ovl": 1
+   }
+  },
+  "UrkIV43": {
+   "group": "urkNK",
+   "label": "Urk. IV 43",
+   "title": "Urkunden IV 43",
+   "kind": "RES",
+   "sha256": "282d0a3e5c75db419a03ee6a2d7c05e74345c4b36d5a0e5885431b9d098ce3b4",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV43.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-043.pdf",
+   "record": null,
+   "lines": 5,
+   "linesFailed": 0,
+   "signs": 62,
+   "groups": 29,
+   "multiSignGroups": 18,
+   "relations": {
+    "⿰": 14,
+    "ins": 2,
+    "apart": 24,
+    "⿱": 15,
+    "enc": 2
+   }
+  },
+  "UrkIV44": {
+   "group": "urkNK",
+   "label": "Urk. IV 44",
+   "title": "Urkunden IV 44",
+   "kind": "RES",
+   "sha256": "50ac79a29e1b5f40a08908bc72ea6d5713d25bc2ab65b6f4551fe4bc8e2683b6",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV44.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-044.pdf",
+   "record": null,
+   "lines": 10,
+   "linesFailed": 0,
+   "signs": 252,
+   "groups": 118,
+   "multiSignGroups": 76,
+   "relations": {
+    "⿰": 60,
+    "apart": 108,
+    "⿱": 67,
+    "ins": 7
+   }
+  },
+  "UrkIV45": {
+   "group": "urkNK",
+   "label": "Urk. IV 45",
+   "title": "Urkunden IV 45",
+   "kind": "RES",
+   "sha256": "b46e9cc0d80be2000ea019ca1fffd56dc87017516e202a06fd8b6e451a4b222d",
+   "hierojax": "https://nederhof.github.io/hierojax/texts/UrkIV45.html",
+   "follows": "Sethe 1927",
+   "stAndrews": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/urkIV-045.pdf",
+   "record": null,
+   "lines": 53,
+   "linesFailed": 0,
+   "signs": 3168,
+   "groups": 1614,
+   "multiSignGroups": 964,
+   "relations": {
+    "⿰": 682,
+    "apart": 1561,
+    "⿱": 816,
+    "ins": 56
+   }
+  }
+ },
+ "groups": {
+  "stelaeMK": {
+   "ja": "中王国の石灰岩の石碑（Nederhof の手入力）",
+   "en": "Middle Kingdom limestone stelae (Nederhof, manual)",
+   "enc": "manual",
+   "period": "MK",
+   "material": "limestone stela",
+   "basis": "British Museum collection records (read 1 Dec 2026): EA 614 11th Dynasty; EA 101, 162, 562, 567, 574, 581, 586 12th Dynasty; all limestone. Allen 2010, p. 10: Middle Kingdom = Dynasties 11-13.",
+   "texts": 8,
+   "lines": 193,
+   "linesFailed": 0,
+   "signs": 5794,
+   "groups": 2953,
+   "signsPerGroup": 1.96,
+   "pairs": 5601,
+   "relations": {
+    "apart": 2760,
+    "⿱": 1953,
+    "⿰": 685,
+    "ins": 184,
+    "enc": 19
+   },
+   "share": {
+    "apart": 0.493,
+    "⿰": 0.122,
+    "⿱": 0.349,
+    "enc": 0.003,
+    "ins": 0.033
+   }
+  },
+  "tutNK": {
+   "ja": "ツタンカーメンの石棺と黄金のマスク（Nederhof の手入力）",
+   "en": "Tutankhamun: sarcophagus and golden mask (Nederhof, manual)",
+   "enc": "manual",
+   "period": "NK",
+   "material": "royal funerary objects (golden mask; sarcophagus, material not checked)",
+   "basis": "HieroJax page titles \"Sarcophagus of Tutankhamun\", \"Golden mask of Tutankhamun\"; Allen 2010, p. 10: Tutankhamun among the successors of Akhenaten at the end of Dynasty 18 (New Kingdom).",
+   "texts": 2,
+   "lines": 52,
+   "linesFailed": 0,
+   "signs": 1369,
+   "groups": 590,
+   "signsPerGroup": 2.32,
+   "pairs": 1317,
+   "relations": {
+    "apart": 538,
+    "⿱": 365,
+    "⿰": 242,
+    "ins": 116,
+    "enc": 56
+   },
+   "share": {
+    "ins": 0.088,
+    "⿱": 0.277,
+    "apart": 0.409,
+    "⿰": 0.184,
+    "enc": 0.043
+   }
+  },
+  "urkNK": {
+   "ja": "第18王朝の記念物（Sethe『Urkunden IV』の写しによる、RES）",
+   "en": "18th-Dynasty monuments via Sethe, Urkunden IV (RES)",
+   "enc": "RES",
+   "period": "NK",
+   "material": "monuments (stelae, tomb walls, statues, rock inscriptions, a coffin, a spearhead) in a printed hand copy",
+   "basis": "St Andrews corpus PDFs urkIV-NNN: \"following the transcription of Sethe (1927), number N\", K. Sethe, Urkunden der 18. Dynastie I (Leipzig 1927). Exceptions: no. 39 \"with layout following Mariette (1880), plate 31\"; no. 40 \"with layout following Naville (1898), plate 80\".",
+   "texts": 44,
+   "lines": 562,
+   "linesFailed": 0,
+   "signs": 23366,
+   "groups": 11535,
+   "signsPerGroup": 2.03,
+   "pairs": 22804,
+   "relations": {
+    "apart": 10973,
+    "⿱": 6047,
+    "⿰": 5232,
+    "ins": 377,
+    "enc": 171,
+    "ovl": 4
+   },
+   "share": {
+    "⿱": 0.265,
+    "apart": 0.481,
+    "⿰": 0.229,
+    "ins": 0.017,
+    "enc": 0.007,
+    "ovl": 0.0
+   }
+  },
+  "stelaMKres": {
+   "ja": "中王国の石碑 Berlin 1157（Lepsius の写しによる、RES）",
+   "en": "Middle Kingdom stela Berlin 1157 via Lepsius (RES)",
+   "enc": "RES",
+   "period": "MK",
+   "material": "stela in a printed copy",
+   "basis": "St Andrews corpus \"Second Semneh stela under Sesostris III\": \"Berlin 1157, following Lepsius (1849-1859), p. 136\". Allen 2010, p. 10: Dynasty 12 is Middle Kingdom.",
+   "texts": 1,
+   "lines": 21,
+   "linesFailed": 0,
+   "signs": 736,
+   "groups": 411,
+   "signsPerGroup": 1.79,
+   "pairs": 715,
+   "relations": {
+    "apart": 390,
+    "⿱": 243,
+    "⿰": 61,
+    "ins": 20,
+    "enc": 1
+   },
+   "share": {
+    "apart": 0.545,
+    "ins": 0.028,
+    "⿰": 0.085,
+    "⿱": 0.34,
+    "enc": 0.001
+   }
+  },
+  "hieraticRES": {
+   "ja": "ヒエラティックのパピルス（現代の翻字転写による、RES）",
+   "en": "Hieratic papyri via modern hieroglyphic transcriptions (RES)",
+   "enc": "RES",
+   "period": "MK (texts; manuscript dates not checked except P. Hermitage 1115)",
+   "material": "papyrus, hieratic, transcribed into hieroglyphs",
+   "basis": "St Andrews corpus PDFs (see TEXTS). Poe 2010, Preface pp. iii-iv: P. Hermitage 1115 dated by Golénischeff to no later than Senusret II (12th Dynasty).",
+   "texts": 7,
+   "lines": 1391,
+   "linesFailed": 0,
+   "signs": 36345,
+   "groups": 24483,
+   "signsPerGroup": 1.48,
+   "pairs": 34954,
+   "relations": {
+    "apart": 23092,
+    "⿱": 7746,
+    "⿰": 3698,
+    "ins": 414,
+    "ovl": 4
+   },
+   "share": {
+    "apart": 0.661,
+    "ins": 0.012,
+    "⿱": 0.222,
+    "⿰": 0.106,
+    "ovl": 0.0
+   }
+  },
+  "ebersNK": {
+   "ja": "パピルス・エーベルス（Möller の転写による、RES）",
+   "en": "Papyrus Ebers via Möller (RES)",
+   "enc": "RES",
+   "period": "NK (early 18th Dynasty)",
+   "material": "papyrus, hieratic, transcribed into hieroglyphs",
+   "basis": "St Andrews corpus \"Ebers Papyrus\": \"Transcription of parts of Papyrus Ebers, on the basis of Möller (1927), pp. 23-25\". Its calendar is Sethe 1927 (Urkunden der 18. Dynastie) no. 13 (St Andrews urkIV-013, \"Ebers Papyrus, calendar\").",
+   "texts": 1,
+   "lines": 89,
+   "linesFailed": 0,
+   "signs": 1816,
+   "groups": 878,
+   "signsPerGroup": 2.07,
+   "pairs": 1727,
+   "relations": {
+    "apart": 789,
+    "⿱": 478,
+    "⿰": 451,
+    "ins": 9
+   },
+   "share": {
+    "⿰": 0.261,
+    "apart": 0.457,
+    "⿱": 0.277,
+    "ins": 0.005
+   }
+  },
+  "controlJSesh": {
+   "ja": "対照：同じパピルスの JSesh 版（Rosmorduc）",
+   "en": "Control: JSesh files of the same papyri (Rosmorduc)",
+   "enc": "JSesh",
+   "period": "-",
+   "material": "papyrus, hieratic, transcribed into hieroglyphs",
+   "basis": "HieroJax pages \"P. Berlin 3033\" (Westcar; the RES Westcar PDF names it \"Papyrus Westcar (Berlin Papyrus 3033)\") and \"P. Prisse: Teaching of Kagemni\" (subtitle \"Teaching of Kagemni; Sethe, Lesestücke\"), both \"Typed by S. Rosmorduc in JSesh, licence: Creative commons CC-BY\".",
+   "texts": 2,
+   "lines": 278,
+   "linesFailed": 60,
+   "signs": 8694,
+   "groups": 6323,
+   "signsPerGroup": 1.37,
+   "pairs": 8416,
+   "relations": {
+    "apart": 6045,
+    "⿱": 1966,
+    "⿰": 249,
+    "ins": 121,
+    "enc": 31,
+    "ovl": 4
+   },
+   "share": {
+    "apart": 0.718,
+    "ins": 0.014,
+    "⿱": 0.234,
+    "enc": 0.004,
+    "⿰": 0.03,
+    "ovl": 0.0
+   }
+  }
+ },
+ "words": {
+  "hr": {
+   "tr": "ḥr",
+   "signs": [
+    "D2",
+    "Z1"
+   ],
+   "byGroup": {
+    "stelaeMK": {
+     "n": 12,
+     "signatures": {
+      "[⿱ D2 Z1]": 6,
+      "[⿰ D2 Z1]": 6
+     },
+     "classes": {
+      "⿱": 6,
+      "⿰": 6
+     },
+     "perText": {
+      "BritishMuseumEA562": {
+       "[⿱ D2 Z1]": 2
+      },
+      "BritishMuseumEA567": {
+       "[⿱ D2 Z1]": 2,
+       "[⿰ D2 Z1]": 2
+      },
+      "BritishMuseumEA581": {
+       "[⿰ D2 Z1]": 2
+      },
+      "BritishMuseumEA614": {
+       "[⿰ D2 Z1]": 2,
+       "[⿱ D2 Z1]": 2
+      }
+     }
+    },
+    "tutNK": {
+     "n": 13,
+     "signatures": {
+      "[⿰ D2 Z1]": 8,
+      "[⿱ D2 Z1]": 5
+     },
+     "classes": {
+      "⿰": 8,
+      "⿱": 5
+     },
+     "perText": {
+      "TutankhamunCoffin": {
+       "[⿰ D2 Z1]": 6,
+       "[⿱ D2 Z1]": 4
+      },
+      "TutankhamunGoldMask": {
+       "[⿰ D2 Z1]": 2,
+       "[⿱ D2 Z1]": 1
+      }
+     }
+    },
+    "urkNK": {
+     "n": 173,
+     "signatures": {
+      "[⿱ D2 Z1]": 160,
+      "[⿰ D2 Z1]": 13
+     },
+     "classes": {
+      "⿱": 160,
+      "⿰": 13
+     },
+     "perText": {
+      "UrkIV1": {
+       "[⿱ D2 Z1]": 48
+      },
+      "UrkIV14": {
+       "[⿱ D2 Z1]": 5
+      },
+      "UrkIV17": {
+       "[⿱ D2 Z1]": 1
+      },
+      "UrkIV19": {
+       "[⿱ D2 Z1]": 2,
+       "[⿰ D2 Z1]": 2
+      },
+      "UrkIV20": {
+       "[⿰ D2 Z1]": 1,
+       "[⿱ D2 Z1]": 10
+      },
+      "UrkIV21": {
+       "[⿱ D2 Z1]": 4
+      },
+      "UrkIV22": {
+       "[⿱ D2 Z1]": 1
+      },
+      "UrkIV23": {
+       "[⿱ D2 Z1]": 1
+      },
+      "UrkIV24": {
+       "[⿰ D2 Z1]": 1
+      },
+      "UrkIV25": {
+       "[⿱ D2 Z1]": 3
+      },
+      "UrkIV26": {
+       "[⿱ D2 Z1]": 1
+      },
+      "UrkIV27": {
+       "[⿱ D2 Z1]": 1
+      },
+      "UrkIV32": {
+       "[⿱ D2 Z1]": 10
+      },
+      "UrkIV34": {
+       "[⿱ D2 Z1]": 1
+      },
+      "UrkIV36": {
+       "[⿱ D2 Z1]": 2
+      },
+      "UrkIV38": {
+       "[⿱ D2 Z1]": 1
+      },
+      "UrkIV39": {
+       "[⿰ D2 Z1]": 3,
+       "[⿱ D2 Z1]": 3
+      },
+      "UrkIV40": {
+       "[⿱ D2 Z1]": 2
+      },
+      "UrkIV42": {
+       "[⿱ D2 Z1]": 1
+      },
+      "UrkIV44": {
+       "[⿱ D2 Z1]": 1
+      },
+      "UrkIV45": {
+       "[⿱ D2 Z1]": 19
+      },
+      "UrkIV5": {
+       "[⿱ D2 Z1]": 20,
+       "[⿰ D2 Z1]": 4
+      },
+      "UrkIV7": {
+       "[⿱ D2 Z1]": 6
+      },
+      "UrkIV8": {
+       "[⿱ D2 Z1]": 1
+      },
+      "UrkIV9": {
+       "[⿱ D2 Z1]": 16,
+       "[⿰ D2 Z1]": 2
+      }
+     }
+    },
+    "stelaMKres": {
+     "n": 1,
+     "signatures": {
+      "[⿱ D2 Z1]": 1
+     },
+     "classes": {
+      "⿱": 1
+     },
+     "perText": {
+      "StelaBerlin1157": {
+       "[⿱ D2 Z1]": 1
+      }
+     }
+    },
+    "hieraticRES": {
+     "n": 279,
+     "signatures": {
+      "[⿰ D2 Z1]": 210,
+      "D2 | Z1": 64,
+      "[⿱ D2 Z1]": 5
+     },
+     "classes": {
+      "⿰": 210,
+      "apart": 64,
+      "⿱": 5
+     },
+     "perText": {
+      "PBerlin10499": {
+       "D2 | Z1": 8
+      },
+      "PBerlin3023": {
+       "D2 | Z1": 33,
+       "[⿰ D2 Z1]": 40
+      },
+      "PBerlin3024": {
+       "[⿰ D2 Z1]": 42
+      },
+      "PBerlin3025": {
+       "[⿰ D2 Z1]": 8
+      },
+      "PHermitage1115": {
+       "[⿱ D2 Z1]": 5,
+       "D2 | Z1": 19,
+       "[⿰ D2 Z1]": 1
+      },
+      "PPrisseTeachingPtahhotep": {
+       "D2 | Z1": 4,
+       "[⿰ D2 Z1]": 48
+      },
+      "PWestcar": {
+       "[⿰ D2 Z1]": 71
+      }
+     }
+    },
+    "ebersNK": {
+     "n": 19,
+     "signatures": {
+      "[⿰ D2 Z1]": 19
+     },
+     "classes": {
+      "⿰": 19
+     },
+     "perText": {
+      "PEbers": {
+       "[⿰ D2 Z1]": 19
+      }
+     }
+    },
+    "controlJSesh": {
+     "n": 66,
+     "signatures": {
+      "D2 | Z1": 58,
+      "[⿱ D2 Z1]": 8
+     },
+     "classes": {
+      "apart": 58,
+      "⿱": 8
+     },
+     "perText": {
+      "PBerlin3033": {
+       "D2 | Z1": 58
+      },
+      "PPrisseTeachingKagemni": {
+       "[⿱ D2 Z1]": 8
+      }
+     }
+    }
+   },
+   "byOrientation": {
+    "BritishMuseumEA562|row": {
+     "⿱": 2
+    },
+    "BritishMuseumEA567|row": {
+     "⿱": 2,
+     "⿰": 2
+    },
+    "BritishMuseumEA581|col": {
+     "⿰": 2
+    },
+    "BritishMuseumEA614|col": {
+     "⿱": 1
+    },
+    "BritishMuseumEA614|row": {
+     "⿰": 1,
+     "⿱": 1
+    },
+    "PHermitage1115|col": {
+     "⿱": 5,
+     "apart": 8,
+     "⿰": 1
+    },
+    "PHermitage1115|row": {
+     "apart": 11
+    }
+   }
+  },
+  "ib": {
+   "tr": "jb",
+   "signs": [
+    "F34",
+    "Z1"
+   ],
+   "byGroup": {
+    "stelaeMK": {
+     "n": 17,
+     "signatures": {
+      "[⿰ F34 Z1]": 12,
+      "[⿱ F34 Z1]": 4,
+      "F34 | Z1": 1
+     },
+     "classes": {
+      "⿰": 12,
+      "⿱": 4,
+      "apart": 1
+     },
+     "perText": {
+      "BritishMuseumEA101": {
+       "[⿰ F34 Z1]": 1
+      },
+      "BritishMuseumEA581": {
+       "[⿰ F34 Z1]": 2
+      },
+      "BritishMuseumEA586": {
+       "[⿰ F34 Z1]": 1
+      },
+      "BritishMuseumEA614": {
+       "[⿰ F34 Z1]": 8,
+       "[⿱ F34 Z1]": 4,
+       "F34 | Z1": 1
+      }
+     }
+    },
+    "tutNK": {
+     "n": 1,
+     "signatures": {
+      "[⿰ F34 Z1]": 1
+     },
+     "classes": {
+      "⿰": 1
+     },
+     "perText": {
+      "TutankhamunCoffin": {
+       "[⿰ F34 Z1]": 1
+      }
+     }
+    },
+    "urkNK": {
+     "n": 51,
+     "signatures": {
+      "[⿱ F34 Z1]": 32,
+      "[⿰ F34 Z1]": 19
+     },
+     "classes": {
+      "⿰": 19,
+      "⿱": 32
+     },
+     "perText": {
+      "UrkIV1": {
+       "[⿰ F34 Z1]": 2,
+       "[⿱ F34 Z1]": 1
+      },
+      "UrkIV10": {
+       "[⿱ F34 Z1]": 2
+      },
+      "UrkIV14": {
+       "[⿱ F34 Z1]": 5,
+       "[⿰ F34 Z1]": 1
+      },
+      "UrkIV20": {
+       "[⿱ F34 Z1]": 6,
+       "[⿰ F34 Z1]": 1
+      },
+      "UrkIV21": {
+       "[⿱ F34 Z1]": 3,
+       "[⿰ F34 Z1]": 1
+      },
+      "UrkIV22": {
+       "[⿱ F34 Z1]": 1
+      },
+      "UrkIV23": {
+       "[⿱ F34 Z1]": 1
+      },
+      "UrkIV25": {
+       "[⿱ F34 Z1]": 1
+      },
+      "UrkIV27": {
+       "[⿱ F34 Z1]": 1
+      },
+      "UrkIV31": {
+       "[⿱ F34 Z1]": 1
+      },
+      "UrkIV32": {
+       "[⿰ F34 Z1]": 1
+      },
+      "UrkIV34": {
+       "[⿰ F34 Z1]": 2
+      },
+      "UrkIV39": {
+       "[⿰ F34 Z1]": 3
+      },
+      "UrkIV45": {
+       "[⿰ F34 Z1]": 7,
+       "[⿱ F34 Z1]": 5
+      },
+      "UrkIV5": {
+       "[⿱ F34 Z1]": 4
+      },
+      "UrkIV6B": {
+       "[⿰ F34 Z1]": 1
+      },
+      "UrkIV9": {
+       "[⿱ F34 Z1]": 1
+      }
+     }
+    },
+    "stelaMKres": {
+     "n": 2,
+     "signatures": {
+      "[⿱ F34 Z1]": 1,
+      "[⿰ F34 Z1]": 1
+     },
+     "classes": {
+      "⿱": 1,
+      "⿰": 1
+     },
+     "perText": {
+      "StelaBerlin1157": {
+       "[⿱ F34 Z1]": 1,
+       "[⿰ F34 Z1]": 1
+      }
+     }
+    },
+    "hieraticRES": {
+     "n": 116,
+     "signatures": {
+      "[⿰ F34 Z1]": 98,
+      "F34 | Z1": 16,
+      "[⿱ F34 Z1]": 2
+     },
+     "classes": {
+      "⿰": 98,
+      "apart": 16,
+      "⿱": 2
+     },
+     "perText": {
+      "PBerlin10499": {
+       "F34 | Z1": 1
+      },
+      "PBerlin3023": {
+       "[⿰ F34 Z1]": 19,
+       "F34 | Z1": 7
+      },
+      "PBerlin3024": {
+       "[⿰ F34 Z1]": 13
+      },
+      "PBerlin3025": {
+       "[⿰ F34 Z1]": 3
+      },
+      "PHermitage1115": {
+       "[⿰ F34 Z1]": 4,
+       "[⿱ F34 Z1]": 2,
+       "F34 | Z1": 3
+      },
+      "PPrisseTeachingPtahhotep": {
+       "[⿰ F34 Z1]": 49,
+       "F34 | Z1": 5
+      },
+      "PWestcar": {
+       "[⿰ F34 Z1]": 10
+      }
+     }
+    },
+    "ebersNK": {
+     "n": 1,
+     "signatures": {
+      "[⿰ F34 Z1]": 1
+     },
+     "classes": {
+      "⿰": 1
+     },
+     "perText": {
+      "PEbers": {
+       "[⿰ F34 Z1]": 1
+      }
+     }
+    },
+    "controlJSesh": {
+     "n": 16,
+     "signatures": {
+      "F34 | Z1": 10,
+      "[⿱ F34 Z1]": 6
+     },
+     "classes": {
+      "apart": 10,
+      "⿱": 6
+     },
+     "perText": {
+      "PBerlin3033": {
+       "F34 | Z1": 10
+      },
+      "PPrisseTeachingKagemni": {
+       "[⿱ F34 Z1]": 6
+      }
+     }
+    }
+   },
+   "byOrientation": {
+    "BritishMuseumEA581|col": {
+     "⿰": 2
+    },
+    "BritishMuseumEA614|row": {
+     "⿰": 7,
+     "⿱": 3,
+     "apart": 1
+    },
+    "PHermitage1115|col": {
+     "⿰": 4,
+     "⿱": 2,
+     "apart": 1
+    },
+    "PHermitage1115|row": {
+     "apart": 2
+    }
+   }
+  },
+  "rn": {
+   "tr": "rn",
+   "signs": [
+    "D21",
+    "N35"
+   ],
+   "byGroup": {
+    "stelaeMK": {
+     "n": 14,
+     "signatures": {
+      "[⿱ D21 N35]": 12,
+      "D21 | N35": 2
+     },
+     "classes": {
+      "⿱": 12,
+      "apart": 2
+     },
+     "perText": {
+      "BritishMuseumEA101": {
+       "[⿱ D21 N35]": 2
+      },
+      "BritishMuseumEA562": {
+       "[⿱ D21 N35]": 1
+      },
+      "BritishMuseumEA567": {
+       "[⿱ D21 N35]": 1
+      },
+      "BritishMuseumEA574": {
+       "[⿱ D21 N35]": 4
+      },
+      "BritishMuseumEA581": {
+       "[⿱ D21 N35]": 1,
+       "D21 | N35": 1
+      },
+      "BritishMuseumEA614": {
+       "[⿱ D21 N35]": 3,
+       "D21 | N35": 1
+      }
+     }
+    },
+    "tutNK": {
+     "n": 4,
+     "signatures": {
+      "D21 | N35": 2,
+      "[⿱ D21 N35]": 2
+     },
+     "classes": {
+      "apart": 2,
+      "⿱": 2
+     },
+     "perText": {
+      "TutankhamunCoffin": {
+       "D21 | N35": 2,
+       "[⿱ D21 N35]": 2
+      }
+     }
+    },
+    "urkNK": {
+     "n": 50,
+     "signatures": {
+      "[⿱ D21 N35]": 33,
+      "D21 | N35": 17
+     },
+     "classes": {
+      "⿱": 33,
+      "apart": 17
+     },
+     "perText": {
+      "UrkIV1": {
+       "[⿱ D21 N35]": 4,
+       "D21 | N35": 2
+      },
+      "UrkIV14": {
+       "D21 | N35": 1,
+       "[⿱ D21 N35]": 1
+      },
+      "UrkIV2": {
+       "[⿱ D21 N35]": 5
+      },
+      "UrkIV20": {
+       "D21 | N35": 1,
+       "[⿱ D21 N35]": 1
+      },
+      "UrkIV21": {
+       "D21 | N35": 3
+      },
+      "UrkIV22": {
+       "[⿱ D21 N35]": 1
+      },
+      "UrkIV25": {
+       "D21 | N35": 1,
+       "[⿱ D21 N35]": 3
+      },
+      "UrkIV26": {
+       "[⿱ D21 N35]": 1
+      },
+      "UrkIV30": {
+       "[⿱ D21 N35]": 2
+      },
+      "UrkIV32": {
+       "D21 | N35": 3,
+       "[⿱ D21 N35]": 3
+      },
+      "UrkIV39": {
+       "[⿱ D21 N35]": 5
+      },
+      "UrkIV41": {
+       "[⿱ D21 N35]": 1,
+       "D21 | N35": 1
+      },
+      "UrkIV42": {
+       "[⿱ D21 N35]": 2
+      },
+      "UrkIV45": {
+       "D21 | N35": 4
+      },
+      "UrkIV5": {
+       "[⿱ D21 N35]": 3
+      },
+      "UrkIV9": {
+       "D21 | N35": 1,
+       "[⿱ D21 N35]": 1
+      }
+     }
+    },
+    "stelaMKres": {
+     "n": 2,
+     "signatures": {
+      "D21 | N35": 1,
+      "[⿱ D21 N35]": 1
+     },
+     "classes": {
+      "apart": 1,
+      "⿱": 1
+     },
+     "perText": {
+      "StelaBerlin1157": {
+       "D21 | N35": 1,
+       "[⿱ D21 N35]": 1
+      }
+     }
+    },
+    "hieraticRES": {
+     "n": 82,
+     "signatures": {
+      "[⿱ D21 N35]": 53,
+      "D21 | N35": 29
+     },
+     "classes": {
+      "⿱": 53,
+      "apart": 29
+     },
+     "perText": {
+      "PBerlin10499": {
+       "[⿱ D21 N35]": 5,
+       "D21 | N35": 2
+      },
+      "PBerlin3023": {
+       "D21 | N35": 9,
+       "[⿱ D21 N35]": 15
+      },
+      "PBerlin3024": {
+       "D21 | N35": 1,
+       "[⿱ D21 N35]": 9
+      },
+      "PBerlin3025": {
+       "D21 | N35": 3,
+       "[⿱ D21 N35]": 5
+      },
+      "PHermitage1115": {
+       "[⿱ D21 N35]": 5,
+       "D21 | N35": 2
+      },
+      "PPrisseTeachingPtahhotep": {
+       "[⿱ D21 N35]": 7,
+       "D21 | N35": 11
+      },
+      "PWestcar": {
+       "[⿱ D21 N35]": 7,
+       "D21 | N35": 1
+      }
+     }
+    },
+    "ebersNK": {
+     "n": 1,
+     "signatures": {
+      "D21 | N35": 1
+     },
+     "classes": {
+      "apart": 1
+     },
+     "perText": {
+      "PEbers": {
+       "D21 | N35": 1
+      }
+     }
+    },
+    "controlJSesh": {
+     "n": 9,
+     "signatures": {
+      "[⿱ D21 N35]": 6,
+      "D21 | N35": 3
+     },
+     "classes": {
+      "⿱": 6,
+      "apart": 3
+     },
+     "perText": {
+      "PBerlin3033": {
+       "[⿱ D21 N35]": 5,
+       "D21 | N35": 1
+      },
+      "PPrisseTeachingKagemni": {
+       "[⿱ D21 N35]": 1,
+       "D21 | N35": 2
+      }
+     }
+    }
+   },
+   "byOrientation": {
+    "BritishMuseumEA562|row": {
+     "⿱": 1
+    },
+    "BritishMuseumEA567|row": {
+     "⿱": 1
+    },
+    "BritishMuseumEA581|col": {
+     "⿱": 1,
+     "apart": 1
+    },
+    "BritishMuseumEA614|col": {
+     "apart": 1
+    },
+    "BritishMuseumEA614|row": {
+     "⿱": 3
+    },
+    "PHermitage1115|col": {
+     "⿱": 1
+    },
+    "PHermitage1115|row": {
+     "⿱": 4,
+     "apart": 2
+    }
+   }
+  },
+  "pr": {
+   "tr": "pr",
+   "signs": [
+    "O1",
+    "Z1"
+   ],
+   "byGroup": {
+    "stelaeMK": {
+     "n": 12,
+     "signatures": {
+      "[⿰ O1 Z1]": 9,
+      "[⿱ O1 Z1]": 2,
+      "O1 | Z1": 1
+     },
+     "classes": {
+      "⿱": 2,
+      "⿰": 9,
+      "apart": 1
+     },
+     "perText": {
+      "BritishMuseumEA562": {
+       "[⿱ O1 Z1]": 1,
+       "[⿰ O1 Z1]": 1
+      },
+      "BritishMuseumEA581": {
+       "[⿱ O1 Z1]": 1,
+       "[⿰ O1 Z1]": 4
+      },
+      "BritishMuseumEA614": {
+       "[⿰ O1 Z1]": 4,
+       "O1 | Z1": 1
+      }
+     }
+    },
+    "tutNK": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "urkNK": {
+     "n": 37,
+     "signatures": {
+      "[⿱ O1 Z1]": 23,
+      "[⿰ O1 Z1]": 14
+     },
+     "classes": {
+      "⿱": 23,
+      "⿰": 14
+     },
+     "perText": {
+      "UrkIV1": {
+       "[⿱ O1 Z1]": 1
+      },
+      "UrkIV12": {
+       "[⿱ O1 Z1]": 1
+      },
+      "UrkIV14": {
+       "[⿱ O1 Z1]": 2
+      },
+      "UrkIV18": {
+       "[⿱ O1 Z1]": 1
+      },
+      "UrkIV20": {
+       "[⿱ O1 Z1]": 1
+      },
+      "UrkIV21": {
+       "[⿱ O1 Z1]": 1
+      },
+      "UrkIV23": {
+       "[⿱ O1 Z1]": 3
+      },
+      "UrkIV24": {
+       "[⿰ O1 Z1]": 5
+      },
+      "UrkIV25": {
+       "[⿰ O1 Z1]": 1
+      },
+      "UrkIV30": {
+       "[⿱ O1 Z1]": 1
+      },
+      "UrkIV32": {
+       "[⿱ O1 Z1]": 1
+      },
+      "UrkIV39": {
+       "[⿱ O1 Z1]": 7,
+       "[⿰ O1 Z1]": 1
+      },
+      "UrkIV40": {
+       "[⿱ O1 Z1]": 1
+      },
+      "UrkIV41": {
+       "[⿰ O1 Z1]": 3
+      },
+      "UrkIV42": {
+       "[⿰ O1 Z1]": 1
+      },
+      "UrkIV44": {
+       "[⿰ O1 Z1]": 1
+      },
+      "UrkIV45": {
+       "[⿰ O1 Z1]": 1,
+       "[⿱ O1 Z1]": 2
+      },
+      "UrkIV6B": {
+       "[⿱ O1 Z1]": 1
+      },
+      "UrkIV9": {
+       "[⿰ O1 Z1]": 1
+      }
+     }
+    },
+    "stelaMKres": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "hieraticRES": {
+     "n": 42,
+     "signatures": {
+      "[⿰ O1 Z1]": 27,
+      "O1 | Z1": 12,
+      "[⿱ O1 Z1]": 3
+     },
+     "classes": {
+      "⿰": 27,
+      "apart": 12,
+      "⿱": 3
+     },
+     "perText": {
+      "PBerlin10499": {
+       "O1 | Z1": 3
+      },
+      "PBerlin3023": {
+       "O1 | Z1": 4,
+       "[⿱ O1 Z1]": 2,
+       "[⿰ O1 Z1]": 1
+      },
+      "PBerlin3024": {
+       "[⿰ O1 Z1]": 3
+      },
+      "PHermitage1115": {
+       "O1 | Z1": 2,
+       "[⿱ O1 Z1]": 1
+      },
+      "PPrisseTeachingPtahhotep": {
+       "[⿰ O1 Z1]": 2
+      },
+      "PWestcar": {
+       "[⿰ O1 Z1]": 21,
+       "O1 | Z1": 3
+      }
+     }
+    },
+    "ebersNK": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "controlJSesh": {
+     "n": 16,
+     "signatures": {
+      "O1 | Z1": 14,
+      "[⿰ O1 Z1]": 1,
+      "[⿱ O1 Z1]": 1
+     },
+     "classes": {
+      "apart": 14,
+      "⿰": 1,
+      "⿱": 1
+     },
+     "perText": {
+      "PBerlin3033": {
+       "O1 | Z1": 14,
+       "[⿰ O1 Z1]": 1
+      },
+      "PPrisseTeachingKagemni": {
+       "[⿱ O1 Z1]": 1
+      }
+     }
+    }
+   },
+   "byOrientation": {
+    "BritishMuseumEA562|row": {
+     "⿱": 1,
+     "⿰": 1
+    },
+    "BritishMuseumEA581|col": {
+     "⿱": 1,
+     "⿰": 4
+    },
+    "BritishMuseumEA614|col": {
+     "⿰": 1
+    },
+    "BritishMuseumEA614|row": {
+     "⿰": 3,
+     "apart": 1
+    },
+    "PHermitage1115|row": {
+     "apart": 2,
+     "⿱": 1
+    }
+   }
+  },
+  "hm": {
+   "tr": "ḥm",
+   "signs": [
+    "U36",
+    "Z1"
+   ],
+   "byGroup": {
+    "stelaeMK": {
+     "n": 13,
+     "signatures": {
+      "U36 | Z1": 7,
+      "[⿰ U36 Z1]": 6
+     },
+     "classes": {
+      "⿰": 6,
+      "apart": 7
+     },
+     "perText": {
+      "BritishMuseumEA101": {
+       "[⿰ U36 Z1]": 2
+      },
+      "BritishMuseumEA562": {
+       "[⿰ U36 Z1]": 1
+      },
+      "BritishMuseumEA574": {
+       "U36 | Z1": 2,
+       "[⿰ U36 Z1]": 1
+      },
+      "BritishMuseumEA586": {
+       "U36 | Z1": 2
+      },
+      "BritishMuseumEA614": {
+       "U36 | Z1": 3,
+       "[⿰ U36 Z1]": 2
+      }
+     }
+    },
+    "tutNK": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "urkNK": {
+     "n": 71,
+     "signatures": {
+      "[⿰ U36 Z1]": 55,
+      "U36 | Z1": 16
+     },
+     "classes": {
+      "⿰": 55,
+      "apart": 16
+     },
+     "perText": {
+      "UrkIV1": {
+       "[⿰ U36 Z1]": 29,
+       "U36 | Z1": 4
+      },
+      "UrkIV10": {
+       "[⿰ U36 Z1]": 1
+      },
+      "UrkIV12": {
+       "U36 | Z1": 1
+      },
+      "UrkIV14": {
+       "U36 | Z1": 1
+      },
+      "UrkIV20": {
+       "U36 | Z1": 2,
+       "[⿰ U36 Z1]": 6
+      },
+      "UrkIV24": {
+       "[⿰ U36 Z1]": 1
+      },
+      "UrkIV25": {
+       "[⿰ U36 Z1]": 1
+      },
+      "UrkIV26": {
+       "[⿰ U36 Z1]": 1
+      },
+      "UrkIV29": {
+       "U36 | Z1": 1
+      },
+      "UrkIV32": {
+       "U36 | Z1": 1
+      },
+      "UrkIV34": {
+       "[⿰ U36 Z1]": 3,
+       "U36 | Z1": 1
+      },
+      "UrkIV39": {
+       "U36 | Z1": 1,
+       "[⿰ U36 Z1]": 2
+      },
+      "UrkIV40": {
+       "[⿰ U36 Z1]": 4
+      },
+      "UrkIV45": {
+       "[⿰ U36 Z1]": 1
+      },
+      "UrkIV5": {
+       "U36 | Z1": 1
+      },
+      "UrkIV6B": {
+       "U36 | Z1": 1,
+       "[⿰ U36 Z1]": 1
+      },
+      "UrkIV7": {
+       "U36 | Z1": 2,
+       "[⿰ U36 Z1]": 5
+      }
+     }
+    },
+    "stelaMKres": {
+     "n": 1,
+     "signatures": {
+      "U36 | Z1": 1
+     },
+     "classes": {
+      "apart": 1
+     },
+     "perText": {
+      "StelaBerlin1157": {
+       "U36 | Z1": 1
+      }
+     }
+    },
+    "hieraticRES": {
+     "n": 58,
+     "signatures": {
+      "[⿰ U36 Z1]": 39,
+      "U36 | Z1": 19
+     },
+     "classes": {
+      "apart": 19,
+      "⿰": 39
+     },
+     "perText": {
+      "PBerlin3023": {
+       "U36 | Z1": 3
+      },
+      "PBerlin3025": {
+       "U36 | Z1": 2
+      },
+      "PPrisseTeachingPtahhotep": {
+       "U36 | Z1": 2
+      },
+      "PWestcar": {
+       "U36 | Z1": 12,
+       "[⿰ U36 Z1]": 39
+      }
+     }
+    },
+    "ebersNK": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "controlJSesh": {
+     "n": 42,
+     "signatures": {
+      "U36 | Z1": 41,
+      "[⿰ U36 Z1]": 1
+     },
+     "classes": {
+      "apart": 41,
+      "⿰": 1
+     },
+     "perText": {
+      "PBerlin3033": {
+       "U36 | Z1": 39,
+       "[⿰ U36 Z1]": 1
+      },
+      "PPrisseTeachingKagemni": {
+       "U36 | Z1": 2
+      }
+     }
+    }
+   },
+   "byOrientation": {
+    "BritishMuseumEA101|col": {
+     "⿰": 2
+    },
+    "BritishMuseumEA562|row": {
+     "⿰": 1
+    },
+    "BritishMuseumEA614|row": {
+     "apart": 3,
+     "⿰": 2
+    }
+   }
+  },
+  "mAa-xrw": {
+   "tr": "mꜣꜥ-ḫrw",
+   "signs": [
+    "Aa11",
+    "P8"
+   ],
+   "byGroup": {
+    "stelaeMK": {
+     "n": 1,
+     "signatures": {
+      "Aa11 | P8": 1
+     },
+     "classes": {
+      "apart": 1
+     },
+     "perText": {
+      "BritishMuseumEA101": {
+       "Aa11 | P8": 1
+      }
+     }
+    },
+    "tutNK": {
+     "n": 9,
+     "signatures": {
+      "[⿱ Aa11 P8]": 7,
+      "Aa11 | P8": 1,
+      "[⿰ Aa11 P8]": 1
+     },
+     "classes": {
+      "⿱": 7,
+      "apart": 1,
+      "⿰": 1
+     },
+     "perText": {
+      "TutankhamunCoffin": {
+       "[⿱ Aa11 P8]": 7,
+       "Aa11 | P8": 1
+      },
+      "TutankhamunGoldMask": {
+       "[⿰ Aa11 P8]": 1
+      }
+     }
+    },
+    "urkNK": {
+     "n": 60,
+     "signatures": {
+      "[⿱ Aa11 P8]": 31,
+      "[⿰ Aa11 P8]": 29
+     },
+     "classes": {
+      "⿰": 29,
+      "⿱": 31
+     },
+     "perText": {
+      "UrkIV1": {
+       "[⿰ Aa11 P8]": 1,
+       "[⿱ Aa11 P8]": 4
+      },
+      "UrkIV17": {
+       "[⿱ Aa11 P8]": 1,
+       "[⿰ Aa11 P8]": 1
+      },
+      "UrkIV18": {
+       "[⿰ Aa11 P8]": 2
+      },
+      "UrkIV2": {
+       "[⿱ Aa11 P8]": 1
+      },
+      "UrkIV20": {
+       "[⿰ Aa11 P8]": 2
+      },
+      "UrkIV22": {
+       "[⿰ Aa11 P8]": 1,
+       "[⿱ Aa11 P8]": 1
+      },
+      "UrkIV23": {
+       "[⿱ Aa11 P8]": 3,
+       "[⿰ Aa11 P8]": 2
+      },
+      "UrkIV25": {
+       "[⿱ Aa11 P8]": 1,
+       "[⿰ Aa11 P8]": 2
+      },
+      "UrkIV27": {
+       "[⿰ Aa11 P8]": 1
+      },
+      "UrkIV35": {
+       "[⿰ Aa11 P8]": 1
+      },
+      "UrkIV40": {
+       "[⿱ Aa11 P8]": 1,
+       "[⿰ Aa11 P8]": 1
+      },
+      "UrkIV41": {
+       "[⿱ Aa11 P8]": 1
+      },
+      "UrkIV42": {
+       "[⿱ Aa11 P8]": 3
+      },
+      "UrkIV44": {
+       "[⿰ Aa11 P8]": 2,
+       "[⿱ Aa11 P8]": 1
+      },
+      "UrkIV45": {
+       "[⿱ Aa11 P8]": 2,
+       "[⿰ Aa11 P8]": 4
+      },
+      "UrkIV8": {
+       "[⿱ Aa11 P8]": 4,
+       "[⿰ Aa11 P8]": 1
+      },
+      "UrkIV9": {
+       "[⿱ Aa11 P8]": 8,
+       "[⿰ Aa11 P8]": 8
+      }
+     }
+    },
+    "stelaMKres": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "hieraticRES": {
+     "n": 3,
+     "signatures": {
+      "Aa11 | P8": 3
+     },
+     "classes": {
+      "apart": 3
+     },
+     "perText": {
+      "PBerlin3023": {
+       "Aa11 | P8": 1
+      },
+      "PBerlin3025": {
+       "Aa11 | P8": 1
+      },
+      "PWestcar": {
+       "Aa11 | P8": 1
+      }
+     }
+    },
+    "ebersNK": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "controlJSesh": {
+     "n": 1,
+     "signatures": {
+      "Aa11 | P8": 1
+     },
+     "classes": {
+      "apart": 1
+     },
+     "perText": {
+      "PBerlin3033": {
+       "Aa11 | P8": 1
+      }
+     }
+    }
+   },
+   "byOrientation": {}
+  },
+  "wsir": {
+   "tr": "Wsjr (Q1 D4)",
+   "signs": [
+    "Q1",
+    "D4"
+   ],
+   "byGroup": {
+    "stelaeMK": {
+     "n": 13,
+     "signatures": {
+      "Q1 | D4": 10,
+      "[⿰ Q1 D4]": 2,
+      "[⿱ Q1 D4]": 1
+     },
+     "classes": {
+      "apart": 10,
+      "⿱": 1,
+      "⿰": 2
+     },
+     "perText": {
+      "BritishMuseumEA101": {
+       "Q1 | D4": 3,
+       "[⿱ Q1 D4]": 1,
+       "[⿰ Q1 D4]": 1
+      },
+      "BritishMuseumEA567": {
+       "Q1 | D4": 5,
+       "[⿰ Q1 D4]": 1
+      },
+      "BritishMuseumEA574": {
+       "Q1 | D4": 2
+      }
+     }
+    },
+    "tutNK": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "urkNK": {
+     "n": 8,
+     "signatures": {
+      "Q1 | D4": 6,
+      "[⿰ Q1 D4]": 2
+     },
+     "classes": {
+      "apart": 6,
+      "⿰": 2
+     },
+     "perText": {
+      "UrkIV14": {
+       "Q1 | D4": 1
+      },
+      "UrkIV35": {
+       "[⿰ Q1 D4]": 1
+      },
+      "UrkIV39": {
+       "[⿰ Q1 D4]": 1,
+       "Q1 | D4": 4
+      },
+      "UrkIV8": {
+       "Q1 | D4": 1
+      }
+     }
+    },
+    "stelaMKres": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "hieraticRES": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "ebersNK": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "controlJSesh": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    }
+   },
+   "byOrientation": {
+    "BritishMuseumEA567|row": {
+     "apart": 5,
+     "⿰": 1
+    }
+   }
+  },
+  "wsir2": {
+   "tr": "Wsjr (D4 Q1)",
+   "signs": [
+    "D4",
+    "Q1"
+   ],
+   "byGroup": {
+    "stelaeMK": {
+     "n": 6,
+     "signatures": {
+      "[⿱ D4 Q1]": 3,
+      "D4 | Q1": 2,
+      "[⿰ D4 Q1]": 1
+     },
+     "classes": {
+      "⿰": 1,
+      "⿱": 3,
+      "apart": 2
+     },
+     "perText": {
+      "BritishMuseumEA101": {
+       "[⿰ D4 Q1]": 1
+      },
+      "BritishMuseumEA162": {
+       "[⿱ D4 Q1]": 2
+      },
+      "BritishMuseumEA581": {
+       "[⿱ D4 Q1]": 1
+      },
+      "BritishMuseumEA614": {
+       "D4 | Q1": 2
+      }
+     }
+    },
+    "tutNK": {
+     "n": 16,
+     "signatures": {
+      "[⿱ D4 Q1]": 11,
+      "D4 | Q1": 5
+     },
+     "classes": {
+      "apart": 5,
+      "⿱": 11
+     },
+     "perText": {
+      "TutankhamunCoffin": {
+       "D4 | Q1": 3,
+       "[⿱ D4 Q1]": 11
+      },
+      "TutankhamunGoldMask": {
+       "D4 | Q1": 2
+      }
+     }
+    },
+    "urkNK": {
+     "n": 3,
+     "signatures": {
+      "[⿱ D4 Q1]": 3
+     },
+     "classes": {
+      "⿱": 3
+     },
+     "perText": {
+      "UrkIV27": {
+       "[⿱ D4 Q1]": 2
+      },
+      "UrkIV45": {
+       "[⿱ D4 Q1]": 1
+      }
+     }
+    },
+    "stelaMKres": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "hieraticRES": {
+     "n": 1,
+     "signatures": {
+      "D4 | Q1": 1
+     },
+     "classes": {
+      "apart": 1
+     },
+     "perText": {
+      "PPrisseTeachingPtahhotep": {
+       "D4 | Q1": 1
+      }
+     }
+    },
+    "ebersNK": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "controlJSesh": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    }
+   },
+   "byOrientation": {
+    "BritishMuseumEA162|col": {
+     "⿱": 1
+    },
+    "BritishMuseumEA162|row": {
+     "⿱": 1
+    },
+    "BritishMuseumEA581|row": {
+     "⿱": 1
+    },
+    "BritishMuseumEA614|col": {
+     "apart": 2
+    }
+   }
+  },
+  "Htp": {
+   "tr": "ḥtp",
+   "signs": [
+    "R4",
+    "X1",
+    "Q3"
+   ],
+   "byGroup": {
+    "stelaeMK": {
+     "n": 20,
+     "signatures": {
+      "[⿱ R4 [⿰ X1 Q3]]": 17,
+      "[⿱ R4 [⿱ X1 Q3]]": 1,
+      "R4 | [⿱ X1 Q3]": 1,
+      "[⿰ R4 [⿱ X1 Q3]]": 1
+     },
+     "classes": null,
+     "perText": {
+      "BritishMuseumEA101": {
+       "[⿱ R4 [⿰ X1 Q3]]": 2
+      },
+      "BritishMuseumEA162": {
+       "[⿱ R4 [⿰ X1 Q3]]": 3
+      },
+      "BritishMuseumEA562": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      },
+      "BritishMuseumEA567": {
+       "[⿱ R4 [⿰ X1 Q3]]": 5
+      },
+      "BritishMuseumEA581": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      },
+      "BritishMuseumEA614": {
+       "[⿱ R4 [⿰ X1 Q3]]": 5,
+       "[⿱ R4 [⿱ X1 Q3]]": 1,
+       "R4 | [⿱ X1 Q3]": 1,
+       "[⿰ R4 [⿱ X1 Q3]]": 1
+      }
+     }
+    },
+    "tutNK": {
+     "n": 1,
+     "signatures": {
+      "[⿱ R4 [⿰ X1 Q3]]": 1
+     },
+     "classes": null,
+     "perText": {
+      "TutankhamunCoffin": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      }
+     }
+    },
+    "urkNK": {
+     "n": 33,
+     "signatures": {
+      "[⿱ R4 [⿰ X1 Q3]]": 22,
+      "[enc [⿱ R4 [⿰ X1 Q3]]]": 10,
+      "[⿱ R4 X1 Q3]": 1
+     },
+     "classes": null,
+     "perText": {
+      "UrkIV1": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      },
+      "UrkIV12": {
+       "[enc [⿱ R4 [⿰ X1 Q3]]]": 2,
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      },
+      "UrkIV14": {
+       "[enc [⿱ R4 [⿰ X1 Q3]]]": 2,
+       "[⿱ R4 [⿰ X1 Q3]]": 2
+      },
+      "UrkIV16": {
+       "[enc [⿱ R4 [⿰ X1 Q3]]]": 1
+      },
+      "UrkIV17": {
+       "[enc [⿱ R4 [⿰ X1 Q3]]]": 1,
+       "[⿱ R4 [⿰ X1 Q3]]": 2
+      },
+      "UrkIV2": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      },
+      "UrkIV20": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      },
+      "UrkIV21": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      },
+      "UrkIV24": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      },
+      "UrkIV25": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      },
+      "UrkIV27": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      },
+      "UrkIV30": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      },
+      "UrkIV32": {
+       "[⿱ R4 X1 Q3]": 1
+      },
+      "UrkIV39": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      },
+      "UrkIV41": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      },
+      "UrkIV42": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      },
+      "UrkIV45": {
+       "[⿱ R4 [⿰ X1 Q3]]": 3
+      },
+      "UrkIV5": {
+       "[enc [⿱ R4 [⿰ X1 Q3]]]": 1
+      },
+      "UrkIV7": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      },
+      "UrkIV8": {
+       "[enc [⿱ R4 [⿰ X1 Q3]]]": 3,
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      },
+      "UrkIV9": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      }
+     }
+    },
+    "stelaMKres": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "hieraticRES": {
+     "n": 18,
+     "signatures": {
+      "[⿱ R4 X1] | Q3": 15,
+      "R4 | [⿱ X1 Q3]": 2,
+      "[⿱ R4 [⿰ X1 Q3]]": 1
+     },
+     "classes": null,
+     "perText": {
+      "PBerlin3023": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      },
+      "PBerlin3024": {
+       "[⿱ R4 X1] | Q3": 1,
+       "R4 | [⿱ X1 Q3]": 1
+      },
+      "PHermitage1115": {
+       "[⿱ R4 X1] | Q3": 2
+      },
+      "PPrisseTeachingPtahhotep": {
+       "[⿱ R4 X1] | Q3": 10,
+       "R4 | [⿱ X1 Q3]": 1
+      },
+      "PWestcar": {
+       "[⿱ R4 X1] | Q3": 2
+      }
+     }
+    },
+    "ebersNK": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "controlJSesh": {
+     "n": 3,
+     "signatures": {
+      "[⿱ R4 X1] | Q3": 2,
+      "[⿱ R4 [⿰ X1 Q3]]": 1
+     },
+     "classes": null,
+     "perText": {
+      "PBerlin3033": {
+       "[⿱ R4 X1] | Q3": 2
+      },
+      "PPrisseTeachingKagemni": {
+       "[⿱ R4 [⿰ X1 Q3]]": 1
+      }
+     }
+    }
+   },
+   "byOrientation": {
+    "BritishMuseumEA162|row": {
+     "[⿱ R4 [⿰ X1 Q3]]": 2
+    },
+    "BritishMuseumEA562|row": {
+     "[⿱ R4 [⿰ X1 Q3]]": 1
+    },
+    "BritishMuseumEA567|row": {
+     "[⿱ R4 [⿰ X1 Q3]]": 5
+    },
+    "BritishMuseumEA581|row": {
+     "[⿱ R4 [⿰ X1 Q3]]": 1
+    },
+    "BritishMuseumEA614|col": {
+     "[⿱ R4 [⿰ X1 Q3]]": 4,
+     "[⿱ R4 [⿱ X1 Q3]]": 1,
+     "R4 | [⿱ X1 Q3]": 1,
+     "[⿰ R4 [⿱ X1 Q3]]": 1
+    },
+    "PHermitage1115|col": {
+     "[⿱ R4 X1] | Q3": 1
+    },
+    "PHermitage1115|row": {
+     "[⿱ R4 X1] | Q3": 1
+    }
+   }
+  },
+  "nswt": {
+   "tr": "nswt",
+   "signs": [
+    "M23",
+    "X1",
+    "N35"
+   ],
+   "byGroup": {
+    "stelaeMK": {
+     "n": 10,
+     "signatures": {
+      "[⿰ M23 [⿱ X1 N35]]": 5,
+      "M23 | [⿱ X1 N35]": 5
+     },
+     "classes": null,
+     "perText": {
+      "BritishMuseumEA101": {
+       "[⿰ M23 [⿱ X1 N35]]": 3,
+       "M23 | [⿱ X1 N35]": 1
+      },
+      "BritishMuseumEA562": {
+       "M23 | [⿱ X1 N35]": 2
+      },
+      "BritishMuseumEA581": {
+       "[⿰ M23 [⿱ X1 N35]]": 1
+      },
+      "BritishMuseumEA586": {
+       "M23 | [⿱ X1 N35]": 1,
+       "[⿰ M23 [⿱ X1 N35]]": 1
+      },
+      "BritishMuseumEA614": {
+       "M23 | [⿱ X1 N35]": 1
+      }
+     }
+    },
+    "tutNK": {
+     "n": 11,
+     "signatures": {
+      "[⿰ M23 [⿱ X1 N35]]": 7,
+      "M23 | [⿱ X1 N35]": 4
+     },
+     "classes": null,
+     "perText": {
+      "TutankhamunCoffin": {
+       "[⿰ M23 [⿱ X1 N35]]": 7,
+       "M23 | [⿱ X1 N35]": 3
+      },
+      "TutankhamunGoldMask": {
+       "M23 | [⿱ X1 N35]": 1
+      }
+     }
+    },
+    "urkNK": {
+     "n": 34,
+     "signatures": {
+      "M23 | [⿱ X1 N35]": 27,
+      "[⿰ M23 [⿱ X1 N35]]": 7
+     },
+     "classes": null,
+     "perText": {
+      "UrkIV10": {
+       "M23 | [⿱ X1 N35]": 1,
+       "[⿰ M23 [⿱ X1 N35]]": 1
+      },
+      "UrkIV2": {
+       "[⿰ M23 [⿱ X1 N35]]": 1,
+       "M23 | [⿱ X1 N35]": 4
+      },
+      "UrkIV23": {
+       "M23 | [⿱ X1 N35]": 2
+      },
+      "UrkIV24": {
+       "M23 | [⿱ X1 N35]": 1
+      },
+      "UrkIV3": {
+       "M23 | [⿱ X1 N35]": 1
+      },
+      "UrkIV30": {
+       "M23 | [⿱ X1 N35]": 2
+      },
+      "UrkIV32": {
+       "M23 | [⿱ X1 N35]": 2
+      },
+      "UrkIV39": {
+       "M23 | [⿱ X1 N35]": 2
+      },
+      "UrkIV40": {
+       "[⿰ M23 [⿱ X1 N35]]": 1
+      },
+      "UrkIV41": {
+       "M23 | [⿱ X1 N35]": 1
+      },
+      "UrkIV44": {
+       "[⿰ M23 [⿱ X1 N35]]": 2,
+       "M23 | [⿱ X1 N35]": 1
+      },
+      "UrkIV45": {
+       "M23 | [⿱ X1 N35]": 4
+      },
+      "UrkIV7": {
+       "[⿰ M23 [⿱ X1 N35]]": 1,
+       "M23 | [⿱ X1 N35]": 1
+      },
+      "UrkIV9": {
+       "M23 | [⿱ X1 N35]": 5,
+       "[⿰ M23 [⿱ X1 N35]]": 1
+      }
+     }
+    },
+    "stelaMKres": {
+     "n": 1,
+     "signatures": {
+      "M23 | [⿱ X1 N35]": 1
+     },
+     "classes": null,
+     "perText": {
+      "StelaBerlin1157": {
+       "M23 | [⿱ X1 N35]": 1
+      }
+     }
+    },
+    "hieraticRES": {
+     "n": 34,
+     "signatures": {
+      "M23 | [⿱ X1 N35]": 34
+     },
+     "classes": null,
+     "perText": {
+      "PBerlin10499": {
+       "M23 | [⿱ X1 N35]": 1
+      },
+      "PBerlin3023": {
+       "M23 | [⿱ X1 N35]": 2
+      },
+      "PHermitage1115": {
+       "M23 | [⿱ X1 N35]": 1
+      },
+      "PPrisseTeachingPtahhotep": {
+       "M23 | [⿱ X1 N35]": 5
+      },
+      "PWestcar": {
+       "M23 | [⿱ X1 N35]": 25
+      }
+     }
+    },
+    "ebersNK": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "controlJSesh": {
+     "n": 24,
+     "signatures": {
+      "M23 | [⿱ X1 N35]": 24
+     },
+     "classes": null,
+     "perText": {
+      "PBerlin3033": {
+       "M23 | [⿱ X1 N35]": 23
+      },
+      "PPrisseTeachingKagemni": {
+       "M23 | [⿱ X1 N35]": 1
+      }
+     }
+    }
+   },
+   "byOrientation": {
+    "BritishMuseumEA101|col": {
+     "[⿰ M23 [⿱ X1 N35]]": 3
+    },
+    "BritishMuseumEA562|row": {
+     "M23 | [⿱ X1 N35]": 2
+    },
+    "BritishMuseumEA581|col": {
+     "[⿰ M23 [⿱ X1 N35]]": 1
+    },
+    "BritishMuseumEA614|row": {
+     "M23 | [⿱ X1 N35]": 1
+    },
+    "PHermitage1115|col": {
+     "M23 | [⿱ X1 N35]": 1
+    }
+   }
+  },
+  "anx": {
+   "tr": "ꜥnḫ",
+   "signs": [
+    "S34",
+    "N35",
+    "Aa1"
+   ],
+   "byGroup": {
+    "stelaeMK": {
+     "n": 3,
+     "signatures": {
+      "S34 | [⿱ N35 Aa1]": 3
+     },
+     "classes": null,
+     "perText": {
+      "BritishMuseumEA562": {
+       "S34 | [⿱ N35 Aa1]": 2
+      },
+      "BritishMuseumEA614": {
+       "S34 | [⿱ N35 Aa1]": 1
+      }
+     }
+    },
+    "tutNK": {
+     "n": 5,
+     "signatures": {
+      "[⿰ S34 [⿱ N35 Aa1]]": 2,
+      "S34 | [⿱ N35 Aa1]": 2,
+      "[enc S34 [⿱ N35 Aa1]]": 1
+     },
+     "classes": null,
+     "perText": {
+      "TutankhamunCoffin": {
+       "[⿰ S34 [⿱ N35 Aa1]]": 2,
+       "S34 | [⿱ N35 Aa1]": 2,
+       "[enc S34 [⿱ N35 Aa1]]": 1
+      }
+     }
+    },
+    "urkNK": {
+     "n": 11,
+     "signatures": {
+      "S34 | [⿱ N35 Aa1]": 11
+     },
+     "classes": null,
+     "perText": {
+      "UrkIV1": {
+       "S34 | [⿱ N35 Aa1]": 1
+      },
+      "UrkIV32": {
+       "S34 | [⿱ N35 Aa1]": 1
+      },
+      "UrkIV45": {
+       "S34 | [⿱ N35 Aa1]": 6
+      },
+      "UrkIV5": {
+       "S34 | [⿱ N35 Aa1]": 1
+      },
+      "UrkIV9": {
+       "S34 | [⿱ N35 Aa1]": 2
+      }
+     }
+    },
+    "stelaMKres": {
+     "n": 1,
+     "signatures": {
+      "S34 | [⿱ N35 Aa1]": 1
+     },
+     "classes": null,
+     "perText": {
+      "StelaBerlin1157": {
+       "S34 | [⿱ N35 Aa1]": 1
+      }
+     }
+    },
+    "hieraticRES": {
+     "n": 38,
+     "signatures": {
+      "S34 | [⿱ N35 Aa1]": 30,
+      "[⿰ S34 [⿱ N35 Aa1]]": 8
+     },
+     "classes": null,
+     "perText": {
+      "PBerlin10499": {
+       "S34 | [⿱ N35 Aa1]": 1
+      },
+      "PBerlin3023": {
+       "S34 | [⿱ N35 Aa1]": 5
+      },
+      "PBerlin3024": {
+       "[⿰ S34 [⿱ N35 Aa1]]": 7,
+       "S34 | [⿱ N35 Aa1]": 1
+      },
+      "PBerlin3025": {
+       "S34 | [⿱ N35 Aa1]": 1
+      },
+      "PHermitage1115": {
+       "S34 | [⿱ N35 Aa1]": 1
+      },
+      "PPrisseTeachingPtahhotep": {
+       "S34 | [⿱ N35 Aa1]": 11
+      },
+      "PWestcar": {
+       "S34 | [⿱ N35 Aa1]": 10,
+       "[⿰ S34 [⿱ N35 Aa1]]": 1
+      }
+     }
+    },
+    "ebersNK": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "controlJSesh": {
+     "n": 7,
+     "signatures": {
+      "S34 | [⿱ N35 Aa1]": 7
+     },
+     "classes": null,
+     "perText": {
+      "PBerlin3033": {
+       "S34 | [⿱ N35 Aa1]": 7
+      }
+     }
+    }
+   },
+   "byOrientation": {
+    "BritishMuseumEA562|row": {
+     "S34 | [⿱ N35 Aa1]": 2
+    },
+    "PHermitage1115|col": {
+     "S34 | [⿱ N35 Aa1]": 1
+    }
+   }
+  },
+  "imn": {
+   "tr": "Jmn / jmn",
+   "signs": [
+    "M17",
+    "Y5",
+    "N35"
+   ],
+   "byGroup": {
+    "stelaeMK": {
+     "n": 8,
+     "signatures": {
+      "[⿰ M17 [⿱ Y5 N35]]": 5,
+      "M17 | [⿱ Y5 N35]": 3
+     },
+     "classes": null,
+     "perText": {
+      "BritishMuseumEA162": {
+       "M17 | [⿱ Y5 N35]": 1,
+       "[⿰ M17 [⿱ Y5 N35]]": 3
+      },
+      "BritishMuseumEA567": {
+       "M17 | [⿱ Y5 N35]": 1,
+       "[⿰ M17 [⿱ Y5 N35]]": 1
+      },
+      "BritishMuseumEA586": {
+       "M17 | [⿱ Y5 N35]": 1,
+       "[⿰ M17 [⿱ Y5 N35]]": 1
+      }
+     }
+    },
+    "tutNK": {
+     "n": 11,
+     "signatures": {
+      "[enc [⿰ M17 [⿱ Y5 N35]]]": 8,
+      "[enc M17 [⿱ Y5 N35]]": 3
+     },
+     "classes": null,
+     "perText": {
+      "TutankhamunCoffin": {
+       "[enc [⿰ M17 [⿱ Y5 N35]]]": 8,
+       "[enc M17 [⿱ Y5 N35]]": 3
+      }
+     }
+    },
+    "urkNK": {
+     "n": 70,
+     "signatures": {
+      "M17 | [⿱ Y5 N35]": 34,
+      "[⿰ M17 [⿱ Y5 N35]]": 29,
+      "[enc [⿰ M17 [⿱ Y5 N35]]]": 6,
+      "[enc M17 [⿱ Y5 N35]]": 1
+     },
+     "classes": null,
+     "perText": {
+      "UrkIV1": {
+       "M17 | [⿱ Y5 N35]": 1
+      },
+      "UrkIV10": {
+       "[⿰ M17 [⿱ Y5 N35]]": 1
+      },
+      "UrkIV12": {
+       "[⿰ M17 [⿱ Y5 N35]]": 1,
+       "[enc [⿰ M17 [⿱ Y5 N35]]]": 2,
+       "M17 | [⿱ Y5 N35]": 2
+      },
+      "UrkIV14": {
+       "[enc [⿰ M17 [⿱ Y5 N35]]]": 1
+      },
+      "UrkIV16": {
+       "[enc [⿰ M17 [⿱ Y5 N35]]]": 1
+      },
+      "UrkIV17": {
+       "[enc [⿰ M17 [⿱ Y5 N35]]]": 1
+      },
+      "UrkIV18": {
+       "M17 | [⿱ Y5 N35]": 1
+      },
+      "UrkIV19": {
+       "M17 | [⿱ Y5 N35]": 1
+      },
+      "UrkIV20": {
+       "[⿰ M17 [⿱ Y5 N35]]": 3,
+       "M17 | [⿱ Y5 N35]": 1
+      },
+      "UrkIV22": {
+       "[⿰ M17 [⿱ Y5 N35]]": 1
+      },
+      "UrkIV23": {
+       "[⿰ M17 [⿱ Y5 N35]]": 3,
+       "M17 | [⿱ Y5 N35]": 5
+      },
+      "UrkIV24": {
+       "M17 | [⿱ Y5 N35]": 7,
+       "[⿰ M17 [⿱ Y5 N35]]": 4
+      },
+      "UrkIV32": {
+       "M17 | [⿱ Y5 N35]": 2,
+       "[⿰ M17 [⿱ Y5 N35]]": 1
+      },
+      "UrkIV33": {
+       "M17 | [⿱ Y5 N35]": 3
+      },
+      "UrkIV36": {
+       "[enc [⿰ M17 [⿱ Y5 N35]]]": 1
+      },
+      "UrkIV37": {
+       "[⿰ M17 [⿱ Y5 N35]]": 1
+      },
+      "UrkIV38": {
+       "[enc M17 [⿱ Y5 N35]]": 1,
+       "M17 | [⿱ Y5 N35]": 1,
+       "[⿰ M17 [⿱ Y5 N35]]": 3
+      },
+      "UrkIV39": {
+       "[⿰ M17 [⿱ Y5 N35]]": 1
+      },
+      "UrkIV40": {
+       "M17 | [⿱ Y5 N35]": 1
+      },
+      "UrkIV41": {
+       "[⿰ M17 [⿱ Y5 N35]]": 2,
+       "M17 | [⿱ Y5 N35]": 2
+      },
+      "UrkIV42": {
+       "[⿰ M17 [⿱ Y5 N35]]": 1,
+       "M17 | [⿱ Y5 N35]": 3
+      },
+      "UrkIV44": {
+       "[⿰ M17 [⿱ Y5 N35]]": 1
+      },
+      "UrkIV45": {
+       "M17 | [⿱ Y5 N35]": 1,
+       "[⿰ M17 [⿱ Y5 N35]]": 1
+      },
+      "UrkIV5": {
+       "[⿰ M17 [⿱ Y5 N35]]": 4,
+       "M17 | [⿱ Y5 N35]": 2
+      },
+      "UrkIV6B": {
+       "[⿰ M17 [⿱ Y5 N35]]": 1
+      },
+      "UrkIV8": {
+       "M17 | [⿱ Y5 N35]": 1
+      }
+     }
+    },
+    "stelaMKres": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "hieraticRES": {
+     "n": 5,
+     "signatures": {
+      "M17 | [⿱ Y5 N35]": 5
+     },
+     "classes": null,
+     "perText": {
+      "PBerlin3023": {
+       "M17 | [⿱ Y5 N35]": 1
+      },
+      "PHermitage1115": {
+       "M17 | [⿱ Y5 N35]": 2
+      },
+      "PWestcar": {
+       "M17 | [⿱ Y5 N35]": 2
+      }
+     }
+    },
+    "ebersNK": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "controlJSesh": {
+     "n": 2,
+     "signatures": {
+      "M17 | [⿱ Y5 N35]": 2
+     },
+     "classes": null,
+     "perText": {
+      "PBerlin3033": {
+       "M17 | [⿱ Y5 N35]": 2
+      }
+     }
+    }
+   },
+   "byOrientation": {
+    "BritishMuseumEA162|col": {
+     "[⿰ M17 [⿱ Y5 N35]]": 1
+    },
+    "BritishMuseumEA162|row": {
+     "M17 | [⿱ Y5 N35]": 1
+    },
+    "BritishMuseumEA567|col": {
+     "[⿰ M17 [⿱ Y5 N35]]": 1
+    },
+    "BritishMuseumEA567|row": {
+     "M17 | [⿱ Y5 N35]": 1
+    },
+    "PHermitage1115|col": {
+     "M17 | [⿱ Y5 N35]": 2
+    }
+   }
+  },
+  "Dt": {
+   "tr": "ḏt",
+   "signs": [
+    "I10",
+    "X1",
+    "N17"
+   ],
+   "byGroup": {
+    "stelaeMK": {
+     "n": 11,
+     "signatures": {
+      "[ins I10 [⿱ X1 N17]]": 9,
+      "[⿱ [ins I10 X1] N17]": 2
+     },
+     "classes": null,
+     "perText": {
+      "BritishMuseumEA101": {
+       "[ins I10 [⿱ X1 N17]]": 6
+      },
+      "BritishMuseumEA562": {
+       "[ins I10 [⿱ X1 N17]]": 1
+      },
+      "BritishMuseumEA567": {
+       "[ins I10 [⿱ X1 N17]]": 1
+      },
+      "BritishMuseumEA586": {
+       "[ins I10 [⿱ X1 N17]]": 1
+      },
+      "BritishMuseumEA614": {
+       "[⿱ [ins I10 X1] N17]": 2
+      }
+     }
+    },
+    "tutNK": {
+     "n": 4,
+     "signatures": {
+      "[⿱ [ins I10 X1] N17]": 3,
+      "[ins I10 [⿱ X1 N17]]": 1
+     },
+     "classes": null,
+     "perText": {
+      "TutankhamunCoffin": {
+       "[ins I10 [⿱ X1 N17]]": 1,
+       "[⿱ [ins I10 X1] N17]": 3
+      }
+     }
+    },
+    "urkNK": {
+     "n": 37,
+     "signatures": {
+      "[ins I10 [⿱ X1 N17]]": 37
+     },
+     "classes": null,
+     "perText": {
+      "UrkIV1": {
+       "[ins I10 [⿱ X1 N17]]": 1
+      },
+      "UrkIV12": {
+       "[ins I10 [⿱ X1 N17]]": 3
+      },
+      "UrkIV17": {
+       "[ins I10 [⿱ X1 N17]]": 1
+      },
+      "UrkIV2": {
+       "[ins I10 [⿱ X1 N17]]": 2
+      },
+      "UrkIV20": {
+       "[ins I10 [⿱ X1 N17]]": 1
+      },
+      "UrkIV29": {
+       "[ins I10 [⿱ X1 N17]]": 1
+      },
+      "UrkIV3": {
+       "[ins I10 [⿱ X1 N17]]": 1
+      },
+      "UrkIV30": {
+       "[ins I10 [⿱ X1 N17]]": 3
+      },
+      "UrkIV32": {
+       "[ins I10 [⿱ X1 N17]]": 4
+      },
+      "UrkIV34": {
+       "[ins I10 [⿱ X1 N17]]": 1
+      },
+      "UrkIV36": {
+       "[ins I10 [⿱ X1 N17]]": 2
+      },
+      "UrkIV37": {
+       "[ins I10 [⿱ X1 N17]]": 1
+      },
+      "UrkIV38": {
+       "[ins I10 [⿱ X1 N17]]": 3
+      },
+      "UrkIV39": {
+       "[ins I10 [⿱ X1 N17]]": 3
+      },
+      "UrkIV4": {
+       "[ins I10 [⿱ X1 N17]]": 1
+      },
+      "UrkIV45": {
+       "[ins I10 [⿱ X1 N17]]": 1
+      },
+      "UrkIV5": {
+       "[ins I10 [⿱ X1 N17]]": 2
+      },
+      "UrkIV6A": {
+       "[ins I10 [⿱ X1 N17]]": 1
+      },
+      "UrkIV7": {
+       "[ins I10 [⿱ X1 N17]]": 2
+      },
+      "UrkIV9": {
+       "[ins I10 [⿱ X1 N17]]": 3
+      }
+     }
+    },
+    "stelaMKres": {
+     "n": 1,
+     "signatures": {
+      "[ins I10 [⿱ X1 N17]]": 1
+     },
+     "classes": null,
+     "perText": {
+      "StelaBerlin1157": {
+       "[ins I10 [⿱ X1 N17]]": 1
+      }
+     }
+    },
+    "hieraticRES": {
+     "n": 3,
+     "signatures": {
+      "[ins I10 [⿱ X1 N17]]": 3
+     },
+     "classes": null,
+     "perText": {
+      "PPrisseTeachingPtahhotep": {
+       "[ins I10 [⿱ X1 N17]]": 3
+      }
+     }
+    },
+    "ebersNK": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "controlJSesh": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    }
+   },
+   "byOrientation": {
+    "BritishMuseumEA101|col": {
+     "[ins I10 [⿱ X1 N17]]": 2
+    },
+    "BritishMuseumEA562|row": {
+     "[ins I10 [⿱ X1 N17]]": 1
+    },
+    "BritishMuseumEA567|row": {
+     "[ins I10 [⿱ X1 N17]]": 1
+    },
+    "BritishMuseumEA614|row": {
+     "[⿱ [ins I10 X1] N17]": 2
+    }
+   }
+  },
+  "it": {
+   "tr": "jt",
+   "signs": [
+    "M17",
+    "X1",
+    "I9"
+   ],
+   "byGroup": {
+    "stelaeMK": {
+     "n": 1,
+     "signatures": {
+      "M17 | [⿱ X1 I9]": 1
+     },
+     "classes": null,
+     "perText": {
+      "BritishMuseumEA586": {
+       "M17 | [⿱ X1 I9]": 1
+      }
+     }
+    },
+    "tutNK": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "urkNK": {
+     "n": 17,
+     "signatures": {
+      "[⿰ M17 [⿱ X1 I9]]": 9,
+      "M17 | [⿱ X1 I9]": 8
+     },
+     "classes": null,
+     "perText": {
+      "UrkIV1": {
+       "M17 | [⿱ X1 I9]": 2
+      },
+      "UrkIV17": {
+       "M17 | [⿱ X1 I9]": 1
+      },
+      "UrkIV32": {
+       "M17 | [⿱ X1 I9]": 1
+      },
+      "UrkIV36": {
+       "M17 | [⿱ X1 I9]": 1
+      },
+      "UrkIV39": {
+       "[⿰ M17 [⿱ X1 I9]]": 3,
+       "M17 | [⿱ X1 I9]": 2
+      },
+      "UrkIV44": {
+       "[⿰ M17 [⿱ X1 I9]]": 2
+      },
+      "UrkIV45": {
+       "[⿰ M17 [⿱ X1 I9]]": 2
+      },
+      "UrkIV5": {
+       "[⿰ M17 [⿱ X1 I9]]": 2
+      },
+      "UrkIV7": {
+       "M17 | [⿱ X1 I9]": 1
+      }
+     }
+    },
+    "stelaMKres": {
+     "n": 3,
+     "signatures": {
+      "M17 | [⿱ X1 I9]": 3
+     },
+     "classes": null,
+     "perText": {
+      "StelaBerlin1157": {
+       "M17 | [⿱ X1 I9]": 3
+      }
+     }
+    },
+    "hieraticRES": {
+     "n": 19,
+     "signatures": {
+      "M17 | [⿱ X1 I9]": 19
+     },
+     "classes": null,
+     "perText": {
+      "PBerlin3023": {
+       "M17 | [⿱ X1 I9]": 1
+      },
+      "PPrisseTeachingPtahhotep": {
+       "M17 | [⿱ X1 I9]": 10
+      },
+      "PWestcar": {
+       "M17 | [⿱ X1 I9]": 8
+      }
+     }
+    },
+    "ebersNK": {
+     "n": 0,
+     "signatures": {},
+     "classes": null,
+     "perText": {}
+    },
+    "controlJSesh": {
+     "n": 5,
+     "signatures": {
+      "M17 | [⿱ X1 I9]": 5
+     },
+     "classes": null,
+     "perText": {
+      "PBerlin3033": {
+       "M17 | [⿱ X1 I9]": 5
+      }
+     }
+    }
+   },
+   "byOrientation": {}
+  }
+ },
+ "westcar": {
+  "labelsShared": 239,
+  "labelsRES": 295,
+  "labelsJSesh": 239,
+  "signsRES": 8344,
+  "signsJSesh": 7902,
+  "signsMatched": 7280,
+  "pairs": 6560,
+  "agree": 6195,
+  "agreeShare": 0.9444,
+  "confusion": [
+   {
+    "RES": "apart",
+    "JSesh": "apart",
+    "n": 4401
+   },
+   {
+    "RES": "⿱",
+    "JSesh": "⿱",
+    "n": 1492
+   },
+   {
+    "RES": "⿰",
+    "JSesh": "apart",
+    "n": 321
+   },
+   {
+    "RES": "⿰",
+    "JSesh": "⿰",
+    "n": 207
+   },
+   {
+    "RES": "ins",
+    "JSesh": "ins",
+    "n": 95
+   },
+   {
+    "RES": "apart",
+    "JSesh": "enc",
+    "n": 22
+   },
+   {
+    "RES": "⿱",
+    "JSesh": "apart",
+    "n": 10
+   },
+   {
+    "RES": "⿰",
+    "JSesh": "enc",
+    "n": 4
+   },
+   {
+    "RES": "apart",
+    "JSesh": "⿰",
+    "n": 2
+   },
+   {
+    "RES": "ins",
+    "JSesh": "apart",
+    "n": 2
+   },
+   {
+    "RES": "⿱",
+    "JSesh": "ins",
+    "n": 2
+   },
+   {
+    "RES": "⿰",
+    "JSesh": "⿱",
+    "n": 2
+   }
+  ],
+  "marginRES": {
+   "apart": 4425,
+   "⿱": 1504,
+   "⿰": 534,
+   "ins": 97
+  },
+  "marginJSesh": {
+   "apart": 4734,
+   "⿱": 1494,
+   "⿰": 209,
+   "ins": 97,
+   "enc": 26
+  },
+  "hr": [
+   {
+    "RES": "⿰",
+    "JSesh": "apart",
+    "n": 58
+   }
+  ]
+ },
+ "prisse": {
+  "PPrisseTeachingPtahhotep": {
+   "D2 | Z1": 4,
+   "[⿰ D2 Z1]": 48
+  },
+  "PPrisseTeachingKagemni": {
+   "[⿱ D2 Z1]": 8
+  }
+ },
+ "tlaCheck": {
+  "checked": "1 Dec 2026",
+  "tlaEarlierEgyptianV18": {
+   "dataset": "thesaurus-linguae-aegyptiae/tla-Earlier_Egyptian_original-v18-premium (Hugging Face, CC BY-SA 4.0)",
+   "sentences": 12773,
+   "withFormatControls": 0
+  },
+  "tlaLateEgyptianV19": {
+   "dataset": "thesaurus-linguae-aegyptiae/tla-late_egyptian-v19-premium (Hugging Face, revision 8af85941, CC BY-SA 4.0)",
+   "sentences": 3606,
+   "withFormatControls": 0
+  },
+  "aes": {
+   "dataset": "AES (S. D. Schweitzer), commit 35276d25: field \"hiero\" is a dash-separated sign list (e.g. \"D21-Q3-D36\"); in _aes_sawlit.json no token has \":\" or \"*\" (the MdC layout operators).",
+   "layout": false
+  }
+ },
+ "source": {
+  "encoding": "M.-J. Nederhof, HieroJax text pages, repository nederhof/hierojax commit da318801e00b10b4b5c5ec8d9cc6f8fddcc9eb5a (GPL-3.0); pages marked RES are converted from the St Andrews corpus (Nederhof); pages marked JSesh were typed by S. Rosmorduc (CC BY). Only counts and short layout signatures of the matched signs are stored here.",
+  "note": "Every layout here is the encoder's (and, for RES and JSesh, the printed transcription's). None is a facsimile.",
+  "grammar": "quadrat_census.Parser + second_text.EncParser (enclosures)"
+ }
+}
