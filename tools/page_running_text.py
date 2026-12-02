@@ -4,6 +4,7 @@ import json, html
 from collections import Counter
 from pathlib import Path
 import quadrat_word_align as QW
+import running_layout as RL
 ROOT = Path(__file__).resolve().parent.parent
 D = json.load(open(ROOT / 'data/running-text.json', encoding='utf8'))
 DC = json.load(open(ROOT / 'data/depth-compare.json', encoding='utf8'))
@@ -99,26 +100,58 @@ def pages(bi):
     gc = D['allenGardinerCheck']; g_agree = sum(1 for g in gc if g['gardinerDet'] and g['allenDet'] and g['allenFound'])
     gc_txt = ', '.join(f'{g["code"]} (G p. {g["gardinerPage"]}, A p. {g["allenPage"]})' for g in gc)
 
-    # word-by-word listing, one <details> per TLA line
+    # word-by-word listing, one <details> per TLA line.
+    # Layer A is the HieroJax quadrat where the word is one constituent; otherwise OPEN.
+    # Layer B is the bracket in the data. Leaf colour is the layer-B role (see the legend).
+    V = RL.views(ROWS)
     lines = {}
     for r in ROWS: lines.setdefault(r['line'], []).append(r)
+    def trees(r):
+        v = V[r['i']]
+        def box(lab, inner):
+            return f'<div class="layer"><div class="lab">{lab}</div>{inner}</div>'
+        if v['a'] is None:
+            a_inner = '<p class="meta"><b>OPEN</b></p>'
+        else:
+            a_inner = (f'<pre class="bracket">{html.escape(v["a_bracket"])}</pre>'
+                       f'<div class="svgscroll">{RL.draw(v["a"], v["signs"], "A", v["a_bracket"])}</div>')
+        if v['b'] is None:
+            b_inner = '<p class="meta">—</p>'
+        else:
+            b_inner = (f'<pre class="bracket">{html.escape(v["b_bracket"])}</pre>'
+                       f'<div class="svgscroll">{RL.draw(v["b"], v["b_signs"], "B", v["b_bracket"])}</div>')
+        mm = ''
+        for m in v['mismatches']:
+            leaves = ', '.join(html.escape(c) for c in m['codes'])
+            mm += (f'<p class="mm">MISMATCH · {html.escape(m["op"])} {{{leaves}}} — '
+                   f'{bi("配置のどの構成素とも一致しない", "coincides with no layout constituent")}</p>')
+        return (f'<td class="layers-cell"><div class="layers">'
+                f'{box(bi("層 A・配置（主要部なし）", "Layer A · layout (headless)"), a_inner)}'
+                f'{box(bi("層 B・記号のはたらき", "Layer B · sign function"), b_inner)}'
+                f'</div>{mm}</td>')
     def wrow(r):
         sg = r.get('codes', '')
         gl = ''.join((QW.gardiner_to_char(c) or '') for c in sg.split('-') if c)
         if not r.get('nSigns'):
             return f'<tr><td class="num">{r["i"]}</td><td>{html.escape(r["tr"])}</td><td colspan="4">{bi("TLA に記号なし", "no signs in the TLA data")}</td></tr>'
         roles_ = ' '.join(f'{c}:{ro}' for c, ro in zip(sg.split('-'), r['roles']))
-        b = html.escape(r['B']) if r.get('B') else '—'
         stj, ste = STATJA[r['status']]
         mq = '' if r.get('quadrats') is None else f'{r["quadrats"]}'
         return (f'<tr><td class="num">{r["i"]}</td><td>{html.escape(r["tr"])}</td><td><span class="h">{gl}</span></td><td class="mono">{html.escape(roles_)}</td>'
-                f'<td class="mono">{b}</td><td>{bi(stj, ste)}{(" · " + mq + "q") if mq else ""}</td></tr>')
+                f'{trees(r)}<td>{bi(stj, ste)}{(" · " + mq + "q") if mq else ""}</td></tr>')
     det = ''
     for ln, rs in sorted(lines.items()):
         nd = sum(1 for r in rs if r.get('status') == 'decided'); n_ = sum(1 for r in rs if r.get('nSigns'))
         det += (f'<details><summary>{bi(f"{ln}行目· 語{len(rs)}・確定{nd}", f"Line {ln} · {len(rs)} tokens, {nd} decided")}</summary>'
-                '<div class="table-scroll"><table><tr><th>#</th><th>TLA</th><th>' + bi('記号', 'signs') + '</th><th>' + bi('記号のはたらき', 'sign functions') + '</th><th>' + bi('層 B', 'layer B') +
+                '<div class="table-scroll"><table class="words"><tr><th>#</th><th>TLA</th><th>' + bi('記号', 'signs') + '</th><th>' + bi('記号のはたらき', 'sign functions') + '</th><th>' + bi('層 A・層 B', 'layer A · layer B') +
                 '</th><th>' + bi('状態・方形数', 'status · quadrats') + '</th></tr>' + ''.join(wrow(r) for r in rs) + '</table></div></details>')
+    legend_rows = [('phon', 'PHON', '音（表音）', 'phonogram'), ('compl', 'COMPL', '補音', 'complement'),
+                   ('det', 'DET', '限定符', 'determinative'), ('logo', 'LOGO', '表語', 'ideogram'),
+                   ('pl', 'PL', '複数の印', 'plural mark'), ('infl', 'INFL', '語尾', 'ending'),
+                   ('stroke', 'STROKE', '表語の線', 'ideogram stroke'), ('open', 'OPEN', '決められなかった記号', 'a sign not decided')]
+    legend = '<ul class="role-legend">' + ''.join(
+        f'<li><span class="sw r-{k}" aria-hidden="true"></span><b>{code}</b> {bi(ja, en)}</li>'
+        for k, code, ja, en in legend_rows) + '</ul>'
 
     ex_ok = ', '.join(r['tr'] for r in ROWS if r['status'] == 'decided' and r.get('hB', 0) >= 3)
     gtx = M['Bx_gt_in']; ltx = M['Bx_lt_in']; etx = M['Bx_eq_in']
@@ -179,8 +212,11 @@ def pages(bi):
 <li>{bi("<b>方形との対応。</b>hBx と hBin は、TLA の記号列と Nederhof の記号列が一対一で合う語でだけ測った。合わない語は hB だけを使う。", "<b>Quadrat match.</b> hBx and hBin are measured only for words whose TLA sign sequence matches Nederhof's one to one. Other words contribute to hB only.")}</li>
 </ul>
 
-<h2>{bi("6. 全語の層 B（語ごと）", "6. Layer B word by word (all words)")}</h2>
-<p>{bi("行ごとに開く。記号のはたらきと層 B の括弧の形を示す。括弧の形は規格 v1 の記法で、どの木も HYPOTHESIS である。JOIN は TLA の「-」「≡」で結ばれた部分、OPEN は決められなかった記号。", "Open by line. Each row shows the sign functions and the bracket form of layer B (notation v1; every tree is HYPOTHESIS). JOIN joins parts that the TLA links with “-” or “≡” (their meaning is read from the data, not defined in the BTS help); OPEN marks a sign that could not be decided.")}</p>
+<h2>{bi("6. 全語の層 A と層 B（語ごと）", "6. Layer A and layer B, word by word")}</h2>
+<p>{bi(
+ "行ごとに開く。層 B は括弧の形を元にして描く。層 A は同じ語の配置で、EA 581 の HieroJax の方形から、その語の記号が一つの構成素として取れるときだけ描く。隣り合う方形にまたがるときは、結合子のない列として LINE を置く。取れないときは OPEN とし、配置は作らない。層 A に主要部はない。節の名は配置の演算子で、方形の中は ⿰・⿱・⿲・⿳、差し込みは INS_、データにあるものだけである。二つの木は同じ記号で結び、層 B の構成素が配置の構成素と一致しないときは、その場に記す。葉の色は層 B のはたらきで、下の凡例のとおりであり、PHON1・PHON2・PHON3 は同じ色である。記法は規格 v1 で、どの木も HYPOTHESIS である。JOIN は TLA の「-」「≡」で結ばれた部分、葉の OPEN は決められなかった記号である。層 A の OPEN は、方形からその語の木が取れなかったことであり、葉の OPEN とは別である。",
+ "Open by line. Layer B is drawn from the bracket form, which is the source. Layer A is the same word's layout, drawn only when that word's signs can be taken from the HieroJax quadrats of EA 581 as one constituent. When the signs run across neighbouring quadrats, LINE names that row, which has no joiner. Otherwise layer A is OPEN, and no layout is made up. Layer A is headless. A node's name is the layout operator: ⿰, ⿱, ⿲ and ⿳ inside a quadrat, and INS_ for an insertion, only where the encoding has them. The two trees are linked by the same signs, and where a layer-B constituent coincides with no layout constituent, that is stated there. Leaf colour is the layer-B function, as in the legend below, and PHON1, PHON2 and PHON3 share one colour. The notation is standard v1, and every tree is HYPOTHESIS. JOIN joins parts that the TLA links with “-” or “≡” (their meaning is read from the data, not defined in the BTS help). OPEN on a leaf is a sign that could not be decided. OPEN on layer A means the word's tree could not be taken from the quadrats, which is separate from OPEN on a leaf.")}</p>
+{legend}
 {det}
 
 <div class="flag spec">{bi(

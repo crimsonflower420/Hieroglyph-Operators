@@ -291,7 +291,9 @@ def quadrats(A, g):
 def esc(s): return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 def hue(i, n): return int(360 * i / max(n, 1) + 20) % 360
 
-def svg_tree(t, d, layer):
+def svg_tree(t, d, layer, role_of=None):
+    """Draw a derivation tree. role_of(id) -> role family ('phon', …) adds class r-<family> on that leaf.
+    With role_of omitted the markup is unchanged, so the Rahman and Ptolemy figures stay as they are."""
     sg = {s['id']: s for s in d['signs_list']}; order = [s['id'] for s in d['signs_list']]
     lv = leaves(t); H = height(t); DX, DY, TOP = 58, 54, 22
     pos = {}
@@ -313,8 +315,12 @@ def svg_tree(t, d, layer):
         o.append(f'<text x="{x:.1f}" y="{y + 4:.1f}" class="op" text-anchor="middle">{esc(n["op"])}</text>')
     draw(t)
     for n in lv:
-        x, y = pos[id(n)]; s = sg[n['id']]; c = hue(order.index(n['id']), len(order))
-        o.append(f'<circle cx="{x:.1f}" cy="{y + 6:.1f}" r="22" class="leafbg" style="--h:{c}"/>')
+        x, y = pos[id(n)]; s = sg[n['id']];         c = hue(order.index(n['id']), len(order))
+        cls = 'leafbg'
+        if role_of:
+            fam = role_of(n['id'])
+            if fam: cls += ' r-' + fam
+        o.append(f'<circle cx="{x:.1f}" cy="{y + 6:.1f}" r="22" class="{cls}" style="--h:{c}"/>')
         if s['glyph']: o.append(f'<text x="{x:.1f}" y="{y + 16:.1f}" class="hg" text-anchor="middle">{s["glyph"]}</text>')
         else: o.append(f'<rect x="{x - 11:.1f}" y="{y - 8:.1f}" width="22" height="26" class="miss"/><text x="{x:.1f}" y="{y + 10:.1f}" class="code" text-anchor="middle">?</text>')
         o.append(f'<text x="{x:.1f}" y="{y + 40:.1f}" class="code" text-anchor="middle">{esc(s["code"])}</text>')
