@@ -92,6 +92,20 @@ def morphosyntax(bi):
     ('現れている順', 'order attested', bi('名詞、接尾、pw。', 'Noun, suffix, pw.'), bi('接続標識、接尾、動詞。', 'Conjunctive marker, suffix, verb.'), bi('ὅτι、動詞、属格の名詞句、分詞。', 'ὅτι, verb, genitive noun phrase, participle.')),
 ])}
 {_word(bi, 'section-47', 's:ḥḏ')}
+
+<h2>{bi("節をまたいだ数", "Counts across the sections")}</h2>
+<p>{bi(
+ "数える節は、ヒエログリフの最初の語が欠けておらず、ギリシア語の節がある十九節である。§28–30、§36、§37、§38、§39、§40、§41、§42、§43、§44、§45、§46、§47、§48、§50、§51、§53、§56、§57 である。最初の語が動詞の語幹、不定詞、または定動詞であるときだけ「動詞が先」とする。先頭の καί と、後置の δέ は数えない。mtw、jr、ḫft、r、ḏr-ntt、ὅπως、ὅτι、ἐπεί は動詞ではない。デモティックの文がない節は、デモティックの数に入れない。",
+ "The count covers the nineteen sections whose first hieroglyphic word is not lost and which have a Greek clause: §28–30, §36, §37, §38, §39, §40, §41, §42, §43, §44, §45, §46, §47, §48, §50, §51, §53, §56 and §57. “Verb first” means the first word is a verb stem, an infinitive, or a finite verb. A leading καί, and a postpositive δέ, are not counted. mtw, jr, ḫft, r, ḏr-ntt, ὅπως, ὅτι and ἐπεί are not verbs. A section with no Demotic sentence is left out of the Demotic count.")}</p>
+<div class="table-scroll"><table>
+<tr><th>{bi("文字", "script")}</th><th class="num">{bi("動詞が先", "verb first")}</th><th class="num">{bi("節の数", "sections")}</th></tr>
+<tr><td>{bi("ヒエログリフ", "hieroglyphic")}</td><td class="num">1</td><td class="num">19</td></tr>
+<tr><td>{bi("デモティック", "Demotic")}</td><td class="num">3</td><td class="num">11</td></tr>
+<tr><td>{bi("ギリシア語", "Greek")}</td><td class="num">8</td><td class="num">19</td></tr>
+</table></div>
+<p>{bi(
+ "ヒエログリフで動詞が先なのは §42 だけである。デモティックで動詞が先なのは §28–30、§36、§37 である。ギリシア語で動詞が先なのは §38、§40、§41、§42、§46、§50、§53、§56 である。§53 の不定詞は、版が語の中を補っている。これは数であり、規則ではない。",
+ "The hieroglyphic verb comes first only in §42. The Demotic verb comes first in §28–30, §36 and §37. The Greek verb comes first in §38, §40, §41, §42, §46, §50, §53 and §56. In §53 the edition restores letters inside the infinitive. These are counts, not a rule.")}</p>
 '''
 
 
@@ -129,7 +143,12 @@ def lexical(bi):
 '''
 
 
-ANALYSED = {'section-37', 'section-38', 'section-45'}
+ANALYSED = {
+    'sections-28-30', 'section-36', 'section-37', 'section-38', 'section-39',
+    'section-40', 'section-41', 'section-42', 'section-43', 'section-44',
+    'section-45', 'section-46', 'section-47', 'section-48', 'section-50',
+    'section-51', 'section-53', 'section-56', 'section-57',
+}
 
 # id -> (leipzig, phrase ja, phrase en)
 _GLOSS = {
@@ -221,6 +240,234 @@ def reader_block(bi, sec):
         ])
         gloss = _pre('ḫft    šsp.n    =f\\nwhen   receive  3SG.M\\nV.n')
         return phrase, clause, table, gloss
+    return _more(bi, sec)
+
+
+def _more(bi, sec):
+    """Phrase and clause notes for the other well-preserved sections."""
+    if sec == 'sections-28-30':
+        phrase = bi(
+            'ヒエログリフ。nṯr nb は名詞と形容詞である。m ꜣ.t nb は前置詞句である。rd.t.n =f は sdm.n.f の形に接尾代名詞が付く。ギリシア語。τῶι Ἄπει と τῶι Μνεύει は与格、πολλά は対格、τοῖς ἄλλοις ἱεροῖς ζῴοις は与格である。',
+            'Hieroglyphic. nṯr nb is a noun and an adjective. m ꜣ.t nb is a prepositional phrase. rd.t.n =f is the sdm.n.f shape with a suffix pronoun. Greek. τῶι Ἄπει and τῶι Μνεύει are dative, πολλά is accusative, and τοῖς ἄλλοις ἱεροῖς ζῴοις is dative.')
+        clause = bi(
+            'ヒエログリフの最初の語は ꜥw.j で、動詞ではない。動詞 rd.t.n はそのあとに書かれる。デモティックは jr =f で始まる。jr は動詞の語幹で、接尾 =f が直後にある。ギリシア語は τῶι τε Ἄπει で始まり、ἐδωρήσατο はアオリスト直説法で、与格のあとにある。',
+            'The first hieroglyphic word is ꜥw.j, which is not a verb. The verb rd.t.n is written later. The Demotic begins jr =f. jr is a verb stem, and the suffix =f is written next. The Greek begins τῶι τε Ἄπει. ἐδωρήσατο is an aorist indicative and stands after the dative.')
+        table = _cmp(bi, [
+            ('動詞の形', 'verb form', 'rd.t.n（sdm.n.f の形）', 'jr（語幹）+ =f', 'ἐδωρήσατο（アオリスト直説法）、διδούς（分詞）'),
+            ('態', 'voice', bi('受動の印は rd.t.n にない。', 'rd.t.n has no passive mark.'), bi('受動の印は jr にない。', 'jr has no passive mark.'), bi('ἐδωρήσατο は中動の形。', 'ἐδωρήσατο is middle in form.')),
+            ('項の書き方', 'how arguments are written', bi('接尾 =f、前置詞 m と r。', 'Suffix =f, prepositions m and r.'), bi('接尾 =f、n と名詞。', 'Suffix =f, n and a noun.'), bi('与格、対格 πολλά。', 'Dative, accusative πολλά.')),
+            ('現れている順', 'order attested', bi('名詞が先、動詞はあと。', 'A noun comes first. The verb is later.'), bi('動詞、接尾。', 'Verb, then suffix.'), bi('与格、動詞。', 'Dative, then verb.')),
+        ])
+        return phrase, clause, table, _pre('rd.t.n   =f\\ngive.n    3SG.M')
+    if sec == 'section-36':
+        phrase = bi(
+            'ヒエログリフ。n =f は前置詞と接尾代名詞である。nṯr.w は名詞句である。ギリシア語。αὐτῶι は与格、οἱ θεοί は主格、ὑγίειαν νίκην κράτος は対格の並びである。',
+            'Hieroglyphic. n =f is a preposition and a suffix pronoun. nṯr.w is a noun phrase. Greek. αὐτῶι is dative, οἱ θεοί is nominative, and ὑγίειαν νίκην κράτος is a sequence of accusatives.')
+        clause = bi(
+            'ヒエログリフの最初の語は jsw で、前置詞である。動詞 rd はそのあと、名詞 nṯr.w はさらにあとにある。デモティックは dy で始まる。動詞の語幹が接尾と名詞より前にある。ギリシア語は ἀνθ’ ὧν で始まり、δεδώκασιν は完了直説法でそのあとにある。',
+            'The first hieroglyphic word is jsw, a preposition. The verb rd comes after it, and the noun nṯr.w later still. The Demotic begins with dy. The verb stem is written before the suffix and the noun. The Greek begins ἀνθ’ ὧν. δεδώκασιν is a perfect indicative and stands after that.')
+        table = _cmp(bi, [
+            ('動詞の形', 'verb form', 'rd（語幹）', 'dy（語幹）', 'δεδώκασιν（完了直説法）'),
+            ('態', 'voice', bi('受動の印はない。', 'No passive mark.'), bi('受動の印はない。', 'No passive mark.'), bi('能動の形。', 'Active in form.')),
+            ('項の書き方', 'how arguments are written', bi('前置詞 n、接尾 =f、名詞 nṯr.w。', 'Preposition n, suffix =f, noun nṯr.w.'), bi('前置詞 n、接尾 =f、名詞 nꜣ nṯr.w。', 'Preposition n, suffix =f, noun nꜣ nṯr.w.'), bi('与格 αὐτῶι、主格 οἱ θεοί、対格。', 'Dative αὐτῶι, nominative οἱ θεοί, accusatives.')),
+            ('現れている順', 'order attested', bi('前置詞、動詞、名詞。', 'Preposition, verb, noun.'), bi('動詞が先。', 'The verb comes first.'), bi('前置詞句、動詞。', 'Prepositional phrase, then verb.')),
+        ])
+        return phrase, clause, table, _pre('jsw   rd    n    =f    nṯr.w\\nfor   give  to   3SG.M god.PL')
+    if sec == 'section-39':
+        phrase = bi(
+            'ヒエログリフ。rꜥ-pr nb は名詞と形容詞である。m sp 3 は前置詞句で、数は 3 と書かれる。m ẖr.t-hrw はもう一つの前置詞句である。ギリシア語。τοὺς ἱερεῖς は対格、τὰς εἰκόνας は対格、τρὶς τῆς ἡμέρας は数と属格である。デモティックの文は、この節には置いていない。',
+            'Hieroglyphic. rꜥ-pr nb is a noun and an adjective. m sp 3 is a prepositional phrase, and the number is written 3. m ẖr.t-hrw is a second prepositional phrase. Greek. τοὺς ἱερεῖς is accusative, τὰς εἰκόνας is accusative, and τρὶς τῆς ἡμέρας is a numeral and a genitive. No Demotic sentence is placed on this section.')
+        clause = bi(
+            'ヒエログリフの最初の語は rꜥ-pr で、名詞である。動詞 šms はそのあとにある。ギリシア語は καί のあと τοὺς ἱερεῖς で、不定詞 θεραπεύειν は名詞句のあとにある。動詞が最初の語ではない。',
+            'The first hieroglyphic word is rꜥ-pr, a noun. The verb šms is written after it. The Greek, after καί, has τοὺς ἱερεῖς, and the infinitive θεραπεύειν stands after that noun phrase. The verb is not the first word.')
+        table = _cmp(bi, [
+            ('動詞の形', 'verb form', 'šms（語幹）', '—', 'θεραπεύειν（現在不定詞）'),
+            ('態', 'voice', bi('受動の印はない。', 'No passive mark.'), '—', bi('不定詞は能動の形。', 'The infinitive is active in form.')),
+            ('項の書き方', 'how arguments are written', bi('名詞句、前置詞 m。', 'A noun phrase, preposition m.'), '—', bi('対格が二つ、属格 τῆς ἡμέρας。', 'Two accusatives, genitive τῆς ἡμέρας.')),
+            ('現れている順', 'order attested', bi('名詞、動詞、前置詞句。', 'Noun, verb, prepositional phrase.'), '—', bi('対格、不定詞、対格。', 'Accusative, infinitive, accusative.')),
+        ])
+        return phrase, clause, table, _pre('šms    m    sp  3\\nserve  in   time 3')
+    if sec == 'section-40':
+        phrase = bi(
+            'ヒエログリフ。m-bꜣḥ =sn は前置詞と接尾代名詞である。n kꜣ =sn は間接属格 n と名詞と接尾である。ギリシア語。αὐτοῖς は与格、ἱερὸν κόσμον は対格の名詞句、τοῖς ἄλλοις θεοῖς は与格、ἐν … πανηγύρεσιν は前置詞と与格である。',
+            'Hieroglyphic. m-bꜣḥ =sn is a preposition and a suffix pronoun. n kꜣ =sn is the indirect genitive n, a noun, and a suffix. Greek. αὐτοῖς is dative, ἱερὸν κόσμον is an accusative noun phrase, τοῖς ἄλλοις θεοῖς is dative, and ἐν … πανηγύρεσιν is a preposition and a dative.')
+        clause = bi(
+            'ヒエログリフの最初の語は ḥnꜥ で、動詞ではない。動詞 rd はそのあとにある。ギリシア語はこの節では παρατιθέναι で始まる。δέ は後置の接続で、最初の語は現在不定詞である。Smyth の決議の不定詞にあたる。',
+            'The first hieroglyphic word is ḥnꜥ, which is not a verb. The verb rd is written after it. This Greek clause begins with παρατιθέναι. δέ is a postpositive connector, and the first word is a present infinitive. That is the infinitive of a resolution, as Smyth describes it.')
+        table = _cmp(bi, [
+            ('動詞の形', 'verb form', 'rd（語幹）', '—', 'παρατιθέναι（現在不定詞）、συντελεῖν（現在不定詞）'),
+            ('態', 'voice', bi('受動の印はない。', 'No passive mark.'), '—', bi('不定詞は能動の形。', 'The infinitives are active in form.')),
+            ('項の書き方', 'how arguments are written', bi('前置詞 m-bꜣḥ、接尾 =sn、間接属格 n。', 'Preposition m-bꜣḥ, suffix =sn, indirect genitive n.'), '—', bi('与格、対格。', 'Dative and accusative.')),
+            ('現れている順', 'order attested', bi('接続の語、動詞。', 'A connecting word, then the verb.'), '—', bi('不定詞が先。', 'The infinitive comes first.')),
+        ])
+        return phrase, clause, table, _pre('rd      dbḥ.w    m-bꜣḥ  =sn\\ngive    offering  before  3PL')
+    if sec == 'section-41':
+        phrase = bi(
+            'ヒエログリフ。sḫm n(j) nsw-bjtj は名詞と間接属格である。m ḏꜥm と m ꜥꜣ.t nb n(j) mꜣꜥ は前置詞句で、n(j) は間接属格である。ギリシア語。βασιλεῖ は与格、ξόανον と ναόν は対格、ἐν ἑκάστῳ τῶν ἱερῶν は前置詞、与格、属格である。',
+            'Hieroglyphic. sḫm n(j) nsw-bjtj is a noun and an indirect genitive. m ḏꜥm and m ꜥꜣ.t nb n(j) mꜣꜥ are prepositional phrases, and n(j) is an indirect genitive. Greek. βασιλεῖ is dative, ξόανον and ναόν are accusative, and ἐν ἑκάστῳ τῶν ἱερῶν is a preposition, a dative, and a genitive.')
+        clause = bi(
+            'ヒエログリフは mtw =tw ms.t で始まる。接続の標識が動詞より前にある。ギリシア語は ἱδρύσασθαι で始まる。アオリスト不定詞が最初の語で、δέ は後置である。',
+            'The hieroglyphs begin mtw =tw ms.t. The conjunctive marker is written before the verb. The Greek begins ἱδρύσασθαι. An aorist infinitive is the first word, and δέ is postpositive.')
+        table = _cmp(bi, [
+            ('動詞の形', 'verb form', 'ms.t（mtw =tw のあと）', '—', 'ἱδρύσασθαι（アオリスト不定詞）'),
+            ('態', 'voice', bi('受動の印は ms.t にない。', 'ms.t has no passive mark.'), '—', bi('中動の不定詞。', 'A middle infinitive.')),
+            ('項の書き方', 'how arguments are written', bi('名詞 sḫm、間接属格、前置詞 m。', 'Noun sḫm, indirect genitive, preposition m.'), '—', bi('与格 βασιλεῖ、対格 ξόανον と ναόν。', 'Dative βασιλεῖ, accusatives ξόανον and ναόν.')),
+            ('現れている順', 'order attested', bi('接続標識、接尾、動詞、名詞。', 'Conjunctive marker, suffix, verb, noun.'), '—', bi('不定詞、与格、対格。', 'Infinitive, dative, accusative.')),
+        ])
+        return phrase, clause, table, _pre('mtw  =tw   ms.t\\nCNJ  IMPRS form')
+    if sec == 'section-42':
+        phrase = bi(
+            'ヒエログリフ。m bw-ḏsr は前置詞句である。kꜣr.w n(j) nṯr.w は名詞と間接属格である。ギリシア語。ἐν τοῖς ἀδύτοις は前置詞と与格、μετὰ τῶν ἄλλων ναῶν は前置詞と属格である。',
+            'Hieroglyphic. m bw-ḏsr is a prepositional phrase. kꜣr.w n(j) nṯr.w is a noun and an indirect genitive. Greek. ἐν τοῖς ἀδύτοις is a preposition and a dative, and μετὰ τῶν ἄλλων ναῶν is a preposition and a genitive.')
+        clause = bi(
+            'ヒエログリフの最初の語は ḥtp で、動詞の語幹である。前置詞 m がそのあとに続く。ギリシア語は καθιδρῦσαι で始まる。アオリスト不定詞が最初の語である。',
+            'The first hieroglyphic word is ḥtp, a verb stem. The preposition m follows it. The Greek begins καθιδρῦσαι. An aorist infinitive is the first word.')
+        table = _cmp(bi, [
+            ('動詞の形', 'verb form', 'ḥtp（語幹）', '—', 'καθιδρῦσαι（アオリスト不定詞）'),
+            ('態', 'voice', bi('受動の印はない。', 'No passive mark.'), '—', bi('能動の不定詞。', 'An active infinitive.')),
+            ('項の書き方', 'how arguments are written', bi('前置詞 m、間接属格 n(j)。', 'Preposition m, indirect genitive n(j).'), '—', bi('与格の ἐν 句、属格の μετά 句。', 'An ἐν phrase in the dative, a μετά phrase in the genitive.')),
+            ('現れている順', 'order attested', bi('動詞、前置詞句。', 'Verb, then prepositional phrase.'), '—', bi('不定詞、前置詞句。', 'Infinitive, then prepositional phrase.')),
+        ])
+        return phrase, clause, table, _pre('ḥtp   m    bw-ḏsr\\nrest  in   sanctuary')
+    if sec == 'section-44':
+        phrase = bi(
+            'ヒエログリフ。r rd.t は前置詞と不定詞の形である。m jsw n(j) wr.t は前置詞句と間接属格である。ギリシア語。τῶι ναῶι は与格、τὰς … βασιλείας δέκα は対格と数、τῶν ἄλλων ναῶν は属格である。',
+            'Hieroglyphic. r rd.t is a preposition and an infinitive shape. m jsw n(j) wr.t is a prepositional phrase and an indirect genitive. Greek. τῶι ναῶι is dative, τὰς … βασιλείας δέκα is an accusative and a numeral, and τῶν ἄλλων ναῶν is genitive.')
+        clause = bi(
+            'ヒエログリフは r で始まる。動詞 rd.t は前置詞のあとにある。ギリシア語は ὅπως で始まり、εὔσημος ἦι は形容詞と接続法、ἐπικεῖσθαι は不定詞でそのあとにある。動詞が最初の語ではない。',
+            'The hieroglyphs begin with r. The verb rd.t stands after the preposition. The Greek begins with ὅπως. εὔσημος ἦι is an adjective and a subjunctive, and the infinitive ἐπικεῖσθαι comes after that. The verb is not the first word.')
+        table = _cmp(bi, [
+            ('動詞の形', 'verb form', 'rd.t（不定詞の形）、sjꜣ', '—', 'ἦι（接続法）、ἐπικεῖσθαι（不定詞）'),
+            ('態', 'voice', bi('=tw が rd.t のうしろにある。受動の接尾として書かれる。', '=tw is written after rd.t, as a passive suffix.'), '—', bi('ἦι は中動の接続法。', 'ἦι is a middle subjunctive.')),
+            ('項の書き方', 'how arguments are written', bi('接尾 =tw、前置詞 m、間接属格 n(j)。', 'Suffix =tw, preposition m, indirect genitive n(j).'), '—', bi('与格、対格、属格。', 'Dative, accusative, genitive.')),
+            ('現れている順', 'order attested', bi('前置詞、動詞。', 'Preposition, then verb.'), '—', bi('ὅπως、形容詞、動詞。', 'ὅπως, adjective, verb.')),
+        ])
+        return phrase, clause, table, _pre('r    rd.t   =tw\\nto   give   PASS')
+    if sec == 'section-46':
+        phrase = bi(
+            'ヒエログリフ。m gs ḥr.j は前置詞句である。n(j) のあとの名詞は xxxp.t と写されていて、読めない。ここで止める。読める範囲の属格と、うしろの m-ꜥqꜣ n(j) までは書かない。ギリシア語。ἐπὶ τοῦ … τετραγώνου は前置詞と属格、φυλακτήρια χρυσᾶ δύο は対格と数である。',
+            'Hieroglyphic. m gs ḥr.j is a prepositional phrase. The noun after n(j) is written xxxp.t and cannot be read. The analysis stops there. The genitive in the readable stretch is not carried past that gap, nor is the later m-ꜥqꜣ n(j). Greek. ἐπὶ τοῦ … τετραγώνου is a preposition and a genitive, and φυλακτήρια χρυσᾶ δύο is an accusative and a numeral.')
+        clause = bi(
+            '読める範囲では、ヒエログリフは mtw =tw rd.t で始まる。接続の標識が動詞より前にある。目的の名詞は欠けているので、項の全体は決めない。ギリシア語は ἐπιθεῖναι で始まる。アオリスト不定詞が最初の語である。',
+            'In the readable stretch the hieroglyphs begin mtw =tw rd.t. The conjunctive marker is written before the verb. The object noun is missing, so the full set of arguments is not decided. The Greek begins ἐπιθεῖναι. An aorist infinitive is the first word.')
+        table = _cmp(bi, [
+            ('動詞の形', 'verb form', 'rd.t（接続のあと）', '—', 'ἐπιθεῖναι（アオリスト不定詞）'),
+            ('態', 'voice', bi('受動の印は rd.t にない。', 'rd.t has no passive mark.'), '—', bi('能動の不定詞。', 'An active infinitive.')),
+            ('項の書き方', 'how arguments are written', bi('前置詞 m。n(j) の名詞は欠ける。', 'Preposition m. The noun of n(j) is missing.'), '—', bi('属格の ἐπί 句、対格。', 'An ἐπί phrase in the genitive, an accusative.')),
+            ('現れている順', 'order attested', bi('接続標識、接尾、動詞、前置詞。ここで止める。', 'Conjunctive marker, suffix, verb, preposition. The reading stops here.'), '—', bi('不定詞、前置詞句。', 'Infinitive, then prepositional phrase.')),
+        ])
+        return phrase, clause, table, _pre('mtw  =tw   rd.t   m   gs\\nCNJ  IMPRS give   on  side')
+    if sec == 'section-48':
+        phrase = bi(
+            'ヒエログリフ。ꜣbd šmw ꜥrq.y は日付の名詞句である。hrw-ms は名詞の並置である。ギリシア語。τὴν τριακάδα は対格、τοῦ Μεσορή は属格、ἐν ᾗ は前置詞と関係代名詞、τὰ γενέθλια は対格である。',
+            'Hieroglyphic. ꜣbd šmw ꜥrq.y is a noun phrase of the date. hrw-ms is nouns in juxtaposition. Greek. τὴν τριακάδα is accusative, τοῦ Μεσορή is genitive, ἐν ᾗ is a preposition and a relative pronoun, and τὰ γενέθλια is accusative.')
+        clause = bi(
+            'ヒエログリフは ḏr-ntt で始まる。接続の語であり、動詞 wn はそのあとにある。デモティックは (n-)ḏr.t-ḫpr=f で始まり、動詞 ḫpr は接尾 =f より前に、その複合の中にある。節の最初の語は接続の語である。ギリシア語は ἐπεὶ で始まり、ἄγεται は現在直説法で関係節 ἐν ᾗ の中にある。',
+            'The hieroglyphs begin with ḏr-ntt. That is a conjunction, and the verb wn is written after it. The Demotic begins (n-)ḏr.t-ḫpr=f. The verb ḫpr stands before the suffix =f inside that compound. The first word of the section is the conjunction. The Greek begins with ἐπεί. ἄγεται is a present indicative inside the relative clause ἐν ᾗ.')
+        table = _cmp(bi, [
+            ('動詞の形', 'verb form', 'wn（語幹）', 'ḫpr（複合の中）', 'ἄγεται（現在直説法）'),
+            ('態', 'voice', bi('受動の印は wn にない。', 'wn has no passive mark.'), bi('受動の印は ḫpr にない。', 'ḫpr has no passive mark.'), bi('ἄγεται は中・受動の形。', 'ἄγεται is middle or passive in form.')),
+            ('項の書き方', 'how arguments are written', bi('日付の名詞句。', 'A noun phrase of the date.'), bi('接尾 =f、名詞句。', 'Suffix =f, a noun phrase.'), bi('対格、属格、関係節。', 'Accusative, genitive, relative clause.')),
+            ('現れている順', 'order attested', bi('接続の語、動詞、名詞句。', 'Conjunction, verb, noun phrase.'), bi('接続の複合が先。', 'The conjunctive compound comes first.'), bi('ἐπεί、名詞句、関係節。', 'ἐπεί, noun phrase, relative clause.')),
+        ])
+        return phrase, clause, table, _pre('ḏr-ntt  wn    ꜣbd\\nbecause exist month')
+    if sec == 'section-50':
+        phrase = bi(
+            'ヒエログリフ。m ḥꜣb.w は前置詞句で、二度書かれる。n(j) jr.w は間接属格である。ギリシア語。ἐν αὐτοῖς は前置詞と与格、θυσίας καὶ σπονδάς は対格、ἐν ταῖς ἄλλαις πανηγύρεσιν は前置詞と与格である。',
+            'Hieroglyphic. m ḥꜣb.w is a prepositional phrase, and it is written twice. n(j) jr.w is an indirect genitive. Greek. ἐν αὐτοῖς is a preposition and a dative, θυσίας καὶ σπονδάς is accusative, and ἐν ταῖς ἄλλαις πανηγύρεσιν is a preposition and a dative.')
+        clause = bi(
+            'ヒエログリフは mtw で始まる。動詞 wꜣḥ はそのあとにある。ギリシア語は συντελεῖν で始まる。現在不定詞が最初の語である。',
+            'The hieroglyphs begin with mtw. The verb wꜣḥ is written after it. The Greek begins with συντελεῖν. A present infinitive is the first word.')
+        table = _cmp(bi, [
+            ('動詞の形', 'verb form', 'wꜣḥ（語幹）', '—', 'συντελεῖν（現在不定詞）'),
+            ('態', 'voice', bi('受動の印はない。', 'No passive mark.'), '—', bi('能動の不定詞。', 'An active infinitive.')),
+            ('項の書き方', 'how arguments are written', bi('名詞 ꜥḫ、前置詞 m、間接属格 n(j)。', 'Noun ꜥḫ, preposition m, indirect genitive n(j).'), '—', bi('与格、対格。', 'Dative and accusative.')),
+            ('現れている順', 'order attested', bi('接続標識、動詞、名詞。', 'Conjunctive marker, verb, noun.'), '—', bi('不定詞、前置詞句、対格。', 'Infinitive, prepositional phrase, accusative.')),
+        ])
+        return phrase, clause, table, _pre('mtw  wꜣḥ    ꜥḫ\\nCNJ  offer  brazier')
+    if sec == 'section-51':
+        phrase = bi(
+            'ヒエログリフ。ḫ.t nb は名詞と形容詞である。m ḥꜣb.w は前置詞句である。m ḥw.t-nṯr も前置詞句で、ḥw.t-nṯr は名詞の並置である。ギリシア語。τάς … προθέσεις は対格、τοῖς παρεχομένοις は与格、ἐν τοῖς ἱεροῖς は前置詞と与格である。',
+            'Hieroglyphic. ḫ.t nb is a noun and an adjective. m ḥꜣb.w is a prepositional phrase. m ḥw.t-nṯr is a prepositional phrase too, and ḥw.t-nṯr is nouns in juxtaposition. Greek. τάς … προθέσεις is accusative, τοῖς παρεχομένοις is dative, and ἐν τοῖς ἱεροῖς is a preposition and a dative.')
+        clause = bi(
+            'ヒエログリフの最初の語は ḫ.t で、名詞である。動詞 jr はそのあと、接尾 =tw は動詞の直後にある。ギリシア語の最初の語は τάς で、分詞 γινομένας は冠詞のあとにある。動詞が最初の語ではない。',
+            'The first hieroglyphic word is ḫ.t, a noun. The verb jr comes after it, and the suffix =tw is written straight after the verb. The first Greek word is τάς, and the participle γινομένας stands after the article. The verb is not the first word.')
+        table = _cmp(bi, [
+            ('動詞の形', 'verb form', 'jr（語幹）+ =tw', '—', 'γινομένας（現在分詞）'),
+            ('態', 'voice', bi('=tw は受動の接尾として動詞の直後にある。', '=tw is written straight after the verb, as a passive suffix.'), '—', bi('分詞は中・受動の形。', 'The participle is middle or passive in form.')),
+            ('項の書き方', 'how arguments are written', bi('名詞句 ḫ.t nb、前置詞 m。', 'Noun phrase ḫ.t nb, preposition m.'), '—', bi('対格、与格、前置詞句。', 'Accusative, dative, prepositional phrase.')),
+            ('現れている順', 'order attested', bi('名詞、動詞、接尾。', 'Noun, verb, suffix.'), '—', bi('冠詞、分詞、与格。', 'Article, participle, dative.')),
+        ])
+        return phrase, clause, table, _pre('ḫ.t  nb   jr   =tw\\nthing any do  PASS')
+    if sec == 'section-53':
+        phrase = bi(
+            'ヒエログリフ。wꜥb.w n(j).w gs.w-pr.w は名詞と間接属格である。m rꜥ-pr nb は前置詞句である。ギリシア語。τοὺς ἱερεῖς は対格、τῶν ἄλλων θεῶν と τοῦ θεοῦ は属格、πρὸς τοῖς ἄλλοις ὀνόμασιν は前置詞と与格である。版は προσαγορεύεσθαι の中の文字を補っている。',
+            'Hieroglyphic. wꜥb.w n(j).w gs.w-pr.w is a noun and an indirect genitive. m rꜥ-pr nb is a prepositional phrase. Greek. τοὺς ἱερεῖς is accusative, τῶν ἄλλων θεῶν and τοῦ θεοῦ are genitive, and πρὸς τοῖς ἄλλοις ὀνόμασιν is a preposition and a dative. The edition restores letters inside προσαγορεύεσθαι.')
+        clause = bi(
+            'ヒエログリフの最初の語は wꜥb.w で、名詞である。kꜣ.tw はうしろに書かれる。ギリシア語の最初の語は不定詞 προσαγορεύεσθαι である。中の文字は版の補いである。補いを含めて、最初の語は動詞である。',
+            'The first hieroglyphic word is wꜥb.w, a noun. kꜣ.tw is written later. The first Greek word is the infinitive προσαγορεύεσθαι. Letters inside it are restored by the edition. With that restoration, the first word is a verb.')
+        table = _cmp(bi, [
+            ('動詞の形', 'verb form', 'kꜣ.tw（受動の接尾）', 'mtw =w ḏd（文の途中）', 'προσαγορεύεσθαι（不定詞。中を補う）'),
+            ('態', 'voice', bi('=tw は受動の接尾。', '=tw is a passive suffix.'), bi('ḏd に受動の印はない。', 'ḏd has no passive mark.'), bi('不定詞は中・受動の形。', 'The infinitive is middle or passive in form.')),
+            ('項の書き方', 'how arguments are written', bi('間接属格 n(j)、前置詞 m。', 'Indirect genitive n(j), preposition m.'), bi('冠詞 nꜣ の名詞句。', 'A noun phrase with nꜣ.'), bi('対格、属格、与格。', 'Accusative, genitive, dative.')),
+            ('現れている順', 'order attested', bi('名詞が先。', 'A noun comes first.'), bi('冠詞と名詞が先。', 'Article and noun come first.'), bi('不定詞が先。', 'The infinitive comes first.')),
+        ])
+        return phrase, clause, table, _pre('wꜥb.w   n(j)   gs-pr\\npriest  of     temple')
+    if sec == 'section-56':
+        phrase = bi(
+            'ヒエログリフ。m ꜥ.wj は前置詞句である。ntj =sn は関係の標識と接尾代名詞である。m pr =sn は前置詞と名詞と接尾である。ギリシア語。τοῖς ἄλλοις ἰδιώταις は与格、τὴν ἑορτήν と τὸν ναόν は対格、παρ’ αὑτοῖς は前置詞と与格である。',
+            'Hieroglyphic. m ꜥ.wj is a prepositional phrase. ntj =sn is a relative marker and a suffix pronoun. m pr =sn is a preposition, a noun, and a suffix. Greek. τοῖς ἄλλοις ἰδιώταις is dative, τὴν ἑορτήν and τὸν ναόν are accusative, and παρ’ αὑτοῖς is a preposition and a dative.')
+        clause = bi(
+            'ヒエログリフは js で始まる。小辞であり、動詞 wn はそのあとにある。ギリシア語は ἐξεῖναι で始まる。現在不定詞が最初の語で、δέ は後置である。',
+            'The hieroglyphs begin with js. That is a particle, and the verb wn is written after it. The Greek begins ἐξεῖναι. A present infinitive is the first word, and δέ is postpositive.')
+        table = _cmp(bi, [
+            ('動詞の形', 'verb form', 'wn（語幹）', 'ḫpr（mtw =s のあと）', 'ἐξεῖναι（現在不定詞）、ἄγειν（現在不定詞）'),
+            ('態', 'voice', bi('受動の印は wn にない。', 'wn has no passive mark.'), bi('受動の印は ḫpr にない。', 'ḫpr has no passive mark.'), bi('不定詞は能動の形。', 'The infinitives are active in form.')),
+            ('項の書き方', 'how arguments are written', bi('接尾 =s、前置詞 m。', 'Suffix =s, preposition m.'), bi('接尾 =s、前置詞句。', 'Suffix =s, a prepositional phrase.'), bi('与格、対格。', 'Dative and accusative.')),
+            ('現れている順', 'order attested', bi('小辞、動詞。', 'Particle, then verb.'), bi('接続標識、接尾、動詞。', 'Conjunctive marker, suffix, verb.'), bi('不定詞、与格、不定詞。', 'Infinitive, dative, infinitive.')),
+        ])
+        return phrase, clause, table, _pre('js   wn    =s\\nPTCL exist 3SG.F')
+    if sec == 'section-57':
+        phrase = bi(
+            'ヒエログリフ。r rd.t は前置詞と不定詞の形である。jmj.w Tꜣ-mrj は名詞と、並置された地名である。ギリシア語。οἱ ἐν Αἰγύπτῳ は主格と前置詞句、τὸν θεόν と βασιλέα は対格である。',
+            'Hieroglyphic. r rd.t is a preposition and an infinitive shape. jmj.w Tꜣ-mrj is a noun and a place name in juxtaposition. Greek. οἱ ἐν Αἰγύπτῳ is a nominative and a prepositional phrase, and τὸν θεόν and βασιλέα are accusative.')
+        clause = bi(
+            'ヒエログリフは r で始まる。動詞 rd.t は前置詞のあとにある。接尾 .tw は sjꜣ.w のあとにある。デモティックは mtw =w で始まり、動詞 jr はそのあとにある。ギリシア語は ὅπως で始まり、ἦι は接続法、αὔξουσι と τιμῶσι は現在直説法で、ὅτι のあとにある。',
+            'The hieroglyphs begin with r. The verb rd.t stands after the preposition. The suffix .tw is written after sjꜣ.w. The Demotic begins mtw =w, and the verb jr is written after that. The Greek begins ὅπως. ἦι is a subjunctive, and αὔξουσι and τιμῶσι are present indicatives after ὅτι.')
+        table = _cmp(bi, [
+            ('動詞の形', 'verb form', 'rd.t、sjꜣ.w', 'jr（mtw =w のあと）', 'ἦι（接続法）、αὔξουσι と τιμῶσι（現在直説法）'),
+            ('態', 'voice', bi('.tw は sjꜣ のうしろの受動の接尾。', '.tw is a passive suffix after sjꜣ.'), bi('jr に受動の印はない。', 'jr has no passive mark.'), bi('αὔξουσι と τιμῶσι は能動。', 'αὔξουσι and τιμῶσι are active.')),
+            ('項の書き方', 'how arguments are written', bi('前置詞 r、名詞句。', 'Preposition r, a noun phrase.'), bi('接尾 =w、名詞句。', 'Suffix =w, a noun phrase.'), bi('主格 οἱ、対格 τὸν θεόν と βασιλέα。', 'Nominative οἱ, accusatives τὸν θεόν and βασιλέα.')),
+            ('現れている順', 'order attested', bi('前置詞、動詞。', 'Preposition, then verb.'), bi('接続標識、接尾、動詞。', 'Conjunctive marker, suffix, verb.'), bi('ὅπως、動詞、ὅτι、動詞。', 'ὅπως, verb, ὅτι, verb.')),
+        ])
+        return phrase, clause, table, _pre('r   rd.t    sjꜣ.w  .tw\\nto  cause   know   PASS')
+    # Openings too damaged to continue, or no Greek clause.
+    stopped = {
+        'section-25': ('最初の語が欠け、括弧の補いが続く。ヒエログリフの clause はここで止める。',
+                       'The first word is lost, and restorations continue. The hieroglyphic clause stops here.'),
+        'section-26': ('最初の語が欠けている。ヒエログリフの clause はここで止める。',
+                       'The first word is lost. The hieroglyphic clause stops here.'),
+        'section-32': ('最初の語が欠けている。ヒエログリフの clause はここで止める。',
+                       'The first word is lost. The hieroglyphic clause stops here.'),
+        'section-33': ('この節にはギリシア語の節がない。句と clause は書かない。',
+                       'This section has no Greek clause. Phrase and clause are not written.'),
+        'section-34': ('末尾が欠けて、語が六つしか残らない。ヒエログリフの clause はここで止める。',
+                       'The end is lost, and only six words remain. The hieroglyphic clause stops here.'),
+        'section-49': ('補いが節の途中に何度もある。ヒエログリフの clause はここで止める。',
+                       'Restorations interrupt the section several times. The hieroglyphic clause stops here.'),
+        'section-52': ('最初の語が補いで、王名も欠けている。ヒエログリフの clause はここで止める。',
+                       'The first word is restored, and the royal name is also lost. The hieroglyphic clause stops here.'),
+        'sections-54-55': ('最初の語が欠けている。ヒエログリフの clause はここで止める。',
+                           'The first word is lost. The hieroglyphic clause stops here.'),
+        'section-58': ('最初の語が欠け、括弧が続く。ヒエログリフの clause はここで止める。',
+                       'The first word is lost, and brackets continue. The hieroglyphic clause stops here.'),
+    }
+    if sec in stopped:
+        ja, en = stopped[sec]
+        phrase = bi(ja, en)
+        clause = phrase
+        table = '<p class="meta">' + bi('表は作らない。', 'No table is made.') + '</p>'
+        return phrase, clause, table, ''
     return None
 
 

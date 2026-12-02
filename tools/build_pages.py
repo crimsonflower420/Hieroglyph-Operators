@@ -547,6 +547,20 @@ for slug, tj, te, body in PREAD.section_pages(bi):
 (site / 'licences.html').write_text(
     page('lic', '出典とライセンス', 'Sources and licences', PSTUDY.licences(bi), ROSETTA),
     encoding='utf8')
+missing = f'''
+<h1>{bi("ページがない", "No such page")}</h1>
+<p>{bi(
+ "その番地のページはない。次のどれかから入り直す。",
+ "There is no page at that address. Start again from one of these.")}</p>
+<ul>
+<li><a href="/">{bi("ロゼッタの研究", "The Rosetta study")}</a></li>
+<li><a href="/read/section-37">{bi("節のページ", "A section")}</a></li>
+<li><a href="/hieroglyphs/">{bi("ヒエログリフ", "Hieroglyphs")}</a></li>
+</ul>
+'''
+(site / '404.html').write_text(
+    page('missing', 'ページがない', 'No such page', missing, ROSETTA),
+    encoding='utf8')
 lines = []
 for slug in placed:
     if slug == 'index':

@@ -193,16 +193,20 @@ def _body(bi, sec, prev, nxt, words, layouts, dem_sents, greek, forms, names):
     block = PS.reader_block(bi, sec)
     if block:
         phrase, clause, table, gloss = block
-        analysis = ('\n<h2>' + bi('句の層', 'Phrase level') + '</h2><p>' + phrase + '</p>'
-                    + '<h2>' + bi('clause の層', 'Clause level') + '</h2><p>' + clause + '</p>'
-                    + gloss
-                    + '<h2>' + bi('三つの文字', 'The three scripts') + '</h2>' + table
-                    + '<p class="meta">' + bi(
-                        '表は綴りに現れている事実だけである。Allen、Simpson、Smyth は言い換えである。頁は開いて確かめていない。',
-                        'The table holds only what is written in the spelling. Allen, Simpson and Smyth are paraphrased. The pages were not checked.') + '</p>')
-        lead = bi(
-            '三つの文字を並べる。この節では句の層と clause の層も書く。記号の並びは clause の順ではない。層 B は HYPOTHESIS である。',
-            'The three scripts are set side by side. This section also writes the phrase level and the clause level. The order of the signs is not the order of a clause. Layer B is HYPOTHESIS.')
+        if gloss == '':
+            analysis = ''
+            lead = phrase
+        else:
+            analysis = ('\n<h2>' + bi('句の層', 'Phrase level') + '</h2><p>' + phrase + '</p>'
+                        + '<h2>' + bi('clause の層', 'Clause level') + '</h2><p>' + clause + '</p>'
+                        + gloss
+                        + '<h2>' + bi('三つの文字', 'The three scripts') + '</h2>' + table
+                        + '<p class="meta">' + bi(
+                            '表は綴りに現れている事実だけである。Allen、Simpson、Smyth は言い換えである。頁は開いて確かめていない。',
+                            'The table holds only what is written in the spelling. Allen, Simpson and Smyth are paraphrased. The pages were not checked.') + '</p>')
+            lead = bi(
+                '三つの文字を並べる。この節では句の層と clause の層も書く。記号の並びは clause の順ではない。層 B は HYPOTHESIS である。',
+                'The three scripts are set side by side. This section also writes the phrase level and the clause level. The order of the signs is not the order of a clause. Layer B is HYPOTHESIS.')
     else:
         analysis = ''
         lead = bi(
