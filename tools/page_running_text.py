@@ -152,6 +152,10 @@ def pages(bi):
     legend = '<ul class="role-legend">' + ''.join(
         f'<li><span class="sw r-{k}" aria-hidden="true"></span><b>{code}</b> {bi(ja, en)}</li>'
         for k, code, ja, en in legend_rows) + '</ul>'
+    HR = D.get('hieroReading') or {'resolved': []}
+    nres = sum(x['n'] for x in HR['resolved'])
+    hja = '、'.join(f'{x["tla"]} を {x["allen"]} として {x["role"]}（{"・".join(x["words"])}）' for x in HR['resolved'])
+    hen = ', '.join(f'{x["tla"]} read as {x["allen"]}, {x["role"]} ({", ".join(x["words"])})' for x in HR['resolved'])
 
     ex_ok = ', '.join(r['tr'] for r in ROWS if r['status'] == 'decided' and r.get('hB', 0) >= 3)
     gtx = M['Bx_gt_in']; ltx = M['Bx_lt_in']; etx = M['Bx_eq_in']
@@ -191,6 +195,9 @@ def pages(bi):
 {role_tbl}
 {why_tbl}
 <p><small>{bi("OPEN の数は「決められなかった」数であり、誤りの数ではない。", "The OPEN count is the number that could not be decided, not a count of errors.")}</small></p>
+<p>{bi(
+ f"表にない符号を、HieroJax の文字から読むことを試みた。Unicode がその文字に Gardiner 番号を与え、その番号が Allen の表にあり、語の残りの記号が一対一で合い、Unicode を持たない記号がその一つだけのときだけ、その記載を使った。役割は、表にある記号と同じく、一つに決まるときだけ採る。見出しの転写は、表が語を限っている音価と限定符に、これまでどおり使う。こうして決まったのは{nres}個である（{hja}）。符号は分かっても役割が決まらないものもある。D35A は Unicode では D35 だが、nn では表語 nn と N35 の n が同じ程度に合うので両方を OPEN とし、一記号の n は D35 の表語 nj・nn・jwt のどれとも一致しない。ḫ(ꜣ)ḫ の M104 は M12（音 ḫꜣ）だが、書かれた ḫḫ は二つの Aa1 がすでに読む。US248Y1VARB は HieroJax では U+143CF であり、Unicode は Gardiner 番号を与えない。JSesh の名が Y1 の異体であることは記号表の値ではないので、使わない。これらは OPEN のままである。",
+ f"Codes absent from the list were tried from the HieroJax character. Allen's entry was used only when Unicode names that character with a Gardiner number, that number is in Allen, the other signs of the word match one to one, and it is the only sign without a Unicode character of its own. A role was taken, as for any listed sign, only when it comes out as the single fit. The lemma transliteration is used, as before, where the list restricts a value or a determinative to a word. {nres} signs were decided this way ({hen}). Some signs are identified and still not decided. D35A is D35 in Unicode, but in nn the ideogram nn and N35's n fit equally, so both stay OPEN, and the one-sign n equals none of D35's ideogram words nj, nn, jwt. M104 in ḫ(ꜣ)ḫ is M12 (value ḫꜣ), but the written ḫḫ is already read by the two Aa1. US248Y1VARB is U+143CF in HieroJax, and Unicode gives it no Gardiner number. That the JSesh name calls it a variant of Y1 is not a sign-list value, so it is not used. These stay OPEN.")}</p>
 <details><summary>{bi("よく出る30記号と、その役割（Allen のページつき）", "The 30 commonest signs and their roles (with Allen's page)")}</summary>{sign_tbl}</details>
 
 <h2>{bi("4. 高さの測定：ラフマンの教材と石碑の全語", "4. Measured heights: Rahman's selection and the whole stela")}</h2>
