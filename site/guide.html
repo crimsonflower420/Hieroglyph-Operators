@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>読み方の手引き — ヒエログリフの演算子</title>
+<meta name="title-ja" content="読み方の手引き — ヒエログリフの演算子">
+<meta name="title-en" content="A reader's guide — Hieroglyph Operators">
+<meta name="description" content="Egyptian hieroglyphic quadrats read as operator trees over Gardiner signs. A sister site to Kanji in Order.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="/fonts/NotoSansEgyptianHieroglyphs-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/trees.css">
+<link rel="stylesheet" href="/css/main.css">
+<script>
+(function () {
+  try {
+    var r = document.documentElement, t = localStorage.getItem('ho-theme');
+    var th = (t === 'light' || t === 'dark') ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    r.setAttribute('data-theme', th); r.style.colorScheme = th;
+    var q = (location.search.match(/[?&]lang=(ja|en)/) || [])[1];
+    var l = q || localStorage.getItem('ho-lang'); if (l !== 'en' && l !== 'ja') l = 'ja';
+    r.lang = l; r.setAttribute('data-lang', l);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main"><span class="ja" lang="ja">本文へ</span><span class="en" lang="en">Skip to content</span></a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-glyph" aria-hidden="true" data-q="𓊪𓐰𓏏" data-size="1.7em"></span><span class="ja" lang="ja">ヒエログリフの演算子</span><span class="en" lang="en">Hieroglyph Operators</span><small><span class="ja" lang="ja">ロゼッタ・ストーンを読む</span><span class="en" lang="en">reading the Rosetta Stone</span></small></a>
+    <div class="controls">
+      <form class="seg lang-toggle" aria-label="Language"><label><input type="radio" name="lang" value="ja"><span>JA</span></label><label><input type="radio" name="lang" value="en"><span>EN</span></label></form>
+      <form class="seg theme-toggle" aria-label="Theme"><label><input type="radio" name="theme" value="light"><span><span class="ja" lang="ja">明</span><span class="en" lang="en">Light</span></span></label><label><input type="radio" name="theme" value="auto"><span><span class="ja" lang="ja">自動</span><span class="en" lang="en">Auto</span></span></label><label><input type="radio" name="theme" value="dark"><span><span class="ja" lang="ja">暗</span><span class="en" lang="en">Dark</span></span></label></form>
+    </div>
+    <nav class="primary" aria-label="Primary"><ul><li><a href="/"><span class="ja" lang="ja">ロゼッタ</span><span class="en" lang="en">Rosetta</span></a></li><li><a href="/guide" aria-current="page"><span class="ja" lang="ja">手引き</span><span class="en" lang="en">Guide</span></a></li><li><a href="/#path"><span class="ja" lang="ja">読み方</span><span class="en" lang="en">How to read</span></a></li><li><a href="/read/section-37"><span class="ja" lang="ja">節</span><span class="en" lang="en">A section</span></a></li><li><a href="/layers"><span class="ja" lang="ja">方形と語</span><span class="en" lang="en">Blocks and words</span></a></li><li><a href="/morphosyntax"><span class="ja" lang="ja">形態</span><span class="en" lang="en">Morphology</span></a></li><li><a href="/lexical"><span class="ja" lang="ja">語彙</span><span class="en" lang="en">Lexicon</span></a></li><li><a href="/hieroglyphs/"><span class="ja" lang="ja">ヒエログリフ</span><span class="en" lang="en">Hieroglyphs</span></a></li><li><a href="/licences"><span class="ja" lang="ja">ライセンス</span><span class="en" lang="en">Licences</span></a></li><li><a href="https://kanji-morphology.pages.dev/"><span class="ja" lang="ja">順序の漢字 ↗</span><span class="en" lang="en">Kanji in Order ↗</span></a></li></ul></nav>
+  </div>
+</header>
+<main id="main"><div class="wrap">
+
+<p class="tag"><span class="ja" lang="ja">手引き・2026年12月2日</span><span class="en" lang="en">Guide · 2 Dec 2026</span></p>
+<h1><span class="ja" lang="ja">読み方の手引き</span><span class="en" lang="en">A reader's guide</span></h1>
+<p class="lede"><span class="ja" lang="ja">あとのページで使う言葉を、石の短い例で説明する。文法書は言い換える。書物の頁は、この作業では開いて確かめていない。</span><span class="en" lang="en">The words used on the later pages, each with one short example from the stone. The grammars are paraphrased. Pages inside the books were not checked in this pass.</span></p>
+<ul>
+<li><a href="#scripts"><span class="ja" lang="ja">三つの文字</span><span class="en" lang="en">The three scripts</span></a></li>
+<li><a href="#transliteration"><span class="ja" lang="ja">転写と MdC</span><span class="en" lang="en">Transliteration and MdC</span></a></li>
+<li><a href="#leipzig"><span class="ja" lang="ja">ライプツィヒのグロス</span><span class="en" lang="en">A Leipzig gloss</span></a></li>
+<li><a href="#word"><span class="ja" lang="ja">語・句・clause</span><span class="en" lang="en">Word, phrase, clause</span></a></li>
+<li><a href="#sdmf"><span class="ja" lang="ja">エジプト語の形</span><span class="en" lang="en">Egyptian forms</span></a></li>
+<li><a href="#greek-inf"><span class="ja" lang="ja">ギリシア語の形</span><span class="en" lang="en">Greek forms</span></a></li>
+<li><a href="#quadrat"><span class="ja" lang="ja">方形、層 A、層 B</span><span class="en" lang="en">Quadrat, layer A, layer B</span></a></li>
+<li><a href="#hypothesis"><span class="ja" lang="ja">ラベル</span><span class="en" lang="en">Labels</span></a></li>
+</ul>
+
+<h2 id="scripts"><span class="ja" lang="ja">三つの文字</span><span class="en" lang="en">The three scripts</span></h2>
+<p><span class="ja" lang="ja">石には同じ布告が三度刻まれている。ヒエログリフ、デモティック、ギリシア語である。石の末尾は、神の文字と、この国の文字と、ギリシアの文字で布告を書くよう求めている。読む人の文字に合わせて、同じ決定を三度書いた、と石自身が言う。ヒエログリフは石の上が欠け、残るのは28節である。</span><span class="en" lang="en">The same decree is cut on the stone three times: hieroglyphic, Demotic, and Greek. The end of the stone asks that the decree be written in the script of the gods, the script of the country, and the script of the Greeks. The stone itself says the same decision was written three times, for the script of the reader. The upper hieroglyphs are lost. Twenty-eight sections remain.</span></p>
+<p><span class="ja" lang="ja">例。§58 のギリシア語は、三つの文字を ἱεροῖς、ἐγχωρίοις、Ἑλληνικοῖς γράμμασιν と並べる。パブリックドメインの OGIS 90 である。</span><span class="en" lang="en">Example. The Greek of §58 names the three scripts as ἱεροῖς, ἐγχωρίοις, Ἑλληνικοῖς γράμμασιν. That is OGIS 90, which is in the public domain.</span></p>
+
+<h2 id="transliteration"><span class="ja" lang="ja">転写</span><span class="en" lang="en">Transliteration</span></h2>
+<p><span class="ja" lang="ja">転写は、ヒエログリフをラテン文字で書いた読みである。語の区切りは、サイトの節が使う RSO の区切りである。音の文字の上の点や括弧は、語尾の書き方を示す。</span><span class="en" lang="en">A transliteration is the reading of the hieroglyphs in Latin letters. The word cuts are the RSO cuts used on the section pages. A dot or a parenthesis in the transliteration marks how an ending is written.</span></p>
+<p><span class="ja" lang="ja">例。§37 は ꜥq =s と書く。ꜥq は「入る」、=s は「彼女」である。</span><span class="en" lang="en">Example. §37 writes ꜥq =s. ꜥq is “enter”, and =s is “she”.</span></p>
+<h3 id="mdc"><span class="ja" lang="ja">MdC の記号</span><span class="en" lang="en">MdC signs</span></h3>
+<p><span class="ja" lang="ja">MdC は、記号を Gardiner の番号で書く方法である。歩く足は D54 である。サイトは、方形の中の上下を ⿱、左右を ⿰ と書く。これは古い MdC のコロンとアステリスクにあたる。番号に Unicode の符号点がないときは、字形を作らず、番号だけを書く。</span><span class="en" lang="en">MdC writes a sign by its Gardiner number. The walking legs are D54. On this site a vertical group inside a quadrat is ⿱ and a horizontal group is ⿰. Those answer to the older MdC colon and asterisk. When a number has no Unicode code point, no glyph is drawn. Only the number is written.</span></p>
+<p><span class="ja" lang="ja">例。§37 の ꜥq =s の記号は W10、N29、D54、O34 で、一つの方形は [⿳ [⿰ W10 N29] D54 O34] である。これは石の TEI の配置である。</span><span class="en" lang="en">Example. The signs of ꜥq =s in §37 are W10, N29, D54 and O34, and one block is [⿳ [⿰ W10 N29] D54 O34]. That is the layout in the stone’s TEI.</span></p>
+
+<h2 id="leipzig"><span class="ja" lang="ja">ライプツィヒのグロス</span><span class="en" lang="en">A Leipzig gloss</span></h2>
+<p><span class="ja" lang="ja">語の下に置く短い行は、その語のラベルである。節全体の訳ではない。数字と略号は、ライプツィヒの書き方に従う。3 は三人、SG は単数、F は女性、PL は複数である。</span><span class="en" lang="en">The short line under a word is a label for that word. It is not a translation of the whole section. The numbers and abbreviations follow the Leipzig conventions. 3 is the third person, SG is singular, F is feminine, and PL is plural.</span></p>
+<pre class="mono">ꜥq   =s
+enter 3SG.F</pre>
+<p><span class="ja" lang="ja">例は §37 である。上の行が転写、下の行がグロスである。=s を三人称・単数・女性と読む、という意味である。</span><span class="en" lang="en">The example is §37. The upper line is the transliteration and the lower line is the gloss. It means that =s is read as third person, singular, feminine.</span></p>
+
+<h2 id="word"><span class="ja" lang="ja">語の層</span><span class="en" lang="en">Word level</span></h2>
+<p><span class="ja" lang="ja">語の層は、一つの語の形とグロスである。§37 では ꜥq が語幹、=s が接尾である。</span><span class="en" lang="en">The word level is the form of one word, and its gloss. In §37, ꜥq is the stem and =s is the suffix.</span></p>
+<h3 id="phrase"><span class="ja" lang="ja">句の層</span><span class="en" lang="en">Phrase level</span></h3>
+<p><span class="ja" lang="ja">句の層は、名詞句、前置詞句、属格のまとまりである。§37 の m jb は前置詞句である。n(j) wꜥb.w は間接属格である。</span><span class="en" lang="en">The phrase level is a noun phrase, a prepositional phrase, or a genitive group. In §37, m jb is a prepositional phrase. n(j) wꜥb.w is an indirect genitive.</span></p>
+<h3 id="clause"><span class="ja" lang="ja">clause の層</span><span class="en" lang="en">Clause level</span></h3>
+<p><span class="ja" lang="ja">clause の層は、clause の種類と、そこに書かれている順である。§37 では語幹、接尾、前置詞の順である。記号の並びは clause の順ではない。このサイトに sentence という層はない。</span><span class="en" lang="en">The clause level is the kind of clause, and the order written in it. In §37 the order is stem, suffix, preposition. The order of the signs is not the order of a clause. This site has no layer called a sentence.</span></p>
+
+<h2 id="sdmf"><span class="ja" lang="ja">sḏm.f</span><span class="en" lang="en">The sḏm.f</span></h2>
+<p><span class="ja" lang="ja">sḏm.f は、語幹の直後に接尾代名詞が付き、間に n がない綴りにつける名前である。Allen は、中エジプト語の動詞の clause を、動詞、その次に主語、と記述する。</span><span class="en" lang="en">sḏm.f is the name for a spelling in which a suffix pronoun is written straight after the stem, with no n between them. Allen describes a Middle Egyptian verbal clause as the verb and then the subject.</span></p>
+<p><span class="ja" lang="ja">例。§37 の ꜥq =s。プトレマイオス時代のこの箇所にその記述を当てることは HYPOTHESIS である。</span><span class="en" lang="en">Example. ꜥq =s in §37. Applying that description to this Ptolemaic passage is HYPOTHESIS.</span></p>
+<h3 id="sdmnf"><span class="ja" lang="ja">sḏm.n.f</span><span class="en" lang="en">The sḏm.n.f</span></h3>
+<p><span class="ja" lang="ja">sḏm.n.f は、語幹、n、接尾の順の綴りである。サイトでは sdm.n.f とも書く。Allen はこの形を sdm.n.f と呼ぶ。名前は綴りに対して使う。clause の中の働きは、ここでは決めない。</span><span class="en" lang="en">The sḏm.n.f is the spelling stem, n, suffix. The site also writes sdm.n.f. Allen calls that shape the sdm.n.f. The name is used for the spelling. Its role inside the clause is not decided here.</span></p>
+<p><span class="ja" lang="ja">例。§45 の šsp.n =f。</span><span class="en" lang="en">Example. šsp.n =f in §45.</span></p>
+<h3 id="mtw"><span class="ja" lang="ja">接続法 mtw</span><span class="en" lang="en">The conjunctive mtw</span></h3>
+<p><span class="ja" lang="ja">mtw のあとに接尾、そのあとに動詞の語幹が続く。R. S. Simpson, <cite>Demotic Grammar in the Ptolemaic Sacerdotal Decrees</cite> (Oxford: Griffith Institute, 1996) はデモティックの文法であり、接続法を動詞の形として扱う。ヒエログリフにその呼び方を当てることは HYPOTHESIS である。</span><span class="en" lang="en">A suffix follows mtw, and a verb stem follows the suffix. R. S. Simpson, <cite>Demotic Grammar in the Ptolemaic Sacerdotal Decrees</cite> (Oxford: Griffith Institute, 1996) is a grammar of Demotic, and it treats the conjunctive as a verb form. Applying that name to the hieroglyphs is HYPOTHESIS.</span></p>
+<p><span class="ja" lang="ja">例。§38 の mtw =tw s:ꜥḥꜥ。</span><span class="en" lang="en">Example. mtw =tw s:ꜥḥꜥ in §38.</span></p>
+<h3 id="jr"><span class="ja" lang="ja">助動詞 jr</span><span class="en" lang="en">The auxiliary jr</span></h3>
+<p><span class="ja" lang="ja">jr が別の動詞の前に書かれることがある。広い数え方では、この jr を動詞の最初の語として数える。狭い数え方では数えない。</span><span class="en" lang="en">jr is sometimes written before another verb. The wide count treats that jr as the first word of the verb. The narrow count does not.</span></p>
+<p><span class="ja" lang="ja">例。§43 は jr、jrf、ḫpr と始まる。</span><span class="en" lang="en">Example. §43 begins jr, jrf, ḫpr.</span></p>
+<h3 id="suffix"><span class="ja" lang="ja">接尾代名詞</span><span class="en" lang="en">Suffix pronouns</span></h3>
+<p><span class="ja" lang="ja">接尾代名詞は、語幹や名詞のうしろに付く短い語である。=f、=s、=tw、=sn がある。方形の中で前の語と同じまとまりになることがある。それは書く事実であり、句の境目ではない。</span><span class="en" lang="en">A suffix pronoun is a short word written after a stem or a noun. The forms met here are =f, =s, =tw and =sn. It can sit in the same block as the word before it. That is a fact of the writing, not a phrase boundary.</span></p>
+<p><span class="ja" lang="ja">例。§37 の =s は、ꜥq と同じ方形の最後の記号 O34 である。</span><span class="en" lang="en">Example. In §37, =s is the last sign of the same block as ꜥq, O34.</span></p>
+<h3 id="stative"><span class="ja" lang="ja">状態形</span><span class="en" lang="en">The stative</span></h3>
+<p><span class="ja" lang="ja">状態形は、語尾 .tj などの綴りにつける Allen の名前である。ここではその名前を綴りに対して使う。clause の中の働きは決めない。</span><span class="en" lang="en">The stative is Allen’s name for a spelling with an ending such as .tj. The name is used here for the spelling. Its role inside the clause is not decided.</span></p>
+<p><span class="ja" lang="ja">例。§36 は ḏd.tj と書く。サイトの転写は ḏd.ṱ である。</span><span class="en" lang="en">Example. §36 writes ḏd.tj. The site’s transliteration is ḏd.ṱ.</span></p>
+<h3 id="infinitive"><span class="ja" lang="ja">不定詞</span><span class="en" lang="en">The infinitive</span></h3>
+<p><span class="ja" lang="ja">エジプト語の不定詞は、語尾 .t のことが多い。前置詞 r のあと、または mtw のあとに出る。ギリシア語の不定詞とは別である。</span><span class="en" lang="en">The Egyptian infinitive often has the ending .t. It appears after the preposition r, or after mtw. It is not the Greek infinitive.</span></p>
+<p><span class="ja" lang="ja">例。§44 の r rd.t。r は前置詞、rd.t は不定詞の形である。</span><span class="en" lang="en">Example. r rd.t in §44. r is the preposition, and rd.t is the infinitive shape.</span></p>
+<h3 id="genitive"><span class="ja" lang="ja">間接属格 n(j)</span><span class="en" lang="en">The indirect genitive n(j)</span></h3>
+<p><span class="ja" lang="ja">n(j) のあとに名詞が続く属格である。Allen が n(j) による属格として述べる形である。n(j) を挟まない並びは、名詞の並置である。</span><span class="en" lang="en">The indirect genitive is n(j) followed by a noun. It is the genitive with n(j), as Allen describes it. A sequence with no n(j) is nouns in juxtaposition.</span></p>
+<p><span class="ja" lang="ja">例。§37 の n(j) wꜥb.w。</span><span class="en" lang="en">Example. n(j) wꜥb.w in §37.</span></p>
+
+<h2 id="greek-inf"><span class="ja" lang="ja">ギリシア語の不定詞</span><span class="en" lang="en">The Greek infinitive</span></h2>
+<p><span class="ja" lang="ja">ギリシア語の不定詞は、-ειν、-σαι、-σθαι などで終わる。Smyth は、決定を表す動詞の補いとして不定詞を説明する。決議の中では、ἔδοξεν のあと不定詞が続く。</span><span class="en" lang="en">A Greek infinitive ends in -ειν, -σαι, -σθαι, and similar shapes. Smyth describes the infinitive as the complement of a verb of deciding. In a resolution, the infinitive follows ἔδοξεν.</span></p>
+<p><span class="ja" lang="ja">例。§38 の στῆσαι は、§37 の ἔδοξεν から続くアオリスト不定詞である。</span><span class="en" lang="en">Example. στῆσαι in §38 is an aorist infinitive continuing ἔδοξεν in §37.</span></p>
+<h3 id="participle"><span class="ja" lang="ja">分詞</span><span class="en" lang="en">The participle</span></h3>
+<p><span class="ja" lang="ja">分詞は、動詞から作った形容の形である。名詞のうしろ、または名詞の代わりに書かれる。</span><span class="en" lang="en">A participle is an adjectival form made from a verb. It is written after a noun, or in place of a noun.</span></p>
+<p><span class="ja" lang="ja">例。§38 の διδούς は δίδωμι の現在分詞である。§47 の ποιήσαντος はアオリストの分詞で、属格 τοῦ βασιλέως のあとにある。</span><span class="en" lang="en">Example. διδούς in §38 is the present participle of δίδωμι. ποιήσαντος in §47 is an aorist participle, written after the genitive τοῦ βασιλέως.</span></p>
+<h3 id="hopos"><span class="ja" lang="ja">ὅπως とアオリストの接続法</span><span class="en" lang="en">ὅπως with the aorist subjunctive</span></h3>
+<p><span class="ja" lang="ja">ὅπως のあとに接続法が続く。Smyth は、ὅπως と接続法を目的の clause の形として述べる。動詞は ὅπως より前にはない。</span><span class="en" lang="en">The subjunctive follows ὅπως. Smyth describes ὅπως with the subjunctive as the shape of a purpose clause. The verb is not written before ὅπως.</span></p>
+<p><span class="ja" lang="ja">例。§45 の συντελεσθῇ。アオリスト受動の接続法である。</span><span class="en" lang="en">Example. συντελεσθῇ in §45. It is the aorist passive subjunctive.</span></p>
+
+<h2 id="quadrat"><span class="ja" lang="ja">方形</span><span class="en" lang="en">The quadrat</span></h2>
+<p><span class="ja" lang="ja">方形は、記号を収める見えない四角である。一つの方形が一つの語とは限らない。一つの語が二つの方形にまたがることもある。境目は書く事実であり、句の境目ではない。</span><span class="en" lang="en">A quadrat is the invisible square that holds signs. One quadrat is not always one word. One word can also run across two quadrats. The boundary is a fact of the writing, not a phrase boundary.</span></p>
+<p><span class="ja" lang="ja">例。§38 では mtw と =tw が一つの方形 [⿳ Aa15 [⿰ Z7 Z7] [⿰ X1 X1]] に入る。数は<a href="/layers">方形と語</a>にある。</span><span class="en" lang="en">Example. In §38, mtw and =tw sit in one block, [⿳ Aa15 [⿰ Z7 Z7] [⿰ X1 X1]]. The counts are on <a href="/layers">Blocks and words</a>.</span></p>
+<h3 id="layer-a"><span class="ja" lang="ja">層 A</span><span class="en" lang="en">Layer A</span></h3>
+<p><span class="ja" lang="ja">層 A は配置の木である。主要部を持たない。演算子は ⿱、⿰、⿳、⿲ と、TEI が書く差し込みである。<a href="/layers">方形と語</a>の木は、石の TEI から取る。節のページの木は、版の配置が一つに取れるときだけ描き、石そのものではない。</span><span class="en" lang="en">Layer A is the layout tree. It has no head. The operators are ⿱, ⿰, ⿳, ⿲, and an insertion where the TEI writes one. The trees on <a href="/layers">Blocks and words</a> are taken from the stone’s TEI. A tree on a section page is drawn only when one edition layout can be taken, and it is not the stone itself.</span></p>
+<h3 id="layer-b"><span class="ja" lang="ja">層 B</span><span class="en" lang="en">Layer B</span></h3>
+<p><span class="ja" lang="ja">層 B は、同じ記号のはたらきの木である。音、補音、限定符、複数の印などを葉に書く。限定符を主要部にする。すべての木は HYPOTHESIS である。方形の中の記号の順から読んだものではない。</span><span class="en" lang="en">Layer B is a tree of what the same signs do. A leaf is marked as a phonogram, a complement, a determinative, a plural mark, and so on. The determinative is the head. Every tree is HYPOTHESIS. It is not read from the order of signs inside a quadrat.</span></p>
+
+<h2 id="hypothesis"><span class="ja" lang="ja">HYPOTHESIS</span><span class="en" lang="en">HYPOTHESIS</span></h2>
+<p><span class="ja" lang="ja">HYPOTHESIS は、まだ確定していない読みである。層 B、二つの文字を一つの述語と結ぶこと、デモティックの文法をヒエログリフに当てることが、ここに入る。</span><span class="en" lang="en">HYPOTHESIS marks a reading that is not settled. Layer B, joining two scripts into one predicate, and applying a Demotic grammar to the hieroglyphs are marked this way.</span></p>
+<h3 id="form-matched"><span class="ja" lang="ja">form-matched</span><span class="en" lang="en">form-matched</span></h3>
+<p><span class="ja" lang="ja">form-matched は、一つの節の中で、見出しの転写を揃えた形が同じであり、その形がヒエログリフ側に一つ、デモティック側に一つだけある組である。状態は HYPOTHESIS である。語順の主張ではない。</span><span class="en" lang="en">A form-matched pair is, inside one section, a hieroglyphic lemma and a Demotic lemma whose normalised citation forms are the same, and that form is unique on each side. The status is HYPOTHESIS. It is not a claim about word order.</span></p>
+<h3 id="name-matched"><span class="ja" lang="ja">name-matched</span><span class="en" lang="en">name-matched</span></h3>
+<p><span class="ja" lang="ja">name-matched は、閉じた名前の表にある名前が、その節のギリシア語と、その節のヒエログリフの見出しの両方にある組である。名前はプトレマイオス、アルシノエ、アピス、ムネウィス、プタハ、メンフィスである。状態は HYPOTHESIS である。</span><span class="en" lang="en">A name-matched pair is a name from a closed list that appears both in the section’s Greek and in a hieroglyphic lemma of that section. The names are Ptolemy, Arsinoe, Apis, Mnevis, Ptah and Memphis. The status is HYPOTHESIS.</span></p>
+<h3 id="parallel"><span class="ja" lang="ja">並行（グラントの承認待ち）</span><span class="en" lang="en">Parallel (for Grant to approve)</span></h3>
+<p><span class="ja" lang="ja">並行の枠は、グラントの承認を待つ読みだけを置く。項の役割の言い方がここに入る。枠の外の数と綴りとは分ける。承認されるまで、層の定義には入れない。</span><span class="en" lang="en">The Parallel box holds only a reading that is waiting for Grant to approve. Talk of argument roles goes here. It is kept apart from the counts and the spellings outside the box. It is not part of the definition of the layers until it is approved.</span></p>
+<p class="meta"><span class="ja" lang="ja">文法書。James P. Allen, Middle Egyptian。Antonio Loprieno, Ancient Egyptian。R. S. Simpson, <cite>Demotic Grammar in the Ptolemaic Sacerdotal Decrees</cite> (Oxford: Griffith Institute, 1996)。Herbert Weir Smyth, Greek Grammar。頁番号は、開いて確かめたときだけ書く。</span><span class="en" lang="en">Grammars. James P. Allen, Middle Egyptian. Antonio Loprieno, Ancient Egyptian. R. S. Simpson, <cite>Demotic Grammar in the Ptolemaic Sacerdotal Decrees</cite> (Oxford: Griffith Institute, 1996). Herbert Weir Smyth, Greek Grammar. A page number is given only when the printed page was checked.</span></p>
+
+</div></main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ja" lang="ja">研究ノートのサイトであり、随時改訂する。</span><span class="en" lang="en">A research-notes site, revised as the work goes on.</span> <a href="https://github.com/crimsonflower420/Hieroglyph-Operators">Hieroglyph-Operators</a> · <span class="ja" lang="ja">姉妹サイト</span><span class="en" lang="en">Sister site</span>: <a href="https://kanji-morphology.pages.dev/"><span class="ja" lang="ja">順序の漢字</span><span class="en" lang="en">Kanji in Order</span></a></p>
+<p><span class="ja" lang="ja">ヒエログリフの字形：Noto Sans Egyptian Hieroglyphs（SIL OFL 1.1）。EA 581 の符号化：M.-J. Nederhof（HieroJax、GPL-3.0）。</span><span class="en" lang="en">Glyphs: Noto Sans Egyptian Hieroglyphs (SIL OFL 1.1). EA 581 encoding: M.-J. Nederhof (HieroJax, GPL-3.0).</span></p>
+<p>Theory Desk · <span class="ja" lang="ja">グラント</span><span class="en" lang="en">Grant Golland</span></p>
+</div></footer>
+<script src="/js/site.js" defer></script>
+<script src="/js/quadrat.js" defer></script>
+</body>
+</html>

@@ -21,6 +21,7 @@ import page_running_text as PRT
 import page_rosetta as PRO
 import page_home as PHOME
 import page_layers as PLAYERS
+import page_guide as PG
 import page_reader as PREAD
 import page_study as PSTUDY
 
@@ -510,6 +511,7 @@ HIERO = [('/hieroglyphs/' if s == 'index' else f'/hieroglyphs/{s}', j, e, s) for
 HIERO = [('/', 'ロゼッタ', 'Rosetta', 'home')] + HIERO
 ROSETTA = [
     ('/', 'ロゼッタ', 'Rosetta', 'home'),
+    ('/guide', '手引き', 'Guide', 'guide'),
     ('/#path', '読み方', 'How to read', 'path'),
     ('/read/section-37', '節', 'A section', 'read'),
     ('/layers', '方形と語', 'Blocks and words', 'layers'),
@@ -539,15 +541,22 @@ for slug, tj, te, body in PAGES:
 read = site / 'read'
 read.mkdir(exist_ok=True)
 for slug, tj, te, body in PREAD.section_pages(bi):
-    (read / f'{slug}.html').write_text(page('read', tj, te, body, ROSETTA), encoding='utf8')
+    (read / f'{slug}.html').write_text(
+        page('read', tj, te, PG.link_terms(body), ROSETTA), encoding='utf8')
 (site / 'layers.html').write_text(
-    page('layers', '方形の境目と語の境目', 'Block boundaries and word boundaries', PLAYERS.pages(bi), ROSETTA),
+    page('layers', '方形の境目と語の境目', 'Block boundaries and word boundaries',
+         PG.link_terms(PLAYERS.pages(bi)), ROSETTA),
     encoding='utf8')
 (site / 'morphosyntax.html').write_text(
-    page('morph', '形態と clause', 'Morphology and the clause', PSTUDY.morphosyntax(bi), ROSETTA),
+    page('morph', '形態と clause', 'Morphology and the clause',
+         PG.link_terms(PSTUDY.morphosyntax(bi)), ROSETTA),
     encoding='utf8')
 (site / 'lexical.html').write_text(
-    page('lex', '語の意味', 'Lexical semantics', PSTUDY.lexical(bi), ROSETTA),
+    page('lex', '語の意味', 'Lexical semantics',
+         PG.link_terms(PSTUDY.lexical(bi)), ROSETTA),
+    encoding='utf8')
+(site / 'guide.html').write_text(
+    page('guide', '読み方の手引き', "A reader's guide", PG.pages(bi), ROSETTA),
     encoding='utf8')
 (site / 'licences.html').write_text(
     page('lic', '出典とライセンス', 'Sources and licences', PSTUDY.licences(bi), ROSETTA),
