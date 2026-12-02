@@ -18,6 +18,8 @@ and site/guide.html against data/rosetta.
     and the lemma line under it is that sentence's lemmatization.
     A Demotic gloss line is a prefix of that sentence, and each gloss is the
     closed Leipzig label for that token. The German translation is not copied.
+    A Greek gloss line is the opening of that section's OGIS 90 clause, and
+    each glossed form is that text. Restored letters keep the edition's brackets.
     The article and conjunctive counts on /morphosyntax match a fresh count.
 (d) The verb-first table, the block table, and the sentences that state
     those counts match a fresh count from the data.
@@ -510,6 +512,82 @@ def check_counts(html, align, dem, grk, errors):
             fail(errors, 'layers.html', f'prose does not state recomputed count {n}')
 
 
+def check_greek_glosses(path, html, grk, errors):
+    """A Greek gloss line is the opening of the OGIS clause, and each form is that text."""
+    import greek_line as GL
+    by = {s['section']: s for s in grk['sections']}
+    blocks = re.findall(r'<div class="greek-study">(.*?)</div>', html, re.S)
+    if path.name == 'opening.html':
+        if len(blocks) != 1:
+            fail(errors, path.name, f'opening Greek study blocks: {len(blocks)}')
+            return
+        if 'HYPOTHESIS' in blocks[0]:
+            fail(errors, path.name, 'Greek study marks the Smyth citation HYPOTHESIS')
+        toks = GL.opening_tokens()
+        pres = re.findall(r'<pre class="mono greek-gloss">(.*?)</pre>', blocks[0], re.S)
+        expect = GL.opening_pairs()
+        if len(pres) != len(expect):
+            fail(errors, path.name, f'opening gloss lines {len(pres)} != {len(expect)}')
+        for pre, pairs in zip(pres, expect):
+            lines = [ln for ln in unescape(pre).splitlines() if ln.strip()]
+            if len(lines) != 2:
+                fail(errors, path.name, 'Greek gloss line is not two lines')
+                continue
+            got_t, got_g = lines[0].split(), lines[1].split()
+            want_t = [t for t, _g in pairs]
+            want_g = [g for _t, g in pairs]
+            if got_t != want_t or got_g != want_g:
+                fail(errors, path.name, f'opening gloss {got_t} != {want_t}')
+            start = None
+            for i in range(len(toks) - len(got_t) + 1):
+                if toks[i:i + len(got_t)] == got_t:
+                    start = i
+                    break
+            if start is None:
+                fail(errors, path.name, f'opening gloss is not a span of lines 1–26: {got_t}')
+        return
+    sec = section_of(path)
+    if not sec:
+        if blocks:
+            fail(errors, path.name, 'Greek study on a page that is not a section or the opening')
+        return
+    text = (by.get(sec) or {}).get('text') or ''
+    if not text:
+        if blocks:
+            fail(errors, path.name, 'Greek study is present but OGIS has no clause')
+        return
+    if len(blocks) != 1:
+        fail(errors, path.name, f'Greek study blocks: {len(blocks)}')
+        return
+    block = blocks[0]
+    if 'HYPOTHESIS' in block:
+        fail(errors, path.name, 'Greek study marks the Smyth citation HYPOTHESIS')
+    for needle in ('句の層', 'Phrase level', 'clause の層', 'Clause level'):
+        if needle not in block:
+            fail(errors, path.name, f'Greek study is missing {needle}')
+    if '[' in text and '角括弧' not in block:
+        fail(errors, path.name, 'square-bracket restoration is not marked')
+    if '<' in text and '山括弧' not in block:
+        fail(errors, path.name, 'angle-bracket restoration is not marked')
+    if '{' in text and '波括弧' not in block:
+        fail(errors, path.name, 'curly-bracket letters are not marked')
+    pres = re.findall(r'<pre class="mono greek-gloss">(.*?)</pre>', block, re.S)
+    if len(pres) != 1:
+        fail(errors, path.name, f'Greek gloss lines: {len(pres)}')
+        return
+    lines = [ln for ln in unescape(pres[0]).splitlines() if ln.strip()]
+    if len(lines) != 2:
+        fail(errors, path.name, 'Greek gloss line is not two lines')
+        return
+    got_t, got_g = lines[0].split(), lines[1].split()
+    pairs, _full = GL.pairs_for(sec)
+    want_t = [t for t, _g in pairs]
+    want_g = [g for _t, g in pairs]
+    clause = GL.tokenize(text)
+    if got_t != want_t or got_g != want_g or clause[:len(got_t)] != got_t:
+        fail(errors, path.name, f'Greek gloss is not the OGIS opening: {got_t}')
+
+
 def check_demotic_glosses(path, html, dem, errors):
     """A Demotic gloss line is a prefix of the placed sentence, labelled from the closed gloss table."""
     import demotic_read as DR
@@ -613,6 +691,7 @@ def main():
         check_hiero(path, html, by_sec, all_forms, dem_sec, dem_all, errors)
         check_pairs_and_scripts(path, html, dem, grk, errors)
         check_greek_quotes(path, html, grk, corpus, errors)
+        check_greek_glosses(path, html, grk, errors)
         check_demotic_glosses(path, html, dem, errors)
     check_counts('', align, dem, grk, errors)
     check_demotic_counts(errors)
