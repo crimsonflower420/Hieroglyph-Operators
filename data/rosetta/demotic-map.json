@@ -23,7 +23,9 @@
    ],
    "sameLemma": false,
    "note": "The string 73 occurs in the hieroglyphic sentences and d73 occurs in the Demotic split. They are not the same lemma."
-  }
+  },
+  "lemmaLists": "The hieroglyphic TLA lemma list and the Demotic TLA lemma list are separate numberings. A lemma id on one side is not the lemma id on the other. A cross-script pairing needs a bridge.",
+  "formMatch": "Inside one RSO section, pair a hieroglyphic TLA lemma with a Demotic TLA lemma when norm_lemma of the two citation forms is the same and that form is unique on each side. norm_lemma strips \".\" and parentheses and folds j, y, and the Egyptological yod to j. See tools/demotic_bridge.py. Each pair is form-matched and HYPOTHESIS. It is not a word-order claim."
  },
  "counts": {
   "datasetRows": 13383,
@@ -31,37 +33,7 @@
   "keywordInsideDateWindow": 1,
   "dateWindowSentences": 139,
   "sentencesFound": 20,
-  "sectionsCovered": 0,
-  "sharedLemmasPerSection": {
-   "section-25": 0,
-   "section-26": 0,
-   "sections-28-30": 0,
-   "section-32": 0,
-   "section-33": 0,
-   "section-34": 0,
-   "section-36": 0,
-   "section-37": 0,
-   "section-38": 0,
-   "section-39": 0,
-   "section-40": 0,
-   "section-41": 0,
-   "section-42": 0,
-   "section-43": 0,
-   "section-44": 0,
-   "section-45": 0,
-   "section-46": 0,
-   "section-47": 0,
-   "section-48": 0,
-   "section-49": 0,
-   "section-50": 0,
-   "section-51": 0,
-   "section-52": 0,
-   "section-53": 0,
-   "sections-54-55": 0,
-   "section-56": 0,
-   "section-57": 0,
-   "section-58": 0
-  },
+  "sectionsCovered": 18,
   "sectionsBesideWhichASentenceWasLocated": {
    "section-25": 2,
    "section-26": 1,
@@ -81,7 +53,59 @@
    "section-58": 1,
    "sections-28-30": 1,
    "sections-54-55": 1
-  }
+  },
+  "sectionsCoveredList": [
+   "section-25",
+   "section-26",
+   "sections-28-30",
+   "section-32",
+   "section-33",
+   "section-34",
+   "section-36",
+   "section-37",
+   "section-38",
+   "section-43",
+   "section-45",
+   "section-47",
+   "section-48",
+   "section-53",
+   "sections-54-55",
+   "section-56",
+   "section-57",
+   "section-58"
+  ],
+  "formMatchedPairs": 44,
+  "formMatchedPerSection": {
+   "section-25": 0,
+   "section-26": 4,
+   "sections-28-30": 3,
+   "section-32": 3,
+   "section-33": 2,
+   "section-34": 2,
+   "section-36": 4,
+   "section-37": 4,
+   "section-38": 3,
+   "section-39": 0,
+   "section-40": 0,
+   "section-41": 0,
+   "section-42": 0,
+   "section-43": 3,
+   "section-44": 0,
+   "section-45": 1,
+   "section-46": 0,
+   "section-47": 5,
+   "section-48": 4,
+   "section-49": 0,
+   "section-50": 0,
+   "section-51": 0,
+   "section-52": 0,
+   "section-53": 2,
+   "sections-54-55": 0,
+   "section-56": 3,
+   "section-57": 0,
+   "section-58": 1
+  },
+  "sharedLemmaIds": 0
  },
  "sections": [
   {
@@ -2581,6 +2605,624 @@
    "locatedBesideSection": "sections-54-55",
    "demoticLemmaSequenceOverlap": 5,
    "hieroglyphicLemmaIdsShared": []
+  }
+ ],
+ "formMatched": [
+  {
+   "section": "section-26",
+   "form": "=f",
+   "hieroglyphic": {
+    "id": "10050",
+    "lemma": "=f"
+   },
+   "demotic": {
+    "id": "d2193",
+    "lemma": "=f"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-26",
+   "form": "mn",
+   "hieroglyphic": {
+    "id": "70110",
+    "lemma": "mn"
+   },
+   "demotic": {
+    "id": "d2429",
+    "lemma": "mn"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-26",
+   "form": "r",
+   "hieroglyphic": {
+    "id": "400084",
+    "lemma": "r"
+   },
+   "demotic": {
+    "id": "d3338",
+    "lemma": "r"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-26",
+   "form": "tꜣ",
+   "hieroglyphic": {
+    "id": "400577",
+    "lemma": "tꜣ"
+   },
+   "demotic": {
+    "id": "d6982",
+    "lemma": "tꜣ"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "sections-28-30",
+   "form": "=f",
+   "hieroglyphic": {
+    "id": "10050",
+    "lemma": "=f"
+   },
+   "demotic": {
+    "id": "d2193",
+    "lemma": "=f"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "sections-28-30",
+   "form": "mr-wr",
+   "hieroglyphic": {
+    "id": "72230",
+    "lemma": "Mr-wr"
+   },
+   "demotic": {
+    "id": "d2510",
+    "lemma": "Mr-wr"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "sections-28-30",
+   "form": "ḥp",
+   "hieroglyphic": {
+    "id": "104000",
+    "lemma": "Ḥp"
+   },
+   "demotic": {
+    "id": "d4038",
+    "lemma": "Ḥp"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-32",
+   "form": "=f",
+   "hieroglyphic": {
+    "id": "10050",
+    "lemma": "=f"
+   },
+   "demotic": {
+    "id": "d2193",
+    "lemma": "=f"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-32",
+   "form": "nb",
+   "hieroglyphic": {
+    "id": "81660",
+    "lemma": "nb"
+   },
+   "demotic": {
+    "id": "d3106",
+    "lemma": "nb"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-32",
+   "form": "ꜥšꜣ",
+   "hieroglyphic": {
+    "id": "41020",
+    "lemma": "ꜥšꜣ"
+   },
+   "demotic": {
+    "id": "dm939",
+    "lemma": "ꜥšꜣ"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-33",
+   "form": "=f",
+   "hieroglyphic": {
+    "id": "10050",
+    "lemma": "=f"
+   },
+   "demotic": {
+    "id": "d2193",
+    "lemma": "=f"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-33",
+   "form": "=s",
+   "hieroglyphic": {
+    "id": "10090",
+    "lemma": "=s"
+   },
+   "demotic": {
+    "id": "d4934",
+    "lemma": "=s"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-34",
+   "form": "=f",
+   "hieroglyphic": {
+    "id": "10050",
+    "lemma": "=f"
+   },
+   "demotic": {
+    "id": "d2193",
+    "lemma": "=f"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-34",
+   "form": "n",
+   "hieroglyphic": {
+    "id": "400055",
+    "lemma": "n"
+   },
+   "demotic": {
+    "id": "d2870",
+    "lemma": "n"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-36",
+   "form": "=f",
+   "hieroglyphic": {
+    "id": "10050",
+    "lemma": "=f"
+   },
+   "demotic": {
+    "id": "d2193",
+    "lemma": "=f"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-36",
+   "form": "wḏꜣ",
+   "hieroglyphic": {
+    "id": "52100",
+    "lemma": "wḏꜣ"
+   },
+   "demotic": {
+    "id": "dm7704",
+    "lemma": "wḏꜣ"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-36",
+   "form": "ḏt",
+   "hieroglyphic": {
+    "id": "181400",
+    "lemma": "ḏ.t"
+   },
+   "demotic": {
+    "id": "d7836",
+    "lemma": "ḏ.t"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-36",
+   "form": "ẖr",
+   "hieroglyphic": {
+    "id": "123910",
+    "lemma": "ẖr"
+   },
+   "demotic": {
+    "id": "d4797",
+    "lemma": "ẖr"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-37",
+   "form": "=s",
+   "hieroglyphic": {
+    "id": "10090",
+    "lemma": "=s"
+   },
+   "demotic": {
+    "id": "d4934",
+    "lemma": "=s"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-37",
+   "form": "r",
+   "hieroglyphic": {
+    "id": "91909",
+    "lemma": "r"
+   },
+   "demotic": {
+    "id": "dm22",
+    "lemma": "r"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-37",
+   "form": "wꜥb",
+   "hieroglyphic": {
+    "id": "44460",
+    "lemma": "wꜥb"
+   },
+   "demotic": {
+    "id": "d1276",
+    "lemma": "wꜥb"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-37",
+   "form": "ḫpr",
+   "hieroglyphic": {
+    "id": "116230",
+    "lemma": "ḫpr"
+   },
+   "demotic": {
+    "id": "d4467",
+    "lemma": "ḫpr"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-38",
+   "form": "=f",
+   "hieroglyphic": {
+    "id": "10050",
+    "lemma": "=f"
+   },
+   "demotic": {
+    "id": "d2193",
+    "lemma": "=f"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-38",
+   "form": "mtw",
+   "hieroglyphic": {
+    "id": "600030",
+    "lemma": "mtw"
+   },
+   "demotic": {
+    "id": "d2779",
+    "lemma": "mtw"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-38",
+   "form": "nḏ",
+   "hieroglyphic": {
+    "id": "90950",
+    "lemma": "nḏ"
+   },
+   "demotic": {
+    "id": "d3328",
+    "lemma": "nḏ"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-43",
+   "form": "mtw",
+   "hieroglyphic": {
+    "id": "600030",
+    "lemma": "mtw"
+   },
+   "demotic": {
+    "id": "d2779",
+    "lemma": "mtw"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-43",
+   "form": "n",
+   "hieroglyphic": {
+    "id": "78900",
+    "lemma": "n"
+   },
+   "demotic": {
+    "id": "d2869",
+    "lemma": "n"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-43",
+   "form": "ḫpr",
+   "hieroglyphic": {
+    "id": "116230",
+    "lemma": "ḫpr"
+   },
+   "demotic": {
+    "id": "d4467",
+    "lemma": "ḫpr"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-45",
+   "form": "mtw",
+   "hieroglyphic": {
+    "id": "600030",
+    "lemma": "mtw"
+   },
+   "demotic": {
+    "id": "d2779",
+    "lemma": "mtw"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-47",
+   "form": "=f",
+   "hieroglyphic": {
+    "id": "10050",
+    "lemma": "=f"
+   },
+   "demotic": {
+    "id": "d2193",
+    "lemma": "=f"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-47",
+   "form": "=s",
+   "hieroglyphic": {
+    "id": "10090",
+    "lemma": "=s"
+   },
+   "demotic": {
+    "id": "d4934",
+    "lemma": "=s"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-47",
+   "form": "mḥw",
+   "hieroglyphic": {
+    "id": "885686",
+    "lemma": "mḥ.w"
+   },
+   "demotic": {
+    "id": "d2634",
+    "lemma": "Mḥw"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-47",
+   "form": "sḥḏ",
+   "hieroglyphic": {
+    "id": "141250",
+    "lemma": "sḥḏ"
+   },
+   "demotic": {
+    "id": "d5483",
+    "lemma": "sḥḏ"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-47",
+   "form": "ḥr",
+   "hieroglyphic": {
+    "id": "400090",
+    "lemma": "ḥr"
+   },
+   "demotic": {
+    "id": "d4158",
+    "lemma": "ḥr"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-48",
+   "form": "=f",
+   "hieroglyphic": {
+    "id": "10050",
+    "lemma": "=f"
+   },
+   "demotic": {
+    "id": "d2193",
+    "lemma": "=f"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-48",
+   "form": "n",
+   "hieroglyphic": {
+    "id": "78874",
+    "lemma": "n"
+   },
+   "demotic": {
+    "id": "d2871",
+    "lemma": "n"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-48",
+   "form": "šmw",
+   "hieroglyphic": {
+    "id": "154850",
+    "lemma": "šm.w"
+   },
+   "demotic": {
+    "id": "d5995",
+    "lemma": "šmw"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-48",
+   "form": "ꜥrqj",
+   "hieroglyphic": {
+    "id": "39740",
+    "lemma": "ꜥrq.y"
+   },
+   "demotic": {
+    "id": "d1045",
+    "lemma": "ꜥrqy"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-53",
+   "form": "rn",
+   "hieroglyphic": {
+    "id": "94700",
+    "lemma": "rn"
+   },
+   "demotic": {
+    "id": "d3515",
+    "lemma": "rn"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-53",
+   "form": "wꜥb",
+   "hieroglyphic": {
+    "id": "44460",
+    "lemma": "wꜥb"
+   },
+   "demotic": {
+    "id": "d1276",
+    "lemma": "wꜥb"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-56",
+   "form": "=s",
+   "hieroglyphic": {
+    "id": "10090",
+    "lemma": "=s"
+   },
+   "demotic": {
+    "id": "d4934",
+    "lemma": "=s"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-56",
+   "form": "mtw",
+   "hieroglyphic": {
+    "id": "600030",
+    "lemma": "mtw"
+   },
+   "demotic": {
+    "id": "d2779",
+    "lemma": "mtw"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-56",
+   "form": "r",
+   "hieroglyphic": {
+    "id": "91909",
+    "lemma": "r"
+   },
+   "demotic": {
+    "id": "dm22",
+    "lemma": "r"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
+  },
+  {
+   "section": "section-58",
+   "form": "=f",
+   "hieroglyphic": {
+    "id": "10050",
+    "lemma": "=f"
+   },
+   "demotic": {
+    "id": "d2193",
+    "lemma": "=f"
+   },
+   "basis": "form-matched",
+   "status": "HYPOTHESIS"
   }
  ]
 }

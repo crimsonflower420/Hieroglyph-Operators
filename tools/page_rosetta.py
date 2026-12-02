@@ -109,7 +109,28 @@ def pages(bi):
     stone = '[⿳ Aa15 [⿰ Z7 Z7] [⿰ X1 X1]]'
     stone_svg = _a_svg(stone)
     dc = DEM['counts']
-    n_beside = len(dc['sectionsBesideWhichASentenceWasLocated'])
+
+    def sec_label(sec):
+        body = sec.removeprefix('sections-').removeprefix('section-').replace('-', '–')
+        return '§' + body
+
+    covered = '、'.join(sec_label(s) for s in dc['sectionsCoveredList'])
+    covered_en = ', '.join(sec_label(s) for s in dc['sectionsCoveredList'])
+    pair_rows = ''
+    for sec, n in dc['formMatchedPerSection'].items():
+        pair_rows += f'<tr><td>{html.escape(sec_label(sec))}</td><td class="num">{n}</td></tr>'
+    pair_table = ('<div class="table-scroll"><table><tr><th>' + bi('節', 'section')
+                  + '</th><th class="num">' + bi('組', 'pairs') + '</th></tr>'
+                  + pair_rows + '</table></div>')
+
+    def pair_line(sec, hid):
+        for p in DEM['formMatched']:
+            if p['section'] == sec and p['hieroglyphic']['id'] == hid:
+                return p
+        raise KeyError(sec + hid)
+
+    ex_nd = pair_line('section-38', '90950')
+    ex_sm = pair_line('section-48', '154850')
 
     return f'''
 <p class="tag">{bi("探索・2026年12月2日", "Exploration · 2 Dec 2026")}</p>
@@ -202,17 +223,24 @@ def pages(bi):
  "規格は、この列ごとの読みを名前で呼ぶべきか。ここでは名前を付けず、規格にも足さない。",
  "Should the standard name this column-wise reading? It is not named here, and it is not added.")}</p></div>
 
-<h2>{bi("7. デモティック文との対応", "7. Lemma overlap with the Demotic sentences")}</h2>
+<h2>{bi("7. デモティック文との対応", "7. The Demotic sentences")}</h2>
 <p>{bi(
- "TLA のデモティック資料（Hugging Face の tla-demotic-v18-premium、train、" + str(dc['datasetRows']) + "文）を2026年12月2日に読んだ。編者は Daniel A. Werning（BBAW）で、ライセンスは CC BY-SA 4.0 である。文は混ぜてあり、原文の ID はない。公開ページでは文を写さない。",
- "The TLA Demotic dataset on Hugging Face, tla-demotic-v18-premium, train split, " + str(dc['datasetRows']) + " sentences, was read on 2 Dec 2026. It is curated by Daniel A. Werning (BBAW) and is CC BY-SA 4.0. The sentences are shuffled and carry no text id. This page does not copy them out.")}</p>
+ "TLA のデモティック資料（Hugging Face の tla-demotic-v18-premium、train、" + str(dc['datasetRows']) + "文）を2026年12月2日に読んだ。編者は Daniel A. Werning（BBAW）で、ライセンスは CC BY-SA 4.0 である。公開ページでは文を写さない。",
+ "The TLA Demotic dataset on Hugging Face, tla-demotic-v18-premium, train split, " + str(dc['datasetRows']) + " sentences, was read on 2 Dec 2026. It is curated by Daniel A. Werning (BBAW) and is CC BY-SA 4.0. This page does not copy the sentences out.")}</p>
 <p>{bi(
- "「Rosetta」を含む文はない。「Memphis」または mn-nfr を含む文は" + str(dc['keywordRosettaOrMemphis']) + "あり、布告の年（紀元前200年から176年）に入るのは" + str(dc['keywordInsideDateWindow']) + "文である。同じ年の範囲には" + str(dc['dateWindowSentences']) + "文あり、私文書も混じる。",
- "No sentence contains “Rosetta”. " + str(dc['keywordRosettaOrMemphis']) + " sentences contain “Memphis” or mn-nfr, and " + str(dc['keywordInsideDateWindow']) + " of them falls in the decree’s years, 200 to 176 BCE. That date window holds " + str(dc['dateWindowSentences']) + " sentences and mixes in private documents.")}</p>
+ "布告のデモティック文は" + str(dc['sentencesFound']) + "文ある。RSO が節のデモティックに付けた TLA の見出し番号と重なるので、この" + str(dc['sentencesFound']) + "文は28節のうち" + str(dc['sectionsCovered']) + "節を覆う。覆う節は、" + covered + " である。",
+ "The decree has " + str(dc['sentencesFound']) + " Demotic sentences. They share lemma numbers with the Demotic lemmas RSO already records for a section, so these " + str(dc['sentencesFound']) + " sentences cover " + str(dc['sectionsCovered']) + " of the 28 sections: " + covered_en + ".")}</p>
 <p>{bi(
- "その範囲の文のうち" + str(dc['sentencesFound']) + "文は、RSO が節のデモティックに付けた TLA の見出し番号と、見出しの列が3つ以上重なる。資料の番号は d を前置し、RSO の番号は前置しない。" + str(dc['sentencesFound']) + "文は" + str(n_beside) + "の節のそばに位置する。これは見出し番号の重なりであり、語順の主張ではない。",
- "Of the sentences in that window, " + str(dc['sentencesFound']) + " share a run of at least three lemma IDs with the Demotic lemma numbers RSO gives a section. The dataset prefixes d; RSO does not. Those " + str(dc['sentencesFound']) + " sentences sit beside " + str(n_beside) + " sections. The overlap is of lemma IDs, and it is not a claim about word order.")}</p>
+ "ヒエログリフの TLA 見出し番号と、デモティックの TLA 見出し番号は、別の番号である。文字をまたいで語を組にするには、橋が要る。",
+ "The hieroglyphic TLA lemma numbers and the Demotic TLA lemma numbers are separate numberings. A cross-script pairing of words needs a bridge.")}</p>
 <p>{bi(
- "ヒエログリフ側の TLA 文（見出し302種）と、この" + str(dc['sentencesFound']) + "文の見出し番号は共有しない。28節の共有見出しは、どの節も " + str(dc['sectionsCovered']) + " である。番号 73 はヒエログリフでは ꜣbi̯、デモティックでは ꜣbyn である。同じ見出しではない。見出しを共有する語がないので、ヒエログリフの語とデモティックの語を並べた例はない。",
- "The hieroglyphic TLA sentences (302 lemma IDs) and these " + str(dc['sentencesFound']) + " sentences share no lemma ID. Shared lemmas are " + str(dc['sectionsCovered']) + " in every one of the 28 sections. The number 73 is the lemma ꜣbi̯ on the hieroglyphic side and the lemma ꜣbyn on the Demotic side. It is not the same lemma. No hieroglyphic word is set beside a Demotic word, because no lemma ID is shared.")}</p>
+ "橋は一つで、すべての節に同じに当てる。節の中で、見出しの転写を揃えた形が同じであり、その形がヒエログリフ側に一つ、デモティック側に一つだけあるとき、その二つを組にする。揃え方は、語尾を示す点と括弧を外し、j と y とエジプト学の yod を j に畳む。yod の古い書きは、TLA の見出し検索が U+A7BD に畳むのと同じである。弱い i は i のままである。組は form-matched であり、状態は HYPOTHESIS である。語順の主張ではない。組は" + str(dc['formMatchedPairs']) + "である。",
+ "One bridge, applied the same way in every section. Inside a section, a hieroglyphic TLA lemma is paired with a Demotic TLA lemma when the normalised citation forms are the same and that form is unique on each side. Normalisation strips the dots and parentheses that mark endings, and folds j, y, and the Egyptological yod to j. The older spellings of the yod are folded the way TLA lemma search folds them onto U+A7BD. A weak i stays i. Each pair is form-matched and HYPOTHESIS. This is not a claim about word order. There are " + str(dc['formMatchedPairs']) + " pairs.")}</p>
+{pair_table}
+<p>{bi(
+ "例。" + sec_label(ex_nd['section']) + " の " + ex_nd['hieroglyphic']['lemma'] + "（見出し " + ex_nd['hieroglyphic']['id'] + "）と " + ex_nd['demotic']['lemma'] + "（見出し " + ex_nd['demotic']['id'] + "）。form-matched。HYPOTHESIS。",
+ "Example. " + sec_label(ex_nd['section']) + " sets " + ex_nd['hieroglyphic']['lemma'] + " (lemma " + ex_nd['hieroglyphic']['id'] + ") beside " + ex_nd['demotic']['lemma'] + " (lemma " + ex_nd['demotic']['id'] + "). form-matched. HYPOTHESIS.")}</p>
+<p>{bi(
+ "例。" + sec_label(ex_sm['section']) + " の " + ex_sm['hieroglyphic']['lemma'] + "（見出し " + ex_sm['hieroglyphic']['id'] + "）と " + ex_sm['demotic']['lemma'] + "（見出し " + ex_sm['demotic']['id'] + "）。点を外すと形が同じになる。form-matched。HYPOTHESIS。",
+ "Example. " + sec_label(ex_sm['section']) + " sets " + ex_sm['hieroglyphic']['lemma'] + " (lemma " + ex_sm['hieroglyphic']['id'] + ") beside " + ex_sm['demotic']['lemma'] + " (lemma " + ex_sm['demotic']['id'] + "). Stripping the dot makes the forms the same. form-matched. HYPOTHESIS.")}</p>
 '''

@@ -1,25 +1,56 @@
-# Demotic sentences of the Memphis decree, and the lemma-ID comparison
+# Demotic sentences of the Memphis decree
 
-Read 2 Dec 2026 from the Hugging Face dataset `thesaurus-linguae-aegyptiae/tla-demotic-v18-premium`, config `default`, split `train` (13,383 rows). CC BY-SA 4.0. Thesaurus Linguae Aegyptiae, Demotic v18, curated by Daniel A. Werning / Berlin-Brandenburg Academy of Sciences and Humanities. https://huggingface.co/datasets/thesaurus-linguae-aegyptiae/tla-demotic-v18-premium
+Read 2 Dec 2026 from `thesaurus-linguae-aegyptiae/tla-demotic-v18-premium`, train split, 13,383 rows. CC BY-SA 4.0. Thesaurus Linguae Aegyptiae, Demotic v18, curated by Daniel A. Werning / Berlin-Brandenburg Academy of Sciences and Humanities.
 
-The split shuffles intact sentences and has no text id. Counts below are lemma-ID counts. They are not a claim about word order.
+The 20 sentences, with transliteration, lemma IDs and the German translation, are in `demotic-map.json`. The public page does not copy them. Nothing here is a claim about word order.
 
-## Counts
+## Coverage through the RSO Demotic lemmas
 
-- Sentences found: **20**
-- Sections covered by a lemma ID shared with the hieroglyphic TLA sentences: **0**
-- Shared lemmas per section: **0** in each of the 28 sections (R01 section-25 through R28 section-58, including the ranged sections 28–30, 40–41 and 54–55)
+Sentences found: **20**.
 
-The 20 sentences, with transliteration, lemma IDs and the German translation, are in `demotic-map.json`. The public page does not copy them.
+Sections covered: **18** of 28. A sentence covers the section whose RSO Demotic lemma numbers it matches.
 
-## How the 20 were found
+§25, §26, §28–30, §32, §33, §34, §36, §37, §38, §43, §45, §47, §48, §53, §54–55, §56, §57, §58.
 
-The string “Rosetta” does not occur. “Memphis” or `mn-nfr` occurs in 49 sentences. One of those 49 is dated −200/−176. The other 48 are other texts (Setne and the like).
+## The two lemma lists
 
-The date window −200/−176 holds 139 sentences, Vittmann, and mixes the decree with private documents. A sentence in that window is counted when the longest common subsequence of its lemma IDs and the Demotic lemma IDs of one RSO section is at least 3. The 40 most frequent lemma IDs in the split are left out, and a repeated ID is kept once. RSO writes the Demotic lemma number without the `d` prefix this dataset uses. That comparison places the 20 sentences beside 18 sections. It uses the Demotic lemma numbers, not the hieroglyphic ones.
+The hieroglyphic TLA lemma numbers and the Demotic TLA lemma numbers are separate numberings. A cross-script pairing needs a bridge. Shared lemma IDs: **0**.
 
-## Why no section is covered
+## Form-matched bridge
 
-Ptolemaic hieroglyphic sentences in `tla-birk-sentences.json` use the Egyptian lemma numbers (302 distinct). This Demotic split uses a different list, written `d` plus a number. Removing the `d` and intersecting with the hieroglyphic IDs, per section via `tla-map.json`, gives an empty set for every section.
+Inside one section, pair a hieroglyphic TLA lemma with a Demotic TLA lemma when the normalised citation forms are the same and that form is unique on each side. Normalisation strips `.` and parentheses, and folds j, y, and the Egyptological yod to j, the way TLA lemma search folds the older yod spellings onto U+A7BD (`tools/demotic_bridge.py`). A weak i stays i. Each pair is form-matched and HYPOTHESIS.
 
-The number 73 is the only string that occurs on both sides. In the hieroglyphic sentences it is the lemma ꜣbi̯. In the Demotic split, `d73` is the lemma ꜣbyn. They are not the same lemma, so it is not counted.
+Pairs: **44**.
+
+| section | pairs |
+|---|---|
+| §25 | 0 |
+| §26 | 4 |
+| §28–30 | 3 |
+| §32 | 3 |
+| §33 | 2 |
+| §34 | 2 |
+| §36 | 4 |
+| §37 | 4 |
+| §38 | 3 |
+| §39 | 0 |
+| §40 | 0 |
+| §41 | 0 |
+| §42 | 0 |
+| §43 | 3 |
+| §44 | 0 |
+| §45 | 1 |
+| §46 | 0 |
+| §47 | 5 |
+| §48 | 4 |
+| §49 | 0 |
+| §50 | 0 |
+| §51 | 0 |
+| §52 | 0 |
+| §53 | 2 |
+| §54–55 | 0 |
+| §56 | 3 |
+| §57 | 0 |
+| §58 | 1 |
+
+§25, §54–55 and §57 are covered by a sentence and have no form-matched pair.
