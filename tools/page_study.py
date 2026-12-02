@@ -244,8 +244,8 @@ def lexical(bi):
             'The list above assigns no roles. In terms of roles, στῆσαι takes the thing set up (the image) and the place (the temple), and διδοὺς takes the thing given, the person it is given to, and the giver. That is a description of argument roles. It is not a description of the order of signs inside a quadrat. It is not part of the definition of the layers until it is approved.')
         + '</p></div>'
         + '<p>' + bi(
-            '書く層の記号と木は、各節のページにある。五つの枠にまとめた一覧は<a href="/frames">述語の枠</a>にある。',
-            'The signs and trees of the writing layer are on each section’s page. The five frames are gathered on <a href="/frames">Predicate frames</a>.') + '</p>'
+            '書く層の記号と木は、各節のページにある。五つの枠は<a href="/frames">述語の枠</a>、使役の書き分けは<a href="/causatives">使役</a>にある。',
+            'The signs and trees of the writing layer are on each section’s page. The five frames are on <a href="/frames">Predicate frames</a>, and the causatives are divided on <a href="/causatives">Causatives</a>.') + '</p>'
     )
 
 
@@ -630,6 +630,6 @@ def licences(bi):
  "Allen, Loprieno, Smyth, and " + SIMPSON + " are copyrighted grammars. The pages paraphrase them. A page number is given only when the printed page was checked. The title and year of " + SIMPSON + " follow the Griffith Institute’s own list (1996, ISBN 0 900416 65 3). The place Oxford and the publisher Griffith Institute follow a library record (BYU, MARC 260). That record’s title line spells sacerdoral. The publisher’s page spells Sacerdotal. This site uses the publisher’s spelling. The book is a grammar of Demotic. Applying it to the hieroglyphs is HYPOTHESIS.")}</p>
 <h2>{bi("監査", "Audit")}</h2>
 <p>{bi(
- "2026年12月2日に tools/audit_rosetta.py を /read/、/morphosyntax、/lexical、/frames、/layers、/guide に対して走らせた。転写、見出し、ギリシア語、ギリシア語のグロス、デモティック、デモティックのグロス、枠の引用、数、日英の数字、sentence level、並行の枠を見た。不一致はなかった。",
- "On 2026-12-02, tools/audit_rosetta.py was run on /read/, /morphosyntax, /lexical, /frames, /layers and /guide. It checked transliterations, lemmas, Greek, the Greek glosses, Demotic, the Demotic glosses, the forms quoted on the frames page, counts, the digits in Japanese and English, the phrase sentence level, and the Parallel boxes. There was no mismatch.")}</p>
+ "2026年12月2日に tools/audit_rosetta.py を /read/、/morphosyntax、/lexical、/frames、/causatives、/layers、/guide に対して走らせた。転写、見出し、ギリシア語、ギリシア語のグロス、デモティック、デモティックのグロス、枠の引用、使役の引用、数、日英の数字、sentence level、並行の枠を見た。不一致はなかった。",
+ "On 2026-12-02, tools/audit_rosetta.py was run on /read/, /morphosyntax, /lexical, /frames, /causatives, /layers and /guide. It checked transliterations, lemmas, Greek, the Greek glosses, Demotic, the Demotic glosses, the forms quoted on the frames page, the forms quoted on the causatives page, counts, the digits in Japanese and English, the phrase sentence level, and the Parallel boxes. There was no mismatch.")}</p>
 '''

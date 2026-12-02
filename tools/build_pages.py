@@ -518,6 +518,7 @@ ROSETTA = [
     ('/morphosyntax', '形態', 'Morphology', 'morph'),
     ('/lexical', '語彙', 'Lexicon', 'lex'),
     ('/frames', '枠', 'Frames', 'frames'),
+    ('/causatives', '使役', 'Causatives', 'caus'),
     ('/hieroglyphs/', 'ヒエログリフ', 'Hieroglyphs', 'hiero'),
     ('/licences', 'ライセンス', 'Licences', 'lic'),
 ]
@@ -564,6 +565,11 @@ import page_frames as PFRAMES
 (site / 'frames.html').write_text(
     page('frames', '述語の枠', 'Predicate frames',
          PG.link_terms(PFRAMES.pages(bi)), ROSETTA),
+    encoding='utf8')
+import page_causatives as PCAUS
+(site / 'causatives.html').write_text(
+    page('caus', '使役', 'Causatives',
+         PG.link_terms(PCAUS.pages(bi)), ROSETTA),
     encoding='utf8')
 (site / 'guide.html').write_text(
     page('guide', '読み方の手引き', "A reader's guide", PG.pages(bi), ROSETTA),

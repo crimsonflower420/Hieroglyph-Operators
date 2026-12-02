@@ -295,7 +295,7 @@ def pages(bi):
         + '</p>'
         + blocks
         + '<p>' + bi(
-            '各節のページは <a href="/lexical">語の意味</a> から入れる。',
-            'The section pages are reached from <a href="/lexical">Lexical semantics</a>.')
+            '使役の書き分けは<a href="/causatives">使役</a>にある。各節のページは <a href="/lexical">語の意味</a> から入る。',
+            'The causatives are divided on <a href="/causatives">Causatives</a>. The section pages are reached from <a href="/lexical">Lexical semantics</a>.')
         + '</p>'
     )
