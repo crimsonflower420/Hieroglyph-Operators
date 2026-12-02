@@ -1,0 +1,95 @@
+"""Home: the Rosetta Stone study. The glyph reference lives under /hieroglyphs/."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _label(sec):
+    body = sec.removeprefix('sections-').removeprefix('section-').replace('-', '–')
+    return '§' + body
+
+
+def pages(bi):
+    align = json.load(open(ROOT / 'data/rosetta/alignment.json', encoding='utf8'))
+    dem = json.load(open(ROOT / 'data/rosetta/demotic-map.json', encoding='utf8'))
+    grk = json.load(open(ROOT / 'data/rosetta/greek-map.json', encoding='utf8'))
+    dem_on = set(dem['counts']['sectionsCoveredList'])
+    grk_on = set(grk['counts']['sectionsCoveredList'])
+    form_n = dem['counts']['formMatchedPerSection']
+    name_n = {}
+    for p in grk['nameMatched']:
+        name_n[p['section']] = name_n.get(p['section'], 0) + 1
+    rows = ''
+    both = []
+    for u in align['units']:
+        sec = u['rsoSection']
+        lab = _label(sec)
+        d = 'あり' if sec in dem_on else '—'
+        g = 'あり' if sec in grk_on else '—'
+        extra = []
+        if form_n.get(sec):
+            extra.append(f'form-matched {form_n[sec]}')
+        if name_n.get(sec):
+            extra.append(f'name-matched {name_n[sec]}')
+        note = '、'.join(extra)
+        if sec in dem_on and sec in grk_on and sec in (
+                'section-37', 'section-38', 'section-43', 'section-45', 'section-47', 'section-48'):
+            both.append(lab)
+        rows += (f'<tr><td class="mono">{lab}</td><td>{bi("あり", "yes")}</td>'
+                 f'<td>{bi(d, "yes" if d == "あり" else "—")}</td>'
+                 f'<td>{bi(g, "yes" if g == "あり" else "—")}</td>'
+                 f'<td class="mono">{note}</td></tr>')
+    start = '、'.join(both)
+    return f'''
+<p class="tag">{bi("ロゼッタ・ストーン・2026年12月2日", "Rosetta Stone · 2 Dec 2026")}</p>
+<h1>{bi("ロゼッタ・ストーンを読む", "Reading the Rosetta Stone")}</h1>
+<p class="lede">{bi(
+ "大英博物館 EA 24（メンフィス布告、紀元前196年）を、三つの文字と、字形の層とで読み直す。字形はここでも第一の対象であり、奥の参照は<a href=\"/hieroglyphs/\">ヒエログリフ</a>に置く。",
+ "British Museum EA 24, the Memphis decree of 196 BCE, re-read through its three scripts and through the writing of the signs. Glyph shape stays a first object of the study. The deep reference is <a href=\"/hieroglyphs/\">Hieroglyphs</a>.")}</p>
+
+<h2 id="path">{bi("読み方", "How to read this")}</h2>
+<ol class="steps">
+<li>{bi(
+ "<strong>ここから始める。</strong>このページで、石が何か、三つの文字、層の分け方を読む。",
+ "<strong>Start here.</strong> On this page: what the stone is, the three scripts, and how the layers are kept apart.")}</li>
+<li>{bi(
+ "<strong>次に一つの節を選ぶ。</strong>下の表で、ヒエログリフ・デモティック・ギリシア語の揃いを見る。まず " + start + " のいずれかから入る。節を開くページでは、三つの文字を並べ、語ごとに記号と方形と層 B を添える。",
+ "<strong>Then one section.</strong> The table below shows where the hieroglyphic, Demotic and Greek texts are present. Begin with " + start + ". The section page sets the three scripts side by side, and with each word its signs, its quadrat and its layer B.")}</li>
+<li>{bi(
+ "<strong>そのあと層をこの順に読む。</strong>書く層、語の層、句の層、clause の層。書く層は、描かれた記号、方形の配置（層 A の演算子の木）、層 B の役割である。四つの層は並べるだけで、混ぜない。記号の並びを clause の順だとは言わない。書く層の詳しい参照は<a href=\"/hieroglyphs/\">ヒエログリフ</a>にある。",
+ "<strong>Then the layers, in this order.</strong> The writing layer, the word level, the phrase level, and the clause level. The writing layer is the signs as drawn, the quadrat layout (the layer-A operator tree), and the layer-B roles. The four layers stay side by side and are not folded together. The order of the signs is not treated as the order of the clause. The deep account of the writing layer is <a href=\"/hieroglyphs/\">Hieroglyphs</a>.")}</li>
+</ol>
+
+<h2>{bi("石", "The stone")}</h2>
+<p>{bi(
+ "EA 24 は、メンフィスの神官が紀元前196年に出した布告を、ヒエログリフとデモティックとギリシア語で刻んだ石である。ヒエログリフは石の上の方が欠け、残っているのは RSO が切った28の節である。デモティックとギリシア語は、その範囲を越えて上の方まで残る。",
+ "EA 24 carries the decree the priests of Memphis issued in 196 BCE, cut in hieroglyphs, Demotic and Greek. The upper hieroglyphs are lost. What remains is the 28 sections as Rosetta Stone Online divides them. Demotic and Greek continue above that range.")}</p>
+
+<h2>{bi("三つの文字", "The three scripts")}</h2>
+<ul>
+<li>{bi(
+ "ヒエログリフ。残る28節。版の配置と機能の木の試しは<a href=\"/hieroglyphs/rosetta\">ロゼッタのヒエログリフ</a>にある。字形の側であり、clause の主張ではない。",
+ "Hieroglyphic. The 28 surviving sections. The edition layout and the function-tree pilot are on <a href=\"/hieroglyphs/rosetta\">Rosetta hieroglyphs</a>. That page is the glyph side, and it makes no claim about clauses.")}</li>
+<li>{bi(
+ f"デモティック。TLA の v18（CC BY-SA 4.0）から、布告の文を{dem['counts']['sentencesFound']}文取り、RSO の節のデモティック見出し番号で{dem['counts']['sectionsCovered']}節に置いた。",
+ f"Demotic. {dem['counts']['sentencesFound']} decree sentences from TLA v18 (CC BY-SA 4.0), placed on {dem['counts']['sectionsCovered']} sections by the Demotic lemma numbers RSO records for those sections.")}</li>
+<li>{bi(
+ f"ギリシア語。Dittenberger の OGIS I 90（1903年、パブリックドメイン）。石の行は{grk['counts']['greekLines']}行で、ヒエログリフのある節のうち節を持つのは{grk['counts']['sectionsCovered']}である。§33 には、分かれたギリシア語の節がない。",
+ f"Greek. Dittenberger, OGIS I 90 (1903, public domain). The stone has {grk['counts']['greekLines']} lines, and {grk['counts']['sectionsCovered']} of the hieroglyphic sections have a Greek clause. §33 has no Greek clause of its own.")}</li>
+</ul>
+
+<h2>{bi("層", "Layers")}</h2>
+<p>{bi(
+ "一つの語について、次の四つを並べる。書く層は、描かれた記号と、方形の配置（層 A）と、層 B の役割である。語の層は、語形とグロスである。句の層は、名詞句・前置詞句・属格のまとまりである。clause の層は、clause の種類と、そこに現れている語順である。層のあいだに、記号の順が統語であるという橋は渡さない。",
+ "For one word, four layers sit side by side. The writing layer is the signs as drawn, the quadrat layout (layer A), and the layer-B roles. The word level is the form and the gloss. The phrase level is the noun phrase, the prepositional phrase, and the genitive group. The clause level is the kind of clause and the word order attested in it. No bridge is drawn from the order of the signs to syntax.")}</p>
+
+<h2>{bi("節の一覧", "The sections")}</h2>
+<p>{bi(
+ "表は RSO の28節である。「あり」はその文字の節がデータにあることである。form-matched はデモティックとヒエログリフの見出しの形の対応、name-matched はギリシア語の名前とヒエログリフの見出しの対応で、どちらも HYPOTHESIS である。",
+ "The table is the 28 RSO sections. “Yes” means that script’s clause is in the data. form-matched pairs a Demotic lemma with a hieroglyphic lemma by citation form. name-matched pairs a Greek name with a hieroglyphic lemma. Both are HYPOTHESIS.")}</p>
+<div class="table-scroll wide"><table>
+<tr><th>{bi("節", "section")}</th><th>{bi("ヒエログリフ", "hieroglyphic")}</th><th>{bi("デモティック", "Demotic")}</th><th>{bi("ギリシア語", "Greek")}</th><th>{bi("対応", "pairs")}</th></tr>
+{rows}
+</table></div>
+'''

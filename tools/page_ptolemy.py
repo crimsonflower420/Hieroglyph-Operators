@@ -55,7 +55,7 @@ def qrow(qs, cart=True):
     return f'<div class="qrow{" cart" if cart else ""}">' + ''.join(f'<span data-q="{q}" data-size="2.6em"></span>' for q in qs) + '</div>'
 
 def plate(bi, src, alt, cap_ja, cap_en, cls='plate'):
-    return f'<figure class="{cls}"><img src="img/d20/{src}" alt="{html.escape(alt)}" loading="lazy"><figcaption>{bi(cap_ja, cap_en)}</figcaption></figure>'
+    return f'<figure class="{cls}"><img src="/img/d20/{src}" alt="{html.escape(alt)}" loading="lazy"><figcaption>{bi(cap_ja, cap_en)}</figcaption></figure>'
 
 def F(s): return f'<div class="formula">{s}</div>'
 

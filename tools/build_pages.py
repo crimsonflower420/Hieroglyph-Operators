@@ -19,6 +19,7 @@ import page_determinatives as PDT
 import page_variation as PV
 import page_running_text as PRT
 import page_rosetta as PRO
+import page_home as PHOME
 
 NAV = [('index', 'トップ', 'Top'), ('concept', '考え方', 'Concept'), ('operators', '演算子', 'Operators'),
        ('derivations', '二層の導出', 'Derivations'), ('notation', '記法', 'Notation'),
@@ -28,8 +29,10 @@ def bi(ja, en, tag='span', cls=''):
     c = f' {cls}' if cls else ''
     return f'<{tag} class="ja{c}" lang="ja">{ja}</{tag}><{tag} class="en{c}" lang="en">{en}</{tag}>'
 
-def page(slug, title_ja, title_en, body):
-    nav = ''.join(f'<li><a href="{s if s != "index" else "./"}"{" aria-current=\"page\"" if s == slug else ""}>{bi(j, e)}</a></li>' for s, j, e in NAV)
+def page(slug, title_ja, title_en, body, nav_items):
+    nav = ''.join(
+        f'<li><a href="{href}"{" aria-current=\"page\"" if key == slug else ""}>{bi(j, e)}</a></li>'
+        for href, j, e, key in nav_items)
     nav += f'<li><a href="{KANJI}">{bi("順序の漢字 ↗", "Kanji in Order ↗")}</a></li>'
     return f'''<!DOCTYPE html>
 <html lang="ja" data-lang="ja">
@@ -41,12 +44,12 @@ def page(slug, title_ja, title_en, body):
 <meta name="title-en" content="{title_en} — Hieroglyph Operators">
 <meta name="description" content="Egyptian hieroglyphic quadrats read as operator trees over Gardiner signs. A sister site to Kanji in Order.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
-<link rel="preload" href="fonts/NotoSansEgyptianHieroglyphs-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/trees.css">
-<link rel="stylesheet" href="css/main.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="/fonts/NotoSansEgyptianHieroglyphs-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/trees.css">
+<link rel="stylesheet" href="/css/main.css">
 <script>
 (function () {{
   try {{
@@ -64,7 +67,7 @@ def page(slug, title_ja, title_en, body):
 <a class="skip" href="#main">{bi("本文へ", "Skip to content")}</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="./"><span class="brand-glyph" aria-hidden="true" data-q="𓊪𓐰𓏏" data-size="1.7em"></span>{bi("ヒエログリフの演算子", "Hieroglyph Operators")}<small>{bi("方形を演算子の木として読む", "quadrats as operator trees")}</small></a>
+    <a class="brand" href="/"><span class="brand-glyph" aria-hidden="true" data-q="𓊪𓐰𓏏" data-size="1.7em"></span>{bi("ヒエログリフの演算子", "Hieroglyph Operators")}<small>{bi("ロゼッタ・ストーンを読む", "reading the Rosetta Stone")}</small></a>
     <div class="controls">
       <form class="seg lang-toggle" aria-label="Language"><label><input type="radio" name="lang" value="ja"><span>JA</span></label><label><input type="radio" name="lang" value="en"><span>EN</span></label></form>
       <form class="seg theme-toggle" aria-label="Theme"><label><input type="radio" name="theme" value="light"><span>{bi("明", "Light")}</span></label><label><input type="radio" name="theme" value="auto"><span>{bi("自動", "Auto")}</span></label><label><input type="radio" name="theme" value="dark"><span>{bi("暗", "Dark")}</span></label></form>
@@ -80,8 +83,8 @@ def page(slug, title_ja, title_en, body):
 <p>{bi("ヒエログリフの字形：Noto Sans Egyptian Hieroglyphs（SIL OFL 1.1）。EA 581 の符号化：M.-J. Nederhof（HieroJax、GPL-3.0）。", "Glyphs: Noto Sans Egyptian Hieroglyphs (SIL OFL 1.1). EA 581 encoding: M.-J. Nederhof (HieroJax, GPL-3.0).")}</p>
 <p>Theory Desk · {bi("グラント", "Grant Golland")}</p>
 </div></footer>
-<script src="js/site.js" defer></script>
-<script src="js/quadrat.js" defer></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/quadrat.js" defer></script>
 </body>
 </html>
 '''
@@ -500,6 +503,37 @@ PAGES += [('derivations', '二層の導出', 'Two-layer derivations', _der), ('n
           ('rosetta', 'ロゼッタ・ストーンのヒエログリフ', 'The Rosetta Stone hieroglyphs', PRO.pages(bi)),
           ('ptolemy', 'd20 プトレマイオスの称号を石で読む', "d20 Ptolemy's epithet on the stone", PT.pages(bi))]
 PAGES += PT.figure_pages(bi)
+HIERO = [('/hieroglyphs/' if s == 'index' else f'/hieroglyphs/{s}', j, e, s) for s, j, e in NAV]
+HIERO = [('/', 'ロゼッタ', 'Rosetta', 'home')] + HIERO
+ROSETTA = [
+    ('/', 'ロゼッタ', 'Rosetta', 'home'),
+    ('/#path', '読み方', 'How to read', 'path'),
+    ('/hieroglyphs/', 'ヒエログリフ', 'Hieroglyphs', 'hiero'),
+    ('/hieroglyphs/sources', '出典', 'Sources', 'sources'),
+]
+site = ROOT / 'site'
+hiero = site / 'hieroglyphs'
+hiero.mkdir(exist_ok=True)
+for old in site.glob('*.html'):
+    old.unlink()
+placed = []
 for slug, tj, te, body in PAGES:
-    (ROOT / 'site' / f'{slug}.html').write_text(page(slug, tj, te, body), encoding='utf8')
-print('built', [p[0] for p in PAGES])
+    if slug == 'index':
+        body = ('<p class="meta"><a href="/">' + bi('← ロゼッタの研究', '← The Rosetta study') + '</a></p>'
+                + '<p>' + bi(
+                    'ここは字形の参照である。方形の配置、層 A、層 B、走る本文、残りの OPEN を置く。石の読みはトップから入る。',
+                    'This is the glyph reference: quadrat layout, layer A, layer B, the running text, and the OPEN residue. The reading of the stone starts at the top.')
+                + '</p>' + body)
+    (hiero / f'{slug}.html').write_text(page(slug, tj, te, body, HIERO), encoding='utf8')
+    placed.append(slug)
+(site / 'index.html').write_text(
+    page('home', 'ロゼッタ・ストーンを読む', 'Reading the Rosetta Stone', PHOME.pages(bi), ROSETTA),
+    encoding='utf8')
+lines = []
+for slug in placed:
+    if slug == 'index':
+        continue
+    lines.append(f'/{slug} /hieroglyphs/{slug} 301')
+    lines.append(f'/{slug}.html /hieroglyphs/{slug} 301')
+(site / '_redirects').write_text('\n'.join(lines) + '\n', encoding='utf8')
+print('built home +', placed)
