@@ -149,13 +149,23 @@ def _body(bi, sec, prev, nxt, words, layouts, dem_sents, greek, forms, names):
         except Exception:
             bsvg = ''
         role_txt = ' '.join(html.escape(r) for r in roles)
+        import page_study as PS
+        layers = PS.word_layers(bi, sec, w.get('id'))
+        gloss = PS.word_gloss(w.get('id'))
+        if layers:
+            phrase_cell, clause_cell = layers
+            phrase_cls = ''
+        else:
+            phrase_cell = bi('この節のページではまだ書かない。', 'Not written on this section page.')
+            clause_cell = phrase_cell
+            phrase_cls = ' class="meta"'
         cards += f'''<article class="word">
 <p><b>{html.escape(w.get("translit") or "")}</b> <span class="mono">{html.escape("-".join(w.get("codes") or []))}</span></p>
 <div class="layers4">
 <div><h3>{bi("書く層", "Writing layer")}</h3><p class="signs">{_glyphs(w.get("codes") or [], bi)}</p>{a}{bsvg}</div>
-<div><h3>{bi("語の層", "Word level")}</h3><p>{role_txt}</p><p class="meta">HYPOTHESIS</p></div>
-<div><h3>{bi("句の層", "Phrase level")}</h3><p class="meta">{bi("この節のページではまだ書かない。", "Not written on this section page.")}</p></div>
-<div><h3>{bi("clause の層", "Clause level")}</h3><p class="meta">{bi("この節のページではまだ書かない。", "Not written on this section page.")}</p></div>
+<div><h3>{bi("語の層", "Word level")}</h3><p>{role_txt}</p>{gloss}<p class="meta">HYPOTHESIS</p></div>
+<div><h3>{bi("句の層", "Phrase level")}</h3><p{phrase_cls}>{phrase_cell}</p></div>
+<div><h3>{bi("clause の層", "Clause level")}</h3><p{phrase_cls}>{clause_cell}</p></div>
 </div></article>'''
     dem_html = ''
     if dem_sents:
@@ -179,12 +189,29 @@ def _body(bi, sec, prev, nxt, words, layouts, dem_sents, greek, forms, names):
         pairs += '<li>name-matched · HYPOTHESIS · ' + html.escape(p['greek']) + ' · ' + html.escape(p['hieroglyphic']['lemma']) + '</li>'
     if not pairs:
         pairs = '<li>' + bi('この節の form-matched と name-matched はない。', 'This section has no form-matched or name-matched pair.') + '</li>'
+    import page_study as PS
+    block = PS.reader_block(bi, sec)
+    if block:
+        phrase, clause, table, gloss = block
+        analysis = ('\n<h2>' + bi('句の層', 'Phrase level') + '</h2><p>' + phrase + '</p>'
+                    + '<h2>' + bi('clause の層', 'Clause level') + '</h2><p>' + clause + '</p>'
+                    + gloss
+                    + '<h2>' + bi('三つの文字', 'The three scripts') + '</h2>' + table
+                    + '<p class="meta">' + bi(
+                        '表は綴りに現れている事実だけである。Allen、Simpson、Smyth は言い換えである。頁は開いて確かめていない。',
+                        'The table holds only what is written in the spelling. Allen, Simpson and Smyth are paraphrased. The pages were not checked.') + '</p>')
+        lead = bi(
+            '三つの文字を並べる。この節では句の層と clause の層も書く。記号の並びは clause の順ではない。層 B は HYPOTHESIS である。',
+            'The three scripts are set side by side. This section also writes the phrase level and the clause level. The order of the signs is not the order of a clause. Layer B is HYPOTHESIS.')
+    else:
+        analysis = ''
+        lead = bi(
+            '三つの文字を並べる。語の中では、書く層と語の層を並べる。句の層と clause の層は、このページでは書かない。記号の並びは clause の順ではない。層 B は HYPOTHESIS である。',
+            'The three scripts are set side by side. Inside a word, the writing layer and the word level sit side by side. Phrase level and clause level are not written on this page. The order of the signs is not the order of a clause. Layer B is HYPOTHESIS.')
     return f'''
 <p class="meta">{nav}</p>
 <h1>{lab}</h1>
-<p>{bi(
- "三つの文字を並べる。語の中では、書く層と語の層を並べる。句の層と clause の層は、このページでは書かない。記号の並びは clause の順ではない。層 B は HYPOTHESIS である。",
- "The three scripts are set side by side. Inside a word, the writing layer and the word level sit side by side. Phrase level and clause level are not written on this page. The order of the signs is not the order of a clause. Layer B is HYPOTHESIS.")}</p>
+<p>{lead}</p>{analysis}
 <h2>{bi("ヒエログリフ", "Hieroglyphic")}</h2>
 <p class="meta">{bi(
  "転写と符号は、機能の木の試し（RSO の語分け、TLA の符号で直した同一性）から取る。RSO のグロスは載せない。層 A は、同じ転写が節の中で一つだけ版にあるときだけ描く。それは版の配置であり、石ではない。",
