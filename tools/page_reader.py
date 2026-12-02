@@ -16,6 +16,12 @@ import running_layout as RL
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# Title from the Griffith Institute’s own list (griffith.ox.ac.uk/gri/5simpson.html, 1996).
+# Place and publisher from the library imprint (BYU MARC 260: Oxford : Griffith Institute, 1996).
+# That catalog’s title line misspells “sacerdoral”; the publisher’s page spells “Sacerdotal”.
+SIMPSON = ('R. S. Simpson, <cite>Demotic Grammar in the Ptolemaic Sacerdotal Decrees</cite> '
+           '(Oxford: Griffith Institute, 1996)')
+
 
 def _label(sec):
     return '§' + sec.removeprefix('sections-').removeprefix('section-').replace('-', '–')
@@ -202,8 +208,8 @@ def _body(bi, sec, prev, nxt, words, layouts, dem_sents, greek, forms, names):
                         + gloss
                         + '<h2>' + bi('三つの文字', 'The three scripts') + '</h2>' + table
                         + '<p class="meta">' + bi(
-                            '表は綴りに現れている事実だけである。Allen、Simpson、Smyth は言い換えである。頁は開いて確かめていない。',
-                            'The table holds only what is written in the spelling. Allen, Simpson and Smyth are paraphrased. The pages were not checked.') + '</p>')
+                            '表は綴りに現れている事実だけである。Allen、Smyth、および ' + SIMPSON + ' は言い換えである。この書はデモティックの文法である。ヒエログリフに当てることは HYPOTHESIS である。書物の頁は開いて確かめていない。',
+                            'The table holds only what is written in the spelling. Allen, Smyth, and ' + SIMPSON + ' are paraphrased. The book is a grammar of Demotic. Applying it to the hieroglyphs is HYPOTHESIS. Pages inside the book were not checked.') + '</p>')
             lead = bi(
                 '三つの文字を並べる。この節では句の層と clause の層も書く。記号の並びは clause の順ではない。層 B は HYPOTHESIS である。',
                 'The three scripts are set side by side. This section also writes the phrase level and the clause level. The order of the signs is not the order of a clause. Layer B is HYPOTHESIS.')

@@ -77,6 +77,58 @@ def _a_svg(expr):
     return RL.draw(tree, signs, 'A', expr)
 
 
+def _u(cp):
+    return chr(int(cp, 16))
+
+
+def _unencoded(bi):
+    """The five Rosetta codes with no Unicode point. Neighbours are encoded signs, not drawings of these codes."""
+    d32, w24 = _u('13098'), _u('133CC')
+    v28, d21 = _u('1339B'), _u('1308B')
+    s29, t30 = _u('132F4'), _u('1332A')
+    a23, s5 = _u('1301B'), _u('132D6')
+    s40, s56 = _u('13300'), _u('13306')
+    rows = [
+        ('D189', 2, '§28–30, §37',
+         'D32 の似た異体。D32 と W24 を含む。',
+         'A similar variant of D32. Contains D32 and W24.',
+         f'D32 {d32} U+13098。Two arms, lowered, with the elbows bent outwards, and the palms of the hands facing each other. W24 {w24} U+133CC。A round vessel with an upstanding rim.',
+         f'D32 {d32} U+13098. Two arms, lowered, with the elbows bent outwards, and the palms of the hands facing each other. W24 {w24} U+133CC. A round vessel with an upstanding rim.'),
+        ('V77', 4, '§37, §40, §40, §42',
+         '組。音 ḥnꜥ。V28 と D21 を含む。一つの異体元はない。',
+         'A group. Phonogram ḥnꜥ. Contains V28 and D21. No single base variant.',
+         f'一つの近い符号にはしない。V28 {v28} U+1339B。A wick of twisted flax, consisting of three loops. D21 {d21} U+1308B。A mouth.',
+         f'Not one nearer sign. V28 {v28} U+1339B. A wick of twisted flax, consisting of three loops. D21 {d21} U+1308B. A mouth.'),
+        ('S126', 1, '§51',
+         '組。S29 と T30A を含む。',
+         'A group. Contains S29 and T30A.',
+         f'S29 {s29} U+132F4。A folded piece of cloth. T30A は kEH_JSesh にない。JSesh は T30A を T30 の似た異体とする。T30 {t30} U+1332A。A knife with a rounded blade and rounded handle. Unikemet は別の記述の中で T30A を、triangular blade and straight handle の刀、と書く。T30 を S126 の字形としては描かない。',
+         f'S29 {s29} U+132F4. A folded piece of cloth. T30A is not a kEH_JSesh value. JSesh marks T30A as a similar variant of T30. T30 {t30} U+1332A. A knife with a rounded blade and rounded handle. In other descriptions Unikemet calls T30A a knife with a triangular blade and straight handle. T30 is not drawn as the glyph of S126.'),
+        ('A310', 2, '§38, §39',
+         'A23 の似た異体。A23 と S5 を含む。王または神、冠、立つ、棒を持つ。',
+         'A similar variant of A23. Contains A23 and S5. Tags: king or god, with crown, standing, holding a stick.',
+         f'A23 {a23} U+1301B。The king, standing, with a long straight beard and short wig/coif, with a uraeus bound to the forehead, right arm forward, hand at the height of the shoulder, holding a staff with a triangular piece (point down) at the height of the waist, left arm hanging beside the body, holding a mace (T3) horizontally. S5 {s5} U+132D6。The union of the red crown of Lower Egypt and the white crown of Upper Egypt, with the white crown worn within the red crown.',
+         f'A23 {a23} U+1301B. The king, standing, with a long straight beard and short wig/coif, with a uraeus bound to the forehead, right arm forward, hand at the height of the shoulder, holding a staff with a triangular piece (point down) at the height of the waist, left arm hanging beside the body, holding a mace (T3) horizontally. S5 {s5} U+132D6. The union of the red crown of Lower Egypt and the white crown of Upper Egypt, with the white crown worn within the red crown.'),
+        ('A23D', 1, '§58',
+         'A23 の似た異体。S57 と S40 を含む。立つ、王または神、何かを持つ。',
+         'A similar variant of A23. Contains S57 and S40. Tags: standing, king or god, holding something.',
+         f'異体の元は A23 {a23} U+1301B。上と同じ記述。S40 {s40} U+13300。A sceptre with a straight shaft, a forked base, topped with the head of the Seth animal. S57 は kEH_JSesh にない。JSesh は S57 を S56 の似た異体とする。S56 {s56} U+13306。A head-cloth.',
+         f'The variant base is A23 {a23} U+1301B, described above. S40 {s40} U+13300. A sceptre with a straight shaft, a forked base, topped with the head of the Seth animal. S57 is not a kEH_JSesh value. JSesh marks S57 as a similar variant of S56. S56 {s56} U+13306. A head-cloth.'),
+    ]
+    head = ('<div class="table-scroll"><table><tr><th>' + bi('符号', 'code')
+            + '</th><th class="num">' + bi('出現', 'tokens')
+            + '</th><th>' + bi('節', 'sections')
+            + '</th><th>' + bi('JSesh の記録', 'JSesh record')
+            + '</th><th>' + bi('近い符号。Unikemet の記述', 'Nearer sign, Unikemet description')
+            + '</th></tr>')
+    body = ''.join(
+        '<tr><td class="mono">' + html.escape(code) + '</td><td class="num">' + str(n)
+        + '</td><td>' + html.escape(secs) + '</td><td>' + bi(j_rel, e_rel)
+        + '</td><td>' + bi(j_near, e_near) + '</td></tr>'
+        for code, n, secs, j_rel, e_rel, j_near, e_near in rows)
+    return head + body + '</table></div>'
+
+
 def pages(bi):
     dis = ('<div class="table-scroll"><table><tr><th>' + bi('食い違いの種類', 'kind of disagreement')
            + '</th><th class="num">' + bi('件数', 'count') + '</th></tr>'
@@ -100,6 +152,7 @@ def pages(bi):
              + ''.join(f'<tr><td class="mono">{html.escape(c)}</td><td class="num">{n}</td><td>{html.escape(k)}</td><td class="mono">{html.escape(u)}</td></tr>'
                        for c, n, k, u in NOT_ALLEN)
              + '</table></div>')
+    unencoded = _unencoded(bi)
 
     trees = ''
     for word, mdc, bracket, ja, en in EXAMPLES:
@@ -196,6 +249,11 @@ def pages(bi):
  "Allen にない符号のうち、多いものから順に挙げる。拡張Aの最も多い符号は O153C（7回）である。",
  "Of the codes absent from Allen, the most frequent are listed below. The most frequent Extended-A code is O153C (7 tokens).")}</p>
 {signs}
+<h3>{bi("符号点のない五つ", "Five codes with no code point")}</h3>
+<p>{bi(
+ "上の「符号点のないもの」10回は、次の五つの符号である。字形は描かない。近い符号は、JSesh の signs_description.xml が variantOf または contains と書く符号のうち、Unikemet 18.0.0 に kEH_JSesh として載るものである。Unikemet の記述は kEH_Desc である。この五つの符号自体は、kEH_JSesh にない。",
+ "The 10 tokens with no code point, above, are these five codes. No glyph is drawn for them. A nearer sign is a code that JSesh’s signs_description.xml marks with variantOf or contains, and that Unikemet 18.0.0 lists as kEH_JSesh. The description is that file’s kEH_Desc. None of these five codes is itself a kEH_JSesh value.")}</p>
+{unencoded}
 
 <h2>{bi("5. 機能の木の試し", "5. A pilot of the function trees")}</h2>
 <p>{bi(
