@@ -1,0 +1,548 @@
+#!/usr/bin/env python3
+"""Layer B on running text (backlog #9): every TLA word of BM EA 581 (Intef) gets a layer-B function tree,
+and hB, hBx, hBin are measured on the whole text and set against the 25 Rahman derivations.
+
+Inputs
+  data/ea581-tla-words.json   TLA word division of EA 581 (AES, CC BY-SA 4.0): transliteration + Gardiner codes per token
+  data/ea581-lines.json       Nederhof's quadrat encoding (HieroJax, GPL-3.0), via determinatives.tokens_and_groups()
+  data/running-text-signs.json  per-sign values read from Allen 2010, Sign List pp. 425-455
+                              (made by `--rebuild-signs` from sources/res4/allen2010.pdf with pdftotext -layout)
+  data/depth-compare.json     Rahman figures for the comparison
+Output
+  data/running-text.json
+
+What decides a sign's function
+  The TLA gives, per word, (a) the transliteration of what is written (written_form) and (b) the signs in order.
+  Allen's Sign List gives, per sign, its phonogram values, the words it is an ideogram for, and its determinative uses.
+  A sign's function is DECIDED only when an assignment of roles to ALL signs of the word exists in which
+    PHON   a listed value equals the next written consonants,
+    COMPL  a listed value repeats consonants read by an adjacent multiliteral (PHON2/3), adding none,
+    LOGO   a listed ideogram word equals the next written consonants (and no listed phonogram value does),
+    DET    the sign has a listed determinative use (a class, or a word equal to this word) and sits after all
+           phonetic signs,
+    PL     the TLA marks a graphic plural (".pl", BTS transliteration help) and the sign is a plural stroke
+           (Z2/Z3 and variants),
+    STROKE Z1 directly after a LOGO,
+  is the ONLY assignment with the fewest OPEN signs. Otherwise the sign is OPEN (no listed role fits,
+  or two roles fit equally). Nothing is guessed to fill a gap.
+  Written units in round brackets (TLA: phonemes added by the editor) and i̯ / ʾ are not required to be covered.
+  Words with editorial braces {} or 〈〉 in the transliteration are left OPEN as a whole.
+  Boundary marks of the TLA transliteration (BTS: "," = ending within a word-stem, "." = grammatical ending,
+  "-" = join, "≡" / "=" = suffix) place signs in the tree: a sign whose first unit comes after "." is INFL.
+Tree rules (the repertoire of the 26 derivations, same height rule as depth_compare.py)
+  stem units -> one unit alone | SPELLk (k >= 2); multiliteral + complements -> CMPLk; ideogram + stroke -> LOGO node;
+  then, in sign order, INFL (grammatical ending), CLOSE (stem + determinative, determinative is head),
+  PL (graphic plural) wrap what precedes. Several determinatives nest CLOSE (flat variant also counted: backlog 14).
+  JOIN = parts joined by "-" or "≡" in the TLA transliteration (names, titles).
+Every tree is HYPOTHESIS (standard v1 section 6); nothing here is a syntactic claim.
+"""
+import json, re, subprocess, sys, unicodedata, argparse
+from collections import Counter, defaultdict
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+
+ALLEN_PDF = ROOT.parent / 'sources/res4/allen2010.pdf'
+PDF_OFFSET = 14           # pdf page = printed page + 14 (sign list: printed 425-455 -> pdf 439-469)
+SIGN_PAGES = range(439, 470)
+MANGLED = {'æ': 'ꜣ', 'œ': 'ḥ', 'ë': 'ꜥ', 'ÿ': 'ḏ', 'ã': 'ḫ', 'ï': 'ṯ', 'õ': 'ẖ'}   # the PDF text layer's font mapping
+ALPHA = set('ꜣjyꜥwbpfmnrhḥḫẖszšqkgtṯdḏ')
+SKIP = {'i̯', 'ʾ'}
+PLCODES = {'Z2', 'Z2A', 'Z3', 'Z3A'}
+
+def contains(u, v):
+    return any(tuple(u[i:i + len(v)]) == tuple(v) for i in range(len(u) - len(v) + 1))
+
+def fix(s): return ''.join(MANGLED.get(c, c) for c in s)
+
+def units(s):
+    s = unicodedata.normalize('NFC', s).lower(); out = []
+    for ch in s:
+        if unicodedata.combining(ch) and out and ch == '\u032f': out[-1] += ch
+        else: out.append(ch)
+    return tuple(out)
+
+# ------------------------------------------------------------------ Allen sign list -> values
+def split_sentences(t):
+    out, cur, q = [], '', 0
+    for i, ch in enumerate(t):
+        cur += ch
+        if ch == '“': q += 1
+        elif ch == '”': q = max(0, q - 1)
+        elif ch == '.' and q == 0 and (i + 1 >= len(t) or t[i + 1] == ' '): out.append(cur.strip()); cur = ''
+        if ch == '”' and q == 0 and i > 0 and t[i - 1] == '.' and (i + 1 >= len(t) or t[i + 1] == ' '): out.append(cur.strip()); cur = ''
+    if cur.strip(): out.append(cur.strip())
+    return out
+
+def words_in(s):
+    """Egyptian-looking words (only transliteration letters) in a string."""
+    res = []
+    for w in re.findall(r"[^\s“”\"(),;:.]+", s):
+        w2 = w.lower().replace('/', '')
+        if len(w2) >= 2 and all(c in ALPHA for c in w2): res.append(w.lower())
+    return res
+
+def parse_entry(code, text):
+    text = fix(re.sub(r'\s+', ' ', text)).replace('- ', '').replace('\u00ad', '')
+    e = {'phon': [], 'phonR': [], 'logo': [], 'det': False, 'detClass': [], 'detR': [], 'alias': []}
+    for s in split_sentences(text):
+        if re.match(r'Variants?\b', s):
+            e['alias'] += [c.upper() if re.search(r'\d[a-z]$', c) else c for c in re.findall(r'\(([A-Z][a-z]?\d+[a-z]?)\)', s)]
+        m = re.match(r'Phon(?:ograms?|emes?)\s+(.*?)\.?$', s)
+        if m:
+            body = m.group(1).split(';')[0]
+            restricted = bool(re.search(r'\b(in|as)\b', re.sub(r'\([^)]*\)', '', body)))
+            head = re.split(r'\s+(?:in|as)\s+', re.sub(r'\([^)]*\)', '', body))[0]
+            vals = [v for part in re.split(r',|\band\b', head) for v in re.split('/', part.strip()) if v.strip()]
+            vals = [v.strip().lower() for v in vals if all(c in ALPHA for c in v.strip().lower().replace('/', '')) and v.strip()]
+            if restricted:
+                rw = words_in(re.split(r'\s+(?:in|as)\s+', body, maxsplit=1)[1]) if re.search(r'\s(in|as)\s', body) else []
+                e['phonR'].append({'values': vals, 'words': rw, 'rule': body[:60]})
+            else: e['phon'] += vals
+        mo = re.match(r'Often phonogram for (\S+) “', s)
+        if mo:
+            raw = fix(mo.group(1)); opt = re.findall(r'\(([^)]*)\)', raw); core = re.sub(r'\([^)]*\)', '', raw)
+            variants = {core}
+            if opt:
+                variants = set()
+                import itertools
+                segs = re.split(r'(\([^)]*\))', raw)
+                for keep in itertools.product([0, 1], repeat=sum(1 for x in segs if x.startswith('('))):
+                    it = iter(keep); variants.add(''.join((x[1:-1] if next(it) else '') if x.startswith('(') else x for x in segs))
+            wordfull = ''.join(re.sub(r'[()]', '', raw))
+            e['phonR'].append({'values': sorted(v.lower() for v in variants if v), 'words': [wordfull.lower()], 'rule': 'often phonogram for ' + wordfull})
+        if re.match(r'(Occasional |With .*?, )?[Ii]deograms?', s) or re.search(r'\bIdeograms? (for|in)\b', s):
+            for w in re.findall(r"(?:for|and|or|in)\s+([^\s“”()]+)\s+“", s):
+                wl = w.lower()
+                if wl and all(c in ALPHA for c in wl): e['logo'].append(wl)
+        if s.startswith('Determinative'):
+            e['det'] = True
+            cls_ = re.findall(r'\b[A-Z]{3,}\b', s)
+            ws = words_in(re.sub(r'Determinative', '', s))
+            if cls_: e['detClass'] += cls_
+            elif ws: e['detR'] += ws
+            else: e['detClass'].append('(actions/other)')
+    return e
+
+def rebuild_signs():
+    pages = {p: subprocess.run(['pdftotext', '-layout', '-f', str(p), '-l', str(p), str(ALLEN_PDF), '-'],
+                               capture_output=True, text=True).stdout for p in SIGN_PAGES}
+    ent, sec = {}, None
+    for p in SIGN_PAGES:
+        cur = None
+        for line in pages[p].split('\n'):
+            m = re.match(r'^\s*([A-Z][a-z]?)\. [A-Z]', line)
+            if m and not re.match(r'^\s*\d', line): sec = m.group(1); cur = None; continue
+            m = re.match(r'^\s{0,6}(\d+[a-z]?)\s{2,}(\S.*)$', line)
+            if m and sec:
+                cur = sec + m.group(1)
+                if cur in ent: cur = None; continue
+                parts_ = re.split(r'\s{3,}', m.group(2).strip(), maxsplit=1)
+                ent[cur] = {'page': p - PDF_OFFSET, 'text': parts_[1] if len(parts_) > 1 else ''}
+            elif cur and re.match(r'^\s{20,}\S', line) and line.strip(): ent[cur]['text'] += ' ' + line.strip()
+    signs = {c: parse_entry(c, e['text']) | {'page': e['page']} for c, e in ent.items()}
+    out = {'source': 'Allen, J. P. Middle Egyptian, 2nd ed., CUP 2010, Sign List pp. 425-455 (pdftotext -layout of the PDF text layer, '
+                     'font-mapped letters repaired; values only, no running text kept)',
+           'note': 'Parsed by tools/running_text.py (--rebuild-signs). Spot-checked against page images (see page running-text).',
+           'signs': signs}
+    (ROOT / 'data/running-text-signs.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
+    print('signs', len(signs))
+
+# ------------------------------------------------------------------ the word grammar
+def sign_info(S, code):
+    """Return the Allen record for a TLA code, following 'Variant (Xn)' aliases; None if absent."""
+    if code in S: return S[code], code
+    for k, v in S.items():
+        if code in v['alias']: return v, k
+    return None, None
+
+def parse_written(wf):
+    """TLA written_form -> (units list with (unit, part, kind), flags).  kind: stem | comma | dot."""
+    flags = {'emend': bool(re.search(r'[{}〈〉\[\]]', wf)), 'pl': False, 'du': False}
+    s = unicodedata.normalize('NFC', wf)
+    s = re.sub(r'\([^)]*\)', '', s)                    # editor-added phonemes
+    s = s.replace('≡', '-≡')                           # suffix part
+    parts = s.split('-') if s else []
+    out, pi = [], 0
+    for pi, part in enumerate(parts):
+        suff = part.startswith('≡'); part = part.lstrip('≡').lstrip('=')
+        kind = 'stem'
+        segs = re.split(r'([.,])', part)
+        k = 0
+        while k < len(segs):
+            seg = segs[k]
+            if seg in ('.', ','):
+                kind = 'dot' if seg == '.' else 'comma'; k += 1; continue
+            if seg.lower() == 'pl': flags['pl'] = True
+            elif seg.lower() == 'du': flags['du'] = True
+            else:
+                # "w.pl" style: letters before .pl are phonetic and stay
+                for u in units(seg):
+                    if u not in SKIP: out.append((u, pi, kind))
+            k += 1
+    return out, flags, len(parts)
+
+def classify_token(t, S):
+    """Roles for the signs of one token. Returns dict or None."""
+    codes = [c for c in re.split(r'[-:*&\s()]+', t.get('hiero') or '') if c]
+    wf = t['written_form']
+    if not codes: return None
+    W, flags, nparts = parse_written(wf)
+    lemma = unicodedata.normalize('NFC', t.get('lemma_form') or '').lower().replace('i̯', 'j')
+    wnorm = ''.join(u for u, _, _ in W)
+    rec = []
+    for c in codes:
+        info, base = sign_info(S, c)
+        rec.append((c, info, base))
+    if flags['emend']:
+        return {'codes': codes, 'roles': [('OPEN', 'emend') for _ in codes], 'W': W, 'flags': flags, 'emend': True, 'ambig': 0, 'nparts': nparts}
+
+    def vals_for(info):
+        v = [units(x) for x in info['phon']]
+        for r in info['phonR']:
+            if any(w == lemma or w == wnorm or (len(w) > 1 and w in wnorm) for w in r['words']) or any(w in lemma for w in r['words']):
+                v += [units(x) for x in r['values']]
+        return list(dict.fromkeys(v))
+    def logos_for(info): return list(dict.fromkeys(units(x) for x in info['logo']))
+    def det_ok(info):
+        if info['detClass']: return True
+        return any(w == lemma or w == wnorm or w in lemma for w in info['detR'])
+
+    n, m = len(codes), len(W)
+    Wu = [u for u, _, _ in W]
+    results = []
+    def rec_(i, pos, roles, cost):
+        if i == n:
+            if pos == m: results.append((cost, list(roles)))
+            return
+        c, info, base = rec[i]
+        opts = []
+        if info is not None:
+            pv = vals_for(info)
+            for v in pv:
+                if tuple(Wu[pos:pos + len(v)]) == v and len(v) >= 1: opts.append((('PHON', v), len(v)))
+                opts.append((('COMPL', v), 0))
+            lv = [v for v in logos_for(info) if v not in pv]
+            for v in lv:
+                if tuple(Wu[pos:pos + len(v)]) == v: opts.append((('LOGO', v), len(v)))
+            if det_ok(info) and not (c in PLCODES and flags['pl']): opts.append((('DET', None), 0))
+            if base in PLCODES or c in PLCODES: pass
+        if c in PLCODES and flags['pl']: opts.append((('PL', None), 0))
+        if c == 'Z1' and roles and roles[-1][0] == 'LOGO': opts.append((('STROKE', None), 0))
+        for k in range(0, min(5, m - pos) + 1): opts.append((('OPEN', k), k))
+        for role, used in opts:
+            cst = cost + (1 if role[0] == 'OPEN' else 0)
+            roles.append(role); rec_(i + 1, pos + used, roles, cst); roles.pop()
+    rec_(0, 0, [], 0)
+
+    def valid(roles):
+        # consumed spans
+        pos, spans = 0, []
+        for r in roles:
+            used = len(r[1]) if r[0] in ('PHON', 'LOGO') else (r[1] if r[0] == 'OPEN' else 0)
+            spans.append((pos, pos + used)); pos += used
+        # DET after all phonetic signs
+        for k, r in enumerate(roles):
+            if r[0] == 'DET' and any(x[0] in ('PHON', 'LOGO', 'COMPL', 'OPEN', 'STROKE') for x in roles[k + 1:]): return None
+        # COMPL: repeats consonants of an adjacent PHON of 2+ units (through other COMPLs)
+        att = {}
+        for k, r in enumerate(roles):
+            if r[0] != 'COMPL': continue
+            v = r[1]; found = None
+            j = k - 1
+            while j >= 0 and roles[j][0] == 'COMPL': j -= 1
+            if j >= 0 and roles[j][0] == 'PHON' and len(roles[j][1]) >= 2 and contains(roles[j][1], v): found = j
+            if found is None:
+                j = k + 1
+                while j < n and roles[j][0] == 'COMPL': j += 1
+                if j < n and roles[j][0] == 'PHON' and len(roles[j][1]) >= 2 and contains(roles[j][1], v): found = j
+            if found is None: return None
+            att[k] = found
+        return spans, att
+    good = []
+    for cost, roles in results:
+        v = valid(roles)
+        if v: good.append((cost, roles, v))
+    if not good:
+        return {'codes': codes, 'roles': [('OPEN', 'no-parse') for _ in codes], 'W': W, 'flags': flags, 'emend': False, 'ambig': 0, 'nparts': nparts,
+                'noparse': True}
+    best = min(g[0] for g in good)
+    cand = [g for g in good if g[0] == best]
+    final, ambig = [], 0
+    for k in range(n):
+        kinds = {(g[1][k][0], g[1][k][1] if g[1][k][0] in ('PHON', 'LOGO', 'COMPL') else None) for g in cand}
+        if len(kinds) == 1: final.append(cand[0][1][k])
+        else: final.append(('OPEN', 'ambiguous')); ambig += 1
+    # when some sign became OPEN through ambiguity the other roles of that parse family stay (they agreed in every parse)
+    # keep spans/attach from the first candidate that agrees with `final` where final is decided
+    g0 = next(g for g in cand if all(final[k][0] == 'OPEN' or g[1][k][0] == final[k][0] for k in range(n)))
+    return {'codes': codes, 'roles': final, 'spans': g0[2][0], 'att': g0[2][1], 'W': W, 'flags': flags, 'emend': False,
+            'ambig': ambig, 'nparts': nparts, 'candidates': len(cand), 'cost': best}
+
+# ------------------------------------------------------------------ trees
+def leaf(i, role, code, extra=None): return {'id': i, 'role': role, 'code': code}
+def node(op, kids): return {'op': op, 'kids': kids}
+def h(t): return 0 if 'id' in t else max(h(k) for k in t['kids']) + (1 if len(t['kids']) >= 2 else 0)
+def yids(t): return [t['id']] if 'id' in t else [x for k in t['kids'] for x in yids(k)]
+def path_count(t, pred):
+    if 'id' in t: return 0
+    return (1 if (len(t['kids']) >= 2 and pred(t)) else 0) + max(path_count(k, pred) for k in t['kids'])
+def ops(t): return [] if 'id' in t else [re.sub(r'\d+$', '', t['op'])] + [o for k in t['kids'] for o in ops(k)]
+def bracket(t):
+    if 'id' in t: return f"{t['code']}:{t['role']}"
+    return '[' + t['op'] + ' ' + ' '.join(bracket(k) for k in t['kids']) + ']'
+
+def wrap_stem(units_):
+    return units_[0] if len(units_) == 1 else node(f'SPELL{len(units_)}', units_)
+
+def build(res, flat_det=False):
+    """Tree from classify_token result, or None when no sign is decided (emend / no parse)."""
+    codes, roles, W = res['codes'], res['roles'], res['W']
+    spans = res.get('spans')
+    if spans is None: return None
+    n = len(codes)
+    part_of, kind_of = [0] * n, ['stem'] * n
+    last = (0, 'stem')
+    for k in range(n):
+        a, b = spans[k]
+        if b > a:
+            _, pi, kd = W[a]; last = (pi, kd)
+            part_of[k] = pi
+            kinds = {W[x][2] for x in range(a, b)}
+            kind_of[k] = 'dot' if kinds == {'dot'} else ('stem' if 'dot' not in kinds else 'mixed')
+        else:
+            part_of[k] = last[0]; kind_of[k] = 'stem'
+    att = res['att']
+    # leaves
+    L = {}
+    for k in range(n):
+        r = roles[k][0]
+        role = {'PHON': 'PHON%d' % min(3, len(roles[k][1])) if r == 'PHON' else '', 'COMPL': 'COMPL', 'LOGO': 'LOGO', 'DET': 'DET',
+                'PL': 'PL', 'STROKE': 'STROKE', 'OPEN': 'OPEN'}[r]
+        if r == 'PHON' and kind_of[k] == 'dot': role = 'INFL'
+        L[k] = leaf(k, role, codes[k])
+    parts = []
+    for pi in sorted(set(part_of)):
+        ks = [k for k in range(n) if part_of[k] == pi]
+        stem, tail = [], []
+        i = 0
+        # stem units: group COMPL with their multiliteral, LOGO with STROKE
+        done = set()
+        while i < len(ks):
+            k = ks[i]; r = roles[k][0]
+            if r in ('DET', 'PL') or (r == 'PHON' and kind_of[k] == 'dot') or (r == 'OPEN' and stem and False):
+                tail.append(k); i += 1; continue
+            if tail and r != 'STROKE':
+                tail.append(k); i += 1; continue      # anything after a tail element stays in order (rare)
+            if r in ('PHON', 'COMPL') and (r == 'COMPL' or len(roles[k][1]) >= 2):
+                # collect the contiguous group around the multiliteral
+                grp = [k]
+                if r == 'COMPL':
+                    m0 = att[k]; grp = [x for x in range(min(k, m0), max(k, m0) + 1)]
+                    while grp and any(roles[x][0] not in ('COMPL', 'PHON') for x in grp): grp = grp[1:]
+                else:
+                    a = k
+                    while a - 1 >= 0 and roles[a - 1][0] == 'COMPL' and att.get(a - 1) == k: a -= 1
+                    b = k
+                    while b + 1 < n and roles[b + 1][0] == 'COMPL' and att.get(b + 1) == k: b += 1
+                    grp = list(range(a, b + 1))
+                grp = [x for x in grp if x in ks and x not in done]
+                if len(grp) == 1: stem.append(L[grp[0]])
+                else:
+                    pk = next(x for x in grp if roles[x][0] == 'PHON')
+                    left = [x for x in grp if x < pk]; right = [x for x in grp if x > pk]
+                    if len(grp) <= 3: node_ = node(f'CMPL{len(grp)}', [L[x] for x in grp])
+                    else:   # 4+: the phonogram with its nearest complements flat, further complements wrapped one by one
+                        take_l = left[-1:]; take_r = right[:1]
+                        inner = [L[x] for x in take_l] + [L[pk]] + [L[x] for x in take_r]
+                        node_ = node(f'CMPL{len(inner)}', inner)
+                        lo, hi = (take_l[0] if take_l else pk), (take_r[0] if take_r else pk)
+                        for x in reversed(left[:-1]): node_ = node('CMPL2', [L[x], node_])
+                        for x in right[1:]: node_ = node('CMPL2', [node_, L[x]])
+                    stem.append(node_)
+                done |= set(grp)
+                i = max(i, ks.index(grp[-1]) + 1) if grp[-1] in ks else i + 1
+                continue
+            if r == 'LOGO' and i + 1 < len(ks) and roles[ks[i + 1]][0] == 'STROKE':
+                stem.append(node('LOGO', [L[k], L[ks[i + 1]]])); i += 2; continue
+            stem.append(L[k]); i += 1
+        if not stem: stem = [L[k] for k in tail[:1]]; tail = tail[1:]
+        t = wrap_stem(stem)
+        # tail in sign order
+        infl = [k for k in tail if roles[k][0] == 'PHON']
+        pending_infl = []
+        def flush(t):
+            nonlocal pending_infl
+            while pending_infl:
+                grp = pending_infl[:2]; pending_infl = pending_infl[2:]
+                t = node(f'INFL{1 + len(grp)}', [t] + [L[x] for x in grp])
+            return t
+        ndet = 0
+        for k in tail:
+            r = roles[k][0]
+            if r == 'PHON': pending_infl.append(k); continue
+            t = flush(t)
+            if r == 'DET':
+                if flat_det and ndet >= 1: ndet += 1; continue
+                t = node('CLOSE', [t, L[k]]); ndet += 1
+            elif r == 'PL': t = node('PL', [t, L[k]])
+            else: t = node('CLOSE', [t, L[k]])
+        t = flush(t)
+        parts.append(t)
+    return parts[0] if len(parts) == 1 else node(f'JOIN{len(parts)}' if len(parts) <= 9 else 'JOIN9', parts)
+
+def measure(tree, qof):
+    ids = yids(tree)
+    out = {'hB': h(tree)}
+    def span(t): return len({qof.get(l) for l in yids(t)})
+    if any(qof.get(l) is None for l in ids): out['hBx'] = out['hBin'] = None
+    else:
+        out['hBx'] = path_count(tree, lambda x: span(x) >= 2)
+        out['hBin'] = path_count(tree, lambda x: span(x) == 1)
+    return out
+
+# ------------------------------------------------------------------ main
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--rebuild-signs', action='store_true'); a = ap.parse_args()
+    if a.rebuild_signs: rebuild_signs()
+    S = json.load(open(ROOT / 'data/running-text-signs.json', encoding='utf8'))['signs']
+    import determinatives as DT
+    import depth_compare as DC
+    toks, groups = DT.tokens_and_groups()
+    raw = json.load(open(ROOT / 'data/ea581-tla-words.json', encoding='utf8'))
+    rtok = [t for s in raw['sentences'] for t in s['token']]
+    assert len(rtok) == len(toks)
+    # sign -> quadrat id per token, only when the aligned Nederhof signs equal the TLA signs one-to-one and in order
+    by_tok = defaultdict(list)
+    for gi, g in enumerate(groups):
+        for si, lab in enumerate(g['labels']):
+            if lab is not None: by_tok[lab].append((gi, g['signs'][si]))
+    def process(S):
+        rows, rolecount = [], Counter()
+        for i, t in enumerate(rtok):
+            tt = toks[i]
+            res = classify_token(t, S)
+            row = {'i': i, 'line': tt['line'], 'tr': t['written_form'], 'lemma': t.get('lemma_form'), 'pos': t.get('pos'),
+                   'gloss': t.get('cotext_translation'), 'codes': '-'.join(tt['codes'])}
+            if res is None:
+                row.update({'status': 'no signs in the TLA data'}); rows.append(row); continue
+            codes = res['codes']
+            row['nSigns'] = len(codes)
+            row['roles'] = [r[0] if r[0] != 'OPEN' else 'OPEN' for r in res['roles']]
+            row['openWhy'] = [r[1] if r[0] == 'OPEN' else '' for r in res['roles']]
+            nopen = sum(r[0] == 'OPEN' for r in res['roles'])
+            row['nOpen'] = nopen
+            for r in res['roles']: rolecount[r[0]] += 1
+            tree = build(res) if not res.get('emend') and not res.get('noparse') else None
+            # quadrats
+            qof = {}
+            ch = [(gi, c) for gi, c in by_tok[i]]
+            exact = len(ch) == len(codes) and all(a == b or b == '?' for (_, a), b in zip(ch, tt['signs']))
+            if exact:
+                ids = {}
+                for k, (gi, c) in enumerate(ch): qof[k] = gi
+            row['quadratsExact'] = exact
+            if exact: row['quadrats'] = len(set(qof.values()))
+            if tree is not None:
+                row['B'] = bracket(tree)
+                row['ops'] = sorted(set(ops(tree)))
+                m = measure(tree, qof if exact else {})
+                row.update(m)
+                row['unit'] = 'multi' if any(o.startswith('JOIN') for o in ops(tree)) else 'word'
+                res2 = build(res, flat_det=True)
+                row['hBflat'] = h(res2)
+                row['nDet'] = sum(1 for r in res['roles'] if r[0] == 'DET')
+            row['status'] = ('emend' if res.get('emend') else 'noparse' if res.get('noparse') else 'decided' if nopen == 0 else 'partial')
+            rows.append(row)
+        return rows, rolecount
+    rows, rolecount = process(S)
+    def dist(v): return {str(k): c for k, c in sorted(Counter(v).items())}
+    def mean(v): return round(sum(v) / len(v), 3) if v else None
+    def summ(rs):
+        ex = [r for r in rs if r.get('hBx') is not None]
+        return {'n': len(rs), 'hB': dist(r['hB'] for r in rs), 'meanHB': mean([r['hB'] for r in rs]),
+                'meanHBflat': mean([r['hBflat'] for r in rs]),
+                'withCLOSE': sum('CLOSE' in r['ops'] for r in rs), 'withCMPL': sum(any(o.startswith('CMPL') for o in r['ops']) for r in rs),
+                'withSPELL': sum(any(o.startswith('SPELL') for o in r['ops']) for r in rs),
+                'withINFL': sum(any(o.startswith('INFL') for o in r['ops']) for r in rs), 'withPL': sum('PL' in r['ops'] for r in rs),
+                'quadratExactN': len(ex), 'hBx': dist(r['hBx'] for r in ex), 'hBin': dist(r['hBin'] for r in ex),
+                'meanHBx': mean([r['hBx'] for r in ex]), 'meanHBin': mean([r['hBin'] for r in ex]),
+                'meanHB_exact': mean([r['hB'] for r in ex]),
+                'Bx_gt_in': sum(r['hBx'] > r['hBin'] for r in ex), 'Bx_eq_in': sum(r['hBx'] == r['hBin'] for r in ex),
+                'Bx_lt_in': sum(r['hBx'] < r['hBin'] for r in ex)}
+    withsigns = [r for r in rows if r.get('nSigns')]
+    dec = [r for r in withsigns if r['status'] == 'decided']
+    par = [r for r in withsigns if r['status'] == 'partial']
+    multi_dec = [r for r in dec if r['nSigns'] >= 2]
+    multi_par = [r for r in par if r['nSigns'] >= 2]
+    content = {'substantive', 'verb', 'adjective', 'entity_name', 'epitheton_title'}
+    # sign-level
+    code_missing = Counter(); open_reason = Counter(); open_code = Counter()
+    tot_signs = sum(r['nSigns'] for r in withsigns)
+    role_total = Counter()
+    for r in withsigns:
+        for c, ro, why in zip(r['codes'].split('-'), r['roles'], r['openWhy']):
+            role_total[ro] += 1
+            if ro == 'OPEN':
+                info, _ = sign_info(S, c)
+                if info is None: why2 = 'sign not in Allen list (or code unknown)'; code_missing[c] += 1
+                elif why == 'emend': why2 = 'word has editorial braces in the transliteration'
+                elif why == 'no-parse': why2 = 'no listed value or role fits the word'
+                elif why == 'ambiguous': why2 = 'two or more roles fit equally'
+                else: why2 = 'no listed role fits this sign in this word'
+                open_reason[why2] += 1; open_code[c] += 1
+    # cross-check Allen determinative flag against Gardiner 1957 entries already read on the page image (determinatives.py)
+    gcheck = []
+    for c, (pg, txt) in DT.GARDINER.items():
+        info, base = sign_info(S, c)
+        gdet = 'det' in txt.lower()
+        gcheck.append({'code': c, 'gardinerPage': pg, 'gardinerDet': gdet, 'allenFound': info is not None,
+                       'allenDet': bool(info and info['det']), 'allenPage': info['page'] if info else None})
+    # earlier determinative band (determinatives.py), and this pass's DET roles
+    prev = {}
+    for r in withsigns:
+        t = toks[r['i']]
+        d = DT.det_run(t['codes'], t['pos'], t['tr'])
+        prev[r['i']] = d is not None
+    mine = {r['i'] for r in withsigns if 'DET' in r['roles']}
+    detcmp = {'previousBand': sum(prev.values()), 'thisPassDetWords': len(mine),
+              'both': sum(1 for i in mine if prev[i]), 'previousOnly': sum(1 for i, v in prev.items() if v and i not in mine),
+              'thisOnly': sum(1 for i in mine if not prev[i]),
+              'previousOnlyWords': [rows[i]['tr'] + ' ' + rows[i]['codes'] + ' [' + rows[i]['status'] + ']' for i, v in prev.items() if v and i not in mine][:40],
+              'thisOnlyWords': [rows[i]['tr'] + ' ' + rows[i]['codes'] for i in sorted(mine) if not prev[i]][:40]}
+    S2 = dict(S); S2['US248Y1VARB'] = dict(S['Y1'], note='HYPOTHESIS: JSesh user variant of Y1 (naming rule); Y1 entry copied')
+    rows2, _ = process(S2)
+    d2 = [r for r in rows2 if r.get('nSigns') and r['status'] == 'decided' and r['nSigns'] >= 2]
+    p2 = [r for r in rows2 if r.get('nSigns') and r['status'] == 'partial' and r['nSigns'] >= 2]
+    sens = {'assumption': 'HYPOTHESIS: US248Y1VARB read as Y1 (Allen: determinative ABSTRACT/WRITING; Gardiner p. 533), so it can be a determinative',
+            'decidedMulti': summ(d2), 'partialMulti': summ(p2),
+            'signOpenShare': round(sum(1 for r in rows2 if r.get('roles') for x in r['roles'] if x == 'OPEN') / tot_signs, 3)}
+    DCJ = json.load(open(ROOT / 'data/depth-compare.json', encoding='utf8'))['rahman']
+    pick = lambda d: {k: d[k] for k in ('n', 'meanHB', 'meanHBx', 'meanHBin', 'hB', 'hBx', 'hBin', 'Bx_gt_in', 'Bx_eq_in', 'Bx_lt_in')}
+    out = {
+        'generated_by': 'tools/running_text.py',
+        'source': {'words': raw['source'], 'signs': 'Allen 2010, Sign List pp. 425-455 (data/running-text-signs.json)',
+                   'quadrats': 'Nederhof, HieroJax EA 581 (data/ea581-lines.json)'},
+        'tokens': {'total': len(rows), 'withSigns': len(withsigns), 'noSigns': len(rows) - len(withsigns),
+                   'status': dict(Counter(r['status'] for r in rows)), 'signs': tot_signs},
+        'signRoles': dict(role_total), 'openReasons': dict(open_reason.most_common()),
+        'openCodes': dict(open_code.most_common(25)), 'signNotInAllen': dict(code_missing.most_common()),
+        'allenGardinerCheck': gcheck, 'detCompare': detcmp,
+        'decided': {'all': summ(dec), 'multiSign': summ(multi_dec),
+                    'content': summ([r for r in multi_dec if r['pos'] in content]),
+                    'function': summ([r for r in multi_dec if r['pos'] not in content]),
+                    'single': len([r for r in dec if r['nSigns'] == 1])},
+        'partial': {'multiSign': summ(multi_par), 'note': 'OPEN signs are leaves in the stem; this is a lower figure, not a measurement'},
+        'rahman': {'all': pick(DCJ['all']), 'words': pick(DCJ['words'])},
+        'y1Sensitivity': sens,
+        'rows': rows,
+    }
+    (ROOT / 'data/running-text.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
+    print(json.dumps({k: out[k] for k in ('tokens', 'signRoles', 'openReasons', 'detCompare', 'rahman')}, ensure_ascii=False, indent=1)[:3500])
+    for k in ('all', 'multiSign', 'content', 'function'):
+        x = out['decided'][k]; print(k, {q: x[q] for q in ('n', 'meanHB', 'meanHBflat', 'hB', 'quadratExactN', 'meanHBx', 'meanHBin', 'withCLOSE')})
+    print('partial', {q: out['partial']['multiSign'][q] for q in ('n', 'meanHB', 'hB')})
+    print([ (g['code'],g['gardinerDet'],g['allenDet']) for g in gcheck])
+
+if __name__ == '__main__':
+    main()

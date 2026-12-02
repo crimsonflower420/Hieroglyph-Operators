@@ -27,6 +27,7 @@ This repository holds a research-notes website that reads Egyptian hieroglyphs t
 | `tools/quadrat_word_align.py` | Aligns TLA word division (via AES, CC BY-SA 4.0) with Nederhof's quadrats for EA 581 and EA 162; `--fetch` rebuilds `data/ea581-tla-words.json`, `data/ea162-tla-words.json`, `data/ea162-lines.json` from pinned commits; writes `data/quadrat-word.json` (page `boundaries`) |
 | `tools/determinatives.py` | CLOSE (word + determinative) in the 26 Rahman derivations and determinative-final words in EA 581, with the arity of the closed word defined three ways; Gardiner 1957 sign-list pages recorded in the script; writes `data/determinatives.json` (page `determinatives`) |
 | `tools/variation.py` | Same spelling, different layout: 14 fixed sign sequences (ḥr D2 Z1, ḥtp R4 X1 Q3 …) in 65 HieroJax texts grouped by encoding line (Nederhof manual / St Andrews RES / Rosmorduc JSesh), period and kind of copy, with the printed transcription each RES text follows; Westcar RES vs JSesh alignment as an encoder control; `--fetch` gets the pages at commit da318801; writes `data/variation.json` (page `variation`) |
+| `tools/running_text.py` | Layer B on the whole text of BM EA 581: each TLA word's signs get a function (PHON, COMPL, LOGO, DET, PL, STROKE, INFL, or OPEN) only where the TLA transliteration and Allen 2010's sign list (pp. 425–454) fit uniquely; trees in the repertoire of the 26 derivations; hB, hBx, hBin against Rahman's figures; `--rebuild-signs` re-reads the sign list from `../sources/res4/allen2010.pdf`; writes `data/running-text-signs.json` (values only) and `data/running-text.json` (CC BY-SA 4.0, derived from the TLA/AES extract) (page `running-text`) |
 | `data/kanji-arity-reference.json` | Kanji arity census numbers, pinned to Kanji-Morphology 3e3ba46 and KanjiVG 70a0b7ae |
 | `notes/` | Research notes with sources |
 
@@ -40,6 +41,7 @@ python3 tools/depth_compare.py
 python3 tools/quadrat_word_align.py   # add --fetch to rebuild its inputs
 python3 tools/second_text.py         # add --fetch to rebuild data/second-text-lines.json
 python3 tools/variation.py --fetch   # HieroJax pages at da318801 into /tmp, writes data/variation.json
+python3 tools/running_text.py        # add --rebuild-signs to re-read Allen's sign list from the PDF
 python3 tools/build_pages.py
 WRANGLER_CACHE_DIR=/tmp/wrangler-cache npx wrangler pages deploy site --project-name hieroglyph-operators --branch main --commit-hash "$(git rev-parse HEAD)"
 ```

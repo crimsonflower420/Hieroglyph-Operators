@@ -1,0 +1,9477 @@
+{
+ "generated_by": "tools/running_text.py",
+ "source": {
+  "words": {
+   "text": "Thesaurus Linguae Aegyptiae text 5D5ST6HPRRG4FEQKZZEWHNX36E (BM EA 581 (Intef son of Senet)); TLA editor field (owner): \"Renata & Peter Landgrafova & Dils\"; corpus \"sawlit\"; date \"MK & SIP\".",
+   "tla": "https://tla.digital/text/5D5ST6HPRRG4FEQKZZEWHNX36E",
+   "via": "AES - Ancient Egyptian Sentences, S. D. Schweitzer, converted from the TLA database excerpt of January 2018 (urn:nbn:de:kobv:b4-opus4-29190).",
+   "file": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawlit.json",
+   "sha256": "b3d5eb695584be976b9981392eb4e149d13f447f677cf445b5a954898bc82ef4",
+   "licence": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). This extract keeps that licence."
+  },
+  "signs": "Allen 2010, Sign List pp. 425-455 (data/running-text-signs.json)",
+  "quadrats": "Nederhof, HieroJax EA 581 (data/ea581-lines.json)"
+ },
+ "tokens": {
+  "total": 277,
+  "withSigns": 274,
+  "noSigns": 3,
+  "status": {
+   "decided": 164,
+   "partial": 104,
+   "emend": 5,
+   "noparse": 1,
+   "no signs in the TLA data": 3
+  },
+  "signs": 680
+ },
+ "signRoles": {
+  "PHON": 368,
+  "COMPL": 56,
+  "DET": 33,
+  "OPEN": 194,
+  "PL": 15,
+  "LOGO": 10,
+  "STROKE": 4
+ },
+ "openReasons": {
+  "no listed role fits this sign in this word": 80,
+  "sign not in Allen list (or code unknown)": 61,
+  "two or more roles fit equally": 38,
+  "word has editorial braces in the transliteration": 14,
+  "no listed value or role fits the word": 1
+ },
+ "openCodes": {
+  "US248Y1VARB": 37,
+  "Z1": 21,
+  "X1": 13,
+  "W24": 8,
+  "D50": 8,
+  "D42": 6,
+  "Z4": 4,
+  "D46": 4,
+  "N35": 3,
+  "I9": 3,
+  "Aa1": 3,
+  "Ff4": 3,
+  "A1": 3,
+  "Y2": 3,
+  "D35A": 3,
+  "D4": 2,
+  "F20": 2,
+  "F26": 2,
+  "D21": 2,
+  "M18": 2,
+  "R11": 2,
+  "Z5A": 2,
+  "E2": 2,
+  "Z9": 2,
+  "D35": 2
+ },
+ "signNotInAllen": {
+  "US248Y1VARB": 37,
+  "Ff4": 3,
+  "Y2": 3,
+  "D35A": 3,
+  "Z5A": 2,
+  "M104": 2,
+  "I9A": 2,
+  "E145A": 1,
+  "P7": 1,
+  "M8E": 1,
+  "Z2A": 1,
+  "2": 1,
+  "W15A": 1,
+  "A21A": 1,
+  "M46": 1,
+  "U91": 1
+ },
+ "allenGardinerCheck": [
+  {
+   "code": "A1",
+   "gardinerPage": 442,
+   "gardinerDet": true,
+   "allenFound": true,
+   "allenDet": true,
+   "allenPage": 425
+  },
+  {
+   "code": "A2",
+   "gardinerPage": 442,
+   "gardinerDet": true,
+   "allenFound": true,
+   "allenDet": true,
+   "allenPage": 425
+  },
+  {
+   "code": "A19",
+   "gardinerPage": 444,
+   "gardinerDet": true,
+   "allenFound": true,
+   "allenDet": true,
+   "allenPage": 426
+  },
+  {
+   "code": "A40",
+   "gardinerPage": 446,
+   "gardinerDet": true,
+   "allenFound": true,
+   "allenDet": true,
+   "allenPage": 427
+  },
+  {
+   "code": "B1",
+   "gardinerPage": 448,
+   "gardinerDet": true,
+   "allenFound": true,
+   "allenDet": true,
+   "allenPage": 427
+  },
+  {
+   "code": "D19",
+   "gardinerPage": 452,
+   "gardinerDet": true,
+   "allenFound": true,
+   "allenDet": true,
+   "allenPage": 428
+  },
+  {
+   "code": "D54",
+   "gardinerPage": 457,
+   "gardinerDet": true,
+   "allenFound": true,
+   "allenDet": true,
+   "allenPage": 430
+  },
+  {
+   "code": "G37",
+   "gardinerPage": 471,
+   "gardinerDet": true,
+   "allenFound": true,
+   "allenDet": true,
+   "allenPage": 434
+  },
+  {
+   "code": "H8",
+   "gardinerPage": 474,
+   "gardinerDet": true,
+   "allenFound": true,
+   "allenDet": true,
+   "allenPage": 435
+  },
+  {
+   "code": "N17",
+   "gardinerPage": 487,
+   "gardinerDet": true,
+   "allenFound": true,
+   "allenDet": true,
+   "allenPage": 438
+  },
+  {
+   "code": "N25",
+   "gardinerPage": 488,
+   "gardinerDet": true,
+   "allenFound": true,
+   "allenDet": true,
+   "allenPage": 438
+  },
+  {
+   "code": "O1",
+   "gardinerPage": 492,
+   "gardinerDet": true,
+   "allenFound": true,
+   "allenDet": true,
+   "allenPage": 439
+  },
+  {
+   "code": "O49",
+   "gardinerPage": 498,
+   "gardinerDet": true,
+   "allenFound": true,
+   "allenDet": true,
+   "allenPage": 441
+  },
+  {
+   "code": "P1",
+   "gardinerPage": 498,
+   "gardinerDet": true,
+   "allenFound": true,
+   "allenDet": true,
+   "allenPage": 441
+  },
+  {
+   "code": "W3",
+   "gardinerPage": 527,
+   "gardinerDet": true,
+   "allenFound": true,
+   "allenDet": true,
+   "allenPage": 448
+  },
+  {
+   "code": "Y1",
+   "gardinerPage": 533,
+   "gardinerDet": true,
+   "allenFound": true,
+   "allenDet": true,
+   "allenPage": 449
+  }
+ ],
+ "detCompare": {
+  "previousBand": 64,
+  "thisPassDetWords": 32,
+  "both": 24,
+  "previousOnly": 40,
+  "thisOnly": 8,
+  "previousOnlyWords": [
+   "bꜣk.t{pl} G29-V31-X1-US248Y1VARB-Z2 [emend]",
+   "Ḏd,w R11-R11-G43-O49-Z1 [partial]",
+   "ꜣḫ,pl Aa1-G25-US248Y1VARB-Z2A [partial]",
+   "gr W11-D21-US248Y1VARB [partial]",
+   "rḫ D21-Aa1-US248Y1VARB [partial]",
+   "mdwi̯.w S43-D46-G43-G43-US248Y1VARB [partial]",
+   "rḫ D21-Aa1-US248Y1VARB [partial]",
+   "ṯꜣz(.pl) S24-US248Y1VARB [partial]",
+   "sfn(.w) S29-I9-N35-W24-US248Y1VARB [partial]",
+   "sḏm Ff4-Z1-US248Y1VARB [partial]",
+   "ḫn Aa1-N35-US248Y1VARB [partial]",
+   "ꜣḫ,t Aa1-G25-X1-US248Y1VARB [partial]",
+   "mj(,tj) W19-M17-A1 [partial]",
+   "rḫ D21-Aa1-US248Y1VARB [partial]",
+   "pẖr Q3-F32-F46-US248Y1VARB [partial]",
+   "sm S29-G17-F37-US248Y1VARB [partial]",
+   "jḫ,t.pl Aa1-X1-US248Y1VARB-Z2 [partial]",
+   "rḫ D21-Aa1-US248Y1VARB [partial]",
+   "rḫ D21-Aa1-US248Y1VARB [partial]",
+   "sbꜣ S29-D58-N14-US248Y1VARB [partial]",
+   "z O34-A1-Z1 [partial]",
+   "mtj D52-X1-D50-D50-US248Y1VARB [partial]",
+   "rḫ D21-Aa1-US248Y1VARB [partial]",
+   "ḫꜣ Aa1-G1-O1-Z1 [partial]",
+   "sḏm.w Ff4-G43-US248Y1VARB [partial]",
+   "sḏm Ff4-Z1-US248Y1VARB [partial]",
+   "mꜣꜥ,t Aa11-X1-US248Y1VARB [partial]",
+   "ꜥqꜣ D42-G1-N29-D50-D50-US248Y1VARB [partial]",
+   "mtj D52-X1-D50-D50-US248Y1VARB [partial]",
+   "mn Y5-N35-US248Y1VARB [partial]",
+   "jqr M17-N29-D21-US248Y1VARB [partial]",
+   "sḫr S29-Aa1-D21-US248Y1VARB [partial]",
+   "mḏd Aa23-US248Y1VARB [partial]",
+   "rḫ(.w) D21-Aa1-US248Y1VARB [partial]",
+   "sbꜣ S29-D58-N14-US248Y1VARB [partial]",
+   "rḫ D21-Aa1-US248Y1VARB [partial]",
+   "nḏnḏ N35-Aa27-W24-US248Y1VARB-N35-Aa27-W24-US248Y1VARB [partial]",
+   "mdw.w S43-D46-G43-G43-US248Y1VARB [partial]",
+   "ḫꜣ Aa1-G1-O1-Z1 [partial]",
+   "mꜣꜥ,t Aa11-X1-US248Y1VARB [partial]"
+  ],
+  "thisOnlyWords": [
+   "jw N18-Z1-N23",
+   "q(ꜣ)ri̯ N29-D21-D41",
+   "rk D21-V31-N5",
+   "ḏf(ꜣ).pl I9A-I9-X4-Z2",
+   "ḥbs V28-D58-S29-S28",
+   "pr-nswt M23-X1-N35-O1",
+   "mtn D52-X1-N35-N31",
+   "smnḫ S29-Y5-Aa1-U22"
+  ]
+ },
+ "decided": {
+  "all": {
+   "n": 164,
+   "hB": {
+    "0": 81,
+    "1": 53,
+    "2": 20,
+    "3": 9,
+    "4": 1
+   },
+   "meanHB": 0.756,
+   "meanHBflat": 0.756,
+   "withCLOSE": 19,
+   "withCMPL": 26,
+   "withSPELL": 53,
+   "withINFL": 9,
+   "withPL": 9,
+   "quadratExactN": 152,
+   "hBx": {
+    "0": 130,
+    "1": 11,
+    "2": 9,
+    "3": 2
+   },
+   "hBin": {
+    "0": 90,
+    "1": 55,
+    "2": 7
+   },
+   "meanHBx": 0.23,
+   "meanHBin": 0.454,
+   "meanHB_exact": 0.678,
+   "Bx_gt_in": 18,
+   "Bx_eq_in": 83,
+   "Bx_lt_in": 51
+  },
+  "multiSign": {
+   "n": 83,
+   "hB": {
+    "1": 53,
+    "2": 20,
+    "3": 9,
+    "4": 1
+   },
+   "meanHB": 1.494,
+   "meanHBflat": 1.494,
+   "withCLOSE": 19,
+   "withCMPL": 26,
+   "withSPELL": 53,
+   "withINFL": 9,
+   "withPL": 9,
+   "quadratExactN": 73,
+   "hBx": {
+    "0": 51,
+    "1": 11,
+    "2": 9,
+    "3": 2
+   },
+   "hBin": {
+    "0": 11,
+    "1": 55,
+    "2": 7
+   },
+   "meanHBx": 0.479,
+   "meanHBin": 0.945,
+   "meanHB_exact": 1.411,
+   "Bx_gt_in": 18,
+   "Bx_eq_in": 4,
+   "Bx_lt_in": 51
+  },
+  "content": {
+   "n": 52,
+   "hB": {
+    "1": 22,
+    "2": 20,
+    "3": 9,
+    "4": 1
+   },
+   "meanHB": 1.788,
+   "meanHBflat": 1.788,
+   "withCLOSE": 19,
+   "withCMPL": 22,
+   "withSPELL": 27,
+   "withINFL": 9,
+   "withPL": 9,
+   "quadratExactN": 44,
+   "hBx": {
+    "0": 25,
+    "1": 8,
+    "2": 9,
+    "3": 2
+   },
+   "hBin": {
+    "0": 8,
+    "1": 29,
+    "2": 7
+   },
+   "meanHBx": 0.727,
+   "meanHBin": 0.977,
+   "meanHB_exact": 1.682,
+   "Bx_gt_in": 15,
+   "Bx_eq_in": 4,
+   "Bx_lt_in": 25
+  },
+  "function": {
+   "n": 31,
+   "hB": {
+    "1": 31
+   },
+   "meanHB": 1.0,
+   "meanHBflat": 1.0,
+   "withCLOSE": 0,
+   "withCMPL": 4,
+   "withSPELL": 26,
+   "withINFL": 0,
+   "withPL": 0,
+   "quadratExactN": 29,
+   "hBx": {
+    "0": 26,
+    "1": 3
+   },
+   "hBin": {
+    "0": 3,
+    "1": 26
+   },
+   "meanHBx": 0.103,
+   "meanHBin": 0.897,
+   "meanHB_exact": 1.0,
+   "Bx_gt_in": 3,
+   "Bx_eq_in": 0,
+   "Bx_lt_in": 26
+  },
+  "single": 81
+ },
+ "partial": {
+  "multiSign": {
+   "n": 101,
+   "hB": {
+    "1": 58,
+    "2": 33,
+    "3": 8,
+    "4": 2
+   },
+   "meanHB": 1.545,
+   "meanHBflat": 1.535,
+   "withCLOSE": 17,
+   "withCMPL": 18,
+   "withSPELL": 92,
+   "withINFL": 10,
+   "withPL": 6,
+   "quadratExactN": 83,
+   "hBx": {
+    "0": 44,
+    "1": 26,
+    "2": 10,
+    "3": 3
+   },
+   "hBin": {
+    "0": 22,
+    "1": 51,
+    "2": 9,
+    "3": 1
+   },
+   "meanHBx": 0.663,
+   "meanHBin": 0.867,
+   "meanHB_exact": 1.506,
+   "Bx_gt_in": 26,
+   "Bx_eq_in": 13,
+   "Bx_lt_in": 44
+  },
+  "note": "OPEN signs are leaves in the stem; this is a lower figure, not a measurement"
+ },
+ "rahman": {
+  "all": {
+   "n": 25,
+   "meanHB": 2.08,
+   "meanHBx": 1.68,
+   "meanHBin": 0.48,
+   "hB": {
+    "0": 1,
+    "1": 6,
+    "2": 10,
+    "3": 6,
+    "4": 2
+   },
+   "hBx": {
+    "0": 4,
+    "1": 7,
+    "2": 7,
+    "3": 7
+   },
+   "hBin": {
+    "0": 16,
+    "1": 7,
+    "2": 1,
+    "3": 1
+   },
+   "Bx_gt_in": 17,
+   "Bx_eq_in": 5,
+   "Bx_lt_in": 3
+  },
+  "words": {
+   "n": 20,
+   "meanHB": 2.0,
+   "meanHBx": 1.7,
+   "meanHBin": 0.3,
+   "hB": {
+    "0": 1,
+    "1": 5,
+    "2": 8,
+    "3": 5,
+    "4": 1
+   },
+   "hBx": {
+    "0": 2,
+    "1": 7,
+    "2": 6,
+    "3": 5
+   },
+   "hBin": {
+    "0": 14,
+    "1": 6
+   },
+   "Bx_gt_in": 15,
+   "Bx_eq_in": 4,
+   "Bx_lt_in": 1
+  }
+ },
+ "y1Sensitivity": {
+  "assumption": "HYPOTHESIS: US248Y1VARB read as Y1 (Allen: determinative ABSTRACT/WRITING; Gardiner p. 533), so it can be a determinative",
+  "decidedMulti": {
+   "n": 106,
+   "hB": {
+    "1": 54,
+    "2": 37,
+    "3": 12,
+    "4": 3
+   },
+   "meanHB": 1.66,
+   "meanHBflat": 1.651,
+   "withCLOSE": 42,
+   "withCMPL": 33,
+   "withSPELL": 71,
+   "withINFL": 11,
+   "withPL": 10,
+   "quadratExactN": 93,
+   "hBx": {
+    "0": 67,
+    "1": 13,
+    "2": 11,
+    "3": 2
+   },
+   "hBin": {
+    "0": 11,
+    "1": 59,
+    "2": 23
+   },
+   "meanHBx": 0.441,
+   "meanHBin": 1.129,
+   "meanHB_exact": 1.559,
+   "Bx_gt_in": 19,
+   "Bx_eq_in": 7,
+   "Bx_lt_in": 67
+  },
+  "partialMulti": {
+   "n": 78,
+   "hB": {
+    "1": 37,
+    "2": 30,
+    "3": 11
+   },
+   "meanHB": 1.667,
+   "meanHBflat": 1.654,
+   "withCLOSE": 25,
+   "withCMPL": 11,
+   "withSPELL": 68,
+   "withINFL": 8,
+   "withPL": 5,
+   "quadratExactN": 63,
+   "hBx": {
+    "0": 28,
+    "1": 18,
+    "2": 14,
+    "3": 3
+   },
+   "hBin": {
+    "0": 18,
+    "1": 37,
+    "2": 7,
+    "3": 1
+   },
+   "meanHBx": 0.873,
+   "meanHBin": 0.857,
+   "meanHB_exact": 1.698,
+   "Bx_gt_in": 25,
+   "Bx_eq_in": 10,
+   "Bx_lt_in": 28
+  },
+  "signOpenShare": 0.235
+ },
+ "rows": [
+  {
+   "i": 0,
+   "line": 1,
+   "tr": "sn",
+   "lemma": "sn",
+   "pos": "verb",
+   "gloss": "die Erde küssen",
+   "codes": "T22-N35-D19",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[CLOSE [CMPL2 T22:PHON2 N35:COMPL] D19:DET]",
+   "ops": [
+    "CLOSE",
+    "CMPL"
+   ],
+   "hB": 2,
+   "hBx": 2,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "tr": "tꜣ",
+   "lemma": "tꜣ",
+   "pos": "substantive",
+   "gloss": "Erde",
+   "codes": "N17",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N17:PHON2",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "preposition",
+   "gloss": "für (jmd.)",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "tr": "Ḫnt,j-jmn,tjw",
+   "lemma": "ḫnt.j-jmn.tjw",
+   "pos": "epitheton_title",
+   "gloss": "Chontamenti (\"der an der Spitze der Westlichen ist\")",
+   "codes": "W18-N35-X1-R14-G4",
+   "nSigns": 5,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "COMPL",
+    "OPEN",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    4,
+    ""
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 3,
+   "B": "[JOIN2 [SPELL2 [CMPL3 W18:PHON3 N35:COMPL X1:COMPL] R14:OPEN] G4:PHON3]",
+   "ops": [
+    "CMPL",
+    "JOIN",
+    "SPELL"
+   ],
+   "hB": 3,
+   "hBx": 3,
+   "hBin": 0,
+   "unit": "multi",
+   "hBflat": 3,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 4,
+   "line": 1,
+   "tr": "mꜣꜣ",
+   "lemma": "mꜣꜣ",
+   "pos": "verb",
+   "gloss": "sehen; erblicken",
+   "codes": "U2-D4-G2",
+   "nSigns": 3,
+   "roles": [
+    "OPEN",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "ambiguous",
+    0,
+    "ambiguous"
+   ],
+   "nOpen": 3,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL3 U2:OPEN D4:OPEN G2:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 5,
+   "line": 1,
+   "tr": "nfr,pl",
+   "lemma": "nfr.w",
+   "pos": "substantive",
+   "gloss": "Schönheit",
+   "codes": "F35-Z2A",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PL"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[PL F35:PHON3 Z2A:PL]",
+   "ops": [
+    "PL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 6,
+   "line": 1,
+   "tr": "Wp-wꜣ,(w)t",
+   "lemma": "Wp-wꜣ.wt",
+   "pos": "entity_name",
+   "gloss": "Wepwaut (\"Wegeöffner\")",
+   "codes": "F13-N31-E145A",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    0,
+    3
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[JOIN2 [SPELL2 F13:PHON2 N31:OPEN] E145A:OPEN]",
+   "ops": [
+    "JOIN",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 1,
+   "hBin": 1,
+   "unit": "multi",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 7,
+   "line": 2,
+   "tr": "jn",
+   "lemma": "jn",
+   "pos": "preposition",
+   "gloss": "durch; seitens (jmds.)",
+   "codes": "M17-N35",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL2 M17:PHON1 N35:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 8,
+   "line": 2,
+   "tr": "jm,j-rʾ-ꜥ-ẖn,wtj",
+   "lemma": "jm.j-rʾ-ꜥ-ẖn.wtj",
+   "pos": "epitheton_title",
+   "gloss": "Kabinettsvorsteher",
+   "codes": "F20-Z1-D42-F26-W24-X1-Z4",
+   "nSigns": 7,
+   "roles": [
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    0,
+    0,
+    1,
+    "ambiguous",
+    "ambiguous",
+    "ambiguous",
+    "ambiguous"
+   ],
+   "nOpen": 7,
+   "quadratsExact": true,
+   "quadrats": 3,
+   "B": "[JOIN2 [SPELL4 F20:OPEN Z1:OPEN D42:OPEN F26:OPEN] [SPELL3 W24:OPEN X1:OPEN Z4:OPEN]]",
+   "ops": [
+    "JOIN",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 2,
+   "hBin": 1,
+   "unit": "multi",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 9,
+   "line": 2,
+   "tr": "Jni̯-jt≡f",
+   "lemma": "Jni̯-jtj=f",
+   "pos": "entity_name",
+   "gloss": "PN/m",
+   "codes": "W25-N35-X1-I9",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "OPEN",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "ambiguous",
+    "ambiguous",
+    "ambiguous"
+   ],
+   "nOpen": 3,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[JOIN3 [SPELL2 W25:PHON2 N35:OPEN] X1:OPEN I9:OPEN]",
+   "ops": [
+    "JOIN",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 2,
+   "hBin": 0,
+   "unit": "multi",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 10,
+   "line": 2,
+   "tr": "ḏd",
+   "lemma": "ḏd",
+   "pos": "verb",
+   "gloss": "sagen",
+   "codes": "I10-D46",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 I10:PHON1 D46:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 11,
+   "line": 2,
+   "tr": "=f",
+   "lemma": "=f",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.3.m.]",
+   "codes": "I9",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "I9:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 12,
+   "line": 2,
+   "tr": "jr",
+   "lemma": "jr",
+   "pos": "preposition",
+   "gloss": "was anbetrifft (vorangestellt zur Betonung eines Satzgliedes)",
+   "codes": "M17-D21",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL2 M17:PHON1 D21:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 13,
+   "line": 2,
+   "tr": "gr,t",
+   "lemma": "gr.t",
+   "pos": "particle",
+   "gloss": "[enkl.Partikel]",
+   "codes": "W11-D21-X1",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": false,
+   "B": "[SPELL3 W11:PHON1 D21:PHON1 X1:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 14,
+   "line": 2,
+   "tr": "ꜥḥꜥ,t",
+   "lemma": "mꜥḥꜥ.t",
+   "pos": "substantive",
+   "gloss": "Grab",
+   "codes": "P7-X1-O1",
+   "nSigns": 3,
+   "roles": [
+    "OPEN",
+    "PHON",
+    "DET"
+   ],
+   "openWhy": [
+    3,
+    "",
+    ""
+   ],
+   "nOpen": 1,
+   "quadratsExact": false,
+   "B": "[CLOSE [SPELL2 P7:OPEN X1:PHON1] O1:DET]",
+   "ops": [
+    "CLOSE",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "partial"
+  },
+  {
+   "i": 15,
+   "line": 2,
+   "tr": "ṯn",
+   "lemma": "tn",
+   "pos": "pronoun",
+   "gloss": "dieser [Dem.Pron. sg.f.]",
+   "codes": "V13-N35",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 V13:PHON1 N35:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 16,
+   "line": 2,
+   "tr": "jri̯.n",
+   "lemma": "jri̯",
+   "pos": "verb",
+   "gloss": "fertigen",
+   "codes": "D4-N35",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[INFL2 D4:PHON2 N35:INFL]",
+   "ops": [
+    "INFL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 17,
+   "line": 2,
+   "tr": "=j",
+   "lemma": "=j",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.1.c.]",
+   "codes": "A1",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "A1:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 18,
+   "line": 3,
+   "tr": "m",
+   "lemma": "m",
+   "pos": "preposition",
+   "gloss": "in",
+   "codes": "G17",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "G17:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 19,
+   "line": 3,
+   "tr": "z(my),t",
+   "lemma": "zmy.t",
+   "pos": "substantive",
+   "gloss": "Wüste",
+   "codes": "O34-X1-N25",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[CLOSE [SPELL2 O34:PHON1 X1:PHON1] N25:DET]",
+   "ops": [
+    "CLOSE",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 0,
+   "hBin": 2,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 20,
+   "line": 3,
+   "tr": "n.t",
+   "lemma": "n.j",
+   "pos": "adjective",
+   "gloss": "von [Genitiv]",
+   "codes": "N35-X1",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[INFL2 N35:PHON1 X1:INFL]",
+   "ops": [
+    "INFL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 21,
+   "line": 3,
+   "tr": "Ꜣbḏ,w",
+   "lemma": "Ꜣbḏ.w",
+   "pos": "entity_name",
+   "gloss": "Abydos",
+   "codes": "U23-D58-N26-O49",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "PHON",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[CLOSE [SPELL2 [CMPL2 U23:PHON2 D58:COMPL] N26:PHON2] O49:DET]",
+   "ops": [
+    "CLOSE",
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 3,
+   "hBx": 2,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 3,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 22,
+   "line": 3,
+   "tr": "jw",
+   "lemma": "jw",
+   "pos": "substantive",
+   "gloss": "Insel",
+   "codes": "N18-Z1-N23",
+   "nSigns": 3,
+   "roles": [
+    "LOGO",
+    "STROKE",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[CLOSE [LOGO N18:LOGO Z1:STROKE] N23:DET]",
+   "ops": [
+    "CLOSE",
+    "LOGO"
+   ],
+   "hB": 2,
+   "hBx": 0,
+   "hBin": 2,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 23,
+   "line": 3,
+   "tr": "pn",
+   "lemma": "pn",
+   "pos": "pronoun",
+   "gloss": "dieser [Dem.Pron. sg.m.]",
+   "codes": "Q3-N35",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 Q3:PHON1 N35:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 24,
+   "line": 3,
+   "tr": "n(,j)",
+   "lemma": "n.j",
+   "pos": "adjective",
+   "gloss": "von [Genitiv]",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 25,
+   "line": 3,
+   "tr": "q(ꜣ)ri̯",
+   "lemma": "qꜣri̯",
+   "pos": "verb",
+   "gloss": "sich aufhalten",
+   "codes": "N29-D21-D41",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[CLOSE [SPELL2 N29:PHON1 D21:PHON1] D41:DET]",
+   "ops": [
+    "CLOSE",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 0,
+   "hBin": 2,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 26,
+   "line": 3,
+   "tr": "jr",
+   "lemma": "r",
+   "pos": "preposition",
+   "gloss": "[lokal]",
+   "codes": "M17-D21",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL2 M17:PHON1 D21:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 27,
+   "line": 3,
+   "tr": "=f",
+   "lemma": "=f",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.3.m.]",
+   "codes": "I9",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "I9:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 28,
+   "line": 3,
+   "tr": "jnb.pl",
+   "lemma": "jnb",
+   "pos": "substantive",
+   "gloss": "Mauer",
+   "codes": "O36-Z3",
+   "nSigns": 2,
+   "roles": [
+    "LOGO",
+    "PL"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[PL O36:LOGO Z3:PL]",
+   "ops": [
+    "PL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 29,
+   "line": 3,
+   "tr": "šꜣ(.w).n",
+   "lemma": "šꜣ",
+   "pos": "verb",
+   "gloss": "bestimmen; anordnen",
+   "codes": "M8E-G1-US248Y1VARB-N35",
+   "nSigns": 4,
+   "roles": [
+    "OPEN",
+    "PHON",
+    "OPEN",
+    "PHON"
+   ],
+   "openWhy": [
+    1,
+    "",
+    0,
+    ""
+   ],
+   "nOpen": 2,
+   "quadratsExact": false,
+   "B": "[INFL2 [SPELL3 M8E:OPEN G1:PHON1 US248Y1VARB:OPEN] N35:INFL]",
+   "ops": [
+    "INFL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 30,
+   "line": 4,
+   "tr": "Nb-r-ḏr",
+   "lemma": "nb-r-ḏr",
+   "pos": "epitheton_title",
+   "gloss": "Allherr",
+   "codes": "V30-Z1-D21-M36-D21",
+   "nSigns": 5,
+   "roles": [
+    "PHON",
+    "OPEN",
+    "OPEN",
+    "PHON",
+    "COMPL"
+   ],
+   "openWhy": [
+    "",
+    0,
+    "ambiguous",
+    "",
+    ""
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[JOIN3 [SPELL2 V30:PHON2 Z1:OPEN] D21:OPEN [CMPL2 M36:PHON2 D21:COMPL]]",
+   "ops": [
+    "CMPL",
+    "JOIN",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 1,
+   "hBin": 1,
+   "unit": "multi",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 31,
+   "line": 4,
+   "tr": "s,t",
+   "lemma": "s.t",
+   "pos": "substantive",
+   "gloss": "Ort",
+   "codes": "Q1-X1-O1",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[CLOSE [CMPL2 Q1:PHON2 X1:COMPL] O1:DET]",
+   "ops": [
+    "CLOSE",
+    "CMPL"
+   ],
+   "hB": 2,
+   "hBx": 2,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 32,
+   "line": 4,
+   "tr": "ꜣḫ.t",
+   "lemma": "ꜣḫ",
+   "pos": "adjective",
+   "gloss": "herrlich",
+   "codes": "G25-Aa1-X1",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[INFL2 [CMPL2 G25:PHON2 Aa1:COMPL] X1:INFL]",
+   "ops": [
+    "CMPL",
+    "INFL"
+   ],
+   "hB": 2,
+   "hBx": 0,
+   "hBin": 2,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 33,
+   "line": 4,
+   "tr": "ḏr",
+   "lemma": "ḏr",
+   "pos": "preposition",
+   "gloss": "seit (temporal)",
+   "codes": "M36-D21",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "COMPL"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[CMPL2 M36:PHON2 D21:COMPL]",
+   "ops": [
+    "CMPL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 34,
+   "line": 4,
+   "tr": "rk",
+   "lemma": "rk",
+   "pos": "substantive",
+   "gloss": "Zeit",
+   "codes": "D21-V31-N5",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[CLOSE [SPELL2 D21:PHON1 V31:PHON1] N5:DET]",
+   "ops": [
+    "CLOSE",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 0,
+   "hBin": 2,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 35,
+   "line": 4,
+   "tr": "Wsjr",
+   "lemma": "Wsjr",
+   "pos": "entity_name",
+   "gloss": "Osiris",
+   "codes": "D4-Q1-A40",
+   "nSigns": 3,
+   "roles": [
+    "OPEN",
+    "OPEN",
+    "DET"
+   ],
+   "openWhy": [
+    0,
+    4,
+    ""
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[CLOSE [SPELL2 D4:OPEN Q1:OPEN] A40:DET]",
+   "ops": [
+    "CLOSE",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 0,
+   "hBin": 2,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "partial"
+  },
+  {
+   "i": 36,
+   "line": 4,
+   "tr": "grg{t}.t.n",
+   "lemma": "grg",
+   "pos": "verb",
+   "gloss": "gründen",
+   "codes": "W11-D21-X1-U17-X1-N35",
+   "nSigns": 6,
+   "roles": [
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "emend",
+    "emend",
+    "emend",
+    "emend",
+    "emend",
+    "emend"
+   ],
+   "nOpen": 6,
+   "quadratsExact": true,
+   "quadrats": 3,
+   "status": "emend"
+  },
+  {
+   "i": 37,
+   "line": 4,
+   "tr": "Ḥr,w",
+   "lemma": "Ḥr.w",
+   "pos": "entity_name",
+   "gloss": "Horus",
+   "codes": "G5",
+   "nSigns": 1,
+   "roles": [
+    "LOGO"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "G5:LOGO",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 38,
+   "line": 5,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "preposition",
+   "gloss": "für (jmd.)",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 39,
+   "line": 5,
+   "tr": "jt.pl",
+   "lemma": "jtj",
+   "pos": "substantive",
+   "gloss": "Vorfahren",
+   "codes": "X1-I9-A40-Z3",
+   "nSigns": 4,
+   "roles": [
+    "OPEN",
+    "DET",
+    "DET",
+    "PL"
+   ],
+   "openWhy": [
+    2,
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 3,
+   "B": "[PL [CLOSE [CLOSE X1:OPEN I9:DET] A40:DET] Z3:PL]",
+   "ops": [
+    "CLOSE",
+    "PL"
+   ],
+   "hB": 3,
+   "hBx": 2,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 2,
+   "status": "partial"
+  },
+  {
+   "i": 40,
+   "line": 5,
+   "tr": "bꜣk.t{pl}",
+   "lemma": "bꜣk",
+   "pos": "verb",
+   "gloss": "arbeiten",
+   "codes": "G29-V31-X1-US248Y1VARB-Z2",
+   "nSigns": 5,
+   "roles": [
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "emend",
+    "emend",
+    "emend",
+    "emend",
+    "emend"
+   ],
+   "nOpen": 5,
+   "quadratsExact": false,
+   "status": "emend"
+  },
+  {
+   "i": 41,
+   "line": 5,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "preposition",
+   "gloss": "für (jmd.)",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": false,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 42,
+   "line": 5,
+   "tr": "=s",
+   "lemma": "=s",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron.sg.3.f.]",
+   "codes": "S29",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "S29:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 43,
+   "line": 5,
+   "tr": "sbꜣ.pl",
+   "lemma": "sbꜣ",
+   "pos": "substantive",
+   "gloss": "Stern",
+   "codes": "N14-Z2",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PL"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[PL N14:PHON3 Z2:PL]",
+   "ops": [
+    "PL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 44,
+   "line": 5,
+   "tr": "m",
+   "lemma": "m",
+   "pos": "preposition",
+   "gloss": "an",
+   "codes": "G17",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "G17:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 45,
+   "line": 5,
+   "tr": "p,t",
+   "lemma": "p.t",
+   "pos": "substantive",
+   "gloss": "Himmel",
+   "codes": "N1-X1-Z1",
+   "nSigns": 3,
+   "roles": [
+    "OPEN",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    1,
+    "",
+    0
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 N1:OPEN X1:PHON1 Z1:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 46,
+   "line": 5,
+   "tr": "ḥn,wt",
+   "lemma": "ḥn.wt",
+   "pos": "substantive",
+   "gloss": "Herrin",
+   "codes": "V28-N35-W24-X1-B1",
+   "nSigns": 5,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "PHON",
+    "PHON",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 3,
+   "B": "[CLOSE [SPELL3 V28:PHON1 [CMPL2 N35:COMPL W24:PHON2] X1:PHON1] B1:DET]",
+   "ops": [
+    "CLOSE",
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 3,
+   "hBx": 2,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 3,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 47,
+   "line": 5,
+   "tr": "n.t",
+   "lemma": "n.j",
+   "pos": "adjective",
+   "gloss": "von [Genitiv]",
+   "codes": "N35-X1",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[INFL2 N35:PHON1 X1:INFL]",
+   "ops": [
+    "INFL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 48,
+   "line": 5,
+   "tr": "ḥnmm,t",
+   "lemma": "ḥnmm.t",
+   "pos": "substantive",
+   "gloss": "Menschheit",
+   "codes": "N8-Z2A",
+   "nSigns": 2,
+   "roles": [
+    "LOGO",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 N8:LOGO Z2A:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 49,
+   "line": 6,
+   "tr": "jy.t",
+   "lemma": "jwi̯",
+   "pos": "verb",
+   "gloss": "kommen",
+   "codes": "M18-X1-D54",
+   "nSigns": 3,
+   "roles": [
+    "OPEN",
+    "PHON",
+    "DET"
+   ],
+   "openWhy": [
+    2,
+    "",
+    ""
+   ],
+   "nOpen": 1,
+   "quadratsExact": false,
+   "B": "[CLOSE [INFL2 M18:OPEN X1:INFL] D54:DET]",
+   "ops": [
+    "CLOSE",
+    "INFL"
+   ],
+   "hB": 2,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "partial"
+  },
+  {
+   "i": 50,
+   "line": 6,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "preposition",
+   "gloss": "[Dativ: Richtung]",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 51,
+   "line": 6,
+   "tr": "=s",
+   "lemma": "=s",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron.sg.3.f.]",
+   "codes": "S29",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "S29:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 52,
+   "line": 6,
+   "tr": "wr.pl",
+   "lemma": "wr",
+   "pos": "substantive",
+   "gloss": "der Große",
+   "codes": "G36-D21-A40-Z3",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "DET",
+    "PL"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 3,
+   "B": "[PL [CLOSE [CMPL2 G36:PHON2 D21:COMPL] A40:DET] Z3:PL]",
+   "ops": [
+    "CLOSE",
+    "CMPL",
+    "PL"
+   ],
+   "hB": 3,
+   "hBx": 2,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 3,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 53,
+   "line": 6,
+   "tr": "m",
+   "lemma": "m",
+   "pos": "preposition",
+   "gloss": "aus",
+   "codes": "G17",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "G17:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 54,
+   "line": 6,
+   "tr": "Ḏd,w",
+   "lemma": "Ḏd.w",
+   "pos": "entity_name",
+   "gloss": "Djedu (Busiris)",
+   "codes": "R11-R11-G43-O49-Z1",
+   "nSigns": 5,
+   "roles": [
+    "OPEN",
+    "OPEN",
+    "PHON",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "ambiguous",
+    "ambiguous",
+    "",
+    0,
+    0
+   ],
+   "nOpen": 4,
+   "quadratsExact": true,
+   "quadrats": 3,
+   "B": "[SPELL5 R11:OPEN R11:OPEN G43:PHON1 O49:OPEN Z1:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 55,
+   "line": 6,
+   "tr": "sn.nwt",
+   "lemma": "sn.nwt",
+   "pos": "substantive",
+   "gloss": "Kollegin; Gefährtin",
+   "codes": "T22-N35-W24-X1-2",
+   "nSigns": 5,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[CLOSE [INFL3 [CMPL2 T22:PHON2 N35:COMPL] W24:INFL X1:INFL] 2:OPEN]",
+   "ops": [
+    "CLOSE",
+    "CMPL",
+    "INFL"
+   ],
+   "hB": 3,
+   "hBx": 3,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 3,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 56,
+   "line": 6,
+   "tr": "Jwn,w",
+   "lemma": "Jwn.w",
+   "pos": "entity_name",
+   "gloss": "Heliopolis",
+   "codes": "O28-W24-O49",
+   "nSigns": 3,
+   "roles": [
+    "OPEN",
+    "OPEN",
+    "DET"
+   ],
+   "openWhy": [
+    "ambiguous",
+    "ambiguous",
+    ""
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[CLOSE [SPELL2 O28:OPEN W24:OPEN] O49:DET]",
+   "ops": [
+    "CLOSE",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 2,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "partial"
+  },
+  {
+   "i": 57,
+   "line": 6,
+   "tr": "{Ḥr,w}〈ḥr〉",
+   "lemma": "ḥr",
+   "pos": "preposition",
+   "gloss": "in Hinsicht auf (Bezug)",
+   "codes": "G5",
+   "nSigns": 1,
+   "roles": [
+    "OPEN"
+   ],
+   "openWhy": [
+    "emend"
+   ],
+   "nOpen": 1,
+   "quadratsExact": false,
+   "status": "emend"
+  },
+  {
+   "i": 58,
+   "line": 7,
+   "tr": "ꜣḫ,pl",
+   "lemma": "ꜣḫ.w",
+   "pos": "substantive",
+   "gloss": "Macht",
+   "codes": "Aa1-G25-US248Y1VARB-Z2A",
+   "nSigns": 4,
+   "roles": [
+    "COMPL",
+    "PHON",
+    "OPEN",
+    "PL"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0,
+    ""
+   ],
+   "nOpen": 1,
+   "quadratsExact": false,
+   "B": "[PL [SPELL2 [CMPL2 Aa1:COMPL G25:PHON2] US248Y1VARB:OPEN] Z2A:PL]",
+   "ops": [
+    "CMPL",
+    "PL",
+    "SPELL"
+   ],
+   "hB": 3,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 3,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 59,
+   "line": 7,
+   "tr": "ḥtp.n",
+   "lemma": "ḥtp",
+   "pos": "verb",
+   "gloss": "zufrieden sein",
+   "codes": "R4-X1-Q3-N35",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "COMPL",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[INFL2 [CMPL3 R4:PHON3 X1:COMPL Q3:COMPL] N35:INFL]",
+   "ops": [
+    "CMPL",
+    "INFL"
+   ],
+   "hB": 2,
+   "hBx": 1,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 60,
+   "line": 7,
+   "tr": "Nb-(r)-ḏr",
+   "lemma": "nb-r-ḏr",
+   "pos": "epitheton_title",
+   "gloss": "Allherr",
+   "codes": "V30-Z1-M36-D21-A40",
+   "nSigns": 5,
+   "roles": [
+    "PHON",
+    "OPEN",
+    "PHON",
+    "COMPL",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    0,
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 3,
+   "B": "[JOIN2 [SPELL2 V30:PHON2 Z1:OPEN] [CLOSE [CMPL2 M36:PHON2 D21:COMPL] A40:DET]]",
+   "ops": [
+    "CLOSE",
+    "CMPL",
+    "JOIN",
+    "SPELL"
+   ],
+   "hB": 3,
+   "hBx": 2,
+   "hBin": 1,
+   "unit": "multi",
+   "hBflat": 3,
+   "nDet": 1,
+   "status": "partial"
+  },
+  {
+   "i": 61,
+   "line": 7,
+   "tr": "ḥr",
+   "lemma": "ḥr",
+   "pos": "preposition",
+   "gloss": "[kausal]",
+   "codes": "D2-D21",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "COMPL"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[CMPL2 D2:PHON2 D21:COMPL]",
+   "ops": [
+    "CMPL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 62,
+   "line": 7,
+   "tr": "=s",
+   "lemma": "=s",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron.sg.3.f.]",
+   "codes": "S29",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "S29:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 63,
+   "line": 7,
+   "tr": "pr,t-ḫrw",
+   "lemma": "pr.t-ḫrw",
+   "pos": "substantive",
+   "gloss": "Totenopfer",
+   "codes": "O3",
+   "nSigns": 1,
+   "roles": [
+    "OPEN"
+   ],
+   "openWhy": [
+    "no-parse"
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "status": "noparse"
+  },
+  {
+   "i": 64,
+   "line": 7,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "preposition",
+   "gloss": "für (jmd.)",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 65,
+   "line": 7,
+   "tr": "jmꜣḫ(,w)",
+   "lemma": "jmꜣḫ.w",
+   "pos": "substantive",
+   "gloss": "Würdiger; Versorgter",
+   "codes": "F39-Z1",
+   "nSigns": 2,
+   "roles": [
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    0,
+    4
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 F39:OPEN Z1:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 66,
+   "line": 7,
+   "tr": "jm,j-rʾ-ꜥ-ẖn,wtj",
+   "lemma": "jm.j-rʾ-ꜥ-ẖn.wtj",
+   "pos": "epitheton_title",
+   "gloss": "Kabinettsvorsteher",
+   "codes": "F20-D42-Aa1-W24-X1-Z5A-Z5A",
+   "nSigns": 7,
+   "roles": [
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "PHON",
+    "PHON",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    0,
+    1,
+    5,
+    "",
+    "",
+    0,
+    1
+   ],
+   "nOpen": 5,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[JOIN2 [SPELL3 F20:OPEN D42:OPEN Aa1:OPEN] [SPELL4 W24:PHON2 X1:PHON1 Z5A:OPEN Z5A:OPEN]]",
+   "ops": [
+    "JOIN",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 2,
+   "hBin": 1,
+   "unit": "multi",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 67,
+   "line": 7,
+   "tr": "Jni̯-jt≡f",
+   "lemma": "Jni̯-jtj=f",
+   "pos": "entity_name",
+   "gloss": "PN/m",
+   "codes": "W25-X1-I9",
+   "nSigns": 3,
+   "roles": [
+    "OPEN",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "ambiguous",
+    "ambiguous",
+    "ambiguous"
+   ],
+   "nOpen": 3,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[JOIN3 W25:OPEN X1:OPEN I9:OPEN]",
+   "ops": [
+    "JOIN"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "multi",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 68,
+   "line": 7,
+   "tr": "jri̯(.w)",
+   "lemma": "jri̯",
+   "pos": "verb",
+   "gloss": "zeugen",
+   "codes": "D4",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "D4:PHON2",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 69,
+   "line": 7,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "particle",
+   "gloss": "[Einführg. d. log. Subj. b. Pass.]",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 70,
+   "line": 7,
+   "tr": "Zn,t",
+   "lemma": "Zn.t",
+   "pos": "entity_name",
+   "gloss": "PN/f",
+   "codes": "O34-N35-X1",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 O34:PHON1 N35:PHON1 X1:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 71,
+   "line": 8,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 72,
+   "line": 8,
+   "tr": "gr",
+   "lemma": "gr",
+   "pos": "verb",
+   "gloss": "schweigen",
+   "codes": "W11-D21-US248Y1VARB",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL3 W11:PHON1 D21:PHON1 US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 73,
+   "line": 8,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "preposition",
+   "gloss": "[Präposition]",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 74,
+   "line": 8,
+   "tr": "ḏnd",
+   "lemma": "ḏnd",
+   "pos": "substantive",
+   "gloss": "Zorniger",
+   "codes": "E2",
+   "nSigns": 1,
+   "roles": [
+    "OPEN"
+   ],
+   "openWhy": [
+    3
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "E2:OPEN",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 75,
+   "line": 8,
+   "tr": "šbn",
+   "lemma": "šbn",
+   "pos": "verb",
+   "gloss": "mischen; sich mischen (unter)",
+   "codes": "Z9-N35",
+   "nSigns": 2,
+   "roles": [
+    "OPEN",
+    "PHON"
+   ],
+   "openWhy": [
+    2,
+    ""
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 Z9:OPEN N35:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 76,
+   "line": 8,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "preposition",
+   "gloss": "[Präposition]",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 77,
+   "line": 8,
+   "tr": "ḫm",
+   "lemma": "ḫm",
+   "pos": "substantive",
+   "gloss": "Unwissender",
+   "codes": "G17-Aa1-D35",
+   "nSigns": 3,
+   "roles": [
+    "OPEN",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    0,
+    "ambiguous",
+    "ambiguous"
+   ],
+   "nOpen": 3,
+   "quadratsExact": false,
+   "B": "[SPELL3 G17:OPEN Aa1:OPEN D35:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 78,
+   "line": 8,
+   "tr": "n-mrw,t",
+   "lemma": "n-mrw.t",
+   "pos": "preposition",
+   "gloss": "damit",
+   "codes": "N35-U7-X1",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "ambiguous",
+    "ambiguous"
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[JOIN2 N35:PHON1 [SPELL2 U7:OPEN X1:OPEN]]",
+   "ops": [
+    "JOIN",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 1,
+   "hBin": 1,
+   "unit": "multi",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 79,
+   "line": 8,
+   "tr": "ḫsf",
+   "lemma": "ḫsf",
+   "pos": "verb",
+   "gloss": "abwehren",
+   "codes": "U35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "U35:PHON3",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 80,
+   "line": 8,
+   "tr": "ꜣd",
+   "lemma": "ꜣd.w",
+   "pos": "substantive",
+   "gloss": "Wut; Aggression",
+   "codes": "G1-D46-I5",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL3 G1:PHON1 D46:PHON1 I5:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 81,
+   "line": 9,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 82,
+   "line": 9,
+   "tr": "qb",
+   "lemma": "qbb",
+   "pos": "verb",
+   "gloss": "kühl sein",
+   "codes": "N29-D58-W15A",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL3 N29:PHON1 D58:PHON1 W15A:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 83,
+   "line": 9,
+   "tr": "šw",
+   "lemma": "šwi̯",
+   "pos": "verb",
+   "gloss": "leer sein",
+   "codes": "H6-G43",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "COMPL"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[CMPL2 H6:PHON2 G43:COMPL]",
+   "ops": [
+    "CMPL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 84,
+   "line": 9,
+   "tr": "m",
+   "lemma": "m",
+   "pos": "preposition",
+   "gloss": "[idiomatisch mit Verben verbunden]",
+   "codes": "G17",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "G17:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 85,
+   "line": 9,
+   "tr": "ḫ(ꜣ)ḫ",
+   "lemma": null,
+   "pos": "unknown",
+   "gloss": "Eile",
+   "codes": "Aa1-Aa1-M104-D54",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0,
+    ""
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[CLOSE [SPELL3 Aa1:PHON1 Aa1:PHON1 M104:OPEN] D54:DET]",
+   "ops": [
+    "CLOSE",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 1,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "partial"
+  },
+  {
+   "i": 86,
+   "line": 9,
+   "tr": "ḥr",
+   "lemma": "ḥr",
+   "pos": "preposition",
+   "gloss": "weil (Konjunktion)",
+   "codes": "D2",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "D2:PHON2",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 87,
+   "line": 9,
+   "tr": "rḫ",
+   "lemma": "rḫ",
+   "pos": "verb",
+   "gloss": "wissen",
+   "codes": "D21-Aa1-US248Y1VARB",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 D21:PHON1 Aa1:PHON1 US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 88,
+   "line": 9,
+   "tr": "pri̯.pl",
+   "lemma": "pr.w",
+   "pos": "substantive",
+   "gloss": "Ausgang, Ergebnis",
+   "codes": "O1-D54-Z2",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "DET",
+    "PL"
+   ],
+   "openWhy": [
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": false,
+   "B": "[PL [CLOSE O1:PHON2 D54:DET] Z2:PL]",
+   "ops": [
+    "CLOSE",
+    "PL"
+   ],
+   "hB": 2,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 89,
+   "line": 9,
+   "tr": "ḫmt",
+   "lemma": "ḫmt",
+   "pos": "verb",
+   "gloss": "bedenken; planen",
+   "codes": "Aa1-D52",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL2 Aa1:PHON1 D52:PHON2]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 90,
+   "line": 9,
+   "tr": "jy.t",
+   "lemma": "jwi̯",
+   "pos": "verb",
+   "gloss": "kommen",
+   "codes": "M18-M17-M17-X1",
+   "nSigns": 4,
+   "roles": [
+    "OPEN",
+    "PHON",
+    "OPEN",
+    "PHON"
+   ],
+   "openWhy": [
+    0,
+    "",
+    1,
+    ""
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[INFL2 [SPELL3 M18:OPEN M17:PHON1 M17:OPEN] X1:INFL]",
+   "ops": [
+    "INFL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 0,
+   "hBin": 2,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 91,
+   "line": 10,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 92,
+   "line": 10,
+   "tr": "mdwi̯.w",
+   "lemma": "mdwi̯",
+   "pos": "verb",
+   "gloss": "sprechen",
+   "codes": "S43-D46-G43-G43-US248Y1VARB",
+   "nSigns": 5,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": false,
+   "B": "[CLOSE [INFL2 [SPELL2 [CMPL2 S43:PHON2 D46:COMPL] G43:PHON1] G43:INFL] US248Y1VARB:OPEN]",
+   "ops": [
+    "CLOSE",
+    "CMPL",
+    "INFL",
+    "SPELL"
+   ],
+   "hB": 4,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 4,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 93,
+   "line": 10,
+   "tr": "m",
+   "lemma": "m",
+   "pos": "preposition",
+   "gloss": "[Präposition]",
+   "codes": "G17",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "G17:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 94,
+   "line": 10,
+   "tr": "s,t.pl",
+   "lemma": "s.t",
+   "pos": "substantive",
+   "gloss": "Angelegenheit",
+   "codes": "Q1-X1-O1-Z2",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "DET",
+    "PL"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": false,
+   "B": "[PL [CLOSE [CMPL2 Q1:PHON2 X1:COMPL] O1:DET] Z2:PL]",
+   "ops": [
+    "CLOSE",
+    "CMPL",
+    "PL"
+   ],
+   "hB": 3,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 3,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 95,
+   "line": 10,
+   "tr": "ḏnd",
+   "lemma": "ḏnd",
+   "pos": "substantive",
+   "gloss": "Zorn; Wüten",
+   "codes": "Z9-E2",
+   "nSigns": 2,
+   "roles": [
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    0,
+    3
+   ],
+   "nOpen": 2,
+   "quadratsExact": false,
+   "B": "[SPELL2 Z9:OPEN E2:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 96,
+   "line": 10,
+   "tr": "rḫ",
+   "lemma": "rḫ",
+   "pos": "verb",
+   "gloss": "kennen",
+   "codes": "D21-Aa1-US248Y1VARB",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 D21:PHON1 Aa1:PHON1 US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 97,
+   "line": 10,
+   "tr": "ṯꜣz(.pl)",
+   "lemma": "ṯꜣz",
+   "pos": "substantive",
+   "gloss": "Spruch",
+   "codes": "S24-US248Y1VARB",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 S24:PHON3 US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 98,
+   "line": 10,
+   "tr": "n(,j)",
+   "lemma": "n.j",
+   "pos": "adjective",
+   "gloss": "von [Genitiv]",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 99,
+   "line": 10,
+   "tr": "qnd",
+   "lemma": "qnd",
+   "pos": "verb",
+   "gloss": "wütend sein, wütend werden",
+   "codes": "N29-N35-D46",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 N29:PHON1 N35:PHON1 D46:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 100,
+   "line": 10,
+   "tr": "=t(w)",
+   "lemma": "=tw",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.3.c.]",
+   "codes": "X1",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "X1:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 101,
+   "line": 10,
+   "tr": "ḥr",
+   "lemma": "ḥr",
+   "pos": "preposition",
+   "gloss": "[kausal]",
+   "codes": "D2",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "D2:PHON2",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 102,
+   "line": 10,
+   "tr": "=s",
+   "lemma": "=s",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron.sg.3.f.]",
+   "codes": "S29",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "S29:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 103,
+   "line": 11,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 104,
+   "line": 11,
+   "tr": "sfn(.w)",
+   "lemma": "zfn",
+   "pos": "verb",
+   "gloss": "sanftmütig sein",
+   "codes": "S29-I9-N35-W24-US248Y1VARB",
+   "nSigns": 5,
+   "roles": [
+    "PHON",
+    "PHON",
+    "PHON",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    0,
+    0
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL5 S29:PHON1 I9:PHON1 N35:PHON1 W24:OPEN US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 105,
+   "line": 11,
+   "tr": "sḏm",
+   "lemma": "sḏm",
+   "pos": "verb",
+   "gloss": "hören",
+   "codes": "Ff4-Z1-US248Y1VARB",
+   "nSigns": 3,
+   "roles": [
+    "OPEN",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    0,
+    0,
+    3
+   ],
+   "nOpen": 3,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 Ff4:OPEN Z1:OPEN US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 106,
+   "line": 11,
+   "tr": "=j",
+   "lemma": "=j",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.1.c.]",
+   "codes": "A1",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "A1:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 107,
+   "line": 11,
+   "tr": "rn",
+   "lemma": "rn",
+   "pos": "substantive",
+   "gloss": "Name",
+   "codes": "D21-N35",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 D21:PHON1 N35:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 108,
+   "line": 11,
+   "tr": "=j",
+   "lemma": "=j",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.1.c.]",
+   "codes": "A1",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "A1:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 109,
+   "line": 11,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "preposition",
+   "gloss": "zu (jmd.)",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 110,
+   "line": 11,
+   "tr": "{f}〈ḏ〉d",
+   "lemma": "ḏd",
+   "pos": "verb",
+   "gloss": "sagen",
+   "codes": "I9-D46",
+   "nSigns": 2,
+   "roles": [
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "emend",
+    "emend"
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "status": "emend"
+  },
+  {
+   "i": 111,
+   "line": 11,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "preposition",
+   "gloss": "zu (jmd.)",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 112,
+   "line": 11,
+   "tr": "=(j)",
+   "lemma": "=j",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.1.c.]",
+   "codes": "",
+   "status": "no signs in the TLA data"
+  },
+  {
+   "i": 113,
+   "line": 11,
+   "tr": "wnn.t",
+   "lemma": "wnn",
+   "pos": "verb",
+   "gloss": "existieren",
+   "codes": "E34-N35-N35-X1",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": false,
+   "B": "[INFL2 [SPELL2 [CMPL2 E34:PHON2 N35:COMPL] N35:PHON1] X1:INFL]",
+   "ops": [
+    "CMPL",
+    "INFL",
+    "SPELL"
+   ],
+   "hB": 3,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 3,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 114,
+   "line": 11,
+   "tr": "m",
+   "lemma": "m",
+   "pos": "preposition",
+   "gloss": "in",
+   "codes": "G17",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": false,
+   "B": "G17:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 115,
+   "line": 11,
+   "tr": "jb",
+   "lemma": "jb",
+   "pos": "substantive",
+   "gloss": "Herz",
+   "codes": "F34",
+   "nSigns": 1,
+   "roles": [
+    "LOGO"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "F34:LOGO",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 116,
+   "line": 11,
+   "tr": "={j}〈f〉",
+   "lemma": "=f",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.3.m.]",
+   "codes": "A1",
+   "nSigns": 1,
+   "roles": [
+    "OPEN"
+   ],
+   "openWhy": [
+    "emend"
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "status": "emend"
+  },
+  {
+   "i": 117,
+   "line": 12,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 118,
+   "line": 12,
+   "tr": "sꜣq.w",
+   "lemma": "sꜣq",
+   "pos": "verb",
+   "gloss": "zusammenfügen; sich zusammennehmen",
+   "codes": "I5-G43",
+   "nSigns": 2,
+   "roles": [
+    "OPEN",
+    "PHON"
+   ],
+   "openWhy": [
+    3,
+    ""
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[INFL2 I5:OPEN G43:INFL]",
+   "ops": [
+    "INFL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 119,
+   "line": 12,
+   "tr": "ꜥn(.w)",
+   "lemma": "ꜥnn",
+   "pos": "verb",
+   "gloss": "(sich) umwenden",
+   "codes": "D42-N35-W24-D54",
+   "nSigns": 4,
+   "roles": [
+    "OPEN",
+    "PHON",
+    "OPEN",
+    "DET"
+   ],
+   "openWhy": [
+    1,
+    "",
+    0,
+    ""
+   ],
+   "nOpen": 2,
+   "quadratsExact": false,
+   "B": "[CLOSE [SPELL3 D42:OPEN N35:PHON1 W24:OPEN] D54:DET]",
+   "ops": [
+    "CLOSE",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "partial"
+  },
+  {
+   "i": 120,
+   "line": 12,
+   "tr": "sfn.w",
+   "lemma": "zfn",
+   "pos": "verb",
+   "gloss": "sanftmütig sein",
+   "codes": "S29-I9-N35-W24-Z1",
+   "nSigns": 5,
+   "roles": [
+    "PHON",
+    "PHON",
+    "COMPL",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL4 S29:PHON1 I9:PHON1 [CMPL2 N35:COMPL W24:PHON2] Z1:OPEN]",
+   "ops": [
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 0,
+   "hBin": 2,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 121,
+   "line": 12,
+   "tr": "sgr",
+   "lemma": "sgr",
+   "pos": "verb",
+   "gloss": "beruhigen",
+   "codes": "S29-W11-D21-Y2",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL4 S29:PHON1 W11:PHON1 D21:PHON1 Y2:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 122,
+   "line": 12,
+   "tr": "rm.w",
+   "lemma": "rm.w",
+   "pos": "substantive",
+   "gloss": "Weinender",
+   "codes": "D9-G43",
+   "nSigns": 2,
+   "roles": [
+    "OPEN",
+    "PHON"
+   ],
+   "openWhy": [
+    2,
+    ""
+   ],
+   "nOpen": 1,
+   "quadratsExact": false,
+   "B": "[INFL2 D9:OPEN G43:INFL]",
+   "ops": [
+    "INFL"
+   ],
+   "hB": 1,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 123,
+   "line": 12,
+   "tr": "m",
+   "lemma": "m",
+   "pos": "preposition",
+   "gloss": "durch (etwas)",
+   "codes": "G17",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "G17:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 124,
+   "line": 12,
+   "tr": "ḫn",
+   "lemma": "ḫn",
+   "pos": "substantive",
+   "gloss": "Rede",
+   "codes": "Aa1-N35-US248Y1VARB",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 Aa1:PHON1 N35:PHON1 US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 125,
+   "line": 12,
+   "tr": "nfr",
+   "lemma": "nfr",
+   "pos": "adjective",
+   "gloss": "gut",
+   "codes": "F35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "F35:PHON3",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 126,
+   "line": 13,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 127,
+   "line": 13,
+   "tr": "ḥḏ",
+   "lemma": "ḥḏ",
+   "pos": "verb",
+   "gloss": "freundlich sein",
+   "codes": "T3",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "T3:PHON2",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 128,
+   "line": 13,
+   "tr": "ḥr",
+   "lemma": "ḥr",
+   "pos": "substantive",
+   "gloss": "Gesicht",
+   "codes": "D2",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "D2:PHON2",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 129,
+   "line": 13,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "preposition",
+   "gloss": "für (jmd.)",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 130,
+   "line": 13,
+   "tr": "twꜣ",
+   "lemma": "twꜣ",
+   "pos": "substantive",
+   "gloss": "Armer; Bittender",
+   "codes": "X1-V4-G1-A1",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "COMPL",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 3,
+   "B": "[CLOSE [SPELL2 X1:PHON1 [CMPL2 V4:PHON2 G1:COMPL]] A1:DET]",
+   "ops": [
+    "CLOSE",
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 3,
+   "hBx": 3,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 3,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 131,
+   "line": 13,
+   "tr": "=f",
+   "lemma": "=f",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.3.m.]",
+   "codes": "I9",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "I9:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 132,
+   "line": 13,
+   "tr": "jri̯",
+   "lemma": "jri̯",
+   "pos": "verb",
+   "gloss": "machen",
+   "codes": "D4",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "D4:PHON2",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 133,
+   "line": 13,
+   "tr": "ꜣḫ,t",
+   "lemma": "ꜣḫ.t",
+   "pos": "substantive",
+   "gloss": "Nützliches",
+   "codes": "Aa1-G25-X1-US248Y1VARB",
+   "nSigns": 4,
+   "roles": [
+    "COMPL",
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": false,
+   "B": "[SPELL3 [CMPL2 Aa1:COMPL G25:PHON2] X1:PHON1 US248Y1VARB:OPEN]",
+   "ops": [
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 134,
+   "line": 13,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "preposition",
+   "gloss": "für (jmd.)",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 135,
+   "line": 13,
+   "tr": "mj(,tj)",
+   "lemma": "mj.tj",
+   "pos": "substantive",
+   "gloss": "Gleicher",
+   "codes": "W19-M17-A1",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "ambiguous"
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 [CMPL2 W19:PHON2 M17:COMPL] A1:OPEN]",
+   "ops": [
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 0,
+   "hBin": 2,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 136,
+   "line": 13,
+   "tr": "=f",
+   "lemma": "=f",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.3.m.]",
+   "codes": "I9",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "I9:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 137,
+   "line": 14,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 138,
+   "line": 14,
+   "tr": "mtj",
+   "lemma": "mtj",
+   "pos": "verb",
+   "gloss": "richtig sein; maßvoll sein",
+   "codes": "D52-X1-D50-D50",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0,
+    1
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL3 [CMPL2 D52:PHON2 X1:COMPL] D50:OPEN D50:OPEN]",
+   "ops": [
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 1,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 139,
+   "line": 14,
+   "tr": "m",
+   "lemma": "m",
+   "pos": "preposition",
+   "gloss": "in",
+   "codes": "G17",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "G17:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 140,
+   "line": 14,
+   "tr": "pr",
+   "lemma": "pr",
+   "pos": "substantive",
+   "gloss": "Haus",
+   "codes": "O1-Z1",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 O1:PHON2 Z1:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 141,
+   "line": 14,
+   "tr": "nb",
+   "lemma": "nb",
+   "pos": "substantive",
+   "gloss": "Herr",
+   "codes": "V30-Z1",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 V30:PHON2 Z1:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 142,
+   "line": 14,
+   "tr": "=f",
+   "lemma": "=f",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.3.m.]",
+   "codes": "I9",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "I9:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 143,
+   "line": 14,
+   "tr": "rḫ",
+   "lemma": "rḫ",
+   "pos": "verb",
+   "gloss": "wissen",
+   "codes": "D21-Aa1-US248Y1VARB",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 D21:PHON1 Aa1:PHON1 US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 144,
+   "line": 14,
+   "tr": "pẖr",
+   "lemma": "pẖr",
+   "pos": "verb",
+   "gloss": "umhergehen",
+   "codes": "Q3-F32-F46-US248Y1VARB",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0,
+    1
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL4 Q3:PHON1 F32:PHON1 F46:OPEN US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 145,
+   "line": 14,
+   "tr": "m",
+   "lemma": "m",
+   "pos": "preposition",
+   "gloss": "mittels",
+   "codes": "G17",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "G17:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 146,
+   "line": 14,
+   "tr": "swn",
+   "lemma": "swn",
+   "pos": "substantive",
+   "gloss": "Kompliment; Schmeichelei",
+   "codes": "S29-M42-N35",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "COMPL"
+   ],
+   "openWhy": [
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL2 S29:PHON1 [CMPL2 M42:PHON2 N35:COMPL]]",
+   "ops": [
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 2,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 147,
+   "line": 14,
+   "tr": "ḏd.⸮t(w)?",
+   "lemma": "ḏd",
+   "pos": "verb",
+   "gloss": "sagen",
+   "codes": "I9A-D46",
+   "nSigns": 2,
+   "roles": [
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    0,
+    5
+   ],
+   "nOpen": 2,
+   "quadratsExact": false,
+   "B": "[SPELL2 I9A:OPEN D46:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 148,
+   "line": 15,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 149,
+   "line": 15,
+   "tr": "ḥḏ",
+   "lemma": "ḥḏ",
+   "pos": "verb",
+   "gloss": "freundlich sein",
+   "codes": "T3",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "T3:PHON2",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 150,
+   "line": 15,
+   "tr": "ḥr",
+   "lemma": "ḥr",
+   "pos": "substantive",
+   "gloss": "Gesicht",
+   "codes": "D2",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "D2:PHON2",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 151,
+   "line": 15,
+   "tr": "ꜣw-ḏr,t",
+   "lemma": "ꜣw-ḏr.t",
+   "pos": "adjective",
+   "gloss": "freigebig",
+   "codes": "F40-D36-D46-X1-Z1",
+   "nSigns": 5,
+   "roles": [
+    "PHON",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    0,
+    "ambiguous",
+    "ambiguous",
+    0
+   ],
+   "nOpen": 4,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[JOIN2 [SPELL2 F40:PHON2 D36:OPEN] [SPELL3 D46:OPEN X1:OPEN Z1:OPEN]]",
+   "ops": [
+    "JOIN",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 1,
+   "hBin": 1,
+   "unit": "multi",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 152,
+   "line": 15,
+   "tr": "nb",
+   "lemma": "nb",
+   "pos": "substantive",
+   "gloss": "Besitzer (von etwas)",
+   "codes": "V30",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "V30:PHON2",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 153,
+   "line": 15,
+   "tr": "ḏf(ꜣ).pl",
+   "lemma": "ḏfꜣ",
+   "pos": "substantive",
+   "gloss": "Nahrung; Speise",
+   "codes": "I9A-I9-X4-Z2",
+   "nSigns": 4,
+   "roles": [
+    "OPEN",
+    "PHON",
+    "DET",
+    "PL"
+   ],
+   "openWhy": [
+    1,
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 1,
+   "quadratsExact": false,
+   "B": "[PL [CLOSE [SPELL2 I9A:OPEN I9:PHON1] X4:DET] Z2:PL]",
+   "ops": [
+    "CLOSE",
+    "PL",
+    "SPELL"
+   ],
+   "hB": 3,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 3,
+   "nDet": 1,
+   "status": "partial"
+  },
+  {
+   "i": 154,
+   "line": 15,
+   "tr": "šwi̯",
+   "lemma": "šwi̯",
+   "pos": "verb",
+   "gloss": "leer sein",
+   "codes": "H6-G43",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "COMPL"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[CMPL2 H6:PHON2 G43:COMPL]",
+   "ops": [
+    "CMPL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 155,
+   "line": 15,
+   "tr": "m",
+   "lemma": "m",
+   "pos": "preposition",
+   "gloss": "[idiomatisch mit Verben verbunden]",
+   "codes": "G17",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "G17:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 156,
+   "line": 15,
+   "tr": "ḥbs",
+   "lemma": "ḥbs",
+   "pos": "verb",
+   "gloss": "verhüllen",
+   "codes": "V28-D58-S29-S28",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "PHON",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[CLOSE [SPELL3 V28:PHON1 D58:PHON1 S29:PHON1] S28:DET]",
+   "ops": [
+    "CLOSE",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 1,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 157,
+   "line": 15,
+   "tr": "ḥr",
+   "lemma": "ḥr",
+   "pos": "substantive",
+   "gloss": "Gesicht",
+   "codes": "D2",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "D2:PHON2",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 158,
+   "line": 16,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 159,
+   "line": 16,
+   "tr": "ḫnms",
+   "lemma": "ḫnms",
+   "pos": "substantive",
+   "gloss": "Freund",
+   "codes": "Aa1-N35-T34-G17-S29-A21A",
+   "nSigns": 6,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "PHON",
+    "COMPL",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 3,
+   "B": "[SPELL5 Aa1:PHON1 [CMPL2 N35:COMPL T34:PHON2] G17:COMPL S29:PHON1 A21A:OPEN]",
+   "ops": [
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 2,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 160,
+   "line": 16,
+   "tr": "n(,j)",
+   "lemma": "n.j",
+   "pos": "adjective",
+   "gloss": "von [Genitiv]",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 161,
+   "line": 16,
+   "tr": "nḏs.pl",
+   "lemma": "nḏs",
+   "pos": "substantive",
+   "gloss": "Kleiner, Geringer",
+   "codes": "G37-A1-Z2A",
+   "nSigns": 3,
+   "roles": [
+    "OPEN",
+    "DET",
+    "PL"
+   ],
+   "openWhy": [
+    3,
+    "",
+    ""
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[PL [CLOSE G37:OPEN A1:DET] Z2A:PL]",
+   "ops": [
+    "CLOSE",
+    "PL"
+   ],
+   "hB": 2,
+   "hBx": 2,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "partial"
+  },
+  {
+   "i": 162,
+   "line": 16,
+   "tr": "bnr",
+   "lemma": "bnj",
+   "pos": "verb",
+   "gloss": "süß sein",
+   "codes": "D58-N35-D21-Y2",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL4 D58:PHON1 N35:PHON1 D21:PHON1 Y2:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 163,
+   "line": 16,
+   "tr": "〈j〉mꜣ,t",
+   "lemma": "jꜣm.t",
+   "pos": "substantive",
+   "gloss": "Liebenswürdigkeit",
+   "codes": "U1-X1-M46",
+   "nSigns": 3,
+   "roles": [
+    "OPEN",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    5,
+    "",
+    0
+   ],
+   "nOpen": 2,
+   "quadratsExact": false,
+   "B": "[SPELL3 U1:OPEN X1:PHON1 M46:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 164,
+   "line": 16,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "preposition",
+   "gloss": "für (jmd.)",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 165,
+   "line": 16,
+   "tr": "jw,tj-n≡f",
+   "lemma": "jw.tj-n=f",
+   "pos": "pronoun",
+   "gloss": "der besitzlos ist (selbstständig)",
+   "codes": "D35-X1-Z4-N35-I9",
+   "nSigns": 5,
+   "roles": [
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "ambiguous",
+    "ambiguous",
+    1,
+    "",
+    ""
+   ],
+   "nOpen": 3,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[JOIN3 [SPELL3 D35:OPEN X1:OPEN Z4:OPEN] N35:PHON1 I9:PHON1]",
+   "ops": [
+    "JOIN",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 1,
+   "hBin": 1,
+   "unit": "multi",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 166,
+   "line": 17,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 167,
+   "line": 17,
+   "tr": "sm",
+   "lemma": "sm",
+   "pos": "verb",
+   "gloss": "versorgen",
+   "codes": "S29-G17-F37-US248Y1VARB",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0,
+    0
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL4 S29:PHON1 G17:PHON1 F37:OPEN US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 168,
+   "line": 17,
+   "tr": "ḥqr",
+   "lemma": "ḥqr",
+   "pos": "substantive",
+   "gloss": "Hungriger",
+   "codes": "V28-N29-D21-G37",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "PHON",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": false,
+   "B": "[CLOSE [SPELL3 V28:PHON1 N29:PHON1 D21:PHON1] G37:DET]",
+   "ops": [
+    "CLOSE",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 169,
+   "line": 17,
+   "tr": "nn",
+   "lemma": "nn",
+   "pos": "particle",
+   "gloss": "[Negationswort, systematisch unterschieden von n]",
+   "codes": "D35A-N35",
+   "nSigns": 2,
+   "roles": [
+    "OPEN",
+    "PHON"
+   ],
+   "openWhy": [
+    1,
+    ""
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 D35A:OPEN N35:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 170,
+   "line": 17,
+   "tr": "jḫ,t.pl",
+   "lemma": "jḫ.t",
+   "pos": "substantive",
+   "gloss": "Sache",
+   "codes": "Aa1-X1-US248Y1VARB-Z2",
+   "nSigns": 4,
+   "roles": [
+    "OPEN",
+    "PHON",
+    "OPEN",
+    "PL"
+   ],
+   "openWhy": [
+    2,
+    "",
+    0,
+    ""
+   ],
+   "nOpen": 2,
+   "quadratsExact": false,
+   "B": "[PL [SPELL3 Aa1:OPEN X1:PHON1 US248Y1VARB:OPEN] Z2:PL]",
+   "ops": [
+    "PL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 171,
+   "line": 17,
+   "tr": "=f",
+   "lemma": "=f",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.3.m.]",
+   "codes": "I9",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "I9:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 172,
+   "line": 17,
+   "tr": "ꜣw-ḏr,t",
+   "lemma": "ꜣw-ḏr.t",
+   "pos": "adjective",
+   "gloss": "freigebig",
+   "codes": "F40-D46-X1-Z1",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "OPEN",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "ambiguous",
+    "ambiguous",
+    0
+   ],
+   "nOpen": 3,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[JOIN2 F40:PHON2 [SPELL3 D46:OPEN X1:OPEN Z1:OPEN]]",
+   "ops": [
+    "JOIN",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 1,
+   "hBin": 1,
+   "unit": "multi",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 173,
+   "line": 17,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "preposition",
+   "gloss": "für (jmd.)",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 174,
+   "line": 17,
+   "tr": "nḏs.pl",
+   "lemma": "nḏs",
+   "pos": "substantive",
+   "gloss": "Kleiner, Geringer",
+   "codes": "G37-A1-Z2A",
+   "nSigns": 3,
+   "roles": [
+    "OPEN",
+    "DET",
+    "PL"
+   ],
+   "openWhy": [
+    3,
+    "",
+    ""
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[PL [CLOSE G37:OPEN A1:DET] Z2A:PL]",
+   "ops": [
+    "CLOSE",
+    "PL"
+   ],
+   "hB": 2,
+   "hBx": 2,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "partial"
+  },
+  {
+   "i": 175,
+   "line": 18,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 176,
+   "line": 18,
+   "tr": "rḫ",
+   "lemma": "rḫ",
+   "pos": "verb",
+   "gloss": "wissen",
+   "codes": "D21-Aa1-US248Y1VARB",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 D21:PHON1 Aa1:PHON1 US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 177,
+   "line": 18,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "preposition",
+   "gloss": "für (jmd.)",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 178,
+   "line": 18,
+   "tr": "n,tj",
+   "lemma": "n.tj",
+   "pos": "pronoun",
+   "gloss": "der welcher (Relativpronomen)",
+   "codes": "N35-X1-Z4",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "ambiguous",
+    "ambiguous"
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL3 N35:PHON1 X1:OPEN Z4:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 179,
+   "line": 18,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "particle",
+   "gloss": "[Negationspartikel]",
+   "codes": "D35A",
+   "nSigns": 1,
+   "roles": [
+    "OPEN"
+   ],
+   "openWhy": [
+    1
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "D35A:OPEN",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 180,
+   "line": 18,
+   "tr": "rḫ",
+   "lemma": "rḫ",
+   "pos": "verb",
+   "gloss": "wissen",
+   "codes": "D21-Aa1-US248Y1VARB",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL3 D21:PHON1 Aa1:PHON1 US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 181,
+   "line": 18,
+   "tr": "=f",
+   "lemma": "=f",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.3.m.]",
+   "codes": "I9",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "I9:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 182,
+   "line": 18,
+   "tr": "sbꜣ",
+   "lemma": "sbꜣ",
+   "pos": "verb",
+   "gloss": "unterrichten",
+   "codes": "S29-D58-N14-US248Y1VARB",
+   "nSigns": 4,
+   "roles": [
+    "COMPL",
+    "COMPL",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 [CMPL3 S29:COMPL D58:COMPL N14:PHON3] US248Y1VARB:OPEN]",
+   "ops": [
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 0,
+   "hBin": 2,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 183,
+   "line": 18,
+   "tr": "z",
+   "lemma": "z",
+   "pos": "substantive",
+   "gloss": "Mann",
+   "codes": "O34-A1-Z1",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    0,
+    0
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 O34:PHON1 A1:OPEN Z1:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 184,
+   "line": 18,
+   "tr": "ꜣḫ.t(j)",
+   "lemma": "ꜣḫ",
+   "pos": "verb",
+   "gloss": "herrlich sein",
+   "codes": "Aa1-G25-X1",
+   "nSigns": 3,
+   "roles": [
+    "COMPL",
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": false,
+   "B": "[INFL2 [CMPL2 Aa1:COMPL G25:PHON2] X1:INFL]",
+   "ops": [
+    "CMPL",
+    "INFL"
+   ],
+   "hB": 2,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 185,
+   "line": 18,
+   "tr": "=s(j)",
+   "lemma": "=sj",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.3.f. (Verbaladj.)]",
+   "codes": "S29",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "S29:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 186,
+   "line": 18,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "preposition",
+   "gloss": "für (jmd.)",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 187,
+   "line": 18,
+   "tr": "=f",
+   "lemma": "=f",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.3.m.]",
+   "codes": "I9",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "I9:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 188,
+   "line": 19,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 189,
+   "line": 19,
+   "tr": "mtj",
+   "lemma": "mtj",
+   "pos": "verb",
+   "gloss": "richtig sein; maßvoll sein",
+   "codes": "D52-X1-D50-D50-US248Y1VARB",
+   "nSigns": 5,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "OPEN",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0,
+    0,
+    1
+   ],
+   "nOpen": 3,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL4 [CMPL2 D52:PHON2 X1:COMPL] D50:OPEN D50:OPEN US248Y1VARB:OPEN]",
+   "ops": [
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 1,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 190,
+   "line": 19,
+   "tr": "n(,j)",
+   "lemma": "n.j",
+   "pos": "adjective",
+   "gloss": "von [Genitiv]",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 191,
+   "line": 19,
+   "tr": "pr-nswt",
+   "lemma": "pr-nswt",
+   "pos": "substantive",
+   "gloss": "Königspalast",
+   "codes": "M23-X1-N35-O1",
+   "nSigns": 4,
+   "roles": [
+    "OPEN",
+    "PHON",
+    "OPEN",
+    "DET"
+   ],
+   "openWhy": [
+    5,
+    "",
+    0,
+    ""
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[JOIN2 M23:OPEN [CLOSE [SPELL2 X1:PHON1 N35:OPEN] O1:DET]]",
+   "ops": [
+    "CLOSE",
+    "JOIN",
+    "SPELL"
+   ],
+   "hB": 3,
+   "hBx": 0,
+   "hBin": 3,
+   "unit": "multi",
+   "hBflat": 3,
+   "nDet": 1,
+   "status": "partial"
+  },
+  {
+   "i": 192,
+   "line": 19,
+   "tr": "rḫ",
+   "lemma": "rḫ",
+   "pos": "verb",
+   "gloss": "wissen",
+   "codes": "D21-Aa1-US248Y1VARB",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 D21:PHON1 Aa1:PHON1 US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 193,
+   "line": 19,
+   "tr": "ḏd.t",
+   "lemma": "ḏd",
+   "pos": "verb",
+   "gloss": "sagen",
+   "codes": "I10-D46-X1",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": false,
+   "B": "[INFL2 [SPELL2 I10:PHON1 D46:PHON1] X1:INFL]",
+   "ops": [
+    "INFL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 194,
+   "line": 19,
+   "tr": "m",
+   "lemma": "m",
+   "pos": "preposition",
+   "gloss": "[Präposition]",
+   "codes": "G17",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "G17:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 195,
+   "line": 19,
+   "tr": "ḫꜣ",
+   "lemma": "ḫꜣ",
+   "pos": "substantive",
+   "gloss": "Büro",
+   "codes": "Aa1-G1-O1-Z1",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0,
+    0
+   ],
+   "nOpen": 2,
+   "quadratsExact": false,
+   "B": "[SPELL4 Aa1:PHON1 G1:PHON1 O1:OPEN Z1:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 196,
+   "line": 19,
+   "tr": "nb",
+   "lemma": "nb",
+   "pos": "adjective",
+   "gloss": "jeder",
+   "codes": "V30",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "V30:PHON2",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 197,
+   "line": 20,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 198,
+   "line": 20,
+   "tr": "sḏm.w",
+   "lemma": "sḏm",
+   "pos": "verb",
+   "gloss": "hören",
+   "codes": "Ff4-G43-US248Y1VARB",
+   "nSigns": 3,
+   "roles": [
+    "OPEN",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    3,
+    "",
+    0
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[CLOSE [INFL2 Ff4:OPEN G43:INFL] US248Y1VARB:OPEN]",
+   "ops": [
+    "CLOSE",
+    "INFL"
+   ],
+   "hB": 2,
+   "hBx": 0,
+   "hBin": 2,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 199,
+   "line": 20,
+   "tr": "sḏm",
+   "lemma": "sḏm",
+   "pos": "verb",
+   "gloss": "hören",
+   "codes": "Ff4-Z1-US248Y1VARB",
+   "nSigns": 3,
+   "roles": [
+    "OPEN",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    0,
+    0,
+    3
+   ],
+   "nOpen": 3,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 Ff4:OPEN Z1:OPEN US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 200,
+   "line": 20,
+   "tr": "=j",
+   "lemma": "=j",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.1.c.]",
+   "codes": "A1",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "A1:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 201,
+   "line": 20,
+   "tr": "mꜣꜥ,t",
+   "lemma": "mꜣꜥ.t",
+   "pos": "substantive",
+   "gloss": "Gerechtigkeit",
+   "codes": "Aa11-X1-US248Y1VARB",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 Aa11:PHON3 X1:PHON1 US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 202,
+   "line": 20,
+   "tr": "swꜣwꜣ",
+   "lemma": "swꜣi̯",
+   "pos": "verb",
+   "gloss": "vorbeigehen lassen (?)",
+   "codes": "S29-V4-G1-V4-G1",
+   "nSigns": 5,
+   "roles": [
+    "PHON",
+    "PHON",
+    "COMPL",
+    "PHON",
+    "COMPL"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 3,
+   "B": "[SPELL3 S29:PHON1 [CMPL2 V4:PHON2 G1:COMPL] [CMPL2 V4:PHON2 G1:COMPL]]",
+   "ops": [
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 2,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 203,
+   "line": 20,
+   "tr": "jss,t",
+   "lemma": "jzj",
+   "pos": "verb",
+   "gloss": "leicht sein",
+   "codes": "M17-S29-S29-X1",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL4 M17:PHON1 S29:PHON1 S29:PHON1 X1:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 204,
+   "line": 20,
+   "tr": "ḥr",
+   "lemma": "ḥr",
+   "pos": "preposition",
+   "gloss": "[Präposition]",
+   "codes": "D2",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "D2:PHON2",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 205,
+   "line": 20,
+   "tr": "jb",
+   "lemma": "jb",
+   "pos": "substantive",
+   "gloss": "Herz",
+   "codes": "F34-Z1",
+   "nSigns": 2,
+   "roles": [
+    "LOGO",
+    "STROKE"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[LOGO F34:LOGO Z1:STROKE]",
+   "ops": [
+    "LOGO"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 206,
+   "line": 21,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 207,
+   "line": 21,
+   "tr": "bnr",
+   "lemma": "bnj",
+   "pos": "verb",
+   "gloss": "süß sein",
+   "codes": "D58-N35-D21",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 D58:PHON1 N35:PHON1 D21:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 208,
+   "line": 21,
+   "tr": "n",
+   "lemma": "n",
+   "pos": "preposition",
+   "gloss": "für (jmd.)",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 209,
+   "line": 21,
+   "tr": "pr",
+   "lemma": "pr",
+   "pos": "substantive",
+   "gloss": "Haus",
+   "codes": "O1-Z1",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 O1:PHON2 Z1:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 210,
+   "line": 21,
+   "tr": "nb",
+   "lemma": "nb",
+   "pos": "substantive",
+   "gloss": "Herr",
+   "codes": "V30-Z1",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 V30:PHON2 Z1:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 211,
+   "line": 21,
+   "tr": "=f",
+   "lemma": "=f",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.3.m.]",
+   "codes": "I9",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "I9:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 212,
+   "line": 21,
+   "tr": "sḫꜣ.w",
+   "lemma": "sḫꜣ",
+   "pos": "verb",
+   "gloss": "sich erinnern",
+   "codes": "S29-Aa1-M104-G43",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    "",
+    1,
+    ""
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[INFL2 [SPELL3 S29:PHON1 Aa1:PHON1 M104:OPEN] G43:INFL]",
+   "ops": [
+    "INFL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 1,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 213,
+   "line": 21,
+   "tr": "ḥr",
+   "lemma": "ḥr",
+   "pos": "preposition",
+   "gloss": "für (Grund)",
+   "codes": "D2-Z1",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 D2:PHON2 Z1:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 214,
+   "line": 21,
+   "tr": "zp.pl",
+   "lemma": "zp",
+   "pos": "substantive",
+   "gloss": "Angelegenheit",
+   "codes": "O34-Q3-O50-Z2",
+   "nSigns": 4,
+   "roles": [
+    "COMPL",
+    "COMPL",
+    "PHON",
+    "PL"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": false,
+   "B": "[PL [CMPL3 O34:COMPL Q3:COMPL O50:PHON2] Z2:PL]",
+   "ops": [
+    "CMPL",
+    "PL"
+   ],
+   "hB": 2,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 215,
+   "line": 21,
+   "tr": "=f",
+   "lemma": "=f",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.3.m.]",
+   "codes": "I9",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "I9:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 216,
+   "line": 21,
+   "tr": "mꜥr(.w)",
+   "lemma": "mꜥr",
+   "pos": "adjective",
+   "gloss": "erfolgreich",
+   "codes": "G17-D42-D21-Y2",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "OPEN",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    1,
+    "",
+    0
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL4 G17:PHON1 D42:OPEN D21:PHON1 Y2:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 217,
+   "line": 22,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 218,
+   "line": 22,
+   "tr": "nfr",
+   "lemma": "nfr",
+   "pos": "verb",
+   "gloss": "gut sein",
+   "codes": "F35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "F35:PHON3",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 219,
+   "line": 22,
+   "tr": "m-ẖnw",
+   "lemma": "m-ẖnw",
+   "pos": "preposition",
+   "gloss": "in",
+   "codes": "G17-F26-W24-O1",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "OPEN",
+    "OPEN",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    "ambiguous",
+    "ambiguous",
+    ""
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 3,
+   "B": "[JOIN2 G17:PHON1 [CLOSE [SPELL2 F26:OPEN W24:OPEN] O1:DET]]",
+   "ops": [
+    "CLOSE",
+    "JOIN",
+    "SPELL"
+   ],
+   "hB": 3,
+   "hBx": 3,
+   "hBin": 0,
+   "unit": "multi",
+   "hBflat": 3,
+   "nDet": 1,
+   "status": "partial"
+  },
+  {
+   "i": 220,
+   "line": 22,
+   "tr": "ḫꜣ.pl",
+   "lemma": "ḫꜣ",
+   "pos": "substantive",
+   "gloss": "Büro",
+   "codes": "Aa1-G1-O1-Z2A",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "DET",
+    "PL"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": false,
+   "B": "[PL [CLOSE [SPELL2 Aa1:PHON1 G1:PHON1] O1:DET] Z2A:PL]",
+   "ops": [
+    "CLOSE",
+    "PL",
+    "SPELL"
+   ],
+   "hB": 3,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 3,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 221,
+   "line": 22,
+   "tr": "wꜣḥ-jb",
+   "lemma": "wꜣḥ-jb",
+   "pos": "substantive",
+   "gloss": "der Freundliche",
+   "codes": "V4-G1-V28-V29-F34",
+   "nSigns": 5,
+   "roles": [
+    "COMPL",
+    "COMPL",
+    "COMPL",
+    "PHON",
+    "LOGO"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[JOIN2 [CMPL2 V4:COMPL [CMPL2 G1:COMPL [CMPL2 V28:COMPL V29:PHON3]]] F34:LOGO]",
+   "ops": [
+    "CMPL",
+    "JOIN"
+   ],
+   "hB": 4,
+   "hBx": 3,
+   "hBin": 1,
+   "unit": "multi",
+   "hBflat": 4,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 222,
+   "line": 22,
+   "tr": "šwi̯",
+   "lemma": "šwi̯",
+   "pos": "verb",
+   "gloss": "leer sein",
+   "codes": "H6-G43",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "COMPL"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[CMPL2 H6:PHON2 G43:COMPL]",
+   "ops": [
+    "CMPL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 223,
+   "line": 22,
+   "tr": "m",
+   "lemma": "m",
+   "pos": "preposition",
+   "gloss": "[idiomatisch mit Verben verbunden]",
+   "codes": "G17",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "G17:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 224,
+   "line": 22,
+   "tr": "rrj,t",
+   "lemma": "rrj.t",
+   "pos": "substantive",
+   "gloss": "Überheblichkeit (?)",
+   "codes": "D21-D21-M17-X1",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL4 D21:PHON1 D21:PHON1 M17:PHON1 X1:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 225,
+   "line": 23,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 226,
+   "line": 23,
+   "tr": "nfr",
+   "lemma": "nfr",
+   "pos": "verb",
+   "gloss": "gut sein",
+   "codes": "F35-I9-D21",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "COMPL"
+   ],
+   "openWhy": [
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[CMPL3 F35:PHON3 I9:COMPL D21:COMPL]",
+   "ops": [
+    "CMPL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 227,
+   "line": 23,
+   "tr": "nn",
+   "lemma": "nn",
+   "pos": "particle",
+   "gloss": "[Negationswort, systematisch unterschieden von n]",
+   "codes": "D35A-N35",
+   "nSigns": 2,
+   "roles": [
+    "OPEN",
+    "PHON"
+   ],
+   "openWhy": [
+    1,
+    ""
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 D35A:OPEN N35:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 228,
+   "line": 23,
+   "tr": "sjn",
+   "lemma": "sjn",
+   "pos": "verb",
+   "gloss": "hastig sein",
+   "codes": "S29-M17-N35-D54",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "PHON",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[CLOSE [SPELL3 S29:PHON1 M17:PHON1 N35:PHON1] D54:DET]",
+   "ops": [
+    "CLOSE",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 0,
+   "hBin": 2,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 229,
+   "line": 23,
+   "tr": "ḥr",
+   "lemma": "ḥr",
+   "pos": "substantive",
+   "gloss": "Gesicht",
+   "codes": "D2-Z1",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 D2:PHON2 Z1:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 230,
+   "line": 23,
+   "tr": "=(j)",
+   "lemma": "=j",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.1.c.]",
+   "codes": "",
+   "status": "no signs in the TLA data"
+  },
+  {
+   "i": 231,
+   "line": 23,
+   "tr": "tm",
+   "lemma": "tm",
+   "pos": "verb",
+   "gloss": "[Negationsverb]",
+   "codes": "X1-U15-G17",
+   "nSigns": 3,
+   "roles": [
+    "COMPL",
+    "PHON",
+    "COMPL"
+   ],
+   "openWhy": [
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL2 [CMPL2 X1:COMPL U15:PHON2] G17:COMPL]",
+   "ops": [
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 1,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 232,
+   "line": 23,
+   "tr": "nḏr.w",
+   "lemma": "nḏri̯",
+   "pos": "verb",
+   "gloss": "fassen; packen",
+   "codes": "N35-M36-D21-G43",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "COMPL",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 3,
+   "B": "[INFL2 [SPELL2 N35:PHON1 [CMPL2 M36:PHON2 D21:COMPL]] G43:INFL]",
+   "ops": [
+    "CMPL",
+    "INFL",
+    "SPELL"
+   ],
+   "hB": 3,
+   "hBx": 2,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 3,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 233,
+   "line": 23,
+   "tr": "z",
+   "lemma": "z",
+   "pos": "substantive",
+   "gloss": "Mann",
+   "codes": "O34-A1",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[CLOSE O34:PHON1 A1:DET]",
+   "ops": [
+    "CLOSE"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 234,
+   "line": 23,
+   "tr": "ḥr",
+   "lemma": "ḥr",
+   "pos": "preposition",
+   "gloss": "wegen",
+   "codes": "D2",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "D2:PHON2",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 235,
+   "line": 23,
+   "tr": "tp,(j)t-rʾ",
+   "lemma": "tp.jt-rʾ",
+   "pos": "substantive",
+   "gloss": "Ausspruch",
+   "codes": "",
+   "status": "no signs in the TLA data"
+  },
+  {
+   "i": 236,
+   "line": 24,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 237,
+   "line": 24,
+   "tr": "ꜥqꜣ",
+   "lemma": "ꜥqꜣ",
+   "pos": "verb",
+   "gloss": "richtig sein",
+   "codes": "D42-G1-N29-D50-D50-US248Y1VARB",
+   "nSigns": 6,
+   "roles": [
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    0,
+    "ambiguous",
+    "ambiguous",
+    0,
+    0,
+    1
+   ],
+   "nOpen": 6,
+   "quadratsExact": true,
+   "quadrats": 3,
+   "B": "[SPELL6 D42:OPEN G1:OPEN N29:OPEN D50:OPEN D50:OPEN US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 238,
+   "line": 24,
+   "tr": "mj,ty",
+   "lemma": "mj.tj",
+   "pos": "substantive",
+   "gloss": "Gleicher",
+   "codes": "W19-X1-Z4",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "ambiguous",
+    "ambiguous"
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 W19:PHON2 X1:OPEN Z4:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 239,
+   "line": 24,
+   "tr": "jws(,w)",
+   "lemma": "jws.w",
+   "pos": "substantive",
+   "gloss": "Waage",
+   "codes": "E9-O34-U91",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    0,
+    1
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL3 E9:PHON2 O34:OPEN U91:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 1,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 240,
+   "line": 24,
+   "tr": "mtj",
+   "lemma": "mtj",
+   "pos": "verb",
+   "gloss": "richtig sein; maßvoll sein",
+   "codes": "D52-X1-D50-D50-US248Y1VARB",
+   "nSigns": 5,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "OPEN",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0,
+    0,
+    1
+   ],
+   "nOpen": 3,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL4 [CMPL2 D52:PHON2 X1:COMPL] D50:OPEN D50:OPEN US248Y1VARB:OPEN]",
+   "ops": [
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 1,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 241,
+   "line": 24,
+   "tr": "mꜣꜥ",
+   "lemma": "mꜣꜥ",
+   "pos": "adverb",
+   "gloss": "richtig",
+   "codes": "Aa11-D42",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 Aa11:PHON3 D42:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 242,
+   "line": 24,
+   "tr": "mj",
+   "lemma": "mj",
+   "pos": "preposition",
+   "gloss": "wie",
+   "codes": "W19",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "W19:PHON2",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 243,
+   "line": 24,
+   "tr": "Ḏḥw,tj",
+   "lemma": "Ḏḥw.tj",
+   "pos": "entity_name",
+   "gloss": "Thot",
+   "codes": "G26A",
+   "nSigns": 1,
+   "roles": [
+    "LOGO"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "G26A:LOGO",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 244,
+   "line": 25,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 245,
+   "line": 25,
+   "tr": "mn",
+   "lemma": "mn",
+   "pos": "verb",
+   "gloss": "gefestigt sein",
+   "codes": "Y5-N35-US248Y1VARB",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 [CMPL2 Y5:PHON2 N35:COMPL] US248Y1VARB:OPEN]",
+   "ops": [
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 0,
+   "hBin": 2,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 246,
+   "line": 25,
+   "tr": "rd",
+   "lemma": "rd",
+   "pos": "substantive",
+   "gloss": "Fuß",
+   "codes": "D56-Z1",
+   "nSigns": 2,
+   "roles": [
+    "LOGO",
+    "STROKE"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[LOGO D56:LOGO Z1:STROKE]",
+   "ops": [
+    "LOGO"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 247,
+   "line": 25,
+   "tr": "jqr",
+   "lemma": "jqr",
+   "pos": "verb",
+   "gloss": "trefflich sein; fähig sein",
+   "codes": "M17-N29-D21-US248Y1VARB",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL4 M17:PHON1 N29:PHON1 D21:PHON1 US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 248,
+   "line": 25,
+   "tr": "sḫr",
+   "lemma": "sḫr",
+   "pos": "substantive",
+   "gloss": "Plan",
+   "codes": "S29-Aa1-D21-US248Y1VARB",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL4 S29:PHON1 Aa1:PHON1 D21:PHON1 US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 249,
+   "line": 25,
+   "tr": "mḏd",
+   "lemma": "mḏd",
+   "pos": "verb",
+   "gloss": "(jmdm.) ergeben sein",
+   "codes": "Aa23-US248Y1VARB",
+   "nSigns": 2,
+   "roles": [
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    0,
+    3
+   ],
+   "nOpen": 2,
+   "quadratsExact": false,
+   "B": "[SPELL2 Aa23:OPEN US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 250,
+   "line": 25,
+   "tr": "mtn",
+   "lemma": "mṯn",
+   "pos": "substantive",
+   "gloss": "Weg",
+   "codes": "D52-X1-N35-N31",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "PHON",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[CLOSE [SPELL2 [CMPL2 D52:PHON2 X1:COMPL] N35:PHON1] N31:DET]",
+   "ops": [
+    "CLOSE",
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 3,
+   "hBx": 2,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 3,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 251,
+   "line": 25,
+   "tr": "n(,j)",
+   "lemma": "n.j",
+   "pos": "adjective",
+   "gloss": "von [Genitiv]",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 252,
+   "line": 25,
+   "tr": "smnḫ",
+   "lemma": "smnḫ",
+   "pos": "verb",
+   "gloss": "vortrefflich machen",
+   "codes": "S29-Y5-Aa1-U22",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "PHON",
+    "DET"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[CLOSE [SPELL3 S29:PHON1 Y5:PHON2 Aa1:PHON1] U22:DET]",
+   "ops": [
+    "CLOSE",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 0,
+   "hBin": 2,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
+  },
+  {
+   "i": 253,
+   "line": 25,
+   "tr": "sw",
+   "lemma": "sw",
+   "pos": "pronoun",
+   "gloss": "ihn [Enkl. Pron. sg.3.m.]",
+   "codes": "M23-G43",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "COMPL"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[CMPL2 M23:PHON2 G43:COMPL]",
+   "ops": [
+    "CMPL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 254,
+   "line": 26,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 255,
+   "line": 26,
+   "tr": "rḫ(.w)",
+   "lemma": "rḫ",
+   "pos": "verb",
+   "gloss": "wissen",
+   "codes": "D21-Aa1-US248Y1VARB",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 D21:PHON1 Aa1:PHON1 US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 256,
+   "line": 26,
+   "tr": "sbꜣ",
+   "lemma": "sbꜣ",
+   "pos": "verb",
+   "gloss": "unterrichten",
+   "codes": "S29-D58-N14-US248Y1VARB",
+   "nSigns": 4,
+   "roles": [
+    "COMPL",
+    "COMPL",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 [CMPL3 S29:COMPL D58:COMPL N14:PHON3] US248Y1VARB:OPEN]",
+   "ops": [
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 0,
+   "hBin": 2,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 257,
+   "line": 26,
+   "tr": "sw",
+   "lemma": "sw",
+   "pos": "pronoun",
+   "gloss": "sich",
+   "codes": "M23-G43",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "COMPL"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[CMPL2 M23:PHON2 G43:COMPL]",
+   "ops": [
+    "CMPL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 258,
+   "line": 26,
+   "tr": "rḫ",
+   "lemma": "rḫ",
+   "pos": "substantive",
+   "gloss": "Wissen",
+   "codes": "D21-Aa1-US248Y1VARB",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 D21:PHON1 Aa1:PHON1 US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 259,
+   "line": 26,
+   "tr": "nḏnḏ",
+   "lemma": "nḏnḏ",
+   "pos": "verb",
+   "gloss": "fragen; beraten",
+   "codes": "N35-Aa27-W24-US248Y1VARB-N35-Aa27-W24-US248Y1VARB",
+   "nSigns": 8,
+   "roles": [
+    "COMPL",
+    "PHON",
+    "OPEN",
+    "OPEN",
+    "COMPL",
+    "PHON",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0,
+    0,
+    "",
+    "",
+    0,
+    0
+   ],
+   "nOpen": 4,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[SPELL6 [CMPL2 N35:COMPL Aa27:PHON2] W24:OPEN US248Y1VARB:OPEN [CMPL2 N35:COMPL Aa27:PHON2] W24:OPEN US248Y1VARB:OPEN]",
+   "ops": [
+    "CMPL",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 1,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 260,
+   "line": 26,
+   "tr": "r",
+   "lemma": "r",
+   "pos": "preposition",
+   "gloss": "um zu (final)",
+   "codes": "D21",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "D21:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 261,
+   "line": 26,
+   "tr": "ḏi̯〈.t〉",
+   "lemma": "rḏi̯",
+   "pos": "verb",
+   "gloss": "veranlassen",
+   "codes": "D37",
+   "nSigns": 1,
+   "roles": [
+    "OPEN"
+   ],
+   "openWhy": [
+    4
+   ],
+   "nOpen": 1,
+   "quadratsExact": false,
+   "B": "D37:OPEN",
+   "ops": [],
+   "hB": 0,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 262,
+   "line": 26,
+   "tr": "nḏ",
+   "lemma": "nḏ",
+   "pos": "verb",
+   "gloss": "fragen; beraten",
+   "codes": "Aa27-W24",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": false,
+   "B": "[SPELL2 Aa27:PHON2 W24:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 263,
+   "line": 26,
+   "tr": "=t(w)",
+   "lemma": "=tw",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.3.c.]",
+   "codes": "X1",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "X1:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 264,
+   "line": 26,
+   "tr": "m-ꜥ",
+   "lemma": "m-ꜥ",
+   "pos": "preposition",
+   "gloss": "[Agensmarker b. Passiv]",
+   "codes": "G17-D36",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": false,
+   "B": "[JOIN2 G17:PHON1 D36:PHON1]",
+   "ops": [
+    "JOIN"
+   ],
+   "hB": 1,
+   "hBx": null,
+   "hBin": null,
+   "unit": "multi",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 265,
+   "line": 26,
+   "tr": "=f",
+   "lemma": "=f",
+   "pos": "pronoun",
+   "gloss": "[Suffix Pron. sg.3.m.]",
+   "codes": "I9",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "I9:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 266,
+   "line": 27,
+   "tr": "jnk",
+   "lemma": "jnk",
+   "pos": "pronoun",
+   "gloss": "ich [Selbst. Pron. sg.1.c]",
+   "codes": "W24-V31",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PHON"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 W24:PHON2 V31:PHON1]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 267,
+   "line": 27,
+   "tr": "mdw.w",
+   "lemma": "mdwi̯",
+   "pos": "verb",
+   "gloss": "sprechen",
+   "codes": "S43-D46-G43-G43-US248Y1VARB",
+   "nSigns": 5,
+   "roles": [
+    "PHON",
+    "COMPL",
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[CLOSE [INFL2 [SPELL2 [CMPL2 S43:PHON2 D46:COMPL] G43:PHON1] G43:INFL] US248Y1VARB:OPEN]",
+   "ops": [
+    "CLOSE",
+    "CMPL",
+    "INFL",
+    "SPELL"
+   ],
+   "hB": 4,
+   "hBx": 2,
+   "hBin": 2,
+   "unit": "word",
+   "hBflat": 4,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 268,
+   "line": 27,
+   "tr": "m",
+   "lemma": "m",
+   "pos": "preposition",
+   "gloss": "in",
+   "codes": "G17",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "G17:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 269,
+   "line": 27,
+   "tr": "ḫꜣ",
+   "lemma": "ḫꜣ",
+   "pos": "substantive",
+   "gloss": "Halle",
+   "codes": "Aa1-G1-O1-Z1",
+   "nSigns": 4,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0,
+    0
+   ],
+   "nOpen": 2,
+   "quadratsExact": false,
+   "B": "[SPELL4 Aa1:PHON1 G1:PHON1 O1:OPEN Z1:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": null,
+   "hBin": null,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 270,
+   "line": 27,
+   "tr": "n(,j)",
+   "lemma": "n.j",
+   "pos": "adjective",
+   "gloss": "von [Genitiv]",
+   "codes": "N35",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "N35:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 271,
+   "line": 27,
+   "tr": "mꜣꜥ,t",
+   "lemma": "mꜣꜥ.t",
+   "pos": "substantive",
+   "gloss": "Wahrheit",
+   "codes": "Aa11-X1-US248Y1VARB",
+   "nSigns": 3,
+   "roles": [
+    "PHON",
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL3 Aa11:PHON3 X1:PHON1 US248Y1VARB:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 272,
+   "line": 27,
+   "tr": "spd",
+   "lemma": "spd",
+   "pos": "verb",
+   "gloss": "tüchtig sein",
+   "codes": "S29-M44",
+   "nSigns": 2,
+   "roles": [
+    "OPEN",
+    "OPEN"
+   ],
+   "openWhy": [
+    "ambiguous",
+    "ambiguous"
+   ],
+   "nOpen": 2,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 S29:OPEN M44:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 273,
+   "line": 27,
+   "tr": "rʾ",
+   "lemma": "rʾ",
+   "pos": "substantive",
+   "gloss": "Spruch; das Sagen",
+   "codes": "D21-Z1",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "OPEN"
+   ],
+   "openWhy": [
+    "",
+    0
+   ],
+   "nOpen": 1,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[SPELL2 D21:PHON1 Z1:OPEN]",
+   "ops": [
+    "SPELL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "partial"
+  },
+  {
+   "i": 274,
+   "line": 27,
+   "tr": "m",
+   "lemma": "m",
+   "pos": "preposition",
+   "gloss": "[Präposition]",
+   "codes": "G17",
+   "nSigns": 1,
+   "roles": [
+    "PHON"
+   ],
+   "openWhy": [
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "G17:PHON1",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 275,
+   "line": 27,
+   "tr": "s,t.pl",
+   "lemma": "s.t",
+   "pos": "substantive",
+   "gloss": "Angelegenheit",
+   "codes": "Q1-Z3",
+   "nSigns": 2,
+   "roles": [
+    "PHON",
+    "PL"
+   ],
+   "openWhy": [
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 1,
+   "B": "[PL Q1:PHON2 Z3:PL]",
+   "ops": [
+    "PL"
+   ],
+   "hB": 1,
+   "hBx": 0,
+   "hBin": 1,
+   "unit": "word",
+   "hBflat": 1,
+   "nDet": 0,
+   "status": "decided"
+  },
+  {
+   "i": 276,
+   "line": 27,
+   "tr": "ḥns-jb",
+   "lemma": "ḥns-jb",
+   "pos": "substantive",
+   "gloss": "Engherzigkeit",
+   "codes": "V28-N35-S29-F34-Z1",
+   "nSigns": 5,
+   "roles": [
+    "PHON",
+    "PHON",
+    "PHON",
+    "LOGO",
+    "STROKE"
+   ],
+   "openWhy": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "nOpen": 0,
+   "quadratsExact": true,
+   "quadrats": 2,
+   "B": "[JOIN2 [SPELL3 V28:PHON1 N35:PHON1 S29:PHON1] [LOGO F34:LOGO Z1:STROKE]]",
+   "ops": [
+    "JOIN",
+    "LOGO",
+    "SPELL"
+   ],
+   "hB": 2,
+   "hBx": 1,
+   "hBin": 1,
+   "unit": "multi",
+   "hBflat": 2,
+   "nDet": 0,
+   "status": "decided"
+  }
+ ]
+}

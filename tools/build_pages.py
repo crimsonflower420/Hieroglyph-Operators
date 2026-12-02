@@ -17,10 +17,11 @@ import page_hieratic as PH
 import page_ptolemy as PT
 import page_determinatives as PDT
 import page_variation as PV
+import page_running_text as PRT
 
 NAV = [('index', 'トップ', 'Top'), ('concept', '考え方', 'Concept'), ('operators', '演算子', 'Operators'),
        ('derivations', '二層の導出', 'Derivations'), ('notation', '記法', 'Notation'),
-       ('pilot', 'パイロット調査', 'Pilot'), ('rahman', 'ラフマン再読', 'Rahman'), ('ptolemy', 'd20 石で読む', 'd20 on the stone'), ('depth', '深さの在りか', 'Depth'), ('boundaries', '方形と語', 'Boundaries'), ('second-text', '二つ目のテキスト', 'Second texts'), ('resolutions', '未決の解決', 'Resolutions'), ('hieratic', 'ヒエラティックの筆', 'Hieratic'), ('determinatives', '限定符と CLOSE', 'Determinatives'), ('variation', '配置の揺れ', 'Variation'), ('sources', '出典', 'Sources')]
+       ('pilot', 'パイロット調査', 'Pilot'), ('rahman', 'ラフマン再読', 'Rahman'), ('ptolemy', 'd20 石で読む', 'd20 on the stone'), ('depth', '深さの在りか', 'Depth'), ('boundaries', '方形と語', 'Boundaries'), ('second-text', '二つ目のテキスト', 'Second texts'), ('resolutions', '未決の解決', 'Resolutions'), ('hieratic', 'ヒエラティックの筆', 'Hieratic'), ('determinatives', '限定符と CLOSE', 'Determinatives'), ('variation', '配置の揺れ', 'Variation'), ('running-text', '走る本文の層 B', 'Running text'), ('sources', '出典', 'Sources')]
 
 def bi(ja, en, tag='span', cls=''):
     c = f' {cls}' if cls else ''
@@ -144,6 +145,7 @@ index = f'''
 <a class="card" href="hieratic"><strong>{bi("ヒエラティックの筆", "Hieratic strokes")}</strong><span>{bi("AKU-PAL の模写は筆ごとの輪郭を写すが、筆の順の欄はない。重なりから読める順と、歩きの層が OPEN である理由。", "AKU-PAL facsimiles outline single strokes but have no stroke-order field: what order the overlaps show, and why a walk layer stays OPEN.")}</span></a>
 <a class="card" href="determinatives"><strong>{bi("限定符と CLOSE", "Determinatives and CLOSE")}</strong><span>{bi("限定符は語を閉じる演算子か：ラフマンの26導出と EA 581 での分布、閉じられる語の項数。", "Determinatives as closure operators: their distribution over the 26 derivations and EA 581, and the arity of the closed word.")}</span></a>
 <a class="card" href="variation"><strong>{bi("同じ語、違う配置", "Same word, different layout")}</strong><span>{bi("同じ綴りの方形の配置は、時代よりも写しの種類（記念物の写しかヒエラティックの転写か）と符号化する人で変わる。", "The layout of one spelling changes with the kind of copy (monument copy or hieratic transcription) and the encoder more than with period.")}</span></a>
+<a class="card" href="running-text"><strong>{bi("走る本文の層 B", "Layer B on running text")}</strong><span>{bi("EA 581 の全語に層 B を当て、hB・hBx・hBin をラフマンの教材と比べる：石碑の語では深さが方形の中にある。OPEN の割合も示す。", "Layer B on every word of EA 581, with hB, hBx and hBin set against Rahman's examples: in the stela's words the depth sits inside the quadrat. OPEN shares are reported.")}</span></a>
 <a class="card" href="sources"><strong>{bi("出典", "Sources")}</strong><span>{bi("一次資料、コーパス、ライセンス。", "Primary sources, corpora, licences.")}</span></a>
 </div>
 <div class="flag spec">{bi(
@@ -464,6 +466,7 @@ SRC.append((bi('ヒエラティックの筆（AKU-PAL）', 'Hieratic strokes (AK
 SRC.append((bi('d20 石で読む（ロゼッタ・ストーン）', 'd20 on the stone (Rosetta Stone)'), PT.SOURCES))
 SRC.append((bi('限定符と CLOSE', 'Determinatives and CLOSE'), PDT.SOURCES))
 SRC.append((bi('同じ語、違う配置', 'Same word, different layout'), PV.SOURCES))
+SRC.append((bi('走る本文の層 B', 'Layer B on running text'), PRT.SOURCES))
 src_html = ''
 for head, items in SRC:
     src_html += f'<h2>{head}</h2><ul>' + ''.join(f'<li>{t}' + (f' <a href="{u}">{u}</a>' if u else '') + '</li>' for t, u in items) + '</ul>'
@@ -475,8 +478,8 @@ sources = f'''
 {src_html}
 <h2>{bi("このサイトのライセンス", "Licences of this site")}</h2>
 <p>{bi(
- "EA 581 と EA 162 の Unicode 符号列（data/ea581-lines.json、data/ea162-lines.json）は HieroJax（GPL-3.0）から取ったもので、GPL-3.0 の下にある。EA 614・EA 567・EA 162・EA 101 の符号列と行の向きの根拠（data/second-text-lines.json）も HieroJax から取り、GPL-3.0 の下にある。TLA の語の区切りの抜粋（data/ea581-tla-words.json、data/ea162-tla-words.json）は AES から取ったもので、CC BY-SA 4.0 の下にある。字形は Noto Sans Egyptian Hieroglyphs（OFL 1.1）。漢字側の数字は「順序の漢字」の項数調査（KanjiVG、CC BY-SA 3.0）による。",
- "The EA 581 and EA 162 Unicode strings (data/ea581-lines.json, data/ea162-lines.json) come from HieroJax (GPL-3.0) and stay under GPL-3.0, as do the EA 614, EA 567, EA 162 and EA 101 strings with their orientation evidence (data/second-text-lines.json). The TLA word-division extracts (data/ea581-tla-words.json, data/ea162-tla-words.json) come from AES and stay under CC BY-SA 4.0. Glyphs are Noto Sans Egyptian Hieroglyphs (OFL 1.1). Kanji numbers come from the Kanji in Order arity census (KanjiVG, CC BY-SA 3.0).")}</p>
+ "EA 581 と EA 162 の Unicode 符号列（data/ea581-lines.json、data/ea162-lines.json）は HieroJax（GPL-3.0）から取ったもので、GPL-3.0 の下にある。EA 614・EA 567・EA 162・EA 101 の符号列と行の向きの根拠（data/second-text-lines.json）も HieroJax から取り、GPL-3.0 の下にある。TLA の語の区切りの抜粋（data/ea581-tla-words.json、data/ea162-tla-words.json）は AES から取ったもので、CC BY-SA 4.0 の下にある。そこから作った data/running-text.json も CC BY-SA 4.0 とする。data/running-text-signs.json は Allen の記号表から読んだ値（音価・表語の語・限定符の種類）だけで、本文は含まない。字形は Noto Sans Egyptian Hieroglyphs（OFL 1.1）。漢字側の数字は「順序の漢字」の項数調査（KanjiVG、CC BY-SA 3.0）による。",
+ "The EA 581 and EA 162 Unicode strings (data/ea581-lines.json, data/ea162-lines.json) come from HieroJax (GPL-3.0) and stay under GPL-3.0, as do the EA 614, EA 567, EA 162 and EA 101 strings with their orientation evidence (data/second-text-lines.json). The TLA word-division extracts (data/ea581-tla-words.json, data/ea162-tla-words.json) come from AES and stay under CC BY-SA 4.0. data/running-text.json, made from the first, is CC BY-SA 4.0 too. data/running-text-signs.json holds only values read from Allen's sign list (phonetic values, ideogram words, determinative classes), no running text. Glyphs are Noto Sans Egyptian Hieroglyphs (OFL 1.1). Kanji numbers come from the Kanji in Order arity census (KanjiVG, CC BY-SA 3.0).")}</p>
 '''
 
 PAGES = [('index', 'トップ', 'Top', index), ('concept', '考え方', 'Concept', concept),
@@ -491,6 +494,7 @@ PAGES += [('derivations', '二層の導出', 'Two-layer derivations', _der), ('n
           ('hieratic', 'ヒエラティックの筆', 'Hieratic strokes', PH.pages(bi)),
           ('determinatives', '限定符と CLOSE', 'Determinatives and CLOSE', PDT.pages(bi)),
           ('variation', '同じ語、違う配置', 'Same word, different layout', PV.pages(bi)),
+          ('running-text', '走る本文の層 B', 'Layer B on running text', PRT.pages(bi)),
           ('ptolemy', 'd20 プトレマイオスの称号を石で読む', "d20 Ptolemy's epithet on the stone", PT.pages(bi))]
 PAGES += PT.figure_pages(bi)
 for slug, tj, te, body in PAGES:

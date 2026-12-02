@@ -15,6 +15,7 @@ SOURCES = [
 def pc(a, b): return f'{100 * a / b:.0f}%'
 
 def pages(bi):
+    RT = json.load(open(ROOT / 'data/running-text.json', encoding='utf8'))['decided']['multiSign']
     R = D['rahman']; A = R['all']; W = R['words']; I = D['intef']; K = D['kanji']
     rows = R['rows']
     ih = I['height']; kh = K['height']
@@ -125,7 +126,7 @@ def pages(bi):
 
 <h2>{bi("未決の問い", "Open questions")}</h2>
 <ul>
-<li>{bi("OPEN：EA 581 の語ごとの層 B。TLA の語の区切りと方形の符号化の突き合わせはできた（<a href=\"boundaries\">方形の境目と語の境目</a>）。層 B はまだ書いていない。", "OPEN: layer B word by word for EA 581. The TLA word division is now aligned with the quadrat encoding (<a href=\"boundaries\">Quadrat and word boundaries</a>); layer B is not yet written.")}</li>
+<li>{bi(f"更新（2026年12月2日）：EA 581 の語ごとの層 B は<a href=\"running-text\">走る本文の層 B</a>で書いた。決まった複数記号の語では hB は平均{RT['meanHB']:.2f}、hBx {RT['meanHBx']:.2f}、hBin {RT['meanHBin']:.2f} で、深さは方形の中にある。上の hBx が hBin より大きいという観察は、ラフマンの教材についてのものである。EA 581 の層 B は、もう OPEN ではない（一部の語と記号を除く）。", f"Update (2 Dec 2026): layer B word by word for EA 581 is written on <a href=\"running-text\">Layer B on running text</a>. For decided words of two or more signs hB averages {RT['meanHB']:.2f}, hBx {RT['meanHBx']:.2f} and hBin {RT['meanHBin']:.2f}, so the depth sits inside the quadrat. The observation above that hBx exceeds hBin is about Rahman's teaching examples. Layer B for EA 581 is no longer OPEN, except for some words and signs.")}</li>
 <li>{bi("OPEN：漢字の機能の木（意符・音符）の高さ。KanjiVG の部首や音符の属性から木を作れるかは未確認。", "OPEN: the height of a kanji function tree (semantic and phonetic components). Whether one can be built from KanjiVG's radical and phonetic attributes is not yet checked.")}</li>
 </ul>
 '''
