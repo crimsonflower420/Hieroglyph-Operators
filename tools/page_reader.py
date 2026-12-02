@@ -2,8 +2,9 @@
 
 Layer A is the TLA edition layout, and only where one edition word in the
 section has the same transliteration. It is not the stone. Layer B is the
-function-tree pilot and stays HYPOTHESIS. Phrase and clause are not written
-on these pages.
+function-tree pilot and stays HYPOTHESIS. Where a Demotic sentence is placed,
+the Demotic word line, phrase note and clause note are written from that
+sentence. Simpson is paraphrased for that Demotic spelling.
 """
 import html
 import json
@@ -179,6 +180,8 @@ def _body(bi, sec, prev, nxt, words, layouts, dem_sents, greek, forms, names):
             lemmas = ' '.join(html.escape(t.get('lemma') or '') for t in s.get('lemmatization') or [])
             dem_html += '<p class="mono">' + html.escape(s.get('transliteration') or '') + '</p>'
             dem_html += '<p class="meta">' + lemmas + '</p>'
+        import demotic_pages as DP
+        dem_html += DP.section_html(bi, sec, dem_sents)
     else:
         dem_html = '<p>' + bi('この節に置いたデモティックの文はない。', 'No Demotic sentence is placed on this section.') + '</p>'
     if greek and greek.get('text'):
@@ -200,8 +203,15 @@ def _body(bi, sec, prev, nxt, words, layouts, dem_sents, greek, forms, names):
     if block:
         phrase, clause, table, gloss = block
         if gloss == '':
-            analysis = ''
-            lead = phrase
+            if '表は作らない' in (table or ''):
+                analysis = ''
+                lead = phrase
+            else:
+                analysis = ('\n<h2>' + bi('三つの文字', 'The three scripts') + '</h2>' + table
+                            + '<p class="meta">' + bi(
+                                '表は綴りに現れている事実だけである。' + SIMPSON + ' は言い換えである。この書はデモティックの文法である。ヒエログリフに当てることは HYPOTHESIS である。書物の頁は開いて確かめていない。',
+                                'The table holds only what is written in the spelling. ' + SIMPSON + ' is paraphrased. The book is a grammar of Demotic. Applying it to the hieroglyphs is HYPOTHESIS. Pages inside the book were not checked.') + '</p>')
+                lead = phrase
         else:
             analysis = ('\n<h2>' + bi('句の層', 'Phrase level') + '</h2><p>' + phrase + '</p>'
                         + '<h2>' + bi('clause の層', 'Clause level') + '</h2><p>' + clause + '</p>'

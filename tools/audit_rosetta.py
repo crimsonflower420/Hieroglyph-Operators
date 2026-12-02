@@ -16,6 +16,9 @@ and site/guide.html against data/rosetta.
     that section's clause.
 (c) A section's Demotic mono paragraph is a sentence in demotic-map.json,
     and the lemma line under it is that sentence's lemmatization.
+    A Demotic gloss line is a prefix of that sentence, and each gloss is the
+    closed Leipzig label for that token. The German translation is not copied.
+    The article and conjunctive counts on /morphosyntax match a fresh count.
 (d) The verb-first table, the block table, and the sentences that state
     those counts match a fresh count from the data.
 (e) Outside the date tag, the Japanese and the English of a page contain
@@ -471,6 +474,8 @@ def check_counts(html, align, dem, grk, errors):
              f'{len(narrow["D"])}/{len(wide["D"])}/{dem_n} '
              f'{len(narrow["G"])}/{len(wide["G"])}/19')
     ja, _en = ja_en(morph)
+    # The eighteen-section count is a later section. It is checked on its own.
+    ja = ja.split('十八節の三つの文字')[0]
     # The results paragraph uses the ideographic full stop: 狭い数え方。 / 広い数え方。
     bits = re.findall(r'(狭い数え方。|広い数え方。)(.*?)(?=狭い数え方。|広い数え方。|$)', ja)
     said = {}
@@ -505,6 +510,84 @@ def check_counts(html, align, dem, grk, errors):
             fail(errors, 'layers.html', f'prose does not state recomputed count {n}')
 
 
+def check_demotic_glosses(path, html, dem, errors):
+    """A Demotic gloss line is a prefix of the placed sentence, labelled from the closed gloss table."""
+    import demotic_read as DR
+    sec = section_of(path)
+    if not sec:
+        return
+    sents = [s for s in dem['sentences'] if s['locatedBesideSection'] == sec]
+    blocks = re.findall(r'<div class="demotic-study">(.*?)</div>', html, re.S)
+    if not sents:
+        if blocks:
+            fail(errors, path.name, 'Demotic study is present but no sentence is placed')
+        return
+    if len(blocks) != 1:
+        fail(errors, path.name, f'Demotic study blocks: {len(blocks)}')
+        return
+    block = blocks[0]
+    if 'HYPOTHESIS' in block:
+        fail(errors, path.name, 'Demotic study marks the Demotic citation HYPOTHESIS')
+    for needle in ('句の層', 'Phrase level', 'clause の層', 'Clause level', 'dem-part'):
+        if needle not in block:
+            fail(errors, path.name, f'Demotic study is missing {needle}')
+    pres = re.findall(r'<pre class="mono dem-gloss">(.*?)</pre>', block, re.S)
+    if len(pres) != len(sents):
+        fail(errors, path.name, f'Demotic gloss lines {len(pres)} != sentences {len(sents)}')
+    used = set()
+    for pre in pres:
+        lines = [ln for ln in unescape(pre).splitlines() if ln.strip()]
+        if len(lines) != 2:
+            fail(errors, path.name, 'Demotic gloss line is not two lines')
+            continue
+        toks, gls = lines[0].split(), lines[1].split()
+        if len(toks) != len(gls):
+            fail(errors, path.name, 'Demotic gloss line does not match the transliteration token for token')
+        matched = None
+        for i, s in enumerate(sents):
+            sent = s['transliteration'].split()
+            if i not in used and sent[:len(toks)] == toks:
+                matched = i
+                break
+        if matched is None:
+            fail(errors, path.name, f'Demotic gloss line is not a prefix of a placed sentence: {toks}')
+        else:
+            used.add(matched)
+        for tok, gloss in zip(toks, gls):
+            if DR.GLOSS.get(tok) != gloss:
+                fail(errors, path.name, f'Demotic gloss {tok!r} -> {gloss!r} is not in the gloss table')
+    for s in sents:
+        de = (s.get('translation_de') or '').strip()
+        if len(de) >= 12 and de in html:
+            fail(errors, path.name, 'German translation is copied onto the page')
+
+
+def check_demotic_counts(errors):
+    import demotic_count as DC
+    c = DC.counts()
+    morph = (SITE / 'morphosyntax.html').read_text(encoding='utf8')
+    want = {
+        'p3-sec': c['art_sec']['pꜣ'], 'p3-tok': c['art_tok']['pꜣ'],
+        't3-sec': c['art_sec']['tꜣ'], 't3-tok': c['art_tok']['tꜣ'],
+        'n3-sec': c['art_sec']['nꜣ'], 'n3-tok': c['art_tok']['nꜣ'],
+        'noun-sec': c['noun_sec'], 'noun-tok': c['nouns'],
+        'prec-sec': c['preceded'], 'prec-tok': c['preceded'],
+        'gart-sec': c['g_art_sec'], 'gart-tok': c['g_art_tok'],
+        'conj-sec': c['conj_sec'], 'conj-tok': c['conj_tok'],
+        'hmtw-sec': c['hiero_mtw_sec'], 'hmtw-tok': c['hiero_mtw_tok'],
+        'ginf-sec': c['g_inf_sec'], 'ginf-tok': c['g_inf_tok'],
+        'gptc-sec': c['g_ptc_sec'], 'gptc-tok': c['g_ptc_tok'],
+    }
+    for key, n in want.items():
+        m = re.search(rf'data-k="{key}">(\d+)<', morph)
+        if not m or int(m.group(1)) != n:
+            got = m.group(1) if m else 'missing'
+            fail(errors, 'morphosyntax.html', f'{key} is {got}, recomputed {n}')
+    plain = visible(morph)
+    if str(c['any_art']) not in plain or str(c['g_either']) not in plain:
+        fail(errors, 'morphosyntax.html', 'prose does not state the article or infinitive-or-participle count')
+
+
 def check_licence(errors):
     html = (SITE / 'licences.html').read_text(encoding='utf8')
     if '監査' not in html or 'Audit' not in html:
@@ -530,7 +613,9 @@ def main():
         check_hiero(path, html, by_sec, all_forms, dem_sec, dem_all, errors)
         check_pairs_and_scripts(path, html, dem, grk, errors)
         check_greek_quotes(path, html, grk, corpus, errors)
+        check_demotic_glosses(path, html, dem, errors)
     check_counts('', align, dem, grk, errors)
+    check_demotic_counts(errors)
     check_licence(errors)
     if errors:
         print(f'{len(errors)} mismatch(es):')
