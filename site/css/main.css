@@ -83,6 +83,10 @@ ol.steps { list-style: none; padding: 0; margin: 1rem 0; counter-reset: step; }
 ol.steps > li { counter-increment: step; border-left: 3px solid var(--accent); background: var(--bg-2); padding: .55rem .8rem .55rem 2.4rem; margin: .5rem 0; position: relative; }
 ol.steps > li::before { content: counter(step); position: absolute; left: .55rem; top: .55rem; font-family: var(--font-sans); font-weight: 700; color: var(--accent-2); }
 ol.steps > li strong { display: block; }
+.word { border-top: 1px solid var(--border); padding: .8rem 0; max-width: 100% !important; }
+.layers4 { display: grid; gap: .6rem; }
+@media (min-width: 52rem) { .layers4 { grid-template-columns: 1fr 1fr; } }
+.word h3 { margin-top: 0; font-size: .95rem; }
 .qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: .6rem; margin: 1rem 0; }
 .qcell { border: 1px solid var(--border); border-radius: 4px; padding: .4rem; text-align: center; background: var(--bg-2); }
 .qcell .q { display: block; margin: 0 auto .3rem; }

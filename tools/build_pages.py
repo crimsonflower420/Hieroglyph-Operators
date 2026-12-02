@@ -20,6 +20,7 @@ import page_variation as PV
 import page_running_text as PRT
 import page_rosetta as PRO
 import page_home as PHOME
+import page_reader as PREAD
 
 NAV = [('index', 'トップ', 'Top'), ('concept', '考え方', 'Concept'), ('operators', '演算子', 'Operators'),
        ('derivations', '二層の導出', 'Derivations'), ('notation', '記法', 'Notation'),
@@ -508,6 +509,7 @@ HIERO = [('/', 'ロゼッタ', 'Rosetta', 'home')] + HIERO
 ROSETTA = [
     ('/', 'ロゼッタ', 'Rosetta', 'home'),
     ('/#path', '読み方', 'How to read', 'path'),
+    ('/read/section-37', '節', 'A section', 'read'),
     ('/hieroglyphs/', 'ヒエログリフ', 'Hieroglyphs', 'hiero'),
     ('/hieroglyphs/sources', '出典', 'Sources', 'sources'),
 ]
@@ -529,6 +531,10 @@ for slug, tj, te, body in PAGES:
 (site / 'index.html').write_text(
     page('home', 'ロゼッタ・ストーンを読む', 'Reading the Rosetta Stone', PHOME.pages(bi), ROSETTA),
     encoding='utf8')
+read = site / 'read'
+read.mkdir(exist_ok=True)
+for slug, tj, te, body in PREAD.section_pages(bi):
+    (read / f'{slug}.html').write_text(page('read', tj, te, body, ROSETTA), encoding='utf8')
 lines = []
 for slug in placed:
     if slug == 'index':

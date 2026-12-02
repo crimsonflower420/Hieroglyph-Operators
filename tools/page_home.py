@@ -36,7 +36,7 @@ def pages(bi):
         if sec in dem_on and sec in grk_on and sec in (
                 'section-37', 'section-38', 'section-43', 'section-45', 'section-47', 'section-48'):
             both.append(lab)
-        rows += (f'<tr><td class="mono">{lab}</td><td>{bi("あり", "yes")}</td>'
+        rows += (f'<tr><td class="mono"><a href="/read/{sec}">{lab}</a></td><td>{bi("あり", "yes")}</td>'
                  f'<td>{bi(d, "yes" if d == "あり" else "—")}</td>'
                  f'<td>{bi(g, "yes" if g == "あり" else "—")}</td>'
                  f'<td class="mono">{note}</td></tr>')
