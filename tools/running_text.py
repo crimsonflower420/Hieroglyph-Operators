@@ -34,8 +34,11 @@ What decides a sign's function
   "-" = join, "≡" / "=" = suffix) are a tie-break, not a new value. When two assignments have the same
   number of OPEN signs, an assignment that lets one sign read consonants on both sides of a mark is dropped
   if another assignment does not. A sign that then reads only the consonants after "." is INFL; a sign that
-  reads only the consonants after "," is PHON of that piece of the stem. Where the marks do not separate
+  reads only the consonants after "," is PHON of that piece of the stem.   Where the marks do not separate
   the remaining readings, the sign stays OPEN.
+  A sign that still has two fits may take the role of the same sign at the same place in the stem
+  consonants in another spelling of the same lemma, if that spelling was decided by Allen or Unikemet
+  and the decided spellings agree. A carried reading is not a source for a further carry.
 Tree rules (the repertoire of the 26 derivations, same height rule as depth_compare.py)
   stem units -> one unit alone | SPELLk (k >= 2); multiliteral + complements -> CMPLk; ideogram + stroke -> LOGO node;
   then, in sign order, INFL (grammatical ending), CLOSE (stem + determinative, determinative is head),
@@ -434,8 +437,13 @@ def classify_token(t, S, allen_for=None, extra=None):
     # when some sign became OPEN through ambiguity the other roles of that parse family stay (they agreed in every parse)
     # keep spans/attach from the first candidate that agrees with `final` where final is decided
     g0 = next(g for g in cand if all(final[k][0] == 'OPEN' or g[1][k][0] == final[k][0] for k in range(n)))
+    seen, packed = set(), []
+    for g in cand:
+        sig = tuple((g[1][k][0], g[1][k][1] if g[1][k][0] in ('PHON', 'LOGO', 'COMPL') else None, g[2][0][k]) for k in range(n))
+        if sig in seen: continue
+        seen.add(sig); packed.append((g[1], g[2][0], g[2][1]))
     return {'codes': codes, 'roles': final, 'spans': g0[2][0], 'att': g0[2][1], 'W': W, 'flags': flags, 'emend': False,
-            'ambig': ambig, 'nparts': nparts, 'candidates': len(cand), 'cost': best}
+            'ambig': ambig, 'nparts': nparts, 'candidates': len(cand), 'cost': best, 'cands': packed}
 
 # ------------------------------------------------------------------ trees
 def leaf(i, role, code, extra=None): return {'id': i, 'role': role, 'code': code}
@@ -604,6 +612,94 @@ def apply_unikemet(t, res, S, allen_for, uni):
         uses.append(item)
     return res2, uses
 
+def _lemma_key(t):
+    return unicodedata.normalize('NFC', t.get('lemma_form') or '').lower().replace('i̯', 'j')
+
+def _stem_before(W, i):
+    return tuple(u for u, _, k in W[:i] if k != 'dot')
+
+def _covered(W, a, b):
+    return tuple((u, k) for u, _, k in W[a:b])
+
+def _rval(role):
+    return role[1] if role[0] in ('PHON', 'LOGO', 'COMPL') else None
+
+def carry_same_lemma(toks, ress):
+    """Tie-break for a sign with two Allen/Unikemet fits and no TLA mark: copy the role from another
+    spelling of the same lemma where that sign, at the same place in the stem consonants, is already
+    decided. Sources are only those decided readings. A carry is never itself a source. If the
+    decided spellings disagree, or none exist, the sign stays OPEN."""
+    src = defaultdict(lambda: defaultdict(lambda: defaultdict(set)))
+    for i, (t, res) in enumerate(zip(toks, ress)):
+        if not res or res.get('emend') or not res.get('spans'): continue
+        W = res['W']
+        for k, c in enumerate(res['codes']):
+            role = res['roles'][k]
+            if role[0] == 'OPEN': continue
+            a, b = res['spans'][k]
+            src[_lemma_key(t)][(c, _stem_before(W, a), _covered(W, a, b))][(role[0], _rval(role))].add(i)
+    carries = [[] for _ in ress]
+    out = list(ress)
+    for i, (t, res) in enumerate(zip(toks, ress)):
+        if not res or not res.get('cands'): continue
+        amb = [k for k in range(len(res['codes'])) if res['roles'][k] == ('OPEN', 'ambiguous')]
+        if not amb: continue
+        W = res['W']
+        cons = {}
+        for k in amb:
+            c = res['codes'][k]
+            matched = set()
+            blocked = False
+            for roles, spans, _att in res['cands']:
+                a, b = spans[k]
+                key = (c, _stem_before(W, a), _covered(W, a, b))
+                bucket = src[_lemma_key(t)].get(key)
+                if not bucket: continue
+                others_roles = {rv for rv, ws in bucket.items() if ws - {i}}
+                if not others_roles: continue
+                if len(others_roles) != 1:
+                    blocked = True
+                    break
+                role, val = roles[k][0], _rval(roles[k])
+                if (role, val) not in others_roles: continue
+                words = frozenset(bucket[(role, val)] - {i})
+                matched.add((role, val, key, words))
+            if blocked or len({(r, v, ky) for r, v, ky, _w in matched}) != 1: continue
+            role, val, key, words = next(iter(matched))
+            cons[k] = (role, val, key, set(words))
+        if not cons: continue
+        def fits(roles, spans):
+            for k, (role, val, key, _w) in cons.items():
+                a, b = spans[k]
+                if roles[k][0] != role or _rval(roles[k]) != val: return False
+                if (res['codes'][k], _stem_before(W, a), _covered(W, a, b)) != key: return False
+            return True
+        kept = [c for c in res['cands'] if fits(c[0], c[1])]
+        if not kept: continue
+        n = len(res['codes'])
+        final = []
+        for k in range(n):
+            kinds = set()
+            for roles, spans, _att in kept:
+                rr = roles[k]
+                if rr[0] == 'OPEN': kinds.add(('OPEN', spans[k]))
+                elif rr[0] in ('PHON', 'LOGO', 'COMPL'): kinds.add((rr[0], rr[1]))
+                else: kinds.add((rr[0], None))
+            final.append(kept[0][0][k] if len(kinds) == 1 else ('OPEN', 'ambiguous'))
+        g0 = next(c for c in kept if all(final[k][0] == 'OPEN' or c[0][k][0] == final[k][0] for k in range(n)))
+        res = dict(res)
+        res['roles'] = final
+        res['spans'] = g0[1]
+        res['att'] = g0[2]
+        res['ambig'] = sum(r[0] == 'OPEN' and r[1] == 'ambiguous' for r in final)
+        out[i] = res
+        for k, (role, val, _key, words) in cons.items():
+            if final[k][0] == 'OPEN': continue
+            carries[i].append({'code': res['codes'][k], 'role': shown_role(res, k),
+                               'value': ''.join(val) if isinstance(val, tuple) else '',
+                               'sources': sorted(words)})
+    return out, carries
+
 # ------------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--rebuild-signs', action='store_true'); a = ap.parse_args()
@@ -623,14 +719,19 @@ def main():
     allen_by = hiero_allen_map(toks, by_tok, S)
     uni = load_unikemet()
     def process(S):
-        rows, rolecount = [], Counter()
+        parsed, uses_of = [], []
         for i, t in enumerate(rtok):
-            tt = toks[i]
             af = allen_by.get(i)
             res = classify_token(t, S, af)
             uses = []
             if res is not None:
                 res, uses = apply_unikemet(t, res, S, af, uni)
+            parsed.append(res); uses_of.append(uses)
+        parsed, carries = carry_same_lemma(rtok, parsed)
+        rows, rolecount = [], Counter()
+        for i, t in enumerate(rtok):
+            tt = toks[i]
+            res, uses = parsed[i], uses_of[i]
             row = {'i': i, 'line': tt['line'], 'tr': t['written_form'], 'lemma': t.get('lemma_form'), 'pos': t.get('pos'),
                    'gloss': t.get('cotext_translation'), 'codes': '-'.join(tt['codes'])}
             if res is None:
@@ -640,9 +741,14 @@ def main():
             shown = [shown_role(res, k) for k in range(len(res['roles']))]
             row['roles'] = shown
             row['openWhy'] = [r[1] if r[0] == 'OPEN' else '' for r in res['roles']]
+            bases = []
             if uses:
                 row['secondSource'] = uses
-                row['Bbasis'] = 'Unicode Unikemet kEH_Func/kEH_FVal (2 Dec 2026)'
+                bases.append('Unicode Unikemet kEH_Func/kEH_FVal (2 Dec 2026)')
+            if carries[i]:
+                row['carry'] = carries[i]
+                bases.append('same-lemma spelling elsewhere')
+            if bases: row['Bbasis'] = '; '.join(bases)
             row['hieroAllen'] = [a or '' for a in allen_by.get(i, [])]
             nopen = sum(r == 'OPEN' for r in shown)
             row['nOpen'] = nopen

@@ -25,26 +25,26 @@
   "signs": 680
  },
  "signRoles": {
-  "PHON": 354,
+  "PHON": 356,
   "COMPL": 60,
   "DET": 71,
-  "OPEN": 143,
+  "OPEN": 141,
   "PL": 15,
   "INFL": 20,
   "LOGO": 13,
   "STROKE": 4
  },
  "openReasons": {
-  "two or more roles fit equally": 62,
-  "no listed role fits this sign in this word": 55,
+  "two or more roles fit equally": 59,
+  "no listed role fits this sign in this word": 56,
   "word has editorial braces in the transliteration": 15,
   "sign not in Allen list (or code unknown)": 11
  },
  "openCodes": {
   "Z1": 21,
-  "X1": 9,
-  "W24": 8,
+  "X1": 8,
   "D50": 8,
+  "W24": 7,
   "D42": 6,
   "N35": 5,
   "Z4": 4,
@@ -592,7 +592,7 @@
    "Bx_eq_in": 8,
    "Bx_lt_in": 27
   },
-  "signOpenShare": 0.21
+  "signOpenShare": 0.207
  },
  "rows": [
   {
@@ -909,8 +909,8 @@
     "OPEN",
     "OPEN",
     "OPEN",
-    "OPEN",
-    "OPEN",
+    "PHON",
+    "PHON",
     "OPEN"
    ],
    "openWhy": [
@@ -918,10 +918,29 @@
     "ambiguous",
     "ambiguous",
     "ambiguous",
-    "ambiguous",
-    "ambiguous",
-    "ambiguous"
+    "",
+    "",
+    1
    ],
+   "carry": [
+    {
+     "code": "W24",
+     "role": "PHON",
+     "value": "nw",
+     "sources": [
+      66
+     ]
+    },
+    {
+     "code": "X1",
+     "role": "PHON",
+     "value": "t",
+     "sources": [
+      66
+     ]
+    }
+   ],
+   "Bbasis": "same-lemma spelling elsewhere",
    "hieroAllen": [
     "",
     "",
@@ -931,10 +950,10 @@
     "",
     ""
    ],
-   "nOpen": 7,
+   "nOpen": 5,
    "quadratsExact": true,
    "quadrats": 3,
-   "B": "[JOIN2 [SPELL4 F20:OPEN Z1:OPEN D42:OPEN F26:OPEN] [SPELL3 W24:OPEN X1:OPEN Z4:OPEN]]",
+   "B": "[JOIN2 [SPELL4 F20:OPEN Z1:OPEN D42:OPEN F26:OPEN] [SPELL3 W24:PHON2 X1:PHON1 Z4:OPEN]]",
    "ops": [
     "JOIN",
     "SPELL"
