@@ -95,17 +95,45 @@ def morphosyntax(bi):
 
 <h2>{bi("節をまたいだ数", "Counts across the sections")}</h2>
 <p>{bi(
- "数える節は、ヒエログリフの最初の語が欠けておらず、ギリシア語の節がある十九節である。§28–30、§36、§37、§38、§39、§40、§41、§42、§43、§44、§45、§46、§47、§48、§50、§51、§53、§56、§57 である。最初の語が動詞の語幹、不定詞、または定動詞であるときだけ「動詞が先」とする。先頭の καί と、後置の δέ は数えない。mtw、jr、ḫft、r、ḏr-ntt、ὅπως、ὅτι、ἐπεί は動詞ではない。デモティックの文がない節は、デモティックの数に入れない。",
- "The count covers the nineteen sections whose first hieroglyphic word is not lost and which have a Greek clause: §28–30, §36, §37, §38, §39, §40, §41, §42, §43, §44, §45, §46, §47, §48, §50, §51, §53, §56 and §57. “Verb first” means the first word is a verb stem, an infinitive, or a finite verb. A leading καί, and a postpositive δέ, are not counted. mtw, jr, ḫft, r, ḏr-ntt, ὅπως, ὅτι and ἐπεί are not verbs. A section with no Demotic sentence is left out of the Demotic count.")}</p>
+ "数は前と同じ十九節である。§28–30、§36、§37、§38、§39、§40、§41、§42、§43、§44、§45、§46、§47、§48、§50、§51、§53、§56、§57。デモティックの文がない節は、デモティックの分母に入れない。先頭の καί と、後置の δέ は、どちらの数え方でも最初の語にしない。",
+ "The count is the same nineteen sections as before: §28–30, §36, §37, §38, §39, §40, §41, §42, §43, §44, §45, §46, §47, §48, §50, §51, §53, §56 and §57. A section with no Demotic sentence is left out of the Demotic denominator. A leading καί, and a postpositive δέ, are not the first word in either count.")}</p>
+<p>{bi(
+ "狭い数え方。最初の語が動詞の語幹、不定詞、または定動詞であるときだけ「動詞が先」とする。接続法の mtw と助動詞の jr は、この数え方では数えない。",
+ "Narrow count. “Verb first” means the first word is a verb stem, an infinitive, or a finite verb. The conjunctive mtw and the auxiliary jr are not counted here.")}</p>
+<p>{bi(
+ "広い数え方。狭い数え方に加えて、最初の語が接続法の mtw であるとき、または助動詞の jr であるときも「動詞が先」とする。デモティックの mtw も同じである。デモティックの j.jr は助動詞の jr として数える。Simpson は、プトレマイオス時代の神官布告のデモティック文法で、接続法を動詞の形として扱う。広い数え方はその分類に従い、助動詞の jr も同じように扱う。前置詞と接続詞は広い数え方でも外す。r、ḫft、jm、ḏr-ntt、(n-)ḏr.t、ὅπως、ὅτι、ἐπεί である。Allen は、中エジプト語の動詞の clause を、動詞、その次に主語、として記述する。語幹だけを見る狭い数え方は、その記述より少ない。頁は開いて確かめていないので、頁番号は書かない。",
+ "Wide count. Besides the narrow count, a clause is also verb-first when its first word is the conjunctive mtw, or the auxiliary jr. Demotic mtw is treated the same way. Demotic j.jr is counted as the auxiliary jr. Simpson, in Demotic Grammar in the Ptolemaic Sacerdotal Decrees, treats the conjunctive as a verb form. The wide count follows that classification, and treats the auxiliary jr the same way. Prepositions and conjunctions stay out of the wide count too: r, ḫft, jm, ḏr-ntt, (n-)ḏr.t, ὅπως, ὅτι and ἐπεί. Allen describes a Middle Egyptian verbal clause as the verb and then the subject. The narrow count, which looks only for a bare stem, is smaller than that description. The pages were not checked, so no page number is given.")}</p>
 <div class="table-scroll"><table>
-<tr><th>{bi("文字", "script")}</th><th class="num">{bi("動詞が先", "verb first")}</th><th class="num">{bi("節の数", "sections")}</th></tr>
-<tr><td>{bi("ヒエログリフ", "hieroglyphic")}</td><td class="num">1</td><td class="num">19</td></tr>
-<tr><td>{bi("デモティック", "Demotic")}</td><td class="num">3</td><td class="num">11</td></tr>
-<tr><td>{bi("ギリシア語", "Greek")}</td><td class="num">8</td><td class="num">19</td></tr>
+<tr><th>{bi("文字", "script")}</th><th class="num">{bi("狭い", "narrow")}</th><th class="num">{bi("広い", "wide")}</th><th class="num">{bi("節の数", "sections")}</th></tr>
+<tr><td>{bi("ヒエログリフ", "hieroglyphic")}</td><td class="num">1</td><td class="num">6</td><td class="num">19</td></tr>
+<tr><td>{bi("デモティック", "Demotic")}</td><td class="num">3</td><td class="num">9</td><td class="num">11</td></tr>
+<tr><td>{bi("ギリシア語", "Greek")}</td><td class="num">8</td><td class="num">8</td><td class="num">19</td></tr>
 </table></div>
 <p>{bi(
- "ヒエログリフで動詞が先なのは §42 だけである。デモティックで動詞が先なのは §28–30、§36、§37 である。ギリシア語で動詞が先なのは §38、§40、§41、§42、§46、§50、§53、§56 である。§53 の不定詞は、版が語の中を補っている。これは数であり、規則ではない。",
- "The hieroglyphic verb comes first only in §42. The Demotic verb comes first in §28–30, §36 and §37. The Greek verb comes first in §38, §40, §41, §42, §46, §50, §53 and §56. In §53 the edition restores letters inside the infinitive. These are counts, not a rule.")}</p>
+ "狭い数え方。ヒエログリフは §42 だけである。デモティックは §28–30、§36、§37 である。ギリシア語は §38、§40、§41、§42、§46、§50、§53、§56 である。広い数え方。ヒエログリフは §38、§41、§42、§43、§46、§50 である。デモティックは狭い三節に、§38、§43、§45、§47、§56、§57 を加えた九節である。ギリシア語は狭い数え方と変わらない。この十九節のギリシア語で、最初の語が mtw や jr に当たる形はない。§53 の不定詞は、版が語の中を補っている。これは数であり、規則ではない。",
+ "Narrow count. Hieroglyphic: §42 only. Demotic: §28–30, §36 and §37. Greek: §38, §40, §41, §42, §46, §50, §53 and §56. Wide count. Hieroglyphic: §38, §41, §42, §43, §46 and §50. Demotic: the same three, plus §38, §43, §45, §47, §56 and §57, nine sections. The Greek count does not change. No Greek clause in these nineteen begins with a form that answers to mtw or jr. In §53 the edition restores letters inside the infinitive. These are counts, not a rule.")}</p>
+<h3>{bi("各節の最初の語", "What stands first in each section")}</h3>
+<ul>
+<li>§28–30. {bi("ヒエログリフ ꜥw.j（名詞）。デモティック jr（動詞の語幹）。ギリシア語 τῶι（冠詞）。", "Hieroglyphic ꜥw.j (noun). Demotic jr (verb stem). Greek τῶι (article).")}</li>
+<li>§36. {bi("ヒエログリフ jsw（前置詞）。デモティック dy（動詞の語幹）。ギリシア語 ἀνθ’（前置詞）。", "Hieroglyphic jsw (preposition). Demotic dy (verb stem). Greek ἀνθ’ (preposition).")}</li>
+<li>§37. {bi("ヒエログリフ sḫn（名詞）。デモティック pḥ（動詞の語幹）。ギリシア語 ἀγαθῆι（形容詞）。", "Hieroglyphic sḫn (noun). Demotic pḥ (verb stem). Greek ἀγαθῆι (adjective).")}</li>
+<li>§38. {bi("ヒエログリフ mtw（接続法）。デモティック mtw（接続法）。ギリシア語 στῆσαι（アオリスト不定詞）。", "Hieroglyphic mtw (conjunctive). Demotic mtw (conjunctive). Greek στῆσαι (aorist infinitive).")}</li>
+<li>§39. {bi("ヒエログリフ rꜥ-pr（名詞）。デモティックの文はない。ギリシア語 τοὺς（冠詞）。", "Hieroglyphic rꜥ-pr (noun). No Demotic sentence. Greek τοὺς (article).")}</li>
+<li>§40. {bi("ヒエログリフ ḥl(ꜥ)（接続の語）。次の語は jr で、最初ではない。デモティックの文はない。ギリシア語 παρατιθέναι（現在不定詞）。", "Hieroglyphic ḥl(ꜥ) (a connecting word). The next word is jr, so jr is not first. No Demotic sentence. Greek παρατιθέναι (present infinitive).")}</li>
+<li>§41. {bi("ヒエログリフ mtw（接続法）。デモティックの文はない。ギリシア語 ἱδρύσασθαι（アオリスト不定詞）。", "Hieroglyphic mtw (conjunctive). No Demotic sentence. Greek ἱδρύσασθαι (aorist infinitive).")}</li>
+<li>§42. {bi("ヒエログリフ ḥtp（動詞の語幹）。デモティックの文はない。ギリシア語 καθιδρῦσαι（アオリスト不定詞）。", "Hieroglyphic ḥtp (verb stem). No Demotic sentence. Greek καθιδρῦσαι (aorist infinitive).")}</li>
+<li>§43. {bi("ヒエログリフ jr（助動詞。次の語は jrf）。デモティック j.jr（助動詞の jr）。ギリシア語 ἐν（前置詞）。", "Hieroglyphic jr (auxiliary; the next word is jrf). Demotic j.jr (the auxiliary jr). Greek ἐν (preposition).")}</li>
+<li>§44. {bi("ヒエログリフ r（前置詞）。デモティックの文はない。ギリシア語 ὅπως（接続詞）。", "Hieroglyphic r (preposition). No Demotic sentence. Greek ὅπως (conjunction).")}</li>
+<li>§45. {bi("ヒエログリフ jm（前置詞）。デモティック mtw（接続法）。ギリシア語 ὅπως（接続詞）。", "Hieroglyphic jm (preposition). Demotic mtw (conjunctive). Greek ὅπως (conjunction).")}</li>
+<li>§46. {bi("ヒエログリフ mtw（接続法）。デモティックの文はない。ギリシア語 ἐπιθεῖναι（アオリスト不定詞）。", "Hieroglyphic mtw (conjunctive). No Demotic sentence. Greek ἐπιθεῖναι (aorist infinitive).")}</li>
+<li>§47. {bi("ヒエログリフの最初の語は欠けた jdḥ である。数に入れた clause は wḥꜥ（名詞）から読んでいる。デモティック mtw（接続法）。ギリシア語 ὅτι（接続詞）。", "The first hieroglyphic word is the damaged jdḥ. The clause included in the count is read from wḥꜥ (a noun). Demotic mtw (conjunctive). Greek ὅτι (conjunction).")}</li>
+<li>§48. {bi("ヒエログリフ ḏr-ntt（接続詞）。デモティック (n-)ḏr.t（接続詞）。ギリシア語 ἐπεί（接続詞）。", "Hieroglyphic ḏr-ntt (conjunction). Demotic (n-)ḏr.t (conjunction). Greek ἐπεί (conjunction).")}</li>
+<li>§50. {bi("ヒエログリフ mtw（接続法）。デモティックの文はない。ギリシア語 συντελεῖν（現在不定詞）。", "Hieroglyphic mtw (conjunctive). No Demotic sentence. Greek συντελεῖν (present infinitive).")}</li>
+<li>§51. {bi("ヒエログリフ ḫ.t（名詞）。デモティックの文はない。ギリシア語 τάς（冠詞）。", "Hieroglyphic ḫ.t (noun). No Demotic sentence. Greek τάς (article).")}</li>
+<li>§53. {bi("ヒエログリフ wꜥb.w（名詞）。デモティック nꜣ（冠詞）。ギリシア語 προσαγορεύεσθαι（不定詞。版が語の中を補う）。", "Hieroglyphic wꜥb.w (noun). Demotic nꜣ (article). Greek προσαγορεύεσθαι (infinitive; the edition restores letters inside the word).")}</li>
+<li>§56. {bi("ヒエログリフ js（小辞）。次の語は jr=f で、最初ではない。デモティック mtw（接続法）。ギリシア語 ἐξεῖναι（現在不定詞）。", "Hieroglyphic js (particle). The next word is jr=f, so the auxiliary is not first. Demotic mtw (conjunctive). Greek ἐξεῖναι (present infinitive).")}</li>
+<li>§57. {bi("ヒエログリフ r（前置詞）。デモティック mtw（接続法）。ギリシア語 ὅπως（接続詞）。", "Hieroglyphic r (preposition). Demotic mtw (conjunctive). Greek ὅπως (conjunction).")}</li>
+</ul>
 '''
 
 
