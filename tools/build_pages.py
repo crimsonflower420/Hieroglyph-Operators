@@ -517,6 +517,7 @@ ROSETTA = [
     ('/layers', '方形と語', 'Blocks and words', 'layers'),
     ('/morphosyntax', '形態', 'Morphology', 'morph'),
     ('/lexical', '語彙', 'Lexicon', 'lex'),
+    ('/frames', '枠', 'Frames', 'frames'),
     ('/hieroglyphs/', 'ヒエログリフ', 'Hieroglyphs', 'hiero'),
     ('/licences', 'ライセンス', 'Licences', 'lic'),
 ]
@@ -558,6 +559,11 @@ import greek_line as GL
 (site / 'lexical.html').write_text(
     page('lex', '語の意味', 'Lexical semantics',
          PG.link_terms(PSTUDY.lexical(bi)), ROSETTA),
+    encoding='utf8')
+import page_frames as PFRAMES
+(site / 'frames.html').write_text(
+    page('frames', '述語の枠', 'Predicate frames',
+         PG.link_terms(PFRAMES.pages(bi)), ROSETTA),
     encoding='utf8')
 (site / 'guide.html').write_text(
     page('guide', '読み方の手引き', "A reader's guide", PG.pages(bi), ROSETTA),

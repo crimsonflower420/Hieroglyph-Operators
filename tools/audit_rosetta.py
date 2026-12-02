@@ -145,7 +145,7 @@ def egy_index(align, pilot, dem, grk):
 
 def page_list():
     found = sorted((SITE / 'read').glob('*.html'))
-    for name in ('morphosyntax.html', 'lexical.html', 'layers.html', 'guide.html'):
+    for name in ('morphosyntax.html', 'lexical.html', 'frames.html', 'layers.html', 'guide.html'):
         found.append(SITE / name)
     return found
 
@@ -666,6 +666,49 @@ def check_demotic_counts(errors):
         fail(errors, 'morphosyntax.html', 'prose does not state the article or infinitive-or-participle count')
 
 
+def check_frames(align, dem, grk, errors):
+    """Every form quoted on /frames is in that section's data, and the counts match the list."""
+    import page_frames as F
+    path = SITE / 'frames.html'
+    if not path.exists():
+        fail(errors, 'frames.html', 'page is missing')
+        return
+    html = path.read_text(encoding='utf8')
+    c = F.counts()
+    for key, _ja, _en, _rows in F.FRAMES:
+        n = c[key]
+        needle = 'ギリシア語 %d、ヒエログリフ %d、デモティック %d、合わせて %d' % (n['G'], n['H'], n['D'], n['all'])
+        if needle not in html:
+            fail(errors, 'frames.html', f'count line missing for {key}: {needle}')
+    gk = c['give_kind']
+    kind_line = '与える %d のうち、移動は %d、使役は %d、種類を決めないものは %d である。' % (
+        c['give']['all'], gk.get('transfer', 0), gk.get('cause', 0), gk.get('open', 0))
+    if kind_line not in html:
+        fail(errors, 'frames.html', 'giving kinds do not match the list')
+    hiero = {}
+    for u in align['units']:
+        hiero[u['rsoSection']] = {w.get('translit') or '' for w in u['hieroglyphic']['words']}
+    dem_tok = {}
+    for s in dem['sentences']:
+        dem_tok.setdefault(s['locatedBesideSection'], set()).update(s['transliteration'].split())
+    greek = {s['section']: s.get('text') or '' for s in grk['sections']}
+    for m in re.finditer(r'<li data-sec="([^"]+)" data-script="([^"]+)">(.*?)</li>', html, re.S):
+        sec, script, body = m.group(1), m.group(2), m.group(3)
+        forms = [unescape(re.sub(r'<[^>]+>', '', q)) for q in re.findall(r'<span class="q">(.*?)</span>', body, re.S)]
+        for form in forms:
+            if script == 'G':
+                if form not in (greek.get(sec) or ''):
+                    fail(errors, 'frames.html', f'{sec} Greek {form!r} is not in the OGIS clause')
+            elif script == 'H':
+                if form not in hiero.get(sec, set()):
+                    fail(errors, 'frames.html', f'{sec} hieroglyphic {form!r} is not a word of the section')
+            elif script == 'D':
+                if form not in dem_tok.get(sec, set()):
+                    fail(errors, 'frames.html', f'{sec} Demotic {form!r} is not a token of the placed sentence')
+            else:
+                fail(errors, 'frames.html', f'unknown script {script}')
+
+
 def check_licence(errors):
     html = (SITE / 'licences.html').read_text(encoding='utf8')
     if '監査' not in html or 'Audit' not in html:
@@ -695,6 +738,7 @@ def main():
         check_demotic_glosses(path, html, dem, errors)
     check_counts('', align, dem, grk, errors)
     check_demotic_counts(errors)
+    check_frames(align, dem, grk, errors)
     check_licence(errors)
     if errors:
         print(f'{len(errors)} mismatch(es):')
