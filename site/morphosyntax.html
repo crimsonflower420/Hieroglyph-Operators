@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>形態と clause — ヒエログリフの演算子</title>
+<meta name="title-ja" content="形態と clause — ヒエログリフの演算子">
+<meta name="title-en" content="Morphology and the clause — Hieroglyph Operators">
+<meta name="description" content="Egyptian hieroglyphic quadrats read as operator trees over Gardiner signs. A sister site to Kanji in Order.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="/fonts/NotoSansEgyptianHieroglyphs-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/trees.css">
+<link rel="stylesheet" href="/css/main.css">
+<script>
+(function () {
+  try {
+    var r = document.documentElement, t = localStorage.getItem('ho-theme');
+    var th = (t === 'light' || t === 'dark') ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    r.setAttribute('data-theme', th); r.style.colorScheme = th;
+    var q = (location.search.match(/[?&]lang=(ja|en)/) || [])[1];
+    var l = q || localStorage.getItem('ho-lang'); if (l !== 'en' && l !== 'ja') l = 'ja';
+    r.lang = l; r.setAttribute('data-lang', l);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main"><span class="ja" lang="ja">本文へ</span><span class="en" lang="en">Skip to content</span></a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-glyph" aria-hidden="true" data-q="𓊪𓐰𓏏" data-size="1.7em"></span><span class="ja" lang="ja">ヒエログリフの演算子</span><span class="en" lang="en">Hieroglyph Operators</span><small><span class="ja" lang="ja">ロゼッタ・ストーンを読む</span><span class="en" lang="en">reading the Rosetta Stone</span></small></a>
+    <div class="controls">
+      <form class="seg lang-toggle" aria-label="Language"><label><input type="radio" name="lang" value="ja"><span>JA</span></label><label><input type="radio" name="lang" value="en"><span>EN</span></label></form>
+      <form class="seg theme-toggle" aria-label="Theme"><label><input type="radio" name="theme" value="light"><span><span class="ja" lang="ja">明</span><span class="en" lang="en">Light</span></span></label><label><input type="radio" name="theme" value="auto"><span><span class="ja" lang="ja">自動</span><span class="en" lang="en">Auto</span></span></label><label><input type="radio" name="theme" value="dark"><span><span class="ja" lang="ja">暗</span><span class="en" lang="en">Dark</span></span></label></form>
+    </div>
+    <nav class="primary" aria-label="Primary"><ul><li><a href="/"><span class="ja" lang="ja">ロゼッタ</span><span class="en" lang="en">Rosetta</span></a></li><li><a href="/#path"><span class="ja" lang="ja">読み方</span><span class="en" lang="en">How to read</span></a></li><li><a href="/read/section-37"><span class="ja" lang="ja">節</span><span class="en" lang="en">A section</span></a></li><li><a href="/morphosyntax" aria-current="page"><span class="ja" lang="ja">形態</span><span class="en" lang="en">Morphology</span></a></li><li><a href="/lexical"><span class="ja" lang="ja">語彙</span><span class="en" lang="en">Lexicon</span></a></li><li><a href="/hieroglyphs/"><span class="ja" lang="ja">ヒエログリフ</span><span class="en" lang="en">Hieroglyphs</span></a></li><li><a href="/licences"><span class="ja" lang="ja">ライセンス</span><span class="en" lang="en">Licences</span></a></li><li><a href="https://kanji-morphology.pages.dev/"><span class="ja" lang="ja">順序の漢字 ↗</span><span class="en" lang="en">Kanji in Order ↗</span></a></li></ul></nav>
+  </div>
+</header>
+<main id="main"><div class="wrap">
+
+<p class="tag"><span class="ja" lang="ja">三つの節・2026年12月2日</span><span class="en" lang="en">Three sections · 2 Dec 2026</span></p>
+<h1><span class="ja" lang="ja">形態と clause</span><span class="en" lang="en">Morphology and the clause</span></h1>
+<p class="lede"><span class="ja" lang="ja">最初の範囲は §37、§38、§45 である。三つの文字が揃い、ギリシア語の形が綴りから読める。書く層は各語の節のページにあり、ここで取り上げる語だけ再掲する。句の層と clause の層は、綴りに現れている形についてだけ書く。記号の並びは clause の順ではない。</span><span class="en" lang="en">The first range is §37, §38 and §45. All three scripts are present, and the Greek forms can be read from the spelling. The writing layer of every word is on that section’s page. Only the words discussed here are repeated. Phrase level and clause level are written only for forms visible in the spelling. The order of the signs is not the order of a clause.</span></p>
+<p><span class="ja" lang="ja">文法書は言い換えて引く。頁は、この作業では開いて確かめていない。James P. Allen, Middle Egyptian。Antonio Loprieno, Ancient Egyptian。R. S. Simpson, Demotic Grammar in the Ptolemaic Sacerdotal Decrees。Herbert Weir Smyth, Greek Grammar。</span><span class="en" lang="en">The grammars are paraphrased. Their pages were not checked in this pass. James P. Allen, Middle Egyptian. Antonio Loprieno, Ancient Egyptian. R. S. Simpson, Demotic Grammar in the Ptolemaic Sacerdotal Decrees. Herbert Weir Smyth, Greek Grammar.</span></p>
+
+<h2><a href="/read/section-37">§37</a></h2>
+<p><span class="ja" lang="ja">ギリシア語は ἔδοξεν で始まる決議の形である。ἔδοξεν は δοκέω のアオリスト・直説法・三人称単数である。τοῖς ἱερεῦσι は与格の複数で、決議をした人々を指す。τῶν … ἱερῶν は属格で、「国中の神殿の」である。ἐπαύξειν は現在不定詞で、決議の中身を受ける。Smyth は、決定を表す動詞の補いとして不定詞を説明する。ここはその形である。</span><span class="en" lang="en">The Greek opens in the shape of a resolution, ἔδοξεν. ἔδοξεν is the aorist indicative, third person singular, of δοκέω. τοῖς ἱερεῦσι is a dative plural, the people who resolved. τῶν … ἱερῶν is a genitive, “of the temples throughout the country”. ἐπαύξειν is a present infinitive and carries what was resolved. Smyth describes the infinitive as the complement of verbs of deciding. This is that shape.</span></p>
+<p><span class="ja" lang="ja">ヒエログリフの転写は ꜥq =s m jb と続く。ꜥq のあとに接尾代名詞 =s があり、そのあとに前置詞 m と jb がある。m jb は前置詞句、n wꜥb.w は n に名詞が続く属格の書き方である。Allen は、中エジプト語の動詞の clause を、動詞、その次に主語、として記述する。この並びは動詞の語幹、接尾代名詞、前置詞の順である。プトレマイオス時代のこの箇所にその記述を当てることは HYPOTHESIS である。方形の中の記号の順から読んだものではない。</span><span class="en" lang="en">The hieroglyphic transliteration continues ꜥq =s m jb. The suffix pronoun =s is written after ꜥq, and the preposition m and jb follow. m jb is a prepositional phrase. n wꜥb.w is the genitive writing, n followed by a noun. Allen describes a Middle Egyptian verbal clause as the verb and then the subject. This stretch is stem, then suffix pronoun, then preposition. Applying that description to this Ptolemaic passage is HYPOTHESIS. It is not read from the order of signs inside a quadrat.</span></p>
+<article class="word">
+<p><b>ꜥq</b> <span class="mono">W10-N29-D54</span>
+· <a href="/read/section-37">§37</a></p>
+<div class="layers4">
+<div><h3><span class="ja" lang="ja">書く層</span><span class="en" lang="en">Writing layer</span></h3><p class="signs"><span class="h" title="W10">𓎺</span> <span class="h" title="N29">𓈎</span> <span class="h" title="D54">𓂻</span></p><div class="svgscroll"><svg class="dtree rtree" viewBox="0 0 174 204" width="174" height="204" role="img" aria-label="[CLOSE [SPELL2 W10:PHON1 N29:PHON1] D54:DET]"><line x1="101.5" y1="30.0" x2="58.0" y2="60.0" class="edge"/><line x1="58.0" y1="84.0" x2="29.0" y2="114.0" class="edge"/><line x1="58.0" y1="84.0" x2="87.0" y2="114.0" class="edge"/><text x="58.0" y="80.0" class="op" text-anchor="middle">SPELL2</text><line x1="101.5" y1="30.0" x2="145.0" y2="114.0" class="edge"/><text x="101.5" y="26.0" class="op" text-anchor="middle">CLOSE</text><circle cx="29.0" cy="136.0" r="22" class="leafbg r-phon" style="--h:20"/><text x="29.0" y="146.0" class="hg" text-anchor="middle">𓎺</text><text x="29.0" y="170.0" class="code" text-anchor="middle">W10</text><text x="29.0" y="184.0" class="role" text-anchor="middle">PHON1</text><circle cx="87.0" cy="136.0" r="22" class="leafbg r-phon" style="--h:140"/><text x="87.0" y="146.0" class="hg" text-anchor="middle">𓈎</text><text x="87.0" y="170.0" class="code" text-anchor="middle">N29</text><text x="87.0" y="184.0" class="role" text-anchor="middle">PHON1</text><circle cx="145.0" cy="136.0" r="22" class="leafbg r-det" style="--h:260"/><text x="145.0" y="146.0" class="hg" text-anchor="middle">𓂻</text><text x="145.0" y="170.0" class="code" text-anchor="middle">D54</text><text x="145.0" y="184.0" class="role" text-anchor="middle">DET</text></svg></div></div>
+<div><h3><span class="ja" lang="ja">語の層</span><span class="en" lang="en">Word level</span></h3><p>PHON PHON DET</p><p class="meta">HYPOTHESIS</p></div>
+</div></article>
+
+<h2><a href="/read/section-38">§38</a></h2>
+<p><span class="ja" lang="ja">ギリシア語 στῆσαι は ἵστημι のアオリスト不定詞である。§37 の ἔδοξεν から続く決議の不定詞である。ἐν ἑκάστῳ ἱερῷ は前置詞句である。διδούς は δίδωμι の現在分詞である。</span><span class="en" lang="en">Greek στῆσαι is the aorist infinitive of ἵστημι. It continues the resolution’s infinitive after ἔδοξεν in §37. ἐν ἑκάστῳ ἱερῷ is a prepositional phrase. διδούς is the present participle of δίδωμι.</span></p>
+<p><span class="ja" lang="ja">ヒエログリフの転写は mtw =tw s:ꜥḥꜥ で始まる。s: は語幹 ꜥḥꜥ の上の使役の接頭辞である。mtw は、Simpson がプトレマイオス時代の神官布告のデモティックで接続法として扱う形と同形である。この節のヒエログリフにその呼び方を当てることは HYPOTHESIS である。</span><span class="en" lang="en">The hieroglyphic transliteration begins mtw =tw s:ꜥḥꜥ. s: is the causative prefix on the stem ꜥḥꜥ. mtw has the same shape as the form Simpson treats as the conjunctive in the Demotic of the Ptolemaic priestly decrees. Applying that name to the hieroglyphs of this section is HYPOTHESIS.</span></p>
+<article class="word">
+<p><b>s:ꜥḥꜥ</b> <span class="mono">P6-O34-D36-D54</span>
+· <a href="/read/section-38">§38</a></p>
+<div class="layers4">
+<div><h3><span class="ja" lang="ja">書く層</span><span class="en" lang="en">Writing layer</span></h3><p class="signs"><span class="h" title="P6">𓊢</span> <span class="h" title="O34">𓊃</span> <span class="h" title="D36">𓂝</span> <span class="h" title="D54">𓂻</span></p><div class="svgscroll"><svg class="dtree rtree" viewBox="0 0 232 204" width="232" height="204" role="img" aria-label="[CLOSE [SPELL3 P6:OPEN O34:OPEN D36:OPEN] D54:DET]"><line x1="145.0" y1="30.0" x2="87.0" y2="60.0" class="edge"/><line x1="87.0" y1="84.0" x2="29.0" y2="114.0" class="edge"/><line x1="87.0" y1="84.0" x2="87.0" y2="114.0" class="edge"/><line x1="87.0" y1="84.0" x2="145.0" y2="114.0" class="edge"/><text x="87.0" y="80.0" class="op" text-anchor="middle">SPELL3</text><line x1="145.0" y1="30.0" x2="203.0" y2="114.0" class="edge"/><text x="145.0" y="26.0" class="op" text-anchor="middle">CLOSE</text><circle cx="29.0" cy="136.0" r="22" class="leafbg r-open" style="--h:20"/><text x="29.0" y="146.0" class="hg" text-anchor="middle">𓊢</text><text x="29.0" y="170.0" class="code" text-anchor="middle">P6</text><text x="29.0" y="184.0" class="role" text-anchor="middle">OPEN</text><circle cx="87.0" cy="136.0" r="22" class="leafbg r-open" style="--h:110"/><text x="87.0" y="146.0" class="hg" text-anchor="middle">𓊃</text><text x="87.0" y="170.0" class="code" text-anchor="middle">O34</text><text x="87.0" y="184.0" class="role" text-anchor="middle">OPEN</text><circle cx="145.0" cy="136.0" r="22" class="leafbg r-open" style="--h:200"/><text x="145.0" y="146.0" class="hg" text-anchor="middle">𓂝</text><text x="145.0" y="170.0" class="code" text-anchor="middle">D36</text><text x="145.0" y="184.0" class="role" text-anchor="middle">OPEN</text><circle cx="203.0" cy="136.0" r="22" class="leafbg r-det" style="--h:290"/><text x="203.0" y="146.0" class="hg" text-anchor="middle">𓂻</text><text x="203.0" y="170.0" class="code" text-anchor="middle">D54</text><text x="203.0" y="184.0" class="role" text-anchor="middle">DET</text></svg></div></div>
+<div><h3><span class="ja" lang="ja">語の層</span><span class="en" lang="en">Word level</span></h3><p>OPEN OPEN OPEN DET</p><p class="meta">HYPOTHESIS</p></div>
+</div></article>
+
+<h2><a href="/read/section-45">§45</a></h2>
+<p><span class="ja" lang="ja">ギリシア語は ὅπως に続き、συντελεσθῇ で受ける。συντελεσθῇ はアオリスト・受動・接続法である。ὅπως と接続法は、目的を表す clause の書き方として Smyth が扱う形である。</span><span class="en" lang="en">The Greek continues with ὅπως and συντελεσθῇ. συντελεσθῇ is the aorist passive subjunctive. ὅπως with the subjunctive is a shape Smyth treats as a purpose clause.</span></p>
+<p><span class="ja" lang="ja">ヒエログリフの転写に šsp.n =f がある。語幹、n、接尾代名詞の順である。Allen はこの形を sdm.n.f と呼ぶ。ここではその呼び方を、綴りの形に対して使う。clause の中での働きは決めていない。</span><span class="en" lang="en">The hieroglyphic transliteration has šsp.n =f. The order is stem, n, suffix pronoun. Allen calls that shape the sdm.n.f. The name is used here for the shape of the spelling. Its role inside the clause is not decided.</span></p>
+<article class="word">
+<p><b>šsp.n</b> <span class="mono">O42-N35</span>
+· <a href="/read/section-45">§45</a></p>
+<div class="layers4">
+<div><h3><span class="ja" lang="ja">書く層</span><span class="en" lang="en">Writing layer</span></h3><p class="signs"><span class="h" title="O42">𓊏</span> <span class="h" title="N35">𓈖</span></p><div class="svgscroll"><svg class="dtree rtree" viewBox="0 0 116 150" width="116" height="150" role="img" aria-label="[INFL2 O42:OPEN N35:INFL]"><line x1="58.0" y1="30.0" x2="29.0" y2="60.0" class="edge"/><line x1="58.0" y1="30.0" x2="87.0" y2="60.0" class="edge"/><text x="58.0" y="26.0" class="op" text-anchor="middle">INFL2</text><circle cx="29.0" cy="82.0" r="22" class="leafbg r-open" style="--h:20"/><text x="29.0" y="92.0" class="hg" text-anchor="middle">𓊏</text><text x="29.0" y="116.0" class="code" text-anchor="middle">O42</text><text x="29.0" y="130.0" class="role" text-anchor="middle">OPEN</text><circle cx="87.0" cy="82.0" r="22" class="leafbg r-infl" style="--h:200"/><text x="87.0" y="92.0" class="hg" text-anchor="middle">𓈖</text><text x="87.0" y="116.0" class="code" text-anchor="middle">N35</text><text x="87.0" y="130.0" class="role" text-anchor="middle">INFL</text></svg></div></div>
+<div><h3><span class="ja" lang="ja">語の層</span><span class="en" lang="en">Word level</span></h3><p>OPEN INFL</p><p class="meta">HYPOTHESIS</p></div>
+</div></article>
+
+</div></main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ja" lang="ja">研究ノートのサイトであり、随時改訂する。</span><span class="en" lang="en">A research-notes site, revised as the work goes on.</span> <a href="https://github.com/crimsonflower420/Hieroglyph-Operators">Hieroglyph-Operators</a> · <span class="ja" lang="ja">姉妹サイト</span><span class="en" lang="en">Sister site</span>: <a href="https://kanji-morphology.pages.dev/"><span class="ja" lang="ja">順序の漢字</span><span class="en" lang="en">Kanji in Order</span></a></p>
+<p><span class="ja" lang="ja">ヒエログリフの字形：Noto Sans Egyptian Hieroglyphs（SIL OFL 1.1）。EA 581 の符号化：M.-J. Nederhof（HieroJax、GPL-3.0）。</span><span class="en" lang="en">Glyphs: Noto Sans Egyptian Hieroglyphs (SIL OFL 1.1). EA 581 encoding: M.-J. Nederhof (HieroJax, GPL-3.0).</span></p>
+<p>Theory Desk · <span class="ja" lang="ja">グラント</span><span class="en" lang="en">Grant Golland</span></p>
+</div></footer>
+<script src="/js/site.js" defer></script>
+<script src="/js/quadrat.js" defer></script>
+</body>
+</html>
