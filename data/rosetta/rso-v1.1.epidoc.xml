@@ -1,0 +1,407 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="http://www.stoa.org/epidoc/schema/9.0/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?> 
+<TEI xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.tei-c.org/ns/1.0">
+	<teiHeader>
+		<fileDesc>
+			<titleStmt>
+				<title>The Rosetta Stone</title>
+				<editor><persName>Daniel A. Werning</persName></editor>
+				<editor><persName>Eliese-Sophia Lincke</persName></editor>
+				<editor><persName>Thanasis Georgakopoulos</persName></editor>
+				<respStmt>
+					<resp>Artefact metadata:</resp>
+					<persName>Daniel A. Werning</persName>
+					<persName>Tobias Paul</persName>
+				</respStmt>
+				<respStmt>
+					<resp>Encoding of Hieroglyphs (JSesh, Unicode):</resp>
+					<persName>Eliese-Sophia Lincke</persName>
+					<persName>Dora Ehrensperger</persName>
+					<persName>Andrea Magliocchi</persName>					
+					<persName>Daniel A. Werning</persName>
+				</respStmt>
+				<respStmt>
+					<resp>Encoding of Greek:</resp>
+					<persName>Tobias Paul</persName>
+					<persName>Thanasis Georgakopoulos</persName>
+				</respStmt>
+				<respStmt>
+					<resp>TEI encoding/conversion:</resp>
+					<persName>Daniel A. Werning</persName>
+				</respStmt>
+			</titleStmt>
+			<publicationStmt>
+				<publisher>Humboldt-Universität zu Berlin, Institut für Archäologie</publisher>
+				<date when="2017-02-21"/>
+				<pubPlace>Berlin</pubPlace>
+				<idno>v1.0</idno>
+				<availability>
+					<licence target="http://creativecommons.org/licenses/by-sa/4.0/">Licence for this TEI document: Creative Commons, Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</licence>
+				</availability>
+			</publicationStmt>
+			<sourceDesc>
+				<msDesc>
+					<msIdentifier/>
+					<msContents>
+						<summary>Decree affirming the royal cult of Ptolemy V</summary>
+						<msItem defective="true">
+							<locus>front face</locus>
+							<author/>
+							<title type="ancient"/>
+							<textLang mainLang="egy-Egyd-x-demp" otherLangs="grc-Grek egy-Egyp-x-egyp-Egyppt">Same text in two/three languages (Ancient Egyptian-Ptolemaic, Ancient Egyptian-Demotic, Ancient Greek) and three scripts (Ptolemaic-Hieroglyphic, Demotic, Greek)</textLang>
+							<note/>
+						</msItem>
+					</msContents>
+					<physDesc>
+						<objectDesc>
+							<supportDesc>
+								<support>
+									<material style="color:black">stone | granodiorit</material>
+									<objectType>stela</objectType>
+									<note/>
+								</support>
+							</supportDesc>
+						</objectDesc>
+						<scriptDesc>
+							<scriptNote medium="carved"/>
+						</scriptDesc>
+					</physDesc>
+					<history>
+						<origin>
+							<origDate>
+								<date notBefore="-0196" notAfter="-0196">Ptolemaios V., 9th regnal year (March 27, 196 BCE)</date>
+								<certainty locus="value">
+									<desc>Dating according to the text</desc>
+								</certainty>
+							</origDate>
+							<origPlace cert="low">
+								<country ref="http://www.trismegistos.org/place/49">Egypt</country>
+								<region ref="http://www.trismegistos.org/place/11526">5th Lower Egyptian nome</region>
+								<settlement ref="http://www.trismegistos.org/place/2072">Sais</settlement>
+							</origPlace>
+						</origin>
+					</history>
+					<msFrag>
+						<msIdentifier>
+							<country>United Kingdom</country>
+							<settlement>London</settlement>
+							<institution/>
+							<repository>British Museum</repository>
+							<collection>Ancient Egypt and Sudan</collection>
+							<idno>British Museum EA 24</idno>
+							<msName>The Rosetta Stone</msName>
+							<altIdentifier type="Birch_Slip_Number">
+								<idno>BS.24</idno>
+							</altIdentifier>
+							<altIdentifier type="Trismegistos.org">
+								<idno>8809</idno>
+							</altIdentifier>					
+						</msIdentifier>
+						<msContents>
+							<msItem defective="true">
+								<title type="modern">The Rosetta Stone</title>
+								<note/>
+							</msItem>
+						</msContents>
+						<physDesc>
+							<objectDesc>
+								<supportDesc>
+									<support>
+										<dimensions>
+											<height max="112.3" unit="cm" />
+											<depth max="28.4" unit="cm" />
+											<width max="75.7" unit="cm" />
+										</dimensions>
+										<note/>
+									</support>
+									<condition>
+										<list>
+											<item>Text support: <measure>fragmentary</measure><desc>Upper part of the stela missing</desc></item>
+											<item>Text: <measure>incomplete</measure><desc>Ptolemaic-Hieroglyphic part fragmentary, Demotic and Greek part nearly complete</desc></item>
+										</list>
+									</condition>
+								</supportDesc>
+								<layoutDesc>
+									<layout columns="1" writtenLines="100">
+										<note>Three sections of text from top to bottom: Hieroglyphic (14+x lines), Demotic (32 lines) and Greek (54 lines)</note>
+									</layout>
+								</layoutDesc>
+							</objectDesc>
+							<decoDesc>
+								<decoNote>Pictorial part of the upper part of the stela missing/destroyed.</decoNote>
+							</decoDesc>
+						</physDesc>
+						<history>
+							<provenance type="finding">
+								<date when="1799-07-15" />
+								<persName role="Finder">Bouchard, Pierre Francois Xavier</persName>
+								<location>
+									<country ref="http://www.trismegistos.org/place/49">Ägypten</country>
+									<region ref="http://www.trismegistos.org/place/3072">Unterägypten, 07. Gau</region>
+									<settlement ref="http://www.trismegistos.org/place/2059">El-Rashid</settlement>
+									<note>Fort Saint Julien</note>
+								</location>
+							</provenance>
+							<acquisition>
+								<date/>
+								<location/>
+								<desc>Donation</desc>
+								<listPerson>
+									<person>
+										<persName role="donator">King George III</persName>
+									</person>
+								</listPerson>
+								<note />
+							</acquisition>
+						</history>						
+						<additional>
+							<adminInfo>
+								<availability>
+									<licence>published</licence>
+									<ab>
+										<location>
+											<note></note>
+										</location>
+										<desc>On display in exhibition: G4/CSE</desc>
+									</ab>
+								</availability>
+								<custodialHist>
+									<custEvent/>
+								</custodialHist>
+								<note></note>
+							</adminInfo>
+							<surrogates>
+								<list>
+									<item><graphic url="http://www.britishmuseum.org/collectionimages/AN00016/AN00016456_004_l.jpg"/></item>
+								</list>
+							</surrogates>
+							<listBibl>
+								<bibl><ref type="url">http://www.britishmuseum.org/research/collection_online/collection_object_details/collection_image_gallery.aspx?partid=1&amp;assetid=16456&amp;objectid=117631</ref></bibl>
+								<bibl>Quirke, Stephen; Andrews, Carol (1988): The Rosetta Stone. Facsimile drawing with an introduction and translations. London: British Museum Publ.</bibl>
+								<bibl>Kaplony-Heckel, Ursula (1983): Der Stein von Rosette. Priesterdekret zu Ehren Ptolemaios’ V. Epiphanes, in: Diethelm Conrad (Ed.): Rechts- und Wirtschaftsurkunden. Historisch-chronologische Texte (Texte aus der Umwelt des Alten Testaments 1), Gütersloh: Gerd Mohn, 236–246.</bibl>
+								<bibl>Simpson, R. S.: The Rosetta Stone: Translation of the Demotic Text. Edited by Trustees of the British Museum. Available online at http://www.britishmuseum.org/explore/highlights/articles/r/the_rosetta_stone_translation.aspx, checked on 9/16/2014.</bibl>
+								<bibl>Spiegelberg, Wilhelm (1922): Der demotische Text der Priesterdekrete von Kanopus und Memphis (Rosettana). Mit hieroglyphischen und griechischen Fassungen und deutscher Übersetzung nebst demotischem Glossar. Heidelberg: Winter. Available online at http://digi.ub.uni-heidelberg.de/diglit/spiegelberg1922, checked on 9/16/2014.</bibl>
+								<bibl>Vittmann, Günter (2012): Thesaurus Linguae Aegyptiae: Rosettana. Available online at http://aaew.bbaw.de/tla/servlet/s0?f=0&amp;l=0&amp;svl=%25rosetta%25, updated on 8/31/2012, checked on 9/16/2014.</bibl>
+								<bibl>Sethe, Kurt (1904): Hieroglyphische Urkundern der griechisch-römischen Zeit I. Historisch-biographische Urkunden aus den Zeiten der makedonischen Könige und der beiden ersten Ptolemäer (Urkunden des ägyptischen Altertums, II,1). Leipzig: Hinrichs.  Available online at https://archive.org/details/urkundendesaegyp01stei, checked on 9/16/2014</bibl>
+								<bibl>Βικιθήκη contributors (2009): Βικιθήκη “Στήλη της Ροζέττας”. Available online at http://el.wikisource.org/w/index.php?title=Στήλη_της_Ροζέττας&amp;oldid=32267, updated on 6/7/2009, checked on 9/16/2014.</bibl>
+								<bibl>The Packard Humanities Institute (Ed.): Searchable Greek Inscriptions. A Scholarly Tool in Progress. OGIS 90,A. Available online at http://epigraphy.packhum.org/inscriptions/oi?ikey=219002&amp;bookid=371&amp;region=11, checked on 9/16/2014.</bibl>
+								<bibl>Werning, Daniel A. (Ed.) (2013–…): Glossing Ancient Languages. Open Access Wiki. Humboldt-Universität zu Berlin. Available online at http://wikis.hu-berlin.de/interlinear_glossing/, checked on 9/16/2014.</bibl>
+								<bibl><ref type="url">http://www.trismegistos.org/tm/detail.php?quick=8809</ref></bibl>
+							</listBibl>
+						</additional>
+					</msFrag>
+				</msDesc>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<classDecl>
+				<taxonomy xml:id="TAX_text_category">
+					<category xml:id="CAT_documentary">
+						<catDesc>documentary</catDesc>
+					</category>
+					<category xml:id="CAT_decree">
+						<catDesc>documentary | decree</catDesc>
+					</category>
+				</taxonomy>
+				<taxonomy xml:id="TAX_language_codes">
+					<category xml:id="egy">
+						<catDesc>Ancient Egyptian | Pre-Coptic Egyptian</catDesc>
+					</category>
+					<category xml:id="egy-x-dem">
+						<catDesc>Ancient Egyptian | Demotic</catDesc>
+					</category>
+					<category xml:id="egy-x-demp">
+						<catDesc>Ancient Egyptian | Demotic | Ptolemaic Demotic</catDesc>
+					</category>
+					<category xml:id="egy-x-egyn">
+						<catDesc>Ancient Egyptian | Égyptien de tradition</catDesc>
+					</category>
+					<category xml:id="egy-x-egyp">
+						<catDesc>Ancient Egyptian | Égyptien de tradition | Ptolemaic</catDesc>
+					</category>
+					<category xml:id="grc">
+						<catDesc>Ancient Greek</catDesc>
+					</category>
+				</taxonomy>
+				<taxonomy xml:id="TAX_script_codes">
+					<category xml:id="Egyd">
+						<catDesc>Egyptian | Demotic</catDesc>
+					</category>
+					<category xml:id="Egyp">
+						<catDesc>Egyptian | Hieroglyphs</catDesc>
+					</category>
+					<category xml:id="Egyp-x-Egyppt">
+						<catDesc>Egyptian | Hieroglyphs | Ptolemaic</catDesc>
+					</category>
+					<category xml:id="Grek">
+						<catDesc>Griechisch</catDesc>
+					</category>
+				</taxonomy>
+			</classDecl>
+			<tagsDecl> <!-- Based on suggestions by Frederik Elwert; See http://dev.w3.org/csswg/css-writing-modes/ -->
+				<rendition xml:id="horizontal-rtl" scheme="css">direction: rtl; writing-mode: horizontal-tb;</rendition>
+				<rendition xml:id="hori" scheme="css">writing-mode: horizontal-tb; </rendition><!--abbreviation for switch to horizontal-rtl-->
+				<rendition xml:id="vert" scheme="css">writing-mode: vertical-rl; </rendition><!--abbreviation for switch to vertical-rtl-->
+			</tagsDecl>
+			<charDecl>
+				<glyph xml:id="A6H"><glyphName>EGYPTIAN HIEROGLYPH A6H</glyphName>
+					<mapping type="equivalent">𓀆</mapping>
+					<figure><bibl>Hieroglyphica 2000, p. 1 A-1</bibl></figure>
+				</glyph>
+				<glyph xml:id="A50A"><glyphName>EGYPTIAN HIEROGLYPH A50A</glyphName>
+					<mapping type="equivalent">𓀻</mapping>
+					<figure><bibl>Hieroglyphica 2000, p. 1 A-2</bibl></figure>
+				</glyph>
+				<glyph xml:id="A51A"><glyphName>EGYPTIAN HIEROGLYPH A51A</glyphName>
+					<mapping type="equivalent">𓀼</mapping>
+					<figure><bibl>Hieroglyphica 2000, p. 1 A-2</bibl></figure>
+				</glyph>
+				<glyph xml:id="A51B"><glyphName>EGYPTIAN HIEROGLYPH A51B</glyphName>
+					<figure><bibl>Hieroglyphica 2000, p. 1 A-2</bibl></figure></glyph>
+				<glyph xml:id="A296B"><glyphName>EGYPTIAN HIEROGLYPH A296B</glyphName>
+					<figure><bibl>Hieroglyphica 2000, p. 1 A-5</bibl></figure></glyph>
+				<glyph xml:id="A310"><glyphName>EGYPTIAN HIEROGLYPH A310</glyphName>
+					<figure><bibl>Hieroglyphica 2000, p. 1 A-5</bibl></figure></glyph>
+				<glyph xml:id="B1A"><glyphName>EGYPTIAN HIEROGLYPH B1A</glyphName>
+					<figure><bibl>Hieroglyphica 2000, p. 1 B-1</bibl></figure></glyph>
+				<glyph xml:id="G7D"><glyphName>EGYPTIAN HIEROGLYPH G7D</glyphName>
+					<figure><bibl>Hieroglyphica 2000, p. 1 G-1</bibl></figure></glyph>
+				<glyph xml:id="H31"><glyphName>EGYPTIAN HIEROGLYPH H31</glyphName>
+					<figure><bibl>Hieroglyphica 2000, p. 1 H-1</bibl></figure></glyph>
+				<glyph xml:id="I42"><glyphName>EGYPTIAN HIEROGLYPH I42</glyphName>
+					<mapping type="unmutilated_form">𓆗</mapping>
+					<figure><bibl>Hieroglyphica 2000, p. 1 I-1</bibl></figure>
+				</glyph>
+				<glyph xml:id="M8A"><glyphName>EGYPTIAN HIEROGLYPH M8A</glyphName>
+					<mapping type="equivalent">𓆷</mapping>
+					<figure><bibl>Hieroglyphica 2000, p. 1 M-1</bibl></figure>
+				</glyph>
+				<glyph xml:id="M64"><glyphName>EGYPTIAN HIEROGLYPH M64</glyphName>
+					<figure><bibl>Hieroglyphica 2000, p. 1 M-2</bibl></figure></glyph>
+				<glyph xml:id="M138"><glyphName>EGYPTIAN HIEROGLYPH M138</glyphName>
+					<figure><bibl>Hieroglyphica 2000, p. 1 M-2</bibl></figure></glyph>
+				<glyph xml:id="N8A"><glyphName>EGYPTIAN HIEROGLYPH N8A</glyphName>
+					<mapping type="equivalent">𓇶</mapping>
+					<figure><bibl>Hieroglyphica 2000, p. 1 N-1</bibl></figure>
+				</glyph>
+				<glyph xml:id="O18A"><glyphName>EGYPTIAN HIEROGLYPH O18A</glyphName>
+					<figure><bibl>Hieroglyphica 2000, p. 1 O-1</bibl></figure></glyph>
+				<glyph xml:id="O153B"><glyphName>EGYPTIAN HIEROGLYPH O153C</glyphName>
+					<figure><bibl>Hieroglyphica 2000, p. 1 O-3</bibl></figure></glyph>
+				<glyph xml:id="Q7A"><glyphName>EGYPTIAN HIEROGLYPH Q7A</glyphName>
+					<mapping type="equivalent">𓊮</mapping>
+					<figure><bibl>Hieroglyphica 2000, p. 1 Q-1</bibl></figure>
+				</glyph>
+				<glyph xml:id="Q28A"><glyphName>EGYPTIAN HIEROGLYPH Q28A</glyphName>
+					<figure><bibl>Hieroglyphica 2000, p. 1 Q-1</bibl></figure></glyph>
+				<glyph xml:id="R2B"><glyphName>EGYPTIAN HIEROGLYPH R2B</glyphName>
+					<figure><bibl>Hieroglyphica 2000, p. 1 R-1</bibl></figure></glyph>
+				<glyph xml:id="R45"><glyphName>EGYPTIAN HIEROGLYPH R45</glyphName>
+					<figure><bibl>Hieroglyphica 2000, p. 1 R-2</bibl></figure></glyph>
+				<glyph xml:id="U49"><glyphName>EGYPTIAN HIEROGLYPH U49</glyphName>
+					<figure><bibl>Hieroglyphica 2000, p. 1 U-1</bibl></figure></glyph>
+				<glyph xml:id="Aa5A"><glyphName>EGYPTIAN HIEROGLYPH Aa5A</glyphName>
+					<mapping type="equivalent">𓐑</mapping>
+					<figure><bibl>Hieroglyphica 2000, p. 1 Aa-1</bibl></figure>
+				</glyph>
+			</charDecl>
+		</encodingDesc>
+		<profileDesc>
+			<langUsage>
+				<language ident="egy-Egyd-x-demp" usage="33">Demotic Egyptian</language>
+				<language ident="egy-Egyp-x-egyp-Egyppt" usage="33">Ptolemaic Égyptien de tradition</language>
+				<language ident="grc-Grek" usage="33">Ancient Greek</language>
+			</langUsage>
+			<textClass>
+				<catRef target="#CAT_decree" scheme="TAX_text_category"/>
+				<keywords>
+					<term>Decree</term>
+					<term>Ptolemy V</term>
+				</keywords>
+			</textClass>
+		</profileDesc>
+		<revisionDesc status="first_version">
+			<listChange>
+				<change>21.02.2017; Daniel A. Werning; Creation of the record; metadata mostly compiled by Tobias Paul, mainly from the British Museum website</change>
+			</listChange>
+		</revisionDesc>
+	</teiHeader>
+	<sourceDoc>
+		<surface n="front">
+			<zone n="hieroglyphic_version">
+				<line n="x+1" rendition="#horizontal-rtl" ><gap reason="lost" extent="unknown" /><seg rendition="#vert"><seg rendition="#hori"><gap reason="lost" quantity="0.75" unit="half_quadrates_vertical" />𓋴</seg><damage scope="#13">𓎡</damage></seg><seg rend="insert_bottom_left">𓆓<seg rendition="#vert">𓂧𓈓𓏌</seg></seg><seg rendition="#vert"><seg rendition="#vert" rend="kerning">𓏴𓂡</seg><seg rendition="#hori">𓍱𓏤</seg></seg><seg rendition="#vert">𓀎𓏥</seg><seg rendition="#vert">𓃹𓈖𓊃</seg>𓏪<seg rendition="#vert">𓐝<seg rendition="#hori">𓁶𓏤</seg>𓊃𓈖</seg>𓋴<seg rendition="#vert">𓂧<seg rend="insert_top_right ">𓅓𓏌</seg></seg><seg rendition="#vert">𓂻𓊃𓈖𓏥</seg><seg rendition="#vert">𓈚<seg rendition="#hori">𓊖𓏥</seg></seg><unclear>𓂿</unclear><seg rendition="#vert"><gap reason="lost" quantity="0.75" unit="half_quadrates_horizontal" /><damage scope="#13">𓈖</damage>𓏥</seg><damage scope="#12">𓅃</damage><seg rendition="#vert"><gap reason="lost" quantity="0.75" unit="half_quadrates_vertical" />𓈇</seg><seg rendition="#vert"><gap reason="lost" quantity="0.75" unit="half_quadrates_vertical" />𓈇</seg><seg rendition="#vert"><gap reason="lost" quantity="0.75" unit="half_quadrates_vertical" />𓈇</seg><seg rendition="#vert"><gap reason="lost" quantity="0.75" unit="half_quadrates_vertical" />𓈇</seg><gap reason="lost" extent="unknown" /></line>
+				<line n="x+2"><gap reason="lost" extent="unknown" /><seg rendition="#vert"><gap reason="lost" quantity="0.75" unit="half_quadrates_horizontal" /><gap reason="illegible" quantity="0.75" unit="half_quadrates_horizontal" /><damage scope="#13">𓈖</damage></seg><seg rendition="#vert"><seg rendition="#hori">𓍛𓀭</seg>𓆑</seg><seg rendition="#vert">𓂋𓇾<seg rendition="#hori">𓈅𓏤</seg></seg>𓏇<seg rendition="#vert">𓏏𓏏</seg><seg rendition="#vert">𓂋𓂋𓂋</seg>𓄱<seg rendition="#vert">𓂧𓂋<seg rendition="#hori">𓍱𓏤</seg></seg><seg rendition="#vert">𓈖<seg rendition="#hori">𓊪𓎼</seg><seg rendition="#hori">𓆂𓍱</seg></seg><seg rendition="#vert">𓂋<seg rendition="#vert" rend="kerning">𓏏𓂝</seg>𓂋</seg>𓇓<seg rendition="#vert">𓏏𓉔</seg><seg rendition="#vert">𓃹𓈖<seg rendition="#hori">𓏸𓂋</seg></seg><seg rendition="#vert">𓐝𓈓<seg rendition="#hori">𓉔𓏥</seg></seg><seg rend="insert_bottom_left">𓎜𓏸</seg><seg rendition="#vert"><seg rend="stacking">𓍢𓈖</seg>𓂻<seg rendition="#vert" rend="kerning">𓏴𓂡</seg></seg><seg rendition="#vert">𓏠𓈖<seg rendition="#hori">𓇋𓇋</seg></seg><seg rendition="#vert"><seg rendition="#vert" rend="kerning">𓏴𓂡</seg><seg rendition="#hori">𓍱<unclear>𓏯</unclear></seg></seg><seg rendition="#vert">𓏏𓂋𓍱</seg><seg rendition="#vert"><gap reason="lost" quantity="0.5" unit="half_quadrates_horizontal" />𓊃𓈖𓏥</seg><damage scope="#12">𓄤</damage><damage scope="#12">𓇋</damage><damage scope="#12">𓇋</damage><seg rendition="#vert"><gap reason="lost" quantity="1.4" unit="half_quadrates_horizontal" /><damage scope="#24">𓂋</damage></seg><gap reason="lost" extent="unknown" /></line>
+				<line n="x+3"><gap reason="lost" extent="unknown" /><damage scope="#1">𓌙</damage><seg rendition="#vert">𓏲𓏰𓏰</seg><g ref="#O18A" /><seg rendition="#vert">𓎟<seg rendition="#vert" rend="kerning">𓐍𓂤</seg>𓐝</seg><seg rendition="#vert">𓉔𓂋𓏲</seg><seg rendition="#vert">𓂋𓁹𓊃𓈖</seg>𓏪𓇋<seg rendition="#vert">𓈖<seg rendition="#hori">𓁶𓏤</seg>𓂝𓏥</seg><seg rendition="#vert"><seg rendition="#hori">𓄣𓏤</seg>𓆑<seg rendition="#hori">𓎺𓈎</seg></seg><seg rendition="#vert">𓂻<seg rendition="#hori">𓁷𓏤</seg></seg><seg rendition="#vert"><seg rendition="#hori">𓆄𓆄𓆄</seg>𓊃𓈖</seg>𓏪<seg rendition="#vert">𓐝<seg rendition="#hori">𓄁𓇳</seg>𓎟</seg><seg rendition="#vert">𓂋𓏏𓂝𓈖</seg><seg rendition="#vert"><damage scope="#12"><unclear>𓂋</unclear></damage><seg rendition="#hori">𓊖𓏏</seg>𓎟</seg><seg rend="insert_bottom_left">𓆓<seg rendition="#vert">𓂝𓂋</seg></seg><seg rendition="#vert">𓂻𓊃𓈖𓏥</seg><seg rendition="#vert">𓂋<seg rendition="#hori">𓎺<unclear>𓊱</unclear></seg></seg><seg rend="insert_bottom_left">𓆓<seg rendition="#vert"><seg rendition="#hori">𓏏<unclear>𓏸</unclear></seg>𓊃𓈖𓏥</seg></seg><seg rendition="#vert">𓅨𓂋</seg><seg rendition="#vert">𓏲𓏏</seg><seg rendition="#vert">𓂦𓂋<seg rendition="#hori">𓏲𓏏</seg></seg><seg rendition="#vert">𓎁<seg rendition="#vert" rend="kerning">𓏴𓂡</seg></seg><seg rendition="#vert">𓈖𓆑<seg rend="insert_center">𓂘𓏌</seg></seg><seg rendition="#vert"><gap reason="illegible" quantity="0.2" unit="half_quadrates_horizontal" />𓈖𓊃𓈖𓏥</seg><damage scope="#12">𓇋</damage><damage scope="#12">𓅱</damage><damage scope="#12"><unclear>𓊹</unclear></damage><damage scope="#12">𓉗</damage><seg rendition="#vert"><gap reason="lost" quantity="0.75" unit="half_quadrates_vertical" /><damage scope="#12">𓉐</damage></seg><gap reason="lost" extent="unknown" /></line>
+				<line n="x+4"><gap reason="lost" extent="unknown" /><damage scope="#13"><seg rend="insert_bottom_right">𓋠<seg rendition="#vert">𓈒𓈒</seg></seg></damage>𓎛𓇋<seg rend="insert_bottom_right"><g ref="#U49" /><seg rendition="#vert">𓈒<seg rendition="#hori">𓈒𓈒</seg></seg></seg><seg rendition="#vert"><seg rend="insert_top_right">𓅨𓏩</seg>𓂋</seg><seg rendition="#vert">𓄑𓂋<seg rendition="#hori">𓐍𓏏</seg>𓎟</seg>𓏇<seg rendition="#vert">𓂝𓈚𓊃𓈖</seg>𓏪<seg rendition="#vert">𓂋<seg rendition="#hori">𓉗<seg rendition="#vert">𓏏𓉐</seg></seg></seg><seg rendition="#vert">𓊃<seg rendition="#hori">𓏌𓈒</seg>𓈖<seg rendition="#hori">𓏏𓏭</seg></seg>𓎛<seg rendition="#vert"><g ref="#Aa5A" />𓊪</seg>𓋹𓎜𓋴𓐬<seg rendition="#vert">𓇋𓈖</seg>𓍛𓀋<seg rendition="#vert">𓐝<seg rendition="#hori"><seg rendition="#vert">𓂓𓏏</seg>𓀋</seg></seg><seg rendition="#vert">𓍊𓏏</seg><seg rendition="#vert">𓈖𓅁𓏛</seg>𓄤<seg rendition="#vert">𓏲𓏰𓏰</seg>𓋴<seg rendition="#vert">𓐝<seg rendition="#hori">𓍱𓏤𓆄</seg></seg>𓋴<seg rendition="#vert">𓈍𓂝𓈖𓆑</seg>𓎛<seg rendition="#vert"><g ref="#Aa5A" />𓊪</seg>𓋹<seg rendition="#vert">𓂋𓊃𓂝𓊃</seg><seg rendition="#vert"><seg rend="insert_bottom_left"><seg rend="insert_top_right">𓄓𓏏</seg>𓈖</seg>𓆑</seg><seg rend="insert_center">𓉗𓊹</seg><seg rendition="#vert">𓏏𓉐</seg>𓏪<seg rendition="#vert">𓊖𓐝𓂜</seg><seg rendition="#vert">𓏏𓉐</seg>𓏪𓆼<damage scope="#12"><seg rend="insert_top_right">𓅱<unclear>𓏤</unclear></seg></damage><seg rendition="#vert"><damage scope="#12"><unclear><g ref="#R2B" /></unclear></damage>𓏥</seg><damage scope="#12">𓅓</damage><damage scope="#12">𓌳</damage><gap reason="lost" extent="unknown" /></line>
+				<line n="x+5"><gap reason="lost" extent="unknown" /><gap reason="illegible" quantity="1" unit="quadrates" /><unclear><g ref="#B1A" /></unclear>𓇋𓋴<seg rend="insert_bottom_left">𓅱𓏭</seg>𓄯𓇓𓇓<seg rendition="#vert">𓂋<seg rendition="#vert" rend="kerning">𓏏𓂝</seg>𓈖𓆑</seg><g ref="#R45" /><g ref="#R45" /><g ref="#R45" /><seg rendition="#vert"><seg rendition="#hori">𓈎𓏌</seg><seg rendition="#vert" rend="kerning">𓏴𓂡</seg>𓈖</seg><seg rendition="#vert">𓆱<seg rendition="#hori">𓐍𓏏</seg><seg rendition="#vert" rend="kerning">𓏴𓂡</seg></seg>𓋹𓍓𓋴<seg rendition="#vert">𓄑𓂋<seg rendition="#hori">𓐍𓏏</seg>𓎟</seg>𓄤<seg rendition="#vert">𓂋𓄫𓊃𓈖</seg>𓏪<seg rendition="#vert">𓂋𓊑</seg>𓀋<seg rendition="#vert"><seg rend="insert_top_right">𓅨𓏏</seg>𓂋</seg>𓊽𓊽<seg rendition="#vert">𓏲𓏏</seg><seg rendition="#vert"><unclear>𓌨</unclear>𓂋𓆑</seg>𓎜<seg rendition="#vert">𓄡𓂋𓂧</seg><seg rendition="#vert"><seg rend="insert_bottom_right">𓀔𓏥</seg>𓆑</seg><seg rend="insert_bottom_left">𓆓<seg rendition="#vert">𓏏𓈖</seg></seg>𓎜<seg rendition="#vert"><seg rend="insert_center">𓂘𓏌</seg>𓏛</seg>𓄤<seg rendition="#vert"><seg rendition="#hori">𓎺𓈎</seg>𓂻𓊃</seg><seg rendition="#vert">𓐝<seg rendition="#hori">𓄣𓏤</seg>𓈖</seg><seg rendition="#vert"><g ref="#A6H" />𓏥</seg><seg rendition="#vert">𓏌𓏤</seg>𓋐𓋐<g ref="#M138" />𓇇𓏇<seg rendition="#vert"><gap reason="illegible" quantity="0.8" unit="half_quadrates_horizontal" />𓊃𓈖</seg><gap reason="lost" extent="unknown" /></line>
+				<line n="x+6"><gap reason="lost" extent="unknown" /><seg rendition="#vert"><damage scope="#13">𓊃</damage><seg rendition="#hori"><gap reason="lost" quantity="0.8" unit="quarter_quadrates " />𓊪</seg><damage scope="#13">𓂋</damage></seg>𓋴𓋔𓏪<seg rend="stacking">𓎛𓂋</seg><seg rend="insert_bottom_left">𓊹𓐩</seg><seg rend="insert_bottom_left">𓊹𓐩</seg><seg rend="insert_bottom_left">𓆓<seg rendition="#vert">𓈖𓆑</seg></seg>𓀾𓏪𓋔<seg rend="insert_top_right"><seg rend="insert_bottom_left">𓅱𓏏</seg>𓏏</seg>𓀾𓏪<seg rendition="#vert">𓊃𓈖𓏥</seg><seg rendition="#vert">𓐝<seg rendition="#hori">𓏲𓏲</seg><seg rendition="#hori">𓏏𓏏</seg></seg>𓊢<seg rendition="#vert">𓊃𓂝𓂻</seg>𓂙<seg rendition="#vert">𓏌𓏏</seg><g ref="#A310" />𓋔<seg rendition="#vert">𓇓𓏏</seg><seg rendition="#vert">𓆤𓏏</seg><seg rend="cartouche"><seg rendition="#vert">𓊪𓏏</seg>𓍯<seg rendition="#vert">𓃭𓐝</seg>𓇋𓇋𓋴<seg rend="insert_bottom_left">𓆓<seg rendition="#hori">𓋹<seg rendition="#vert"><unclear>𓏸</unclear>𓏏</seg></seg></seg><seg rendition="#vert">𓊪𓏏</seg>𓎛𓌸𓇋𓇋</seg>𓊹<seg rendition="#vert">𓉔𓂋𓂻</seg><seg rendition="#vert">𓎟<seg rendition="#hori">𓄤𓄤𓄤</seg></seg><seg rendition="#vert">𓎡𓄿</seg>𓀁<seg rendition="#vert"><seg rendition="#hori">𓏲𓏏</seg>𓍷𓆑</seg><seg rend="cartouche"><seg rendition="#vert">𓊪𓏏</seg>𓍯<seg rendition="#vert">𓃭𓐝</seg>𓇋𓇋𓋴</seg>𓐩<seg rendition="#vert">𓏌𓏤</seg><seg rendition="#vert">𓂀<seg rendition="#hori">𓏏𓊖</seg></seg><seg rendition="#vert">𓊠𓂝𓆑</seg><seg rendition="#vert">𓊪𓏲</seg><seg rend="cartouche"><seg rendition="#vert">𓊪𓏏</seg>𓍯<seg rendition="#vert">𓃭𓐝</seg>𓇋𓇋𓋴</seg><seg rendition="#vert"><gap reason="lost" quantity="0.8" unit="half_quadrates_horizontal" /><damage scope="#123">𓆱</damage><seg rendition="#vert" rend="kerning">𓏴𓂡</seg></seg><seg rendition="#vert"><gap reason="lost" quantity="0.75" unit="half_quadrates_vertical" />𓏏</seg><gap reason="lost" extent="unknown" /></line>
+				<line n="x+7"><gap reason="lost" extent="unknown" /><gap reason="illegible" quantity="1" unit="quadrates" /><seg rendition="#vert"><seg rendition="#hori">𓊪𓏸</seg>𓎟</seg><seg rendition="#vert"><seg rendition="#hori">𓁷𓏤</seg>𓍷𓆑</seg>𓌞𓋴𓂙<seg rendition="#vert">𓏌𓏤</seg><g ref="#A310" />𓀙𓇋<seg rendition="#vert">𓊪𓏌</seg><seg rendition="#vert">𓐝𓊃<seg rendition="#hori">𓊪𓊖</seg></seg><seg rendition="#vert">𓏥𓐝<unclear>𓌨</unclear>𓂋</seg><seg rendition="#vert">𓏸𓉐</seg><seg rend="stacking">𓎛𓂋</seg><seg rendition="#vert">𓁹𓂋<seg rendition="#vert" rend="kerning">𓏏𓂝</seg></seg><g ref="#Q28A" /><seg rendition="#vert">𓐝𓂺𓊃𓈖</seg>𓏪<seg rendition="#vert">𓁹<seg rendition="#hori">𓏏𓏭</seg>𓊃𓈖</seg>𓏪<seg rendition="#vert"><seg rendition="#hori">𓁶𓂾</seg>𓎟</seg><seg rend="insert_top_right"><seg rend="insert_bottom_left">𓅱𓏏</seg>𓏏</seg>𓀾𓋔𓂔<g ref="#B1A" /><seg rendition="#vert">𓊃𓈖𓏥</seg><seg rendition="#vert"><seg rendition="#hori">𓏇𓇋</seg>𓁹</seg>𓋔𓏪𓊹<seg rendition="#vert">𓈈𓈈𓈈</seg><seg rendition="#vert">𓐝𓎳</seg>𓏪<seg rendition="#vert">𓁶𓏤</seg><unclear><g ref="#M64" /></unclear><seg rendition="#vert">𓏸𓏨</seg><seg rend="stacking">𓎛𓂋</seg><seg rendition="#vert"><seg rendition="#hori">𓉔𓏸</seg>𓈖<seg rendition="#vert" rend="kerning">𓈍𓂝</seg></seg>𓎜<seg rend="insert_top_right">𓄿𓏭</seg><seg rendition="#vert"><seg rendition="#hori">𓉔𓇳</seg>𓐝𓍷𓆑</seg>𓄱<seg rendition="#vert">𓏲𓏏</seg><seg rendition="#vert">𓏲𓏏</seg>𓄟𓋴𓋴<unclear><g ref="#B1A" /></unclear><seg rendition="#vert"><seg rendition="#vert" rend="kerning">𓐍𓂤</seg>𓈖</seg><seg rendition="#vert">𓇓𓏏</seg><seg rendition="#vert">𓆤𓏏</seg><seg rend="cartouche"><seg rendition="#vert">𓊪𓏏</seg>𓍯<gap reason="lost" quantity="1" unit="half_quadrates_horizontal" /><damage scope="#24">𓐝</damage><gap reason="lost" quantity="5" unit="quadrates" /></seg><gap reason="lost" extent="unknown" /></line>
+				<line n="x+8"><gap reason="lost" extent="unknown" /><g ref="#A50A" />𓋴𓄱𓌀<seg rendition="#vert">𓐝𓋞</seg><seg rendition="#vert">𓎔𓐝𓉻</seg><seg rendition="#vert"><seg rendition="#hori">𓏏𓉐</seg>𓎟𓈖𓇿</seg>𓄱<seg rendition="#vert">𓂋𓏥<seg rendition="#hori">𓉐𓊖</seg></seg><seg rendition="#vert">𓎟<seg rendition="#hori">𓁷𓏤</seg>𓍷</seg><seg rendition="#vert">𓆑𓊵𓐝</seg><seg rendition="#vert">𓃀𓉐</seg><seg rendition="#vert">𓂦𓂋</seg><seg rend="stacking">𓎛𓂋</seg><g ref="#O153C" />𓏪<seg rendition="#vert">𓏌𓏤</seg>𓊹𓊹𓊹<seg rendition="#vert">𓈈𓈈𓈈</seg><seg rendition="#vert">𓇋𓂋</seg>𓇋<seg rendition="#vert">𓂋𓆑<seg rendition="#hori">𓊖𓉐</seg></seg><seg rendition="#vert">𓎳𓏥</seg><seg rendition="#vert"><seg rend="insert_top_right">𓅨𓏩</seg>𓂋</seg><seg rendition="#vert">𓆒<seg rendition="#hori">𓊹𓄱</seg></seg><seg rendition="#vert"><seg rendition="#hori">𓏁<seg rendition="#vert">𓏏𓉐</seg></seg>𓆑</seg><g ref="#A51B" />𓋴<seg rendition="#vert">𓂋𓐠<seg rendition="#hori">𓏸𓏤</seg></seg><seg rendition="#vert">𓆑𓊛𓊃𓈖</seg>𓏪<seg rendition="#vert">𓐝<seg rendition="#hori">𓏲𓏲</seg><seg rendition="#hori">𓏏𓏏</seg></seg><seg rendition="#vert">𓊃𓈍𓂡</seg><g ref="#O153C" /><g ref="#A51A" />𓋴𓋔𓊹<seg rendition="#vert">𓉔𓂋𓂻</seg><seg rendition="#vert">𓎟<seg rendition="#hori">𓄤𓄤𓄤</seg></seg><seg rendition="#vert">𓄑𓂋𓊃𓈖</seg>𓏪<seg rendition="#vert">𓂋𓂋𓏏𓂝</seg><seg rendition="#vert">𓋷𓄿</seg>𓁎<seg rendition="#vert">𓏲𓏏</seg><g ref="#O153C" /><seg rendition="#vert">𓍿𓈖𓐝</seg><seg rendition="#vert"><gap reason="illegible" quantity="0.75" unit="half_quadrates_horizontal" /><gap reason="lost" quantity="0.75" unit="half_quadrates_horizontal" />𓂋</seg><seg rendition="#vert"><gap reason="lost" quantity="0.75" unit="half_quadrates_vertical" /><unclear>𓏸</unclear></seg><gap reason="lost" extent="unknown" /></line>
+				<line n="x+9"><gap reason="lost" extent="unknown" /><damage scope="#13">𓋖</damage><seg rendition="#vert">𓎟<seg rendition="#hori">𓁷𓏤</seg><seg rendition="#hori">𓁶𓏤</seg></seg><g ref="#O153C" /><seg rendition="#vert">𓍿𓈖𓐝</seg>𓄯𓋔<seg rendition="#vert">𓅨𓂋</seg><seg rendition="#vert">𓏏𓏏</seg><g ref="#I42" /><g ref="#I42" /><seg rendition="#vert">𓃹𓈖<seg rendition="#hori">𓁷𓏤</seg></seg><seg rendition="#vert">𓁶𓏤</seg><g ref="#O153C" />𓏪𓇋𓅱𓋖𓄱<seg rendition="#vert">𓁷𓄣</seg><seg rendition="#vert">𓂋𓂋𓂋</seg><seg rendition="#vert">𓇥𓂋𓈖<seg rendition="#hori">𓏏𓏭</seg></seg><seg rendition="#vert">𓊪𓊃𓂧</seg><g ref="#N8A" /><seg rendition="#vert"><seg rendition="#hori">𓍛𓅓</seg>𓆑</seg><seg rendition="#vert">𓊛𓆑𓐝</seg><seg rend="insert_center">𓉞𓏤</seg><seg rendition="#vert">𓊪𓏏</seg>𓎛𓄱<seg rendition="#vert">𓆱𓁹𓈖𓆑</seg><seg rendition="#vert"><seg rendition="#hori">𓇋<unclear>𓆇</unclear>𓀾</seg>𓎟</seg><seg rendition="#vert">𓈖<seg rendition="#hori">𓃀𓋴</seg></seg><seg rendition="#vert">𓂻𓏤</seg>𓇓𓀲<seg rendition="#vert">𓂋<seg rendition="#hori"><seg rend="insert_center">𓉗𓊹</seg><seg rendition="#vert">𓏏𓊖</seg></seg></seg><seg rendition="#vert">𓐍𓆑𓏏</seg><seg rendition="#vert">𓊏𓈖𓆑</seg>𓊑𓀋<seg rendition="#vert"><seg rend="insert_top_right">𓅨𓏏</seg>𓂋</seg><seg rendition="#vert">𓐝<seg rendition="#hori">𓏲𓏲</seg><seg rendition="#hori">𓏏𓏏</seg></seg><seg rendition="#vert">𓂋𓏏𓂝𓐝</seg><seg rendition="#vert"><seg rendition="#hori">𓐝𓏤</seg>𓁷𓇯</seg><seg rendition="#vert">𓈖<seg rendition="#hori"><unclear>𓊪</unclear><unclear><g ref="#Aa5a" /></unclear><unclear>𓏏</unclear></seg>𓈖<seg rendition="#hori">𓏏𓏭 </seg></seg>𓅓𓊀𓋼𓏪𓇋<seg rendition="#vert">𓊪𓏌</seg>𓄱<seg rendition="#vert">𓂝<seg rendition="#hori">𓌙𓌙𓌙</seg></seg><seg rendition="#vert"><damage scope="#24">𓈖</damage><seg rendition="#hori">𓋖𓏌</seg></seg><gap reason="lost" extent="unknown" /></line>
+				<line n="x+10"><gap reason="lost" extent="unknown" /><damage scope="#13">𓇇</damage><seg rendition="#vert">𓁷𓏤</seg><seg rendition="#vert"><seg rendition="#vert" rend="kerning">𓏏𓂝</seg>𓄑<g ref="#H31" /></seg>𓋴𓋁<seg rendition="#vert">𓊠𓂝𓆑</seg><seg rendition="#vert">𓊪𓏲</seg>𓅒𓋴𓌉<seg rend="insert_bottom_left">𓆓<g ref="#N8A" /></seg>𓋓𓋘<seg rendition="#vert">𓇥𓂋𓈖<seg rendition="#hori">𓏏𓏭</seg></seg><seg rendition="#vert">𓃹𓈖</seg><seg rendition="#vert">𓇺𓇺𓇺𓇺</seg><seg rendition="#vert">𓈚<seg rend="insert_bottom_left">𓄓𓇳</seg></seg><seg rendition="#vert"><seg rendition="#hori">𓉔𓏸</seg><seg rendition="#hori">𓄟𓋴 </seg></seg>𓊹𓄤𓋹<seg rend="insert_bottom_left">𓆓<seg rendition="#vert">𓏏𓈖</seg></seg>𓊽𓊽𓍘𓄱𓎳<seg rendition="#vert"><seg rendition="#vert" rend="kerning">𓈍𓂝</seg>𓐝</seg><g ref="#G7D" /><seg rendition="#vert">𓈅𓈇</seg><seg rendition="#vert">𓈅𓈇</seg><seg rendition="#vert">𓈅𓈇</seg><seg rendition="#vert">𓌨𓄂</seg>𓏇<seg rendition="#vert"><seg rendition="#hori">𓏏𓏏</seg>𓂋𓂋𓂋</seg>𓋔<seg rendition="#vert">𓇺𓇺<g ref="#M8A" /></seg><seg rendition="#vert">𓏏<unclear>𓏸</unclear></seg><seg rendition="#vert">𓎆𓏼𓏽</seg><seg rendition="#vert">𓁹𓈖𓆑</seg>𓇋<seg rendition="#vert"><unclear>𓆇</unclear>𓏲</seg>𓀾<seg rendition="#vert">𓏌𓏤</seg>𓇓<seg rendition="#vert"><seg rendition="#vert" rend="kerning">𓈍𓂝</seg>𓐝</seg><seg rendition="#vert">𓊏<seg rendition="#vert" rend="kerning">𓊪𓂡</seg></seg>𓋔𓀋<seg rendition="#vert">𓇓𓏏</seg>𓇋𓇋𓅖<seg rendition="#vert">𓏏𓆑𓏤𓆑</seg>𓇋𓇋𓋴<seg rendition="#vert">𓂋𓆑<seg rendition="#hori">𓏴𓏤</seg></seg>𓄱<seg rendition="#vert"><seg rendition="#hori">𓐍𓏏</seg>𓏛𓎟</seg><seg rendition="#vert"><damage scope="#2"><unclear>𓆀</unclear></damage>𓏥</seg><seg rendition="#vert"><damage scope="#124">𓅨</damage>𓂋</seg><gap reason="lost" extent="unknown" /></line>
+				<line n="x+11"><gap reason="lost" extent="unknown" /><seg rendition="#vert">𓍊𓏏</seg>𓇋𓅱𓅖𓇋𓇋<seg rendition="#vert">𓁹<seg rendition="#hori">𓏲𓏏</seg><seg rendition="#hori">𓉐𓇳</seg></seg>𓏪𓇋<seg rendition="#vert">𓊪𓏌</seg><seg rendition="#vert">𓇳𓎆</seg><seg rendition="#vert">𓏼𓏽</seg><seg rendition="#vert"><seg rend="insert_bottom_left">𓄓𓇳</seg>𓐝</seg><seg rendition="#vert">𓇺𓇼<seg rendition="#hori">𓏏<unclear>𓏸</unclear></seg>𓎟</seg>𓄱𓎳𓅓<seg rendition="#vert">𓆄𓉐</seg><seg rendition="#vert">𓆄𓉐</seg><seg rendition="#vert">𓆄𓉐</seg><seg rendition="#vert">𓏌𓏤</seg>𓆭<seg rendition="#vert">𓏏𓊖</seg>𓇋𓅱<seg rendition="#vert">𓄫𓊃𓈖𓏥</seg>𓄱<seg rendition="#vert">𓏲𓏏</seg><seg rendition="#vert">𓏲𓏏</seg>𓎛<seg rendition="#vert">𓂝<seg rendition="#hori">𓐍<g ref="#Q7A" /></seg></seg>𓋴<seg rendition="#vert"><unclear>𓎼</unclear>𓂋<g ref="#H31" /></seg><seg rendition="#vert">𓍿<seg rend="insert_bottom_left">𓆓𓏥</seg></seg>𓎜<seg rendition="#vert">𓁹<seg rendition="#hori">𓐍𓏏</seg>𓎟</seg><seg rend="insert_top_right"><seg rend="insert_bottom_left">𓅱𓏏</seg>𓏏</seg>𓀾<seg rendition="#vert">𓈖𓁹𓐝</seg><seg rendition="#vert">𓎳𓏥</seg><seg rendition="#vert">𓐝<seg rend="stacking"><unclear>𓎟</unclear>𓍢</seg></seg>𓇋<seg rendition="#vert">𓊪𓏌</seg><seg rendition="#vert">𓁶𓏤</seg><seg rendition="#vert">𓇺<seg rendition="#hori">𓏤𓇼<unclear>𓐍</unclear></seg>𓎟</seg><seg rendition="#vert"><seg rendition="#hori">𓐍𓏏</seg>𓏛𓎟</seg><seg rendition="#vert">𓁹<seg rendition="#hori">𓏲𓏏</seg>𓐝</seg><seg rendition="#vert">𓎳𓏥</seg>𓇋<seg rendition="#vert">𓊪𓏌</seg><seg rend="stacking">𓌫𓋴</seg>𓇋𓅱<seg rendition="#vert">𓊃<seg rendition="#hori">𓏤𓀀</seg>𓎟</seg><seg rendition="#vert">𓁹<seg rendition="#hori">𓇼𓏏</seg>𓊃𓈖</seg>𓏪𓅓<damage scope="#12"><seg rend="insert_center">𓉗𓊹</seg></damage><seg rendition="#vert"><gap reason="lost" quantity="0.4" unit="half_quadrates_vertical" /><gap reason="illegible" quantity="0.4" unit="half_quadrates_vertical" />𓏏</seg><gap reason="lost" extent="unknown" /></line>
+				<line n="x+12"><gap reason="lost" extent="unknown" /><seg rend="cartouche"><gap reason="lost" quantity="1" unit="half_quadrates_vertical" /><damage scope="#13">𓍯</damage><seg rendition="#vert">𓃭𓐝</seg>𓇋𓇋𓋴<seg rend="insert_bottom_left">𓆓<seg rendition="#hori">𓋹<seg rendition="#vert">𓏸𓏏</seg></seg></seg><seg rendition="#vert">𓊪𓏏</seg>𓎛𓇋𓇋</seg>𓊹<seg rendition="#vert">𓉔𓂋𓂻</seg><seg rendition="#vert">𓎟<seg rendition="#hori">𓄤𓄤𓄤</seg></seg><seg rendition="#vert">𓁶𓏤</seg>𓆳<seg rendition="#vert">𓏏𓏤</seg><g ref="#M8A" /><seg rendition="#vert">𓂝𓅓</seg>𓌑<g ref="#M8A" /><seg rendition="#vert">𓇳𓏤</seg>𓄤<seg rendition="#vert">𓏏𓂋</seg><seg rendition="#vert"><seg rendition="#hori">𓉔𓏸</seg>𓐃</seg><seg rendition="#vert" rend="kerning">𓎔𓆰</seg><seg rendition="#vert">𓂋<seg rendition="#hori">𓁶𓏤</seg>𓊃𓈖</seg>𓏪𓋴𓎳𓆼<seg rendition="#vert">𓏲𓏰𓏰</seg><seg rendition="#vert"><unclear><g ref="#R2B" /></unclear>𓏥</seg>𓋴<seg rendition="#vert"><hi rend="reversed">𓈎</hi>𓂋<g ref="#H31" /></seg><seg rendition="#vert"><unclear>𓄶</unclear>𓏨</seg>𓎜<seg rendition="#vert"><seg rendition="#hori">𓐍𓏏</seg>𓏛𓎟</seg><seg rendition="#vert">𓏏𓏲</seg>𓀾<seg rendition="#vert">𓈖𓁹<seg rendition="#hori">𓏏𓏭</seg></seg>𓀆𓀆𓀆<seg rendition="#vert">𓏌𓏤</seg><seg rendition="#vert">𓆄𓉐</seg><seg rendition="#vert">𓆄𓉐</seg><seg rendition="#vert">𓆄𓉐</seg>𓄱<seg rendition="#vert">𓂋𓏥<seg rendition="#hori">𓉔𓊖</seg></seg><seg rendition="#vert">𓎟<seg rendition="#hori">𓁷𓏤</seg>𓍷</seg>𓀋<seg rendition="#vert">𓎡𓄿</seg>𓁎<seg rendition="#vert"><seg rendition="#hori">𓏲𓏏</seg>𓊃𓈖𓏥</seg><seg rend="insert_bottom_left">𓊹𓍛</seg><seg rendition="#vert">𓉔𓂋𓂻</seg><seg rendition="#vert">𓎟<seg rendition="#hori">𓄤𓄤𓄤</seg></seg>𓄱<seg rendition="#vert">𓉔𓂋𓏲</seg>𓇋𓅱𓊑𓏪𓀆𓏪<seg rendition="#vert">𓈖𓊃𓈖𓏥</seg>𓇋𓅓𓇋𓇋<damage scope="#12">𓋴</damage><seg rendition="#vert"><gap reason="lost" quantity="1.2" unit="half_quadrates_vertical" /><gap reason="illegible" quantity="0.8" unit="half_quadrates_vertical" /></seg></line>
+				<line n="x+13"><gap reason="lost" extent="unknown" /><seg rendition="#vert"><gap reason="lost" quantity="0.75" unit="half_quadrates_vertical" />𓏏</seg>𓊑𓀆𓋔𓊹<seg rendition="#vert">𓉔𓂋𓂻</seg><seg rendition="#vert">𓎟<seg rendition="#hori">𓄤𓄤𓄤</seg></seg><seg rendition="#vert">𓁷𓏤</seg><seg rendition="#vert"><seg rendition="#hori">𓐍𓏏</seg>𓐝𓍶</seg>𓀮<gap reason="illegible" quantity="1" unit="quadrates" /><seg rendition="#vert">𓂧<seg rendition="#hori">𓏏𓏤</seg>𓊃𓈖</seg>𓏪𓇋𓋴𓇋<seg rendition="#vert">𓂋<seg rendition="#hori">𓏤𓏤</seg>𓆑</seg>𓇓𓅱<seg rendition="#vert">𓃹𓈖𓊃</seg>𓅓<seg rendition="#vert">𓂝𓂝<seg rendition="#hori">𓏲𓏭</seg></seg><seg rendition="#vert">𓃹𓈖𓈖</seg>𓇋𓇋<seg rendition="#vert">𓁎𓏥</seg><seg rendition="#vert">𓈖<seg rendition="#hori">𓏏𓏭</seg>𓊃𓈖</seg>𓏪𓋁𓃀𓁎𓋴𓊢<seg rendition="#vert">𓂝𓂻</seg>𓏇<seg rendition="#vert">𓏏𓏏</seg><g ref="#O153C" /><seg rendition="#vert">𓏏𓏌</seg>𓋔𓊹<seg rendition="#vert">𓉔𓂋𓂻</seg><seg rendition="#vert">𓎟<seg rendition="#hori">𓄤𓄤𓄤</seg></seg><seg rendition="#vert">𓂋𓂋<seg rendition="#vert" rend="kerning">𓏏𓂝</seg></seg><seg rendition="#vert">𓃹𓈖𓈖</seg><seg rendition="#vert">𓊃𓐝<seg rendition="#hori">𓉐𓏤</seg></seg><seg rendition="#vert">𓊃𓈖𓏥</seg>𓄱<seg rendition="#vert"><seg rendition="#hori">𓏲𓏲</seg>𓊃𓈖</seg>𓏪<seg rendition="#vert">𓁹𓎟𓏥</seg><seg rendition="#vert"><seg rendition="#vert" rend="kerning">𓈍𓂝</seg>𓏥</seg>𓇋<seg rendition="#vert">𓉐𓏌</seg><seg rendition="#vert">𓁶𓏤</seg><seg rendition="#vert">𓇺𓇼𓇳</seg><seg rendition="#vert">𓁶𓏤</seg>𓆳<seg rendition="#vert">𓏏𓏤</seg><seg rendition="#vert">𓂋𓂋<seg rendition="#vert" rend="kerning">𓏏𓂝</seg></seg><seg rendition="#vert">𓋷𓏲</seg><seg rendition="#vert">𓁎<seg rendition="#hori">𓏲𓏏</seg></seg><seg rendition="#vert">𓃹𓈖𓈖</seg>𓏶<seg rendition="#vert">𓐝𓏲𓏥</seg><seg rendition="#vert">𓇾<seg rendition="#hori">𓈅𓏺</seg><seg rendition="#hori">𓉕<seg rendition="#vert">𓏏𓊖</seg></seg></seg><seg rendition="#vert"><seg rendition="#hori">𓁷𓏤</seg>𓂦𓂋</seg></line>
+				<line n="x+14"><gap reason="lost" extent="unknown" /><damage scope="#12">𓋴</damage>𓆼<seg rendition="#vert">𓏲𓏰𓏰</seg>𓁎<seg rendition="#vert">𓊪𓏌</seg><seg rendition="#vert">𓁷𓏤</seg>𓊢<seg rendition="#vert">𓂝<seg rendition="#hori">𓇋𓇋</seg></seg>𓉸<seg rendition="#vert">𓈖<seg rendition="#hori">𓏏𓏭</seg>𓉻<seg rendition="#hori">𓏏𓉐</seg></seg><seg rendition="#vert">𓌗𓐝</seg>𓏟<seg rendition="#vert">𓈖<seg rendition="#hori">𓊹𓌃</seg></seg>𓏪𓏟𓋔<seg rendition="#vert">𓈚𓂝</seg>𓇋𓇋𓄓𓋴𓆼𓇋𓇋<seg rendition="#vert" rend="kerning">𓄓𓋔</seg>𓇇<seg rendition="#vert">𓏲𓏰𓏰</seg><seg rendition="#vert">𓎟𓎟</seg><seg rendition="#vert">𓁎𓏽</seg><seg rendition="#vert">𓂋𓏏𓂝</seg>𓊢<seg rendition="#vert">𓂝𓂻𓆑</seg>𓅓<seg rendition="#vert">𓆄𓉐</seg><seg rendition="#vert">𓆄𓉐</seg><seg rendition="#vert">𓆄𓉐</seg><seg rendition="#vert">𓐝𓂋𓏥</seg><seg rendition="#vert">𓉔<unclear>𓊖</unclear></seg><seg rendition="#vert">𓎟<seg rendition="#hori">𓁷𓏤</seg>𓍷</seg>𓀋<seg rend="insert_bottom_right">𓄱𓏤</seg><seg rendition="#vert">𓎔𓏤</seg><seg rendition="#vert">𓎔𓏮</seg><seg rendition="#vert">𓎔𓏥</seg><seg rendition="#vert">𓂋<seg rendition="#hori">𓐝𓏤</seg></seg>𓂙<seg rendition="#vert">𓏌𓏏</seg><g ref="#A296B" />𓋔<seg rendition="#vert">𓇓𓏏</seg><seg rendition="#vert">𓆤𓏏</seg><seg rend="cartouche"><seg rendition="#vert">𓊪𓏏</seg><seg rendition="#vert">𓃭𓐝</seg>𓇋𓇋𓋴<seg rend="insert_bottom_left">𓆓<seg rendition="#hori">𓋹<seg rendition="#vert">𓏸𓏏</seg></seg></seg><seg rendition="#vert">𓊪𓏏</seg>𓎛𓌸𓇋𓇋</seg>𓊹<seg rendition="#vert">𓉔𓂋𓂻</seg><seg rendition="#vert">𓎟<seg rendition="#hori">𓄤𓄤𓄤</seg></seg></line>
+			</zone>
+			<zone n="Demotic_version">
+				<!-- currentely impossible to encode -->
+			</zone>
+			<zone n="Greek_version">
+				<line n="1">ΒΑΣΙΛΕΥΟΝΤΟΣΤΟΥΝΕΟΥΚΑΙΠΑΡΑΛΛΒΟΝΤΟΣΤΗΝΒΛΣΙΛΕΙΑΝΠΑΡΑΤΟΥΠΑΤΡΟΣΚΥΡΙΟΥΒΑΣΙΛΕΙΩΝΜΕΓΑΛΟΔΟΞΟΥΤΟΥΤΗΝΑΙΓΥΠΤΟΝΚΑΤΑΣΤΗΣΑΜΕΝΟΥΚΑΙΤΑΠΡΟΣΤΟΥΣ</line>
+				<line n="2">ΘΕΟΥΣΕΥΣΕΒΘΥΣΑΝΤΙΠΑΛΩΝΥΠΕΡΤΕΡΟΥΤΟΥΤΟΝΒΙΟΝΤΩΝΑΝΘΡΩΠΩΝΕΠΛΝΟΡΟΩΣΑΝΤΟΣΚΥΡΙΟΥΤΡΙΑΚΟΝΤΑΕΤΗΡΙΔΩΝΚΛΟΛΠΕΡΟΗΦΑΙΣΤΟΣΟΜΕΓΑΣΒΑΣΙΛΕΩΣΚΑΟΑΠΕΡΟΗΛΙΟΣ</line>
+				<line n="3">ΜΕΓΑΣΒΑΣΙΛΕΥΣΤΩΝΤΕΑΝΩΚΑΙΤΩΝΚΑΤΩΧΩΡΩΝΕΚΓΟΝΟΥΟΕΩΝΦΙΛΟΠΑΤΟΡΩΝΟΝΟΗΦΛΙΣΤΟΣΕΔΟΚΙΜΑΣΕΝΩΙΟΗΛΙΟΣΕΔΩΚΕΝΤΗΝΝΙΚΗΝΕΙΚΟΝΟΣΖΩΣΗΣΤΟΥΔΙΟΣΥΙΟΥΤΟΥΗΛΙΟΥΠΤΟΛΕΜΑΙΟΥ</line>
+				<line n="4">ΑΙΩΝΟΒΙΟΥΗΓΛΠΗΜΕΝΟΥΥΠΟΤΟΥΦΘΑΕΤΟΥΣΕΝΑΤΟΥΕΦΙΕΡΕΩΣΑΕΤΟΥΤΟΥΑΕΤΟΥΑΛΕΞΛΝΔΡΟΥΚΑΙΟΕΩΝΣΩΤΗΡΩΝΚΑΙΘΕΩΝΑΔΕΛΦΩΝΚΑΙΘΕΩΝΕΥΕΡΓΕΤΩΝΚΑΙΘΕΩΝΦΙΛΟΠΑΤΟΡΩΝΚΑΙ</line>
+				<line n="5">ΘΕΟΥΕΠΙΦΑΝΟΥΣΕΥΧΑΡΙΣΤΟΥΑΘΛΟΦΟΡΟΥΒΕΡΕΝΙΚΗΣΕΥΕΡΓΕΤΙΔΟΣΠΥΡΡΛΣΤΗΣΦΙΛΙΝΟΥΚΑΝΗΦΟΡΟΥΑΡΣΙΝΟΗΣΦΙΛΑΔΕΛΦΟΥΑΡΕΙΑΣΤΗΣΔΙΟΓΕΝΟΥΣΙΕΡΕΙΛΣΑΡΣΙΝΟΗΣΦΙΛΟΠΑΤΟΡΟΣΕΙΡΗΝΗΣ</line>
+				<line n="6">ΤΗΣΠΤΟΛΕΜΛΙΟΥΜΗΝΟΣΞΑΝΔΙΚΟΥΤΕΤΡΑΔΙΛΙΓΥΠΤΙΩΝΔΕΜΕΧΕΙΡΟΚΤΩΚΑΙΔΕΚΛΤΗΙΨΗΦΙΣΜΑΟΙΑΡΧΙΕΡΕΙΣΚΑΙΠΡΟΦΗΤΛΙΚΛΙΟΙΕΙΣΤΟΑΔΥΤΟΝΕΙΞΠΟΡΕΥΟΜΕΝΟΙΠΡΟΣΤΟΝΣΤΟΛΙΣΜΟΝΤΩΝ</line>
+				<line n="7">ΘΕΩΝΚΛΙΠΤΕΡΟΦΟΡΛΙΚΛΙΙΕΡΟΓΡΛΜΜΑΤΕΙΣΚΛΙΟΙΛΛΛΟΙΙΕΡΕΙΣΠΛΝΤΕΣΟΙΑΠΛΝΤΗΣΛΝΤΕΣΕΚΤΩΝΚΑΤΛΤΗΝΧΩΡΛΝΙΕΡΩΝΕΙΣΜΕΜΦΙΝΤΩΙΒΛΣΙΛΕΙΠΡΟΣΤΗΝΠΑΝΗΓΥΡΙΝΤΗΣΠΑΡΑΛΗΨΕΩΣΤΗΣ</line>
+				<line n="8">ΒΑΣΙΑΕΙΑΣΤΗΣΠΤΟΛΕΜΛΙΟΥΛΙΩΝΟΒΙΟΥΗΓΛΠΗΜΕΝΟΥΥΠΟΤΟΥΦΘΛΘΕΟΥΕΠΙΦΛΝΟΥΣΕΥΧΛΡΙΣΤΟΥΗΝΠΛΡΕΛΛΒΕΝΠΛΡΛΤΟΥΠΑΤΡΟΣΑΥΤΟΥΣΥΝΛΧΟΕΝΤΕΣΕΝΤΩΙΕΝΜΕΜΦΕΗΕΡΩΙΤΗΙΗΜΕΡΛΙΤΛΥΤΗΙΕΙΠΛΝ</line>
+				<line n="9">ΕΠΕΙΔΗΒΛΣΙΛΕΥΣΠΤΟΛΕΜΛΙΟΣΛΙΩΝΟΒΙΟΣΗΓΛΠΗΜΕΝΟΣΥΠΟΤΟΥΦΟΛΟΕΟΣΕΠΙΦΛΝΗΣΕΥΧΛΡΙΣΤΟΣΟΕΓΒΛΣΙΛΕΩΣΠΤΟΛΕΜΑΙΟΥΚΑΙΒΛΣΙΛΙΣΣΗΣΛΡΣΙΝΟΗΣΟΕΩΝΦΙΛΟΠΛΤΟΡΩΝΚΛΤΛΠΟΛΛΛΕΥΕΡΓΕΤΗΚΕΝΤΛΟΙΕΡΛΚΛΙ</line>
+				<line n="10">ΤΟΥΣΕΝΑΥΤΟΙΣΟΝΤΑΣΚΑΙΤΟΥΣΥΠΟΤΗΝΕΛΥΤΟΥΒΑΣΙΛΕΙΛΝΤΛΣΣΟΜΕΝΟΥΣΑΠΛΗΤΛΣΥΠΛΡΧΩΝΟΕΟΣΕΚΟΕΟΥΚΛΙΟΕΑΣΚΛΟΛΠΕΡΩΡΟΣΟΤΗΣΙΣΙΟΣΚΛΙΟΣΙΡΙΟΣΥΙΟΣΟΕΠΛΜΥΝΛΣΤΩΙΠΑΤΡΙΛΥΤΟΥΟΣΙΡΕΙΤΛΠΡΟΣΟΕΟΥΣ</line>
+				<line n="11">ΕΥΕΡΓΕΤΙΚΩΣΔΙΛΚΕΙΜΕΝΟΣΛΝΑΤΕΟΕΙΚΕΝΕΙΣΤΛΙΕΡΑΑΡΓΥΡΙΚΑΣΤΕΚΛΙΣΙΤΙΧΛΣΠΡΟΣΟΔΟΥΣΚΛΙΔΛΠΑΝΑΣΠΟΛΛΛΣΥΠΟΜΕΜΕΝΗΚΕΝΕΝΕΚΑΤΟΥΤΗΝΑΙΓΥΠΤΟΝΕΙΣΕΥΔΙΛΝΛΓΛΓΕΙΝΚΑΙΤΛΙΕΡΛΚΛΥΛΣΤΗΣΛΣΟΛΙ</line>
+				<line n="12">ΤΛΙΣΤΕΕΛΥΤΟΥΔΥΝΛΜΕΣΙΝΠΕΦΙΛΛΝΔΡΩΠΗΚΕΠΛΣΑΙΣΚΑΙΛΠΟΤΩΝΥΠΛΡΧΟΥΣΩΝΕΝΛΙΓΥΠΤΩΙΠΡΟΣΟΔΩΝΚΛΙΦΟΡΟΛΟΓΙΩΝΤΙΝΛΣΜΕΝΕΙΣΤΕΛΟΣΛΦΗΚΕΝΛΛΛΛΣΔΕΚΕΚΟΥΦΙΚΕΝΟΠΩΣΟΤΕΛΛΟΣΚΛΙΟΙΛΛΛΟΙΠΛΝΤΕΣΕΝ</line>
+				<line n="13">ΕΥΘΗΝΙΛΙΩΣΙΝΕΠΙΤΗΣΕΛΥΤΟΥΒΛΣΙΛΕΙΛΣΤΑΤΕΒΛΣΙΛΙΚΛΟΦΕΙΛΗΜΑΤΛΛΠΡΟΣΩΕΙΛΟΝΟΙΕΝΛΙΓΥΠΤΩΙΚΛΙΟΙΕΝΤΗΙΛΟΙΠΗΙΒΛΣΙΑΕΙΛΙΛΥΤΟΥΟΝΤΛΠΟΛΛΛΤΩΙΠΛΗΟΕΙΛΦΗΚΕΝΚΛΙΤΟΥΣΕΝΤΛΙΣΦΥΛΛΚΛΙΣ</line>
+				<line n="14">ΑΠΗΓΜΕΝΟΥΣΚΛΙΤΟΥΣΕΝΛΙΤΙΑΙΣΟΝΤΛΣΕΚΠΟΛΛΟΥΧΡΟΝΟΥΑΠΕΛΥΣΕΤΩΝΕΝΚΕΚΛΗΜΕΝΩΝΠΡΟΣΕΤΛΞΕΔΕΚΛΙΤΛΣΠΡΟΣΟΔΟΥΣΤΩΝΙΕΡΩΝΚΛΙΤΑΣΔΙΔΟΜΕΝΛΣΕΙΣΛΥΤΛΚΑΤΕΝΙΛΥΤΟΝΣΥΝΤΑΞΕΙΣΣΙΤΙ</line>
+				<line n="15">ΚΛΣΤΕΚΑΙΛΡΓΥΡΙΚΛΣΟΜΟΙΩΣΔΕΚΛΙΤΑΣΚΛΘΗΚΟΥΣΛΣΛΠΟΜΟΙΡΛΣΤΟΙΣΘΕΟΙΣΛΠΟΤΕΤΗΣΛΜΠΕΛΙΤΙΔΟΣΓΗΣΚΛΙΤΩΝΠΛΡΛΔΕΙΣΩΝΚΑΙΤΩΝΛΛΛΩΝΤΩΝΥΠΛΡΞΛΝΤΩΝΤΟΙΣΟΕΟΙΣΕΠΙΤΟΥΠΛΤΡΟΣΛΥΤΟΥ</line>
+				<line n="16">ΜΕΝΕΙΝΕΠΙΧΩΡΛΣΠΡΟΣΕΤΑΞΕΝΔΕΚΛΙΠΕΡΙΤΩΝΙΕΡΕΩΝΟΠΩΣΜΗΘΕΝΠΛΕΙΟΝΔΙΔΩΣΙΝΕΙΣΤΟΤΕΛΕΣΤΙΚΟΝΟΥΕΤΑΣΣΟΝΤΟΕΩΣΤΟΥΠΡΩΤΟΥΕΤΟΥΣΕΠΙΤΟΥΠΑΤΡΟΣΑΥΤΟΥΑΠΕΛΥΣΕΝΔΕΚΛΙΥΟΥΣΕΚΤΩΝ</line>
+				<line n="17">ΙΕΡΩΝΕΟΝΩΝΤΟΥΚΛΤΕΝΙΛΥΤΟΝΕΙΣΛΛΕΞΛΝΔΡΕΙΑΝΚΑΤΑΠΛΟΥΠΡΟΣΕΤΛΞΕΝΔΕΚΛΙΤΗΝΣΥΛΛΗΨΙΝΤΩΝΕΙΣΤΗΝΝΑΥΤΕΙΑΝΜΗΠΟΙΕΙΣΟΛΙΤΩΝΤΕΙΣΤΟΒΛΣΙΑΙΚΟΝΣΥΝΤΕΛΟΥΜΕΝΩΝΕΝΤΟΙΣΙΕΡΟΙΣΒΥΣΣΙΝΩΝ</line>
+				<line n="18">ΟΟΟΝΙΩΝΛΠΕΛΥΣΕΝΤΛΔΥΟΜΕΡΗΤΑΤΕΕΓΛΕΛΕΙΜΜΕΝΛΠΛΝΤΑΕΝΤΟΙΣΠΡΟΤΕΡΟΝΧΡΟΝΟΙΣΛΠΟΚΛΤΕΣΤΗΣΕΝΕΙΣΤΗΝΚΛΟΗΚΟΥΣΑΝΤΛΞΙΝΦΡΟΝΤΙΖΩΝΟΠΩΣΤΑΕΙOΙΣΜΕΝΑΣΥΝΤΕΛΗΤΑΙΤOIΞΟΕΟΙΣΚΛΤΛΤΟ</line>
+				<line n="19">ΠΡΟΣΗΚΟΝΟΜΟΙΩΣΔΕΚΛΙΤΟΔΙΚΛΙΟΝΠΑΣΙΝΑΠΕΝΕΙΜΕΝΚΑΘΑΠΕΡΕΡΜΗΣΟΜΕΓΛΣΚΛΙΜΕΓΛΣΠΡΣΕΤΑΞΕΝΔΕΚΑΙΤΟΥΣΚΛΤΑΠΟΡΕΥΟΜΕΝΟΥΣΕΚΤΕΤΩΝΜΑΧΙΜΩΝΚΛΙΤΩΝΛΛΛΩΝΤΩΝΛΛΛΟΤΡΙΛ</line>
+				<line n="20">ΦΡΟΝΗΣΑΝΤΩΝΕΝΤΟΙΣΚΛΤΛΤΗΝΤΑΡΑΧΗΝΚΑΙΡΟΙΣΚΑΤΕΛΟΟΝΤΑΣΜΕΝΕΙΝΕΠΙΤΩΝΙΔΙΩΝΚΤΗΣΕΩΝΠΡΟΕΝΟΗΘΗΔΕΚΑΙΟΠΩΣΕΞΑΠΟΣΤΑΛΩΣΙΝΔΥΝΑΜΕΙΣΙΠΠΙΚΛΙΤΕΚΛΙΠΕΖΙΚΛΙΚΛΙΝΗΕΣΕΠΙΤΟΥΣΕΠΕΛΟΟΝΤΛΣ</line>
+				<line n="21">ΕΠΙΤΗΝΑΙΓΥΠΤΟΝΚΑΤΑΤΕΤΗΝΘΑΛΑΣΣΑΝΚΑΙΤΗΝΗΠΕΙΡΟΝΥΠΟΜΕΙΝΛΣΔΑΠΑΝΑΣΑΡΓΥΡΙΚΛΣΤΕΚΛΙΣΙΤΙΚΛΣΜΕΓΛΛΛΣΟΠΩΣΤΑΟΙΕΡΛΚΑΙΟΙΕΝΛΥΤΗΙΠΛΝΤΑΣΕΝΛΣΦΑΛΕΙΛΙΩΣΙΝΠΛΡΛΓΙΝΟΜΕ</line>
+				<line n="22">ΝΟΣΔΕΚΑΙΕΙΣΛΥΚΩΝΠΟΛΙΝΤΗΝΕΝΤΩΙΒΟΥΣΙΡΙΤΗΙΗΗΝΚΑΤΕΙΛΗΜΜΕΝΗΚΛΙΩΧΥΡΩΜΕΝΗΠΡΟΣΠΟΛΙΟΡΚΙΛΝΟΠΛΩΝΤΕΠΑΡΛΟΕΖΕΙΔΑΨΙΛΕΣΤΕΡΑΙΚΑΙΤΗΙΛΛΛΗΙΧΟΡΗΠΑΙΠΛΣΗΙΩΣΛΝΕΚΠΟΛΛΟΥ</line>
+				<line n="23">ΧΟΝΟΥΣΥΝΕΣΤΗΚΥΙΑΣΤΗΣΑΛΛΟΤΡΙΟΤΗΤΟΣΤΟΙΣΕΠΙΣΥΝΑΧΘΕΙΣΙΝΕΙΣΑΥΤΗΝΑΣΕΒΕΣΙΝΟΙΗΣΑΝΕΙΣΤΕΤΛΙΕΡΑΚΑΙΤΟΥΣΕΝΛΙΓΥΠΤΩΙΚΛΤΟΙΚΟΥΝΤΛΣΠΟΛΛΛΚΛΚΑΣΥΝΤΕΤΕΑΕΣΜΕΝΟΙΚΛΙΑΝ</line>
+				<line n="24">ΤΙΚΛΘΙΣΑΣΧΩΜΛΣΙΝΤΕΚΛΙΤΑΦΡΟΙΣΚΑΙΤΕΙΧΕΣΙΝΑΥΤΗΝΑΞΙΟΛΟΓΟΙΣΠΕΡΙΕΛΑΒΕΝΤΟΥΤΕΝΕΙΛΟΥΤΗΝΑΝΑΒΑΣΙΝΜΕΓΑΛΗΝΠΟΙΗΣΛΜΕΝΟΥΕΝΤΩΙΟΓΔΟΩΙΕΤΕΙΚΑΙΕΙΟΙΣΜΕΝΟΥΚΑΤΑΚΛΥΖΕΙΝΤΛ</line>
+				<line n="25">ΠΕΔΙΑΚΑΤΕΣΧΕΝΕΚΠΟΛΛΩΝΤΟΠΩΝΟΧΥΡΩΣΑΣΤΑΣΤΟΜΑΤΑΤΩΝΠΟΤΛΜΩΝΧΟΡΗΓΗΣΛΣΕΙΣΛΥΤΑΧΡΗΜΑΤΩΝΠΛΗΟΟΣΟΥΚΟΛΙΓΟΝΚΑΙΚΑΤΑΣΤΗΣΑΣΙΠΠΕΙΣΤΕΚΛΙΠΕΖΟΥΣΠΡΟΣΤΗΙΦΥΛΛΚΗΙ</line>
+				<line n="26">ΑΥΤΩΝΕΝΟΛΙΓΩΙΧΡΟΝΩΙΤΗΝΤΕΠΟΛΙΝΚΛΤΑΚΡΑΤΟΣΕΙΛΕΝΚΑΙΤΟΥΣΕΝΑΥΤΗΙΑΣΕΒΕΙΣΠΑΝΤΑΣΔΙΕΦΘΕΙΡΕΝΚΑΘΑΠΕΡΣΡΜΗΣΚΑΙΩΡΟΣΟΤΗΣΙΣΙΟΣΚΛΙΟΣΙΡΙΟΣΥΙΟΣΕΧΕΙΡΩΣΑΝΤΟΤΟΥΣΕΝΤΟΙΣΛΥΤΟΙΣ</line>
+				<line n="27">ΤΟΠΟΙΣΛΠΟΣΤΑΝΤΑΣΠΡΟΤΕΡΟΝΤΟΥΣΑΦΗΓΗΣΑΜΕΝΟΥΣΤΩΝΑΠΟΣΤΑΝΤΩΝΕΠΙΤΟΥΕΑΥΤΟΥΠΑΤΡΟΣΚΛΙΤΗΝΧΩΡΛΝΕΝ<gap reason="lost" quantity="5" unit="character"/>ΣΑΝΤΛΣΚΑΙΤΑΙΕΡΑΛΔΙΚΗΣΑΝΤΑΣΠΛΡΛΓΕΝΟΜΕΝΟΣΕΙΣΜΕΜΦΙΗΕΠΛΜΥΝΩΝ</line>
+				<line n="28">ΤΩΙΠΑΤΡΙΚΑΙΤΗΙΕΑΥΤΟΥΒΑΣΙΛΕΙΑΙΠΑΝΤΑΣΕΚΟΛΑΣΕΝΚΑOΗΚΟΝΤΩΣΚΑΟΟΝΚΑΙΡΟΝΠΛΡΕΓΕΝΗΟΗΠΡΟΣΤΟΣΥΝΤΕΛΕΣΟΗΝ<gap reason="lost" quantity="7" unit="character"/>ΤΛΠΡΟΣΗΚΟΝΤΑΝΟΜΙΜΑΤΗΙΠΑΡΑΛΗΨΕΙΤΗΣΒΑΣΙΛΕΙΛΣΑΦΗΚΕΝΔΕΚΛΙΤΛΕ<gap reason="lost" quantity="1" unit="character"/></line>
+				<line n="29">ΤΟΙΣΙΕΡΟΙΣΟΦΕΙΛΟΜΕΝΑΕΙΣΤΟΒΑΣΙΑΙΚΟΝΕΩΣΤΟΥΟΓΔΟΟΥΕΤΟΥΣΟΝΤΑΕΙΣΣΙΤΟΥΤΕΚΑΙΑΡΓΥΡΙΟΥΠΛΗΘΟΣΟΥΚΟΛΙΓΟΝΩΣΑΥΤ<gap reason="lost" quantity="5" unit="character"/>ΛΙΤΛΣΤΙΜΑΣΤΩΝΜΗΣΥΝΤΕΤΕΛΕΣΜΕΝΩΝΕΙΣΤΟΒΛΣΙΛΙΚΟΝΒΥΣΣΙΗΩΗΟΟ<gap reason="lost" quantity="3" unit="character"/></line>
+				<line n="30">ΩΝΚΑΙΤΩΝΣΥΝΤΕΤΕΛΕΣΜΕΝΩΝΤΑΠΡΟΣΤΟΝΔΕΙΓΜΑΤΙΣΜΟΝΔΙΑΦΟΡΑΕΩΣΤΩΝΑΥΤΩΝΧΡΟΝΩΝΑΠΕΛΥΣΕΝΔΕΤΑΙΕΡΑΚΛΙΤΗΣΛΠ<gap reason="lost" quantity="5" unit="character"/>ΜΕΝΗΣΑΡΤΛΒΗΣΤΙΙΙΑΡΟΥΡΑΙΤΗΣΙΕΡΑΣΓΗΣΚΑΙΤΗΣΑΜΠΕΛΙΤΙΔΟΣΟΜΟΙ<gap reason="lost" quantity="2" unit="character"/></line>
+				<line n="31">ΤΟΚΕΡΑΜΙΟΝΤΗΙΑΡΟΥΡΑΙΤΩΙΤΕΑΠΕΙΚΛΙΤΩΙΜΗΕΥΕΙΠΟΛΛΑΕΔΩΡΗΣΑΤΟΚΛΙΤΟΙΣΛΛΛΟΙΣΙΕΡΟΙΣΖΩΙΟΙΣΥΟΙΣΕΝΛΙΓΥΠΤΩΙΠΟΛΥΚΡΕΙΣΣΩΝΤΩΝΠΡΟΛΥΤΟΥΒΑΣΙΛΕΙΩΝΦΡΟΝΤΙΖΩΝΥΠΕΡΤΩΝΑΝΗΚΟΝ<gap reason="lost" quantity="6" unit="character"/></line>
+				<line n="32">ΑΥΤΑΔΙΑΠΑΝΤΟΣΤΑΤΕΙΣΤΑΣΤΑΦΑΣΑΥΤΩΝΚΑΘΗΚΟΝΤΑΔΙΔΟΥΣΔΑΨΙΛΩΣΚΑΙΕΝΔΟΞΩΣΚΑΙΤΑΤΕΑΙΣΚΟΜΕΝΑΕΙΣΤΑΙΔΙΑΙΕΡΑΜΕΤΑOΥΣΙΩΝΚΑΙΠΑΝΗΓΥΡΕΩΝΚΑΙΤΩΝΑΛΑΩΝΤΩΝΝΟΜΙΖ<gap reason="lost" quantity="6" unit="character"/></line>
+				<line n="33">ΤΑΤΕΤΙΜΙΑΤΩΝΙΕΡΩΝΚΑΙΤΗΣΑΙΓΥΠΤΟΥΔΙΑΤΕΤΗΡΗΚΕΝΕΠΙΧΩΡΑΣΑΚΟΛΟΥΟΩΣΤΟΙΣΝΟΜΟΙΣΚΑΙΤΟΛΠΙΕΙΟΝΕΡΓΟΙΣΠΟΛΥΤΕΛΕΣΙΝΚΑΤΕΣΚΕΥΑΣΕΝΧΟΡΗΓΗΣΑΣΕΙΣΑΥΤΟΧΡΥΣΙΟΥΤΕΚ<gap reason="lost" quantity="8" unit="character"/></line>
+				<line n="34">ΟΥΚΑΙΛΙOΩΝΠΟΛΥΤΕΛΩΝΠΛΗΟΟΣΟΥΚΟΛΙΓΟΝΚΑΙΙΕΡΑΚΑΙΝΑΟΥΣΚΑΙΒΩΜΟΥΣΙΔΡΥΣΑΤΟΤΑΤΕΠΡΟΣΔΕΟΜΕΝΑΕΠΙΣΚΕΥΗΣΠΡΟΣΔΙΩΡΟΩΣΛΤΟΕΧΩΝΟΕΟΥΕΥΕΡΓΕΥΙΚΟΥΕΝΤΟΙΣΑΝΗΚΟ<gap reason="lost" quantity="9" unit="character"/></line>
+				<line n="35">ΟΕΙΟΝΔΙΑΝΟΙΑΝΠΡΟΣΠΥΝΟΛΑΝΟΜΕΝΟΥΣΤΕΤΑΤΩΝΙΕΡΩΝΤΙΜΙΩΤΛΤΛΛΝΛΝΕΟΥΤΟΕΠΙΤΗΣΕΑΥΤΟΥΒΑΣΙΛΕΙΑΣΩΣΚΑΟΗΚΕΙΑΝΘΩΝΔΕΔΩΚΛΣΙΝΑΥΤΩΙΟΙΟΕΟΙΥΓΙΕΙΑΝΝΙΚΗΝΚΡΛΤΟΣΚΑΙΤΛΛΛΛΓΑΘ<gap reason="lost" quantity="6" unit="character"/></line>
+				<line n="36">ΤΗΣΒΛΣΙΛΕΙΑΣΔΙΛΜΕΝΟΥΣΗΣΑΥΤΩΙΚΛΙΤΟΙΣΤΕΚΝΟΙΣΕΙΣΤΟΝΑΠΛΝΤΑΧΡΟΝΟΝΑΓΛΟΗΙΤΥΧΗΙΕΔΟΞΕΝΤΟΙΣΙΕΡΕΥΣΙΤΩΝΚΑΤΑΤΗΝΧΩΡΑΝΙΕΡΩΝΠΑΝΤΩΝΤΑΥΠΑΡΧΟΝΤΛΤ<gap reason="lost" quantity="9" unit="character"/></line>
+				<line n="37">ΤΩΙΑΙΩΝΟΒΙΩΙΒΑΣΙΛΕΙΠΤΟΛΕΜΑΙΩΙΗΓΛΠΗΜΕΝΩΙΥΠΟΤΟΥΦΘΛΟΕΩΙΕⲡΙΦΛΝΕΙΕΥΧΛΡΙΣΤΩΙΟΜΟΙΩΣΔΕΚΛΙΤΛΤΩΗΓΟΝΕΩΝΑΥΤΟΥΟΕΩΝΦΙΛΙΠΑΤΟΡΩΝΚΑΙΤΛΤΩΝΠΡΟΓΟΝΩΝΘΕΩΝΕΥΕΡΓ<gap reason="lost" quantity="9" unit="character"/></line>
+				<line n="38">ΤΩΝΟΕΩΝΑΔΕΛΦΩΝΚΛΙΤΑΤΩΝΟΕΩΝΣΩΤΗΡΩΝΕΠΛΥΞΕΙΝΜΕΓΑΛΩΣΣΤΗΣΛΙΔΕΤΟΥΛΙΩΝΟΒΙΟΥΒΛΣΙΛΕΩΣΠΤΟΜΛΙΟΥΟΕΟΥΕΠΙΦΛΝΟΥΣΕΥΧΛΡΙΣΤΟΥΕΙΚΟΝΑΕΝΕΚΑΣΤΩΙΙΕΡΩΙΕΝΤΩΙΕΠΙΦΛ<gap reason="lost" quantity="13" unit="character"/></line>
+				<line n="39">ΗΠΡΟΣΟΝΟΜΑΣΟΗΣΕΤΛΙΠΤΟΑΕΜΑΙΟΥΤΟΥΕΠΑΜΥΝΑΝΤΟΣΤΗΙΛΙΓΥΠΤΩΙΗΙΠΑΡΕΣΤΗΞΕΤΛΙΟΚΥΡΙΩΤΛΤΟΣΟΕΟΣΤΟΥΙΕΡΟΥΔΙΔΟΥΣΑΥΤΩΙΟΠΛΟΝΝΙΚΗΤΙΚΟΝΑΕΣΤΑΙΚΛΤΕΣΚΕΥΑΣΜΕΝ<gap reason="lost" quantity="20" unit="character"/></line>
+				<line n="40">ΤΡΟΠΟΝΚΑΙΤΟΥΣΙΕΡΕΙΣΟΕΡΛΠΕΥΕΙΝΤΑΣΕΙΚΟΝΑΣΤΡΙΣΤΗΣΗΜΕΡΑΣΚΑΙΠΑΡΛΤΙΟΕΝΛΙΑΥΤΛΙΣΙΕΡΟΝΚΟΣΜΟΝΚΑΙΤΑΛΛΛΤΑΝΟΜΙΖΟΜΕΝΑΣΥΝΤΕΛΕΙΝΚΑΟΑΚΑΙΤΟΙΣΛΛΛΟΙΣΟΕΟΙΣΕΝ<gap reason="lost" quantity="18" unit="character"/></line>
+				<line n="41">ΝΗΓΥΡΕΣΙΝΙΔΡΥΣΑΣΟΛΙΔΕΒΛΣΙΛΕΙΠΤΟΛΕΜΑΙΩΙΟΕΩΙΕΠΙΦΛΝΕΙΕΥΧΛΡΙΣΤΩΙΤΩΙΕΓΒΛΣΙΛΕΩΣΠΤΟΛΕΜΛΙΟΥΚΑΙΒΛΣΙΛΙΣΣΗΣΛΡΣΙΝΟΗΣΟΕΩΝΦΙΛΟΠΑΤΟΡΩΝΞΟΛΝΟΝΤΕΚΛΙΝΑΟΝΧΡ<gap reason="lost" quantity="17" unit="character"/></line>
+				<line n="42">ΙΕΡΩΝΚΑΙΚΑΟΙΔΡΥΣΛΙΕΝΤΟΙΣΑΔΥΤΟΙΣΜΕΤΛΤΩΝΛΛΛΩΝΝΛΩΝΚΑΙΕΝΤΛΙΣΜΕΓΑΛΛΙΣΠΛΝΗΓΥΡΕΣΙΝΕΝΑΙΣΕΞΟΔΕΙΛΙΤΩΝΝΛΩΝΓΙΝΟΝΤΑΙΚΛΙΤΟΝΤΟΥΟΕΟΥΕΠΙΦΑΝΟΥΣΕΥ<gap reason="lost" quantity="16" unit="character"/></line>
+				<line n="43">ΞΟΔΕΥΕΙΝΟΠΩΣΔΕΥΣΗΜΟΣΗΙΝΥΝΤΕΚΑΙΕΙΣΤΟΝΕΠΕΙΤΑΧΡΟΝΟΝΕΠΙΚΕΙΣΘΑΙΤΩΙΝΑΩΙΤΛΣΤΟΥΒΛΣΙΛΕΩΣΧΡΥΣΑΣΒΑΣΙΛΕΙΑΣΔΕΚΑΛΙΣΠΡΟΣΚΕΙΣΕΤΑΙΑΣΠΙΣ<gap reason="lost" quantity="18" unit="character"/></line>
+				<line n="44">ΤΩΝΑΣΠΙΔΟΕΙΔΩΝΒΑΣΙΛΕΩΝΤΩΝΕΠΙΤΩΝΑΛΛΩΝΝΑΩΝΕΣΤΛΙΔΑΥΤΩΝΕΝΤΩΙΜΕΣΩΙΗΚΑΛΟΥΜΕΝΗΒΛΣΙΛΕΙΑΨΧΕΝΤΗΝΠΕΡΙΟΕΜΕΝΟΣΕΙΣΗΛΟΕΝΕΙΣΤΟΕΝΜΕΜΦ<gap reason="lost" quantity="21" unit="character"/></line>
+				<line n="45">ΤΕΛΕΣΟΗΙΤΑΝΟΜΙΖΟΜΕΝΑΤΗΙΠΑΡΑΛΗΨΕΙΤΗΣΒΑΣΙΛΕΙΑΣΕΠΙΟΕΙΝΑΙΔΕΚΛΙΕΠΙΤΟΥΠΕΡΙΤΛΣΒΛΣΙΛΕΙΛΣΤΕΤΡΑΓΩΝΟΥΚΑΤΛΤΟΠΡΟΕΙΡΗΜΕΝΟΝΒΛΣΙΛΕΙΟΝΦΥΛΛΚΤΗΡΙΑΧΡΥ<gap reason="lost" quantity="21" unit="character"/></line>
+				<line n="46">ΤΙΕΣΤΙΝΤΟΥΒΑΣΙΑΕΩΣΤΟΥΕΠΙΦΑΝΗΠΟΙΗΣΑΝΤΟΣΤΗΝΤΕΛΝΩΧΩΡΑΝΚΛΙΤΗΝΚΛΤΩΚΛΙΕΠΕΙΤΗΝΤΡΙΑΚΑΔΑΤΟΥΜΕΣΟΡΗΕΝΗΙΤΑΓΕΝΕΟΛΙΛΤΟΥΒΛΣΙΛΕΩΣΛΓΕΤΛΙΟΜΟΙΩΣΔΕΚΛΙ<gap reason="lost" quantity="25" unit="character"/></line>
+				<line n="47">ΕΝΗΙΠΛΡΕΛΑΒΕΝΤΗΝΒΑΣΙΛΕΙΑΝΠΑΡΤΟΥΠΑΤΡΟΣΕΠΩΝΥΜΟΥΣΝΕΝΟΜΙΚΑΣΙΝΕΝΤΟΙΣΙΕΡΟΙΣΑΙΔΗΠΟΛΛΩΝΑΓΑΟΩΝΑΡΧΗΓΟΙΠΛΣΙΝΕΙΣΙΝΛΓΕΙΝΤΑΣΗΜΕΡΛΣΤΑΥΤΛΣΕΟΡΤ<gap reason="lost" quantity="31" unit="character"/></line>
+				<line n="48">ΓΥΠΤΟΝΙΕΡΟΙΣΚΑΤΑΜΗΝΛΚΛΙΣΥΝΤΕΛΕΙΝΕΝΑΥΤΟΙΣΟΥΣΙΛΣΚΑΙΣΠΟΝΔΑΣΚΑΙTΑΛΛΑΤΛΝΟΜΙΖΟΜΕΝΛΚΑΟΑΚΑΙΕΝΤΑΙΣΛΛΛΛΙΣΠΛΝΗΓΥΡΕΣΙΝΤΛΣΤΕΓΙΝΟΜΕΝΑΣΠΡΟΘΕ<gap reason="lost" quantity="31" unit="character"/></line>
+				<line n="49">ΡΕΧΟΥΜΕΝΟΙΣΕΝΤΟΙΣΙΕΡΟΙΣΑΓΕΙΝΔΕΕΟΡΤΗΝΚΑΙΠΛΝΗΓΥΡΙΝΤΩΙΛΙΩΝΟΒΙΩΙΚΛΙΗΓΑΠΗΜΕΝΩΙΥΠΟΤΟΥΦΘΑΒΛΣΙΛΕΙΠΤΟΛΕΜΑΙΩΙΟΕΩΙΕΠΙΦΑΝΕΙΕΥΧΑΡΙΣΤΩΙΚΑΤΕΝΙ<gap reason="lost" quantity="29" unit="character"/></line>
+				<line n="50">ΧΩΡΑΝΑΠΟΤΗΣΝΟΥΜΗΝΙΛΣΤΟΥΟΩΥΟΕΦΗΜΕΡΛΣΠΕΝΤΕΕΝΑΙΣΚΛΙΣΤΕΦΛΝΗΦΟΡΗΣΟΥΣΙΝΣΥΝΤΕΛΟΥΝΤΕΣΟΥΣΙΑΣΚΑΙΣΠΟΝΔΑΣΚΑΙΤΑΛΛΛΤΛΚΑΟΗΚΟΝΤΛΠΡΟΣΛΓΟΡΕ<gap reason="lost" quantity="30" unit="character"/></line>
+				<line n="51">ΚΛΙΤΟΥΟΕΟΥΕΠΙΦΑΝΟΥΣΕΥΧΛΡΙΣΤΟΥΙΕΡΕΙΣΠΡΟΣΤΟΙΣΛΛΛΟΙΣΟΝΟΜΑΣΙΝΤΩΝΟΕΩΝΩΝΙΕΡΑΤΕΥΟΥΣΙΚΑΙΚΑΤΛΧΩΡΙΣΑΙΕΙΣΠΛΝΤΑΣΤΟΥΣΧΡΗΜΑΤΙΣΜΟΥΣΚΑΙΕΙΣΤΟΥΣ<gap reason="lost" quantity="40" unit="character"/></line>
+				<line n="52">ΙΕΡΑΤΕΙΛΝΑΥΤΟΥΕΞΕΙΝΑΙΔΕΚΑΙΤΟΙΣΛΛΛΟΙΣΙΔΙΩΤΑΙΣΛΓΕΙΝΤΗΝΕΟΡΤΗΝΚΑΙΤΟΝΠΡΟΕΙΡΗΜΕΝΟΝΝΛΟΝΙΔΡΥΕΣΟΑΙΚΑΙΕΧΕΙΝΠΛΡΑΥΤΟΙΣΣΥΝΤΕΛΟΥ<gap reason="lost" quantity="38" unit="character"/></line>
+				<line n="53"><gap reason="lost" quantity="3" unit="character"/>ΣΚΑΤΕΝΙΑΥΤΟΝΟΠΩΣΓΝΩΡΙΜΟΝΗΙΔΙΟΤΙΟΙΕΝΛΙΓΥΠΤΩΙΛΥΞΟΥΣΙΚΛΙΤΙΜΩΣΙΤΟΝΘΕΟΝΕΠΙΦΛΝΗΕΥΧΑΡΙΣΤΟΝΒΑΣΙΛΕΑΚΑΟΑΠΕΡΝΟΜΙΜΟΝΕΣΤ<gap reason="lost" quantity="39" unit="character"/></line>
+				<line n="54"><gap reason="lost" quantity="4" unit="character"/>ΤΕΡΕΟΥΛΙΟΟΥΤΟΙΣΤΕΙΕΡΟΙΣΚΑΙΕΓΧΩΡΙΟΙΣΚΑΙΕΛΛΗΝΙΚΟΙΣΓΡΑΜΜΛΣΙΝΚΑΙΣΤΗΣΛΙΕΝΕΚΑΣΤΩΙΤΩΝΤΕΠΡΩΤΩΝΚΑΙΔΕΥΤΕΡΩ<gap reason="lost" quantity="48" unit="character"/></line>				
+			</zone>		</surface>
+	</sourceDoc>
+</TEI>
