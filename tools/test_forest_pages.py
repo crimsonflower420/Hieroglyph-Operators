@@ -56,6 +56,8 @@ def main():
     check('rosetta demotic', 'デモティック文との対応' in ros and 'CC BY-SA 4.0' in ros
           and '18節' in ros and 'form-matched' in ros and 'HYPOTHESIS' in ros
           and 'nḏ' in ros and 'šm.w' in ros and 'どの節も 0' not in ros)
+    check('rosetta greek', 'ギリシア語との対応' in ros and 'Dittenberger' in ros
+          and '27節' in ros and 'name-matched' in ros and 'Ἄπει' in ros)
 
     print('ok' if not bad else f'{bad} failed')
     sys.exit(1 if bad else 0)

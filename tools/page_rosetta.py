@@ -8,6 +8,7 @@ import quadrat_word_align as QW
 ROOT = Path(__file__).resolve().parent.parent
 MDC = json.load(open(ROOT / 'data/rosetta/pilot-mdc.json', encoding='utf8'))
 DEM = json.load(open(ROOT / 'data/rosetta/demotic-map.json', encoding='utf8'))
+GRK = json.load(open(ROOT / 'data/rosetta/greek-map.json', encoding='utf8'))
 
 # Disagreement kinds from data/rosetta/tla-map.md (and README.md). Counts only.
 DISAGREE = [
@@ -131,6 +132,18 @@ def pages(bi):
 
     ex_nd = pair_line('section-38', '90950')
     ex_sm = pair_line('section-48', '154850')
+    gc = GRK['counts']
+    greek_covered = '、'.join(sec_label(s) for s in gc['sectionsCoveredList'])
+    greek_covered_en = ', '.join(sec_label(s) for s in gc['sectionsCoveredList'])
+
+    def greek_name(section, name):
+        for p in GRK['nameMatched']:
+            if p['section'] == section and p['name'] == name:
+                return p
+        raise KeyError(section + name)
+
+    ex_apis = greek_name('sections-28-30', 'Apis')
+    ex_ptol = greek_name('section-38', 'Ptolemy')
 
     return f'''
 <p class="tag">{bi("探索・2026年12月2日", "Exploration · 2 Dec 2026")}</p>
@@ -148,8 +161,8 @@ def pages(bi):
  "TLA の本文 FNXUNEJ2OBGDPM6HCHZJC2672Q は、Birk（本文）、Treptow（ヒエログリフ）、Schweitzer による。コーパス版は 21 である。学術的な引用として短く引く。TLA の文とドイツ語訳は、ここでは写さない。言い換えにとどめる。TLA は、ヒエログリフが原石の方形どおりに並んでいない、と記している。したがって TLA の MdC は版の配置であり、石の配置ではない。",
  "TLA text FNXUNEJ2OBGDPM6HCHZJC2672Q is by Birk (text), Treptow (hieroglyphs) and Schweitzer, corpus edition 21. It is cited as academic quotation, and only in short examples. The TLA sentences and the German translations are not reproduced here; they are paraphrased. The TLA states that its hieroglyphs are not arranged in quadrats as on the original, so the TLA MdC is an edition layout, not the stone’s.")} <a href="https://thesaurus-linguae-aegyptiae.de/text/FNXUNEJ2OBGDPM6HCHZJC2672Q">TLA</a></li>
 <li>{bi(
- "ギリシア語は OGIS 90 であり、パブリックドメインである。",
- "The Greek is OGIS 90, which is in the public domain.")}</li>
+ "ギリシア語は Dittenberger の OGIS I 90（1903年）であり、パブリックドメインである。",
+ "The Greek is Dittenberger’s OGIS I 90 (1903), which is in the public domain.")}</li>
 <li>{bi(
  "デモティックの文は、TLA の Hugging Face 資料 tla-demotic-v18-premium（train、Daniel A. Werning / BBAW）から取った。CC BY-SA 4.0 である。",
  "The Demotic sentences are taken from the TLA dataset tla-demotic-v18-premium on Hugging Face (train split, Daniel A. Werning / BBAW). It is CC BY-SA 4.0.")}</li>
@@ -243,4 +256,21 @@ def pages(bi):
 <p>{bi(
  "例。" + sec_label(ex_sm['section']) + " の " + ex_sm['hieroglyphic']['lemma'] + "（見出し " + ex_sm['hieroglyphic']['id'] + "）と " + ex_sm['demotic']['lemma'] + "（見出し " + ex_sm['demotic']['id'] + "）。点を外すと形が同じになる。form-matched。HYPOTHESIS。",
  "Example. " + sec_label(ex_sm['section']) + " sets " + ex_sm['hieroglyphic']['lemma'] + " (lemma " + ex_sm['hieroglyphic']['id'] + ") beside " + ex_sm['demotic']['lemma'] + " (lemma " + ex_sm['demotic']['id'] + "). Stripping the dot makes the forms the same. form-matched. HYPOTHESIS.")}</p>
+
+<h2>{bi("8. ギリシア語との対応", "8. The Greek text")}</h2>
+<p>{bi(
+ "ギリシア語は Dittenberger『Orientis Graeci Inscriptiones Selectae』第1巻90番（1903年）である。パブリックドメインである。2026年12月2日に、その版を写した PHI Greek Inscriptions の本文219002から読んだ。現代語の訳は載せない。",
+ "The Greek is Wilhelm Dittenberger, Orientis Graeci Inscriptiones Selectae, vol. I, no. 90 (1903). It is in the public domain. On 2 Dec 2026 it was read from PHI Greek Inscriptions, text 219002, which reproduces that edition. No modern translation is given.")}</p>
+<p>{bi(
+ "石のギリシア語は" + str(gc['greekLines']) + "行である。1行から26行は、ヒエログリフの残っていない前半に当たる。ヒエログリフのある28節のうち、ギリシア語の節を持つのは" + str(gc['sectionsCovered']) + "節である。節は、" + greek_covered + " である。§33 には、この対応で分かれたギリシア語の節がない。",
+ "The Greek on the stone is " + str(gc['greekLines']) + " lines. Lines 1 to 26 belong to the opening, where the hieroglyphs are lost. Of the 28 sections that keep hieroglyphs, " + str(gc['sectionsCovered']) + " have a Greek clause: " + greek_covered_en + ". §33 has no Greek clause of its own in this alignment.")}</p>
+<p>{bi(
+ "名前の橋を一つ、すべての節に同じに当てる。閉じた表の名前（プトレマイオス、アルシノエ、アピス、ムネウィス、プタハ、メンフィス）が、その節のギリシア語にあり、かつその節のヒエログリフの見出しに同じ名前の一節があるとき、組にする。見出しの一節とは、ハイフンで切った一片が名前そのものであることである。組は name-matched であり、状態は HYPOTHESIS である。語順の主張ではない。組は" + str(gc['nameMatched']) + "である。",
+ "One name bridge, applied the same way in every section. A name from a closed list (Ptolemy, Arsinoe, Apis, Mnevis, Ptah, Memphis) is paired when the section’s Greek has a word of that name and a hieroglyphic TLA lemma of the section has that name as a whole hyphen-piece. Each pair is name-matched and HYPOTHESIS. This is not a claim about word order. There are " + str(gc['nameMatched']) + " pairs.")}</p>
+<p>{bi(
+ "例。" + sec_label(ex_apis['section']) + " の " + html.escape(ex_apis['greek']) + " と " + html.escape(ex_apis['hieroglyphic']['lemma']) + "（見出し " + ex_apis['hieroglyphic']['id'] + "）。name-matched。HYPOTHESIS。",
+ "Example. " + sec_label(ex_apis['section']) + " sets " + html.escape(ex_apis['greek']) + " beside " + html.escape(ex_apis['hieroglyphic']['lemma']) + " (lemma " + ex_apis['hieroglyphic']['id'] + "). name-matched. HYPOTHESIS.")}</p>
+<p>{bi(
+ "例。" + sec_label(ex_ptol['section']) + " の " + html.escape(ex_ptol['greek']) + " と " + html.escape(ex_ptol['hieroglyphic']['lemma']) + "（見出し " + ex_ptol['hieroglyphic']['id'] + "）。name-matched。HYPOTHESIS。",
+ "Example. " + sec_label(ex_ptol['section']) + " sets " + html.escape(ex_ptol['greek']) + " beside " + html.escape(ex_ptol['hieroglyphic']['lemma']) + " (lemma " + ex_ptol['hieroglyphic']['id'] + "). name-matched. HYPOTHESIS.")}</p>
 '''
