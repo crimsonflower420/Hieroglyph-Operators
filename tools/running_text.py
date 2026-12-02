@@ -156,6 +156,39 @@ def sign_info(S, code):
         if code in v['alias']: return v, k
     return None, None
 
+def gardiner_from_char(ch):
+    """Unicode name 'EGYPTIAN HIEROGLYPH D035' -> 'D35'. None when the name gives no Gardiner code."""
+    if not ch or ch == '?': return None
+    n = unicodedata.name(ch, '')
+    m = re.match(r'EGYPTIAN HIEROGLYPH ([A-Z]+)0*(\d+)([A-Z]?)$', n)
+    if not m: return None
+    cat = m.group(1)
+    cat = 'Aa' if cat == 'AA' else (cat[0] + cat[1:].lower() if len(cat) > 1 else cat)
+    return f'{cat}{int(m.group(2))}{m.group(3)}'
+
+def hiero_allen_map(toks, by_tok, S):
+    """TLA code -> Allen code, per sign, from the HieroJax character at that place.
+    Only when the code is not itself in Allen, the other signs of the word match one to one,
+    and exactly one sign has no Unicode of its own. The returned code is Allen's own code."""
+    import quadrat_word_align as QW
+    out = {}
+    for i, tt in enumerate(toks):
+        codes = tt['codes']
+        pairs = by_tok.get(i, [])
+        ids = [None] * len(codes)
+        out[i] = ids
+        if len(pairs) != len(codes) or not codes: continue
+        wild = [k for k, c in enumerate(codes) if QW.gardiner_to_char(c) is None]
+        if len(wild) != 1: continue
+        if any(tt['signs'][k] != '?' and tt['signs'][k] != pairs[k][1] for k in range(len(codes)) if k not in wild):
+            continue
+        k = wild[0]
+        if sign_info(S, codes[k])[0] is not None: continue
+        gc = gardiner_from_char(pairs[k][1])
+        info, base = sign_info(S, gc) if gc else (None, None)
+        if info is not None: ids[k] = base
+    return out
+
 def parse_written(wf):
     """TLA written_form -> (units list with (unit, part, kind), flags).  kind: stem | comma | dot."""
     flags = {'emend': bool(re.search(r'[{}〈〉\[\]]', wf)), 'pl': False, 'du': False}
@@ -182,8 +215,10 @@ def parse_written(wf):
             k += 1
     return out, flags, len(parts)
 
-def classify_token(t, S):
-    """Roles for the signs of one token. Returns dict or None."""
+def classify_token(t, S, allen_for=None):
+    """Roles for the signs of one token. Returns dict or None.
+    allen_for: per sign, an Allen code to use when the TLA code itself is not in the list
+    (the HieroJax character's Gardiner number). The TLA code stays the leaf's name."""
     codes = [c for c in re.split(r'[-:*&\s()]+', t.get('hiero') or '') if c]
     wf = t['written_form']
     if not codes: return None
@@ -191,8 +226,10 @@ def classify_token(t, S):
     lemma = unicodedata.normalize('NFC', t.get('lemma_form') or '').lower().replace('i̯', 'j')
     wnorm = ''.join(u for u, _, _ in W)
     rec = []
-    for c in codes:
+    for i, c in enumerate(codes):
         info, base = sign_info(S, c)
+        if info is None and allen_for and i < len(allen_for) and allen_for[i]:
+            info, base = sign_info(S, allen_for[i])
         rec.append((c, info, base))
     if flags['emend']:
         return {'codes': codes, 'roles': [('OPEN', 'emend') for _ in codes], 'W': W, 'flags': flags, 'emend': True, 'ambig': 0, 'nparts': nparts}
@@ -417,11 +454,12 @@ def main():
     for gi, g in enumerate(groups):
         for si, lab in enumerate(g['labels']):
             if lab is not None: by_tok[lab].append((gi, g['signs'][si]))
+    allen_by = hiero_allen_map(toks, by_tok, S)
     def process(S):
         rows, rolecount = [], Counter()
         for i, t in enumerate(rtok):
             tt = toks[i]
-            res = classify_token(t, S)
+            res = classify_token(t, S, allen_by.get(i))
             row = {'i': i, 'line': tt['line'], 'tr': t['written_form'], 'lemma': t.get('lemma_form'), 'pos': t.get('pos'),
                    'gloss': t.get('cotext_translation'), 'codes': '-'.join(tt['codes'])}
             if res is None:
@@ -430,6 +468,7 @@ def main():
             row['nSigns'] = len(codes)
             row['roles'] = [r[0] if r[0] != 'OPEN' else 'OPEN' for r in res['roles']]
             row['openWhy'] = [r[1] if r[0] == 'OPEN' else '' for r in res['roles']]
+            row['hieroAllen'] = [a or '' for a in allen_by.get(i, [])]
             nopen = sum(r[0] == 'OPEN' for r in res['roles'])
             row['nOpen'] = nopen
             for r in res['roles']: rolecount[r[0]] += 1
@@ -481,16 +520,34 @@ def main():
     tot_signs = sum(r['nSigns'] for r in withsigns)
     role_total = Counter()
     for r in withsigns:
-        for c, ro, why in zip(r['codes'].split('-'), r['roles'], r['openWhy']):
+        ha = r.get('hieroAllen') or []
+        for k, (c, ro, why) in enumerate(zip(r['codes'].split('-'), r['roles'], r['openWhy'])):
             role_total[ro] += 1
             if ro == 'OPEN':
+                mapped = ha[k] if k < len(ha) else ''
                 info, _ = sign_info(S, c)
-                if info is None: why2 = 'sign not in Allen list (or code unknown)'; code_missing[c] += 1
+                if mapped and why == 'ambiguous': why2 = 'two or more roles fit equally'
+                elif mapped: why2 = 'no listed role fits this sign in this word'
+                elif info is None: why2 = 'sign not in Allen list (or code unknown)'; code_missing[c] += 1
                 elif why == 'emend': why2 = 'word has editorial braces in the transliteration'
                 elif why == 'no-parse': why2 = 'no listed value or role fits the word'
                 elif why == 'ambiguous': why2 = 'two or more roles fit equally'
                 else: why2 = 'no listed role fits this sign in this word'
                 open_reason[why2] += 1; open_code[c] += 1
+    def pack_hiero(pred):
+        g = {}
+        for r in withsigns:
+            ha = r.get('hieroAllen') or []
+            for c, a, ro in zip(r['codes'].split('-'), ha, r['roles']):
+                if not a or not pred(ro): continue
+                g.setdefault((c, a, ro), []).append(r['tr'])
+        return [{'tla': c, 'allen': a, 'role': ro, 'n': len(ws), 'words': ws}
+                for (c, a, ro), ws in sorted(g.items(), key=lambda kv: -len(kv[1]))]
+    hiero_reading = {
+        'rule': 'A TLA code absent from Allen is read as the Gardiner number of its HieroJax character only when Unicode names that character with a Gardiner number, that number is in Allen, the other signs of the word match one to one, and this is the only sign without a Unicode character of its own. The role is then decided by the same unique fit as any listed sign. The TLA lemma is already used for restricted phonetic values and determinative words. A sign that still has two fits, or no fit, stays OPEN.',
+        'resolved': pack_hiero(lambda ro: ro != 'OPEN'),
+        'identifiedStillOpen': pack_hiero(lambda ro: ro == 'OPEN'),
+    }
     # cross-check Allen determinative flag against Gardiner 1957 entries already read on the page image (determinatives.py)
     gcheck = []
     for c, (pg, txt) in DT.GARDINER.items():
@@ -527,6 +584,7 @@ def main():
                    'status': dict(Counter(r['status'] for r in rows)), 'signs': tot_signs},
         'signRoles': dict(role_total), 'openReasons': dict(open_reason.most_common()),
         'openCodes': dict(open_code.most_common(25)), 'signNotInAllen': dict(code_missing.most_common()),
+        'hieroReading': hiero_reading,
         'allenGardinerCheck': gcheck, 'detCompare': detcmp,
         'decided': {'all': summ(dec), 'multiSign': summ(multi_dec),
                     'content': summ([r for r in multi_dec if r['pos'] in content]),
