@@ -53,6 +53,7 @@ def main():
     check('rosetta trees', ros.count('class="dtree rtree"') == 6)
     check('rosetta identity', '273' in ros and '297' in ros and 'A6 = TLA' in ros)
     check('rosetta no syntax jargon', 'sentence level' not in ros and 'Merge' not in ros and 'X-bar' not in ros and 'θ' not in ros)
+    check('rosetta demotic', 'デモティック文との対応' in ros and 'CC BY-SA 4.0' in ros and 'どの節も 0' in ros)
 
     print('ok' if not bad else f'{bad} failed')
     sys.exit(1 if bad else 0)

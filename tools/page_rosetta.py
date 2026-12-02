@@ -7,6 +7,7 @@ import quadrat_word_align as QW
 
 ROOT = Path(__file__).resolve().parent.parent
 MDC = json.load(open(ROOT / 'data/rosetta/pilot-mdc.json', encoding='utf8'))
+DEM = json.load(open(ROOT / 'data/rosetta/demotic-map.json', encoding='utf8'))
 
 # Disagreement kinds from data/rosetta/tla-map.md (and README.md). Counts only.
 DISAGREE = [
@@ -107,6 +108,8 @@ def pages(bi):
                   f'<div class="svgscroll">{_b_svg(bracket)}</div></figure>')
     stone = '[⿳ Aa15 [⿰ Z7 Z7] [⿰ X1 X1]]'
     stone_svg = _a_svg(stone)
+    dc = DEM['counts']
+    n_beside = len(dc['sectionsBesideWhichASentenceWasLocated'])
 
     return f'''
 <p class="tag">{bi("探索・2026年12月2日", "Exploration · 2 Dec 2026")}</p>
@@ -126,6 +129,9 @@ def pages(bi):
 <li>{bi(
  "ギリシア語は OGIS 90 であり、パブリックドメインである。",
  "The Greek is OGIS 90, which is in the public domain.")}</li>
+<li>{bi(
+ "デモティックの文は、TLA の Hugging Face 資料 tla-demotic-v18-premium（train、Daniel A. Werning / BBAW）から取った。CC BY-SA 4.0 である。",
+ "The Demotic sentences are taken from the TLA dataset tla-demotic-v18-premium on Hugging Face (train split, Daniel A. Werning / BBAW). It is CC BY-SA 4.0.")}</li>
 </ul>
 
 <h2>{bi("2. 二つの版の食い違い", "2. Where the two editions disagree")}</h2>
@@ -195,4 +201,18 @@ def pages(bi):
 <p>{bi(
  "規格は、この列ごとの読みを名前で呼ぶべきか。ここでは名前を付けず、規格にも足さない。",
  "Should the standard name this column-wise reading? It is not named here, and it is not added.")}</p></div>
+
+<h2>{bi("7. デモティック文との対応", "7. Lemma overlap with the Demotic sentences")}</h2>
+<p>{bi(
+ "TLA のデモティック資料（Hugging Face の tla-demotic-v18-premium、train、" + str(dc['datasetRows']) + "文）を2026年12月2日に読んだ。編者は Daniel A. Werning（BBAW）で、ライセンスは CC BY-SA 4.0 である。文は混ぜてあり、原文の ID はない。公開ページでは文を写さない。",
+ "The TLA Demotic dataset on Hugging Face, tla-demotic-v18-premium, train split, " + str(dc['datasetRows']) + " sentences, was read on 2 Dec 2026. It is curated by Daniel A. Werning (BBAW) and is CC BY-SA 4.0. The sentences are shuffled and carry no text id. This page does not copy them out.")}</p>
+<p>{bi(
+ "「Rosetta」を含む文はない。「Memphis」または mn-nfr を含む文は" + str(dc['keywordRosettaOrMemphis']) + "あり、布告の年（紀元前200年から176年）に入るのは" + str(dc['keywordInsideDateWindow']) + "文である。同じ年の範囲には" + str(dc['dateWindowSentences']) + "文あり、私文書も混じる。",
+ "No sentence contains “Rosetta”. " + str(dc['keywordRosettaOrMemphis']) + " sentences contain “Memphis” or mn-nfr, and " + str(dc['keywordInsideDateWindow']) + " of them falls in the decree’s years, 200 to 176 BCE. That date window holds " + str(dc['dateWindowSentences']) + " sentences and mixes in private documents.")}</p>
+<p>{bi(
+ "その範囲の文のうち" + str(dc['sentencesFound']) + "文は、RSO が節のデモティックに付けた TLA の見出し番号と、見出しの列が3つ以上重なる。資料の番号は d を前置し、RSO の番号は前置しない。" + str(dc['sentencesFound']) + "文は" + str(n_beside) + "の節のそばに位置する。これは見出し番号の重なりであり、語順の主張ではない。",
+ "Of the sentences in that window, " + str(dc['sentencesFound']) + " share a run of at least three lemma IDs with the Demotic lemma numbers RSO gives a section. The dataset prefixes d; RSO does not. Those " + str(dc['sentencesFound']) + " sentences sit beside " + str(n_beside) + " sections. The overlap is of lemma IDs, and it is not a claim about word order.")}</p>
+<p>{bi(
+ "ヒエログリフ側の TLA 文（見出し302種）と、この" + str(dc['sentencesFound']) + "文の見出し番号は共有しない。28節の共有見出しは、どの節も " + str(dc['sectionsCovered']) + " である。番号 73 はヒエログリフでは ꜣbi̯、デモティックでは ꜣbyn である。同じ見出しではない。見出しを共有する語がないので、ヒエログリフの語とデモティックの語を並べた例はない。",
+ "The hieroglyphic TLA sentences (302 lemma IDs) and these " + str(dc['sentencesFound']) + " sentences share no lemma ID. Shared lemmas are " + str(dc['sectionsCovered']) + " in every one of the 28 sections. The number 73 is the lemma ꜣbi̯ on the hieroglyphic side and the lemma ꜣbyn on the Demotic side. It is not the same lemma. No hieroglyphic word is set beside a Demotic word, because no lemma ID is shared.")}</p>
 '''
