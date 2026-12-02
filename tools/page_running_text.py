@@ -17,6 +17,7 @@ SOURCES = [
  ('Allen, J. P. <i>Middle Egyptian</i>, 2nd ed., Cambridge University Press, 2010, Sign List pp. 425–454 (machine-read from the PDF text layer, with the font’s letters mapped back; spot-checked against the page images: F20, F26, F34, F35, F39, F40 on p. 432 and V13, V28–V31 on p. 447 match; values only, no text kept).', ''),
  ('Gardiner, A. H. <i>Egyptian Grammar</i>, 3rd ed., 1957, sign list, determinative uses of the 16 signs already read on the page images for the Determinatives page (pages in data/running-text.json, <code>allenGardinerCheck</code>).', ''),
  ('Nederhof, M.-J. HieroJax, BM EA 581 (quadrat encoding; GPL-3.0), as on Quadrat and word boundaries. Rahman’s book (pp. cited on the derivations): paraphrased, no figures copied.', ''),
+ ('Unicode Unikemet.txt, fields kEH_Func and kEH_FVal (read 2 Dec 2026). Used only where Allen’s list has no value that fits. Extract: data/unikemet-ea581.json. Unicode data is freely usable.', 'https://www.unicode.org/Public/UCD/latest/ucd/Unikemet.txt'),
 ]
 
 POSJA = {'verb': '動詞', 'substantive': '名詞', 'entity_name': '固有名', 'epitheton_title': '称号', 'adjective': '形容詞',
@@ -120,6 +121,14 @@ def pages(bi):
         else:
             b_inner = (f'<pre class="bracket">{html.escape(v["b_bracket"])}</pre>'
                        f'<div class="svgscroll">{RL.draw(v["b"], v["b_signs"], "B", v["b_bracket"])}</div>')
+        basis = r.get('Bbasis')
+        if basis and r.get('secondSource'):
+            bits = []
+            for u in r['secondSource']:
+                if u.get('source') != 'Unikemet': continue
+                bits.append(f"{u['code']} {u['fval']} ({u['func']}, {u['cp']}) → {u['role']}")
+            if bits:
+                b_inner += '<p class="meta">' + bi('層 B の根拠', 'Layer B basis') + ': ' + html.escape(basis) + ' — ' + html.escape('; '.join(bits)) + '</p>'
         mm = ''
         for m in v['mismatches']:
             leaves = ', '.join(html.escape(c) for c in m['codes'])
@@ -301,6 +310,9 @@ def pages(bi):
 <p>{bi(
  "区切りの規則。OPEN の数が同じ読みが二つ以上あるとき、一つの記号が TLA の区切り（「.」「,」「-」「≡」）をまたがない読みだけを残す。BTS では「.」は文法的な語尾、「,」は語幹の中の語尾である。「.」の後ろだけを読む記号は INFL、「,」の後ろだけを読む記号は PHON である。区切りが読みを分けない記号は OPEN のままである。n.t の X1 は .t なので INFL。n-mrw,t と ꜣw-ḏr,t の X1 は ,t の PHON であり、D46 が ḏrt としてコンマをまたぐ読みは捨てる。D46 と Z1 は決まらない。jw,tj-n≡f の X1 も ,t の PHON だが、Z4 は双数の限定符と j の両方が残るので OPEN。Jwn,w では nw がコンマをまたぐ読みを捨て、O28 は jwn の PHON になる。W24 の値 nw は ,w ではないので OPEN のままである。Jni-jt≡f では ≡ の後ろの f を I9 が PHON として読む。N35 のある書き方では j と t のあいだに区切りがなく、N35 と X1 は OPEN。N35 のない書き方では W25 が jn の PHON になり、X1 は OPEN。Z1 が表語の直後でないとき（nb、pr、ḥr）、および nn の N35（二つの n のあいだに区切りがない）は OPEN のままである。",
  "The boundary rule. When two or more readings have the same number of OPEN signs, only a reading in which no sign crosses a TLA mark (“.”, “,”, “-”, “≡”) is kept. In the BTS help “.” is a grammatical ending and “,” is an ending inside the stem. A sign that reads only what follows “.” is INFL; one that reads only what follows “,” is PHON. A sign the marks do not separate stays OPEN. X1 in n.t is INFL, because of .t. X1 in n-mrw,t and in ꜣw-ḏr,t is PHON of ,t, and the reading of D46 as ḏrt, which crosses the comma, is dropped. D46 and Z1 stay undecided. X1 in jw,tj-n≡f is PHON of ,t too, but Z4 stays OPEN, since the dual determinative and j both remain. In Jwn,w the reading in which nw crosses the comma is dropped, so O28 is PHON of jwn. W24's value nw is not ,w, so W24 stays OPEN. In Jni-jt≡f, I9 is PHON of the f after ≡. Where N35 is written, there is no mark between j and t, so N35 and X1 stay OPEN. Where N35 is not written, W25 is PHON of jn and X1 stays OPEN. Z1 when it does not follow an ideogram (nb, pr, ḥr), and N35 in nn (no mark between the two n's), stay OPEN.")}</p>
+<p>{bi(
+ "第二の出典。Allen の記号表にその語へ合う値がない記号にだけ、Unicode Unikemet.txt の kEH_Func と kEH_FVal を使う（2026年12月2日に公開ファイルを読んだ。英語の説明からは値を作らない）。音価は PHON、表語の値は LOGO、分類符の値はその語と一致するときだけ DET である。kEH_FVal がないものは使わない。Allen の値がすでに合う記号は Allen のままである。この値を使った木は、層 B の根拠にその出典を記す。状態は HYPOTHESIS のままである。Unikemet は規格が層 B の SETTLED に求める文法書ではない。",
+ "A second source. Only a sign for which Allen's list has no value that fits the word takes kEH_Func and kEH_FVal from Unicode Unikemet.txt (the public file, read 2 Dec 2026; no value is made up from the English description). A phonemogram is PHON, a logogram is LOGO, and a classifier is DET only when its value is this word. An entry with no kEH_FVal is not used. A sign Allen already fits stays with Allen. A tree that uses such a value records that source as the layer B basis. The status stays HYPOTHESIS: Unikemet is not a grammar of the kind standard §6 requires for a SETTLED layer B.")}</p>
 <p>{bi(
  f"木の作り方はラフマンの導出と同じ道具立てである。語幹は一つの単位か SPELLk、多子音記号と補音は CMPLk、表語と線は LOGO、そのあとに記号の順で INFL・CLOSE（限定符が主要部）・PL が前にあるものを包む。高さの数え方は /depth と同じ（項数2以上の演算子の節点の最大数）。hBx は葉が二つ以上の方形に散る節点、hBin は一つの方形の中に収まる節点の、一本の道での最大数である。Allen の表の機械読みは、ページ画像と抜き取りで照らした（p. 432 の F20・F26・F34・F35・F39・F40、p. 447 の V13・V28〜V31 が一致）。全行を画像で確かめたわけではない。Gardiner 1957 でページ画像から確かめ済みの限定符の用法{len(gc)}記号は、Allen の記載と{g_agree}件が一致する（{gc_txt}）。",
  f"Trees use the same repertoire as the Rahman derivations: a stem is one unit or SPELLk; a multiliteral with complements is CMPLk; an ideogram with its stroke is LOGO; then, in sign order, INFL, CLOSE (the determinative is head) and PL wrap what precedes. Height is counted as on /depth (largest number of operator nodes of arity 2 or more on one path). hBx is the largest number on one path of nodes whose leaves fall in two or more quadrats, hBin of nodes whose leaves lie inside one quadrat. The machine reading of Allen's table was spot-checked against page images (F20, F26, F34, F35, F39, F40 on p. 432 and V13, V28–V31 on p. 447 match); not every row was checked on the image. For the {len(gc)} signs whose determinative use in Gardiner 1957 was already checked on the page image, Allen's entry agrees in {g_agree} cases ({gc_txt}).")}</p>

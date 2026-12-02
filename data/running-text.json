@@ -17,30 +17,28 @@
   "withSigns": 274,
   "noSigns": 3,
   "status": {
-   "decided": 191,
-   "partial": 77,
+   "decided": 196,
+   "partial": 73,
    "emend": 5,
-   "noparse": 1,
    "no signs in the TLA data": 3
   },
   "signs": 680
  },
  "signRoles": {
-  "PHON": 352,
-  "COMPL": 57,
+  "PHON": 354,
+  "COMPL": 60,
   "DET": 71,
-  "OPEN": 150,
+  "OPEN": 143,
   "PL": 15,
   "INFL": 20,
-  "LOGO": 11,
+  "LOGO": 13,
   "STROKE": 4
  },
  "openReasons": {
   "two or more roles fit equally": 62,
-  "no listed role fits this sign in this word": 59,
+  "no listed role fits this sign in this word": 55,
   "word has editorial braces in the transliteration": 15,
-  "sign not in Allen list (or code unknown)": 13,
-  "no listed value or role fits the word": 1
+  "sign not in Allen list (or code unknown)": 11
  },
  "openCodes": {
   "Z1": 21,
@@ -56,25 +54,23 @@
   "Ff4": 3,
   "A1": 3,
   "Y2": 3,
-  "D35A": 3,
   "D4": 2,
   "F20": 2,
   "F26": 2,
   "D21": 2,
-  "M18": 2,
   "R11": 2,
   "Z5A": 2,
   "E2": 2,
   "Z9": 2,
   "D35": 2,
-  "I5": 2
+  "I5": 2,
+  "I9A": 2,
+  "G37": 2
  },
  "signNotInAllen": {
   "Ff4": 3,
   "Y2": 3,
   "Z5A": 2,
-  "P7": 1,
-  "M8E": 1,
   "Z2A": 1,
   "2": 1,
   "M46": 1
@@ -101,6 +97,15 @@
     ]
    },
    {
+    "tla": "D35A",
+    "allen": "D35",
+    "role": "LOGO",
+    "n": 1,
+    "words": [
+     "n"
+    ]
+   },
+   {
     "tla": "M104",
     "allen": "M12",
     "role": "PHON",
@@ -115,10 +120,9 @@
     "tla": "D35A",
     "allen": "D35",
     "role": "OPEN",
-    "n": 3,
+    "n": 2,
     "words": [
      "nn",
-     "n",
      "nn"
     ]
    },
@@ -293,58 +297,58 @@
  },
  "decided": {
   "all": {
-   "n": 191,
+   "n": 196,
    "hB": {
-    "0": 81,
+    "0": 83,
     "1": 55,
-    "2": 38,
+    "2": 41,
     "3": 14,
     "4": 3
    },
-   "meanHB": 0.969,
-   "meanHBflat": 0.963,
-   "withCLOSE": 45,
-   "withCMPL": 35,
-   "withSPELL": 74,
-   "withINFL": 12,
+   "meanHB": 0.974,
+   "meanHBflat": 0.969,
+   "withCLOSE": 47,
+   "withCMPL": 36,
+   "withSPELL": 75,
+   "withINFL": 14,
    "withPL": 10,
-   "quadratExactN": 175,
+   "quadratExactN": 178,
    "hBx": {
-    "0": 146,
+    "0": 149,
     "1": 14,
     "2": 12,
     "3": 3
    },
    "hBin": {
-    "0": 92,
+    "0": 94,
     "1": 59,
-    "2": 24
+    "2": 25
    },
-   "meanHBx": 0.269,
-   "meanHBin": 0.611,
-   "meanHB_exact": 0.874,
+   "meanHBx": 0.264,
+   "meanHBin": 0.612,
+   "meanHB_exact": 0.871,
    "Bx_gt_in": 21,
-   "Bx_eq_in": 86,
-   "Bx_lt_in": 68
+   "Bx_eq_in": 88,
+   "Bx_lt_in": 69
   },
   "multiSign": {
-   "n": 110,
+   "n": 113,
    "hB": {
     "1": 55,
-    "2": 38,
+    "2": 41,
     "3": 14,
     "4": 3
    },
-   "meanHB": 1.682,
-   "meanHBflat": 1.673,
-   "withCLOSE": 45,
-   "withCMPL": 35,
-   "withSPELL": 74,
-   "withINFL": 12,
+   "meanHB": 1.69,
+   "meanHBflat": 1.681,
+   "withCLOSE": 47,
+   "withCMPL": 36,
+   "withSPELL": 75,
+   "withINFL": 14,
    "withPL": 10,
-   "quadratExactN": 96,
+   "quadratExactN": 97,
    "hBx": {
-    "0": 67,
+    "0": 68,
     "1": 14,
     "2": 12,
     "3": 3
@@ -352,33 +356,33 @@
    "hBin": {
     "0": 13,
     "1": 59,
-    "2": 24
+    "2": 25
    },
-   "meanHBx": 0.49,
-   "meanHBin": 1.115,
-   "meanHB_exact": 1.594,
+   "meanHBx": 0.485,
+   "meanHBin": 1.124,
+   "meanHB_exact": 1.598,
    "Bx_gt_in": 21,
    "Bx_eq_in": 7,
-   "Bx_lt_in": 68
+   "Bx_lt_in": 69
   },
   "content": {
-   "n": 79,
+   "n": 82,
    "hB": {
     "1": 24,
-    "2": 38,
+    "2": 41,
     "3": 14,
     "4": 3
    },
-   "meanHB": 1.949,
-   "meanHBflat": 1.937,
-   "withCLOSE": 45,
-   "withCMPL": 31,
-   "withSPELL": 48,
-   "withINFL": 12,
+   "meanHB": 1.951,
+   "meanHBflat": 1.939,
+   "withCLOSE": 47,
+   "withCMPL": 32,
+   "withSPELL": 49,
+   "withINFL": 14,
    "withPL": 10,
-   "quadratExactN": 67,
+   "quadratExactN": 68,
    "hBx": {
-    "0": 41,
+    "0": 42,
     "1": 11,
     "2": 12,
     "3": 3
@@ -386,14 +390,14 @@
    "hBin": {
     "0": 10,
     "1": 33,
-    "2": 24
+    "2": 25
    },
-   "meanHBx": 0.657,
-   "meanHBin": 1.209,
-   "meanHB_exact": 1.851,
+   "meanHBx": 0.647,
+   "meanHBin": 1.221,
+   "meanHB_exact": 1.853,
    "Bx_gt_in": 18,
    "Bx_eq_in": 7,
-   "Bx_lt_in": 42
+   "Bx_lt_in": 43
   },
   "function": {
    "n": 31,
@@ -423,26 +427,26 @@
    "Bx_eq_in": 0,
    "Bx_lt_in": 26
   },
-  "single": 81
+  "single": 83
  },
  "partial": {
   "multiSign": {
-   "n": 74,
+   "n": 71,
    "hB": {
     "1": 35,
-    "2": 28,
-    "3": 11
+    "2": 24,
+    "3": 12
    },
    "meanHB": 1.676,
    "meanHBflat": 1.662,
-   "withCLOSE": 25,
-   "withCMPL": 10,
-   "withSPELL": 64,
-   "withINFL": 7,
+   "withCLOSE": 23,
+   "withCMPL": 11,
+   "withSPELL": 62,
+   "withINFL": 5,
    "withPL": 5,
-   "quadratExactN": 60,
+   "quadratExactN": 59,
    "hBx": {
-    "0": 28,
+    "0": 27,
     "1": 15,
     "2": 14,
     "3": 3
@@ -450,15 +454,15 @@
    "hBin": {
     "0": 17,
     "1": 35,
-    "2": 7,
+    "2": 6,
     "3": 1
    },
-   "meanHBx": 0.867,
-   "meanHBin": 0.867,
-   "meanHB_exact": 1.7,
+   "meanHBx": 0.881,
+   "meanHBin": 0.847,
+   "meanHB_exact": 1.695,
    "Bx_gt_in": 24,
    "Bx_eq_in": 8,
-   "Bx_lt_in": 28
+   "Bx_lt_in": 27
   },
   "note": "OPEN signs are leaves in the stem; this is a lower figure, not a measurement"
  },
@@ -521,23 +525,23 @@
  "y1Sensitivity": {
   "assumption": "HYPOTHESIS: US248Y1VARB read as Y1 (Allen: determinative ABSTRACT/WRITING; Gardiner p. 533), so it can be a determinative",
   "decidedMulti": {
-   "n": 110,
+   "n": 113,
    "hB": {
     "1": 55,
-    "2": 38,
+    "2": 41,
     "3": 14,
     "4": 3
    },
-   "meanHB": 1.682,
-   "meanHBflat": 1.673,
-   "withCLOSE": 45,
-   "withCMPL": 35,
-   "withSPELL": 74,
-   "withINFL": 12,
+   "meanHB": 1.69,
+   "meanHBflat": 1.681,
+   "withCLOSE": 47,
+   "withCMPL": 36,
+   "withSPELL": 75,
+   "withINFL": 14,
    "withPL": 10,
-   "quadratExactN": 96,
+   "quadratExactN": 97,
    "hBx": {
-    "0": 67,
+    "0": 68,
     "1": 14,
     "2": 12,
     "3": 3
@@ -545,32 +549,32 @@
    "hBin": {
     "0": 13,
     "1": 59,
-    "2": 24
+    "2": 25
    },
-   "meanHBx": 0.49,
-   "meanHBin": 1.115,
-   "meanHB_exact": 1.594,
+   "meanHBx": 0.485,
+   "meanHBin": 1.124,
+   "meanHB_exact": 1.598,
    "Bx_gt_in": 21,
    "Bx_eq_in": 7,
-   "Bx_lt_in": 68
+   "Bx_lt_in": 69
   },
   "partialMulti": {
-   "n": 74,
+   "n": 71,
    "hB": {
     "1": 35,
-    "2": 28,
-    "3": 11
+    "2": 24,
+    "3": 12
    },
    "meanHB": 1.676,
    "meanHBflat": 1.662,
-   "withCLOSE": 25,
-   "withCMPL": 10,
-   "withSPELL": 64,
-   "withINFL": 7,
+   "withCLOSE": 23,
+   "withCMPL": 11,
+   "withSPELL": 62,
+   "withINFL": 5,
    "withPL": 5,
-   "quadratExactN": 60,
+   "quadratExactN": 59,
    "hBx": {
-    "0": 28,
+    "0": 27,
     "1": 15,
     "2": 14,
     "3": 3
@@ -578,17 +582,17 @@
    "hBin": {
     "0": 17,
     "1": 35,
-    "2": 7,
+    "2": 6,
     "3": 1
    },
-   "meanHBx": 0.867,
-   "meanHBin": 0.867,
-   "meanHB_exact": 1.7,
+   "meanHBx": 0.881,
+   "meanHBin": 0.847,
+   "meanHB_exact": 1.695,
    "Bx_gt_in": 24,
    "Bx_eq_in": 8,
-   "Bx_lt_in": 28
+   "Bx_lt_in": 27
   },
-  "signOpenShare": 0.221
+  "signOpenShare": 0.21
  },
  "rows": [
   {
@@ -1137,23 +1141,36 @@
    "codes": "P7-X1-O1",
    "nSigns": 3,
    "roles": [
-    "OPEN",
+    "PHON",
     "PHON",
     "DET"
    ],
    "openWhy": [
-    3,
+    "",
     "",
     ""
    ],
+   "secondSource": [
+    {
+     "code": "P7",
+     "from": "OPEN",
+     "role": "PHON",
+     "value": "ꜥḥꜥ",
+     "source": "Unikemet",
+     "cp": "U+132A3",
+     "func": "Phonemogram",
+     "fval": "ꜥḥꜥ"
+    }
+   ],
+   "Bbasis": "Unicode Unikemet kEH_Func/kEH_FVal (2 Dec 2026)",
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": false,
-   "B": "[CLOSE [SPELL2 P7:OPEN X1:PHON1] O1:DET]",
+   "B": "[CLOSE [SPELL2 P7:PHON3 X1:PHON1] O1:DET]",
    "ops": [
     "CLOSE",
     "SPELL"
@@ -1164,7 +1181,7 @@
    "unit": "word",
    "hBflat": 2,
    "nDet": 1,
-   "status": "partial"
+   "status": "decided"
   },
   {
    "i": 15,
@@ -1680,35 +1697,56 @@
    "codes": "M8E-G1-US248Y1VARB-N35",
    "nSigns": 4,
    "roles": [
-    "OPEN",
     "PHON",
+    "COMPL",
     "OPEN",
     "INFL"
    ],
    "openWhy": [
-    1,
+    "",
     "",
     0,
     ""
    ],
+   "secondSource": [
+    {
+     "code": "M8E",
+     "from": "OPEN",
+     "role": "PHON",
+     "value": "šꜣ",
+     "source": "Unikemet",
+     "cp": "U+13E2D",
+     "func": "Phonemogram",
+     "fval": "šꜣ"
+    },
+    {
+     "code": "G1",
+     "from": "PHON",
+     "role": "COMPL",
+     "value": "ꜣ",
+     "source": "Allen"
+    }
+   ],
+   "Bbasis": "Unicode Unikemet kEH_Func/kEH_FVal (2 Dec 2026)",
    "hieroAllen": [
     "",
     "",
     "",
     ""
    ],
-   "nOpen": 2,
+   "nOpen": 1,
    "quadratsExact": false,
-   "B": "[INFL2 [SPELL3 M8E:OPEN G1:PHON1 US248Y1VARB:OPEN] N35:INFL]",
+   "B": "[INFL2 [SPELL2 [CMPL2 M8E:PHON2 G1:COMPL] US248Y1VARB:OPEN] N35:INFL]",
    "ops": [
+    "CMPL",
     "INFL",
     "SPELL"
    ],
-   "hB": 2,
+   "hB": 3,
    "hBx": null,
    "hBin": null,
    "unit": "word",
-   "hBflat": 2,
+   "hBflat": 3,
    "nDet": 0,
    "status": "partial"
   },
@@ -2428,23 +2466,36 @@
    "codes": "M18-X1-D54",
    "nSigns": 3,
    "roles": [
-    "OPEN",
+    "PHON",
     "INFL",
     "DET"
    ],
    "openWhy": [
-    2,
+    "",
     "",
     ""
    ],
+   "secondSource": [
+    {
+     "code": "M18",
+     "from": "OPEN",
+     "role": "PHON",
+     "value": "jy",
+     "source": "Unikemet",
+     "cp": "U+131CD",
+     "func": "Phonemogram/logogram (to come)",
+     "fval": "ꞽy(ꞽ)"
+    }
+   ],
+   "Bbasis": "Unicode Unikemet kEH_Func/kEH_FVal (2 Dec 2026)",
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": false,
-   "B": "[CLOSE [INFL2 M18:OPEN X1:INFL] D54:DET]",
+   "B": "[CLOSE [INFL2 M18:PHON2 X1:INFL] D54:DET]",
    "ops": [
     "CLOSE",
     "INFL"
@@ -2455,7 +2506,7 @@
    "unit": "word",
    "hBflat": 2,
    "nDet": 1,
-   "status": "partial"
+   "status": "decided"
   },
   {
    "i": 50,
@@ -2959,18 +3010,39 @@
    "codes": "O3",
    "nSigns": 1,
    "roles": [
-    "OPEN"
+    "LOGO"
    ],
    "openWhy": [
-    "no-parse"
+    ""
    ],
+   "secondSource": [
+    {
+     "code": "O3",
+     "from": "OPEN",
+     "role": "LOGO",
+     "value": "prtḫrw",
+     "source": "Unikemet",
+     "cp": "U+13253",
+     "func": "Logogram (invocation offering)",
+     "fval": "pr.t-ḫrw"
+    }
+   ],
+   "Bbasis": "Unicode Unikemet kEH_Func/kEH_FVal (2 Dec 2026)",
    "hieroAllen": [
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "status": "noparse"
+   "B": "O3:LOGO",
+   "ops": [],
+   "hB": 0,
+   "hBx": 0,
+   "hBin": 0,
+   "unit": "word",
+   "hBflat": 0,
+   "nDet": 0,
+   "status": "decided"
   },
   {
    "i": 64,
@@ -3926,30 +3998,57 @@
    "codes": "M18-M17-M17-X1",
    "nSigns": 4,
    "roles": [
-    "OPEN",
     "PHON",
-    "OPEN",
+    "COMPL",
+    "COMPL",
     "INFL"
    ],
    "openWhy": [
-    0,
     "",
-    1,
+    "",
+    "",
     ""
    ],
+   "secondSource": [
+    {
+     "code": "M18",
+     "from": "OPEN",
+     "role": "PHON",
+     "value": "jy",
+     "source": "Unikemet",
+     "cp": "U+131CD",
+     "func": "Phonemogram/logogram (to come)",
+     "fval": "ꞽy(ꞽ)"
+    },
+    {
+     "code": "M17",
+     "from": "PHON",
+     "role": "COMPL",
+     "value": "j",
+     "source": "Allen"
+    },
+    {
+     "code": "M17",
+     "from": "OPEN",
+     "role": "COMPL",
+     "value": "j",
+     "source": "Allen"
+    }
+   ],
+   "Bbasis": "Unicode Unikemet kEH_Func/kEH_FVal (2 Dec 2026)",
    "hieroAllen": [
     "",
     "",
     "",
     ""
    ],
-   "nOpen": 2,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[INFL2 [SPELL3 M18:OPEN M17:PHON1 M17:OPEN] X1:INFL]",
+   "B": "[INFL2 [CMPL3 M18:PHON2 M17:COMPL M17:COMPL] X1:INFL]",
    "ops": [
-    "INFL",
-    "SPELL"
+    "CMPL",
+    "INFL"
    ],
    "hB": 2,
    "hBx": 0,
@@ -3957,7 +4056,7 @@
    "unit": "word",
    "hBflat": 2,
    "nDet": 0,
-   "status": "partial"
+   "status": "decided"
   },
   {
    "i": 91,
@@ -7130,18 +7229,31 @@
    "codes": "D35A",
    "nSigns": 1,
    "roles": [
-    "OPEN"
+    "LOGO"
    ],
    "openWhy": [
-    1
+    ""
    ],
+   "secondSource": [
+    {
+     "code": "D35A",
+     "from": "OPEN",
+     "role": "LOGO",
+     "value": "n",
+     "source": "Unikemet",
+     "cp": "U+139C2",
+     "func": "Logogram (negative particle)",
+     "fval": "n"
+    }
+   ],
+   "Bbasis": "Unicode Unikemet kEH_Func/kEH_FVal (2 Dec 2026)",
    "hieroAllen": [
     "D35"
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "D35A:OPEN",
+   "B": "D35A:LOGO",
    "ops": [],
    "hB": 0,
    "hBx": 0,
@@ -7149,7 +7261,7 @@
    "unit": "word",
    "hBflat": 0,
    "nDet": 0,
-   "status": "partial"
+   "status": "decided"
   },
   {
    "i": 180,

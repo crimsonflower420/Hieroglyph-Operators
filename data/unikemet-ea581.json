@@ -1,0 +1,4323 @@
+{
+ "source": "https://www.unicode.org/Public/UCD/latest/ucd/Unikemet.txt",
+ "read": "2026-12-02",
+ "fields": [
+  "kEH_Func",
+  "kEH_FVal"
+ ],
+ "note": "One entry per TLA or Allen code in this text whose Unicode character, or whose JSesh code, has both fields. No value was taken from the English gloss.",
+ "byCode": {
+  "A10": {
+   "cp": "U+1300C",
+   "func": "Classifier sailing/rowing",
+   "fval": "sḳdꞽ",
+   "jsesh": "A10",
+   "unik": "A010"
+  },
+  "A11": {
+   "cp": "U+1300D",
+   "func": "Phonemogram",
+   "fval": "ḫnms",
+   "jsesh": "A11",
+   "unik": "A011"
+  },
+  "A12": {
+   "cp": "U+1300E",
+   "func": "Logogram (army)",
+   "fval": "mšꜥ",
+   "jsesh": "A12",
+   "unik": "A012"
+  },
+  "A14": {
+   "cp": "U+13010",
+   "func": "Classifier rebel, opponent",
+   "fval": "rḳ",
+   "jsesh": "A14",
+   "unik": "A014"
+  },
+  "A15": {
+   "cp": "U+13012",
+   "func": "Logogram (to fall)",
+   "fval": "ḫr",
+   "jsesh": "A15",
+   "unik": "A015"
+  },
+  "A19": {
+   "cp": "U+13017",
+   "func": "Logogram (old, old age)",
+   "fval": "ꞽꜣw",
+   "jsesh": "A19",
+   "unik": "A019"
+  },
+  "A20": {
+   "cp": "U+13018",
+   "func": "Logogram (elder)",
+   "fval": "smsw",
+   "jsesh": "A20",
+   "unik": "A020"
+  },
+  "A21A": {
+   "cp": "U+134C6",
+   "func": "Logogram (official, noble)",
+   "fval": "sr",
+   "jsesh": "A21A",
+   "unik": "A021A"
+  },
+  "A23": {
+   "cp": "U+1301B",
+   "func": "Classifier sovereign",
+   "fval": "ꞽt.y",
+   "jsesh": "A23",
+   "unik": "A023"
+  },
+  "A26": {
+   "cp": "U+1301E",
+   "func": "Logogram (vocative interjection)",
+   "fval": "ꞽ",
+   "jsesh": "A26",
+   "unik": "A026"
+  },
+  "A27": {
+   "cp": "U+1301F",
+   "func": "Phonemogram/classifier messenger",
+   "fval": "ꞽn",
+   "jsesh": "A27",
+   "unik": "A027"
+  },
+  "A28": {
+   "cp": "U+13020",
+   "func": "Logogram (to be high)",
+   "fval": "ḳꜣꞽ",
+   "jsesh": "A28",
+   "unik": "A028"
+  },
+  "A29": {
+   "cp": "U+13021",
+   "func": "Classifier upside-down",
+   "fval": "sḫd",
+   "jsesh": "A29",
+   "unik": "A029"
+  },
+  "A3": {
+   "cp": "U+13002",
+   "func": "Classifier sitting",
+   "fval": "ḥmsꞽ",
+   "jsesh": "A3",
+   "unik": "A003"
+  },
+  "A32": {
+   "cp": "U+13024",
+   "func": "Classifier dancing",
+   "fval": "ḫbꞽ",
+   "jsesh": "A32",
+   "unik": "A032"
+  },
+  "A33": {
+   "cp": "U+13026",
+   "func": "Classifier wandering/displaced",
+   "fval": "rw",
+   "jsesh": "A33",
+   "unik": "A033"
+  },
+  "A34": {
+   "cp": "U+13027",
+   "func": "Logogram (to pound, to build)",
+   "fval": "ḫwsꞽ",
+   "jsesh": "A34",
+   "unik": "A034"
+  },
+  "A35": {
+   "cp": "U+13028",
+   "func": "Logogram (to build)",
+   "fval": "ḳd",
+   "jsesh": "A35",
+   "unik": "A035"
+  },
+  "A359": {
+   "cp": "U+13492",
+   "func": "classifier (the cold one)",
+   "fval": "ḥs.w",
+   "jsesh": "A359",
+   "unik": "A359"
+  },
+  "A37": {
+   "cp": "U+1302A",
+   "func": "Logogram (brewer)",
+   "fval": "ꜥf.ty",
+   "jsesh": "A37",
+   "unik": "A037"
+  },
+  "A38": {
+   "cp": "U+1302B",
+   "func": "Logogram (Cusae)",
+   "fval": "ḳꞽs",
+   "jsesh": "A38",
+   "unik": "A038"
+  },
+  "A41": {
+   "cp": "U+1302F",
+   "func": "Logogram (first person singular)",
+   "fval": "ꞽ",
+   "jsesh": "A41",
+   "unik": "A041"
+  },
+  "A426": {
+   "cp": "U+1346B",
+   "func": "Logogram (vocative interjection)",
+   "fval": "ꞽ ",
+   "jsesh": "A426",
+   "unik": "A426"
+  },
+  "A45": {
+   "cp": "U+13035",
+   "func": "Classifier king",
+   "fval": "bꞽ.ty",
+   "jsesh": "A45",
+   "unik": "A045"
+  },
+  "A47": {
+   "cp": "U+13038",
+   "func": "Logogram (to guard)",
+   "fval": "sꜣw",
+   "jsesh": "A47",
+   "unik": "A047"
+  },
+  "A48": {
+   "cp": "U+13039",
+   "func": "Logogram (relating to, belonging to)",
+   "fval": "ꞽr.y",
+   "jsesh": "A48",
+   "unik": "A048"
+  },
+  "A50": {
+   "cp": "U+1303B",
+   "func": "Logogram (to be noble)",
+   "fval": "špsꞽ",
+   "jsesh": "A50",
+   "unik": "A050"
+  },
+  "A51": {
+   "cp": "U+1303C",
+   "func": "Logogram (to be noble)",
+   "fval": "šps",
+   "jsesh": "A51",
+   "unik": "A051"
+  },
+  "A55": {
+   "cp": "U+13040",
+   "func": "Logogram (to sleep/to spend the night)",
+   "fval": "sḏr",
+   "jsesh": "A55",
+   "unik": "A055"
+  },
+  "A59": {
+   "cp": "U+13044",
+   "func": "Classifier driving away",
+   "fval": "sḥrꞽ",
+   "jsesh": "A59",
+   "unik": "A059"
+  },
+  "A6": {
+   "cp": "U+13006",
+   "func": "Logogram (pure, clean)",
+   "fval": "wꜥb",
+   "jsesh": "A6",
+   "unik": "A006"
+  },
+  "A9": {
+   "cp": "U+1300B",
+   "func": "Classifier to lift, to carry",
+   "fval": "fꜣꞽ",
+   "jsesh": "A9",
+   "unik": "A009"
+  },
+  "Aa1": {
+   "cp": "U+1340D",
+   "func": "Phonemogram",
+   "fval": "ḫ",
+   "jsesh": "Aa1",
+   "unik": "AA001"
+  },
+  "Aa10": {
+   "cp": "U+13418",
+   "func": "Classifier writing",
+   "fval": "drf",
+   "jsesh": "Aa10",
+   "unik": "AA010"
+  },
+  "Aa11": {
+   "cp": "U+13419",
+   "func": "Phonemogram",
+   "fval": "mꜣꜥ",
+   "jsesh": "Aa11",
+   "unik": "AA011"
+  },
+  "Aa13": {
+   "cp": "U+1341B",
+   "func": "Phonemogram",
+   "fval": "gs",
+   "jsesh": "Aa13",
+   "unik": "AA013"
+  },
+  "Aa16": {
+   "cp": "U+1341E",
+   "func": "Logogram (side, half)",
+   "fval": "gs",
+   "jsesh": "Aa16",
+   "unik": "AA016"
+  },
+  "Aa17": {
+   "cp": "U+1341F",
+   "func": "Phonemogram",
+   "fval": "sꜣ",
+   "jsesh": "Aa17",
+   "unik": "AA017"
+  },
+  "Aa2": {
+   "cp": "U+1340E",
+   "func": "Classifier bad/evil",
+   "fval": "nḥꜣ",
+   "jsesh": "Aa2",
+   "unik": "AA002"
+  },
+  "Aa20": {
+   "cp": "U+13422",
+   "func": "Phonemogram",
+   "fval": "ꜥpr",
+   "jsesh": "Aa20",
+   "unik": "AA020"
+  },
+  "Aa21": {
+   "cp": "U+13423",
+   "func": "Logogram (to judge, to separate)",
+   "fval": "wḏꜥ",
+   "jsesh": "Aa21",
+   "unik": "AA021"
+  },
+  "Aa23": {
+   "cp": "U+13425",
+   "func": "Logogram (to press, to cling (to))",
+   "fval": "mḏd",
+   "jsesh": "Aa23",
+   "unik": "AA023"
+  },
+  "Aa24": {
+   "cp": "U+13426",
+   "func": "Logogram (to press, to cling (to))",
+   "fval": "mḏd",
+   "jsesh": "Aa24",
+   "unik": "AA024"
+  },
+  "Aa25": {
+   "cp": "U+13427",
+   "func": "Phonemogram",
+   "fval": "smꜣ",
+   "jsesh": "Aa25",
+   "unik": "AA025"
+  },
+  "Aa26": {
+   "cp": "U+13428",
+   "func": "Phonemogram",
+   "fval": "sbꞽ",
+   "jsesh": "Aa26",
+   "unik": "AA026"
+  },
+  "Aa27": {
+   "cp": "U+13429",
+   "func": "Phonemogram",
+   "fval": "nḏ",
+   "jsesh": "Aa27",
+   "unik": "AA027"
+  },
+  "Aa28": {
+   "cp": "U+1342A",
+   "func": "Phonemogram",
+   "fval": "ḳd",
+   "jsesh": "Aa28",
+   "unik": "AA028"
+  },
+  "Aa3": {
+   "cp": "U+1340F",
+   "func": "Classifier efflux, smell (i.e., excrement)",
+   "fval": "ḥs",
+   "jsesh": "Aa3",
+   "unik": "AA003"
+  },
+  "Aa31": {
+   "cp": "U+1342D",
+   "func": "Logogram (ornament)",
+   "fval": "ẖkr",
+   "jsesh": "",
+   "unik": "AA031"
+  },
+  "Aa32": {
+   "cp": "U+1342E",
+   "func": "Logogram (Nubia)",
+   "fval": "sty",
+   "jsesh": "Aa32",
+   "unik": "AA032"
+  },
+  "Aa4": {
+   "cp": "U+13410",
+   "func": "Phonemogram",
+   "fval": "bꜣ",
+   "jsesh": "Aa4",
+   "unik": "AA004"
+  },
+  "Aa5": {
+   "cp": "U+13411",
+   "func": "Classifier oar",
+   "fval": "ḥpt",
+   "jsesh": "Aa5",
+   "unik": "AA005"
+  },
+  "Aa6": {
+   "cp": "U+13412",
+   "func": "Phono-repeater",
+   "fval": "ṯmꜣ",
+   "jsesh": "Aa6",
+   "unik": "AA006"
+  },
+  "Aa7": {
+   "cp": "U+13413",
+   "func": "Classifier to present",
+   "fval": "sḳ(r)",
+   "jsesh": "Aa7",
+   "unik": "AA007"
+  },
+  "Aa8": {
+   "cp": "U+13416",
+   "func": "Logogram (nome, district)",
+   "fval": "spꜣ.t",
+   "jsesh": "Aa8",
+   "unik": "AA008"
+  },
+  "Aa9": {
+   "cp": "U+13417",
+   "func": "Classifier suffering",
+   "fval": "wḫd",
+   "jsesh": "Aa9",
+   "unik": "AA009"
+  },
+  "B2": {
+   "cp": "U+13051",
+   "func": "Classifier pregnant",
+   "fval": "ꞽwr",
+   "jsesh": "B2",
+   "unik": "B002"
+  },
+  "B3": {
+   "cp": "U+13052",
+   "func": "Classifier birth",
+   "fval": "msꞽ",
+   "jsesh": "B3",
+   "unik": "B003"
+  },
+  "B5": {
+   "cp": "U+13054",
+   "func": "Classifier nursing, rearing",
+   "fval": "rnn",
+   "jsesh": "B5",
+   "unik": "B005"
+  },
+  "B6": {
+   "cp": "U+13056",
+   "func": "Classifier nursing, rearing",
+   "fval": "rnn",
+   "jsesh": "B6",
+   "unik": "B006"
+  },
+  "C1": {
+   "cp": "U+1305A",
+   "func": "Logogram (Re)",
+   "fval": "rꜥ",
+   "jsesh": "C1",
+   "unik": "C001"
+  },
+  "C10": {
+   "cp": "U+13066",
+   "func": "Logogram (Maat)",
+   "fval": "mꜣꜥ.t",
+   "jsesh": "C10",
+   "unik": "C010"
+  },
+  "C11": {
+   "cp": "U+13068",
+   "func": "Logogram (million, many)",
+   "fval": "ḥḥ",
+   "jsesh": "C11",
+   "unik": "C011"
+  },
+  "C12": {
+   "cp": "U+13069",
+   "func": "Logogram (Amon)",
+   "fval": "ꞽmn",
+   "jsesh": "C12",
+   "unik": "C012"
+  },
+  "C18": {
+   "cp": "U+1306F",
+   "func": "Classifier Tatenen",
+   "fval": "tꜣ-ṯnn",
+   "jsesh": "",
+   "unik": "C018"
+  },
+  "C19": {
+   "cp": "U+13070",
+   "func": "Classifier Ptah",
+   "fval": "ptḥ",
+   "jsesh": "C19",
+   "unik": "C019"
+  },
+  "C3": {
+   "cp": "U+1305F",
+   "func": "Logogram (Thoth)",
+   "fval": "ḏhwty",
+   "jsesh": "C3",
+   "unik": "C003"
+  },
+  "C4": {
+   "cp": "U+13060",
+   "func": "Classifier Khnum",
+   "fval": "ẖnm.w",
+   "jsesh": "C4",
+   "unik": "C004"
+  },
+  "C7": {
+   "cp": "U+13063",
+   "func": "Logogram (Seth)",
+   "fval": "stš/stẖ",
+   "jsesh": "C7",
+   "unik": "C007"
+  },
+  "C8": {
+   "cp": "U+13064",
+   "func": "Classifier Min",
+   "fval": "gb.tyw",
+   "jsesh": "C8",
+   "unik": "C008"
+  },
+  "C9": {
+   "cp": "U+13065",
+   "func": "Logogram (Hathor)",
+   "fval": "ḥw.t-ḥr",
+   "jsesh": "",
+   "unik": "C009"
+  },
+  "D1": {
+   "cp": "U+13076",
+   "func": "Logogram (head)",
+   "fval": "tp",
+   "jsesh": "D1",
+   "unik": "D001"
+  },
+  "D10": {
+   "cp": "U+13080",
+   "func": "Logogram (udjat eye)",
+   "fval": "wḏꜣ.t",
+   "jsesh": "D10",
+   "unik": "D010"
+  },
+  "D12": {
+   "cp": "U+13082",
+   "func": "Classifier pupil",
+   "fval": "ḏfḏ",
+   "jsesh": "D12",
+   "unik": "D012"
+  },
+  "D13": {
+   "cp": "U+13083",
+   "func": "Classifier eyebrow",
+   "fval": "ꞽnḥ",
+   "jsesh": "D13",
+   "unik": "D013"
+  },
+  "D140": {
+   "cp": "U+1397B",
+   "func": "Phonemogram",
+   "fval": "mꜣ",
+   "jsesh": "D140",
+   "unik": "D140"
+  },
+  "D154": {
+   "cp": "U+13999",
+   "func": "Classifier spit",
+   "fval": "ꞽšš",
+   "jsesh": "D154",
+   "unik": "D154"
+  },
+  "D17": {
+   "cp": "U+13087",
+   "func": "Logogram (figure, image)",
+   "fval": "tꞽ.t",
+   "jsesh": "D17",
+   "unik": "D017"
+  },
+  "D18": {
+   "cp": "U+13088",
+   "func": "Logogram (ear)",
+   "fval": "msḏr",
+   "jsesh": "D18",
+   "unik": "D018"
+  },
+  "D19": {
+   "cp": "U+13089",
+   "func": "Classifier nose",
+   "fval": "šr.t",
+   "jsesh": "D19",
+   "unik": "D019"
+  },
+  "D2": {
+   "cp": "U+13077",
+   "func": "Phonemogram",
+   "fval": "ḥr",
+   "jsesh": "D2",
+   "unik": "D002"
+  },
+  "D21": {
+   "cp": "U+1308B",
+   "func": "Phonemogram",
+   "fval": "r",
+   "jsesh": "D21",
+   "unik": "D021"
+  },
+  "D22": {
+   "cp": "U+1308C",
+   "func": "Logogram (2/3)",
+   "fval": "r.wy",
+   "jsesh": "D22",
+   "unik": "D022"
+  },
+  "D23": {
+   "cp": "U+1308D",
+   "func": "Logogram (3/4)",
+   "fval": "ḫmt-r.w",
+   "jsesh": "D23",
+   "unik": "D023"
+  },
+  "D24": {
+   "cp": "U+1308E",
+   "func": "Classifier lip, border, edge",
+   "fval": "sp.t",
+   "jsesh": "D24",
+   "unik": "D024"
+  },
+  "D25": {
+   "cp": "U+1308F",
+   "func": "Logogram (lips)",
+   "fval": "sp.ty",
+   "jsesh": "D25",
+   "unik": "D025"
+  },
+  "D26": {
+   "cp": "U+13090",
+   "func": "Classifier blood",
+   "fval": "snf",
+   "jsesh": "D26",
+   "unik": "D026"
+  },
+  "D27": {
+   "cp": "U+13091",
+   "func": "Classifier breast",
+   "fval": "mnḏ",
+   "jsesh": "D27",
+   "unik": "D027"
+  },
+  "D279": {
+   "cp": "U+13C05",
+   "func": "Classifier liver",
+   "fval": "mꞽs.t",
+   "jsesh": "D279",
+   "unik": "D279"
+  },
+  "D28": {
+   "cp": "U+13093",
+   "func": "Logogram (spirit, essence)",
+   "fval": "kꜣ",
+   "jsesh": "D28",
+   "unik": "D028"
+  },
+  "D30": {
+   "cp": "U+13095",
+   "func": "Classifier Nehebkau",
+   "fval": "nḥb-kꜣ.w",
+   "jsesh": "D30",
+   "unik": "D030"
+  },
+  "D31": {
+   "cp": "U+13096",
+   "func": "Logogram (mortuary priest)",
+   "fval": "ḥm-kꜣ",
+   "jsesh": "D31",
+   "unik": "D031"
+  },
+  "D33": {
+   "cp": "U+13099",
+   "func": "Phonemogram",
+   "fval": "ẖn",
+   "jsesh": "D33",
+   "unik": "D033"
+  },
+  "D35": {
+   "cp": "U+1309C",
+   "func": "Logogram (negative particle)",
+   "fval": "n",
+   "jsesh": "D35",
+   "unik": "D035"
+  },
+  "D35A": {
+   "cp": "U+139C2",
+   "func": "Logogram (negative particle)",
+   "fval": "n",
+   "jsesh": "D35A",
+   "unik": "D035A"
+  },
+  "D36": {
+   "cp": "U+1309D",
+   "func": "Phonemogram",
+   "fval": "ꜥ",
+   "jsesh": "D36",
+   "unik": "D036"
+  },
+  "D37": {
+   "cp": "U+1309E",
+   "func": "Phonemogram",
+   "fval": "ḏꞽ > dꞽ",
+   "jsesh": "D37",
+   "unik": "D037"
+  },
+  "D38": {
+   "cp": "U+1309F",
+   "func": "Phonemogram",
+   "fval": "m",
+   "jsesh": "D38",
+   "unik": "D038"
+  },
+  "D39": {
+   "cp": "U+130A0",
+   "func": "Logogram (to offer, to present)",
+   "fval": "ḥnk",
+   "jsesh": "D39",
+   "unik": "D039"
+  },
+  "D4": {
+   "cp": "U+13079",
+   "func": "Phonemogram",
+   "fval": "ꞽr",
+   "jsesh": "D4",
+   "unik": "D004"
+  },
+  "D42": {
+   "cp": "U+130A3",
+   "func": "Logogram (cubit)",
+   "fval": "mḥ",
+   "jsesh": "D42",
+   "unik": "D042"
+  },
+  "D43": {
+   "cp": "U+130A4",
+   "func": "Logogram (to protect)",
+   "fval": "ḫwꞽ",
+   "jsesh": "D43",
+   "unik": "D043"
+  },
+  "D44": {
+   "cp": "U+130A5",
+   "func": "Classifier governing/controlling",
+   "fval": "ḫrp",
+   "jsesh": "D44",
+   "unik": "D044"
+  },
+  "D45": {
+   "cp": "U+130A6",
+   "func": "Logogram (to make holy)",
+   "fval": "ḏsr",
+   "jsesh": "D45",
+   "unik": "D045"
+  },
+  "D46": {
+   "cp": "U+130A7",
+   "func": "Phonemogram",
+   "fval": "d",
+   "jsesh": "D46",
+   "unik": "D046"
+  },
+  "D47": {
+   "cp": "U+130A9",
+   "func": "Classifier hand",
+   "fval": "ḏr.t",
+   "jsesh": "D47",
+   "unik": "D047"
+  },
+  "D48": {
+   "cp": "U+130AA",
+   "func": "Logogram (palm)",
+   "fval": "šsp",
+   "jsesh": "D48",
+   "unik": "D048"
+  },
+  "D49": {
+   "cp": "U+130AC",
+   "func": "Classifier grasping/holding",
+   "fval": "ꜣmm",
+   "jsesh": "D49",
+   "unik": "D049"
+  },
+  "D5": {
+   "cp": "U+1307A",
+   "func": "Classifier eye related actions",
+   "fval": "dgꞽ",
+   "jsesh": "D5",
+   "unik": "D005"
+  },
+  "D50": {
+   "cp": "U+130AD",
+   "func": "Logogram (finger)",
+   "fval": "ḏbꜥ",
+   "jsesh": "D50",
+   "unik": "D050"
+  },
+  "D51": {
+   "cp": "U+130B7",
+   "func": "Classifier taking",
+   "fval": "ṯꜣꞽ",
+   "jsesh": "D51",
+   "unik": "D051"
+  },
+  "D52": {
+   "cp": "U+130B8",
+   "func": "Phonemogram",
+   "fval": "bꜣḥ",
+   "jsesh": "D52",
+   "unik": "D052"
+  },
+  "D53": {
+   "cp": "U+130BA",
+   "func": "Phonemogram",
+   "fval": "bꜣḥ",
+   "jsesh": "D53",
+   "unik": "D053"
+  },
+  "D56": {
+   "cp": "U+130BE",
+   "func": "Classifier leg/foot",
+   "fval": "rd",
+   "jsesh": "D56",
+   "unik": "D056"
+  },
+  "D57": {
+   "cp": "U+130BF",
+   "func": "Classifier damage, injury",
+   "fval": "nkn",
+   "jsesh": "D57",
+   "unik": "D057"
+  },
+  "D58": {
+   "cp": "U+130C0",
+   "func": "Phonemogram",
+   "fval": "b",
+   "jsesh": "D58",
+   "unik": "D058"
+  },
+  "D59": {
+   "cp": "U+130C1",
+   "func": "Phonemogram",
+   "fval": "ꜥb",
+   "jsesh": "D59",
+   "unik": "D059"
+  },
+  "D60": {
+   "cp": "U+130C2",
+   "func": "Logogram (to be pure, to be clean)",
+   "fval": "wꜥb",
+   "jsesh": "D60",
+   "unik": "D060"
+  },
+  "D61": {
+   "cp": "U+130C3",
+   "func": "Phono-repeater",
+   "fval": "sꜣḥ",
+   "jsesh": "D61",
+   "unik": "D061"
+  },
+  "D7": {
+   "cp": "U+1307C",
+   "func": "Phonemogram",
+   "fval": "ꜥntyw",
+   "jsesh": "D7",
+   "unik": "D007"
+  },
+  "D8": {
+   "cp": "U+1307D",
+   "func": "Phonemogram",
+   "fval": "ꜥn",
+   "jsesh": "D8",
+   "unik": "D008"
+  },
+  "D9": {
+   "cp": "U+1307F",
+   "func": "Logogram (to weep)",
+   "fval": "rmꞽ",
+   "jsesh": "D9",
+   "unik": "D009"
+  },
+  "E1": {
+   "cp": "U+130D2",
+   "func": "Logogram (bull)",
+   "fval": "kꜣ",
+   "jsesh": "E1",
+   "unik": "E001"
+  },
+  "E10": {
+   "cp": "U+130DD",
+   "func": "Classifier ram",
+   "fval": "bꜣ",
+   "jsesh": "E10",
+   "unik": "E010"
+  },
+  "E12": {
+   "cp": "U+130DF",
+   "func": "Classifier pig",
+   "fval": "ꞽpḥ",
+   "jsesh": "E12",
+   "unik": "E012"
+  },
+  "E128": {
+   "cp": "U+13B93",
+   "func": "Classifier Haker festival",
+   "fval": "hꜣkr",
+   "jsesh": "E128",
+   "unik": "E128"
+  },
+  "E13": {
+   "cp": "U+130E0",
+   "func": "Phonemogram",
+   "fval": "mꞽ",
+   "jsesh": "E13",
+   "unik": "E013"
+  },
+  "E14": {
+   "cp": "U+130E1",
+   "func": "Classifier dog/hound",
+   "fval": "ṯsm",
+   "jsesh": "E14",
+   "unik": "E014"
+  },
+  "E15": {
+   "cp": "U+130E2",
+   "func": "Logogram (Anubis)",
+   "fval": "ꞽnp.w",
+   "jsesh": "E15",
+   "unik": "E015"
+  },
+  "E17": {
+   "cp": "U+130E5",
+   "func": "Phonemogram",
+   "fval": "sꜣb",
+   "jsesh": "E17",
+   "unik": "E017"
+  },
+  "E176": {
+   "cp": "U+13B39",
+   "func": "Classifier (to fall)",
+   "fval": "ḫr",
+   "jsesh": "E176",
+   "unik": "E176"
+  },
+  "E177": {
+   "cp": "U+13B74",
+   "func": "Classifier double doors",
+   "fval": "ḫns",
+   "jsesh": "E177",
+   "unik": "E177"
+  },
+  "E18": {
+   "cp": "U+130E7",
+   "func": "Logogram (Wepwawet)",
+   "fval": "wp-wꜣ.wt",
+   "jsesh": "E18",
+   "unik": "E018"
+  },
+  "E2": {
+   "cp": "U+130D3",
+   "func": "Classifier rage/aggression",
+   "fval": "smꜣ",
+   "jsesh": "E2",
+   "unik": "E002"
+  },
+  "E20": {
+   "cp": "U+130E9",
+   "func": "Logogram (Seth)",
+   "fval": "stš/stẖ",
+   "jsesh": "E20",
+   "unik": "E020"
+  },
+  "E22": {
+   "cp": "U+130EC",
+   "func": "Classifier (lion)",
+   "fval": "mꜣꞽ",
+   "jsesh": "E22",
+   "unik": "E022"
+  },
+  "E23": {
+   "cp": "U+130ED",
+   "func": "Phonemogram",
+   "fval": "rw",
+   "jsesh": "E23",
+   "unik": "E023"
+  },
+  "E24": {
+   "cp": "U+130EE",
+   "func": "Classifier leopard",
+   "fval": "ꜣby",
+   "jsesh": "E24",
+   "unik": "E024"
+  },
+  "E25": {
+   "cp": "U+130EF",
+   "func": "Classifier hippopotamus",
+   "fval": "ḫꜣb",
+   "jsesh": "E25",
+   "unik": "E025"
+  },
+  "E26": {
+   "cp": "U+130F0",
+   "func": "Classifier elephant",
+   "fval": "ꜣbw",
+   "jsesh": "E26",
+   "unik": "E026"
+  },
+  "E27": {
+   "cp": "U+130F1",
+   "func": "Classifier to fortell",
+   "fval": "sr",
+   "jsesh": "E27",
+   "unik": "E027"
+  },
+  "E28": {
+   "cp": "U+130F2",
+   "func": "Classifier oryx",
+   "fval": "mꜣ-ḥḏ",
+   "jsesh": "E28",
+   "unik": "E028"
+  },
+  "E29": {
+   "cp": "U+130F4",
+   "func": "Classifier gazelle",
+   "fval": "gḥs",
+   "jsesh": "E29",
+   "unik": "E029"
+  },
+  "E3": {
+   "cp": "U+130D4",
+   "func": "Classifier calf",
+   "fval": "bḥs",
+   "jsesh": "E3",
+   "unik": "E003"
+  },
+  "E30": {
+   "cp": "U+130F5",
+   "func": "Classifier ibex",
+   "fval": "n(ꞽ)ꜣw",
+   "jsesh": "E30",
+   "unik": "E030"
+  },
+  "E31": {
+   "cp": "U+130F6",
+   "func": "Logogram (rank, diginity)",
+   "fval": "sꜥḥ",
+   "jsesh": "E187",
+   "unik": "E031"
+  },
+  "E32": {
+   "cp": "U+130F7",
+   "func": "Classifier rage, fury",
+   "fval": "ḳnd",
+   "jsesh": "E32",
+   "unik": "E032"
+  },
+  "E33": {
+   "cp": "U+130F8",
+   "func": "Classifier monkey",
+   "fval": "gf",
+   "jsesh": "E33",
+   "unik": "E033"
+  },
+  "E34": {
+   "cp": "U+130F9",
+   "func": "Phonemogram",
+   "fval": "wn",
+   "jsesh": "E34",
+   "unik": "E034"
+  },
+  "E4": {
+   "cp": "U+130D5",
+   "func": "Classifier cow divinity",
+   "fval": "mḥ.yt",
+   "jsesh": "E4",
+   "unik": "E004"
+  },
+  "E5": {
+   "cp": "U+130D6",
+   "func": "Classifier concern",
+   "fval": "ꜣms",
+   "jsesh": "E5",
+   "unik": "E005"
+  },
+  "E6": {
+   "cp": "U+130D7",
+   "func": "Logogram (span (of horses)/horse)",
+   "fval": "ḥtr",
+   "jsesh": "E6",
+   "unik": "E006"
+  },
+  "E7": {
+   "cp": "U+130D8",
+   "func": "Classifier donkey/ass",
+   "fval": "ꜥꜣ",
+   "jsesh": "E7",
+   "unik": "E007"
+  },
+  "E8": {
+   "cp": "U+130D9",
+   "func": "Logogram (kid)",
+   "fval": "ꞽb",
+   "jsesh": "E8",
+   "unik": "E008"
+  },
+  "E9": {
+   "cp": "U+130DB",
+   "func": "Phonemogram",
+   "fval": "ꞽw",
+   "jsesh": "E9",
+   "unik": "E009"
+  },
+  "F1": {
+   "cp": "U+130FE",
+   "func": "Classifier bull, ox, cattle",
+   "fval": "kꜣ",
+   "jsesh": "F1",
+   "unik": "F001"
+  },
+  "F11": {
+   "cp": "U+13109",
+   "func": "Classifier throat associated action",
+   "fval": "ꜥm",
+   "jsesh": "F11",
+   "unik": "F011"
+  },
+  "F12": {
+   "cp": "U+1310A",
+   "func": "Phonemogram",
+   "fval": "wsr",
+   "jsesh": "F12",
+   "unik": "F012"
+  },
+  "F13": {
+   "cp": "U+1310B",
+   "func": "Phonemogram",
+   "fval": "wp",
+   "jsesh": "F13",
+   "unik": "F013"
+  },
+  "F14": {
+   "cp": "U+1310D",
+   "func": "Logogram (New Year's Day)",
+   "fval": "wp-rnp.t",
+   "jsesh": "F14",
+   "unik": "F014"
+  },
+  "F16": {
+   "cp": "U+1310F",
+   "func": "Logogram (horn)",
+   "fval": "ꜥb",
+   "jsesh": "F16",
+   "unik": "F016"
+  },
+  "F17": {
+   "cp": "U+13110",
+   "func": "Logogram purification",
+   "fval": "ꜥb.w",
+   "jsesh": "F17",
+   "unik": "F017"
+  },
+  "F18": {
+   "cp": "U+13111",
+   "func": "Phonemogram",
+   "fval": "ḥ",
+   "jsesh": "F18",
+   "unik": "F018"
+  },
+  "F19": {
+   "cp": "U+13112",
+   "func": "Classifier jaw",
+   "fval": "ꜥr",
+   "jsesh": "F19",
+   "unik": "F019"
+  },
+  "F2": {
+   "cp": "U+13100",
+   "func": "Classifier rage/aggression",
+   "fval": "ḏnd",
+   "jsesh": "F2",
+   "unik": "F002"
+  },
+  "F20": {
+   "cp": "U+13113",
+   "func": "Logogram (tongue)",
+   "fval": "ns",
+   "jsesh": "F20",
+   "unik": "F020"
+  },
+  "F21": {
+   "cp": "U+13114",
+   "func": "Logogram (ear)",
+   "fval": "msḏr",
+   "jsesh": "F21",
+   "unik": "F021"
+  },
+  "F22": {
+   "cp": "U+13116",
+   "func": "Phonemogram",
+   "fval": "pḥ",
+   "jsesh": "F22",
+   "unik": "F022"
+  },
+  "F23": {
+   "cp": "U+13117",
+   "func": "Classifier foreleg/arm",
+   "fval": "ḫpš",
+   "jsesh": "F23",
+   "unik": "F023"
+  },
+  "F25": {
+   "cp": "U+13119",
+   "func": "Phonemogram",
+   "fval": "wḥm",
+   "jsesh": "F25",
+   "unik": "F025"
+  },
+  "F26": {
+   "cp": "U+1311A",
+   "func": "Phonemogram",
+   "fval": "ẖn",
+   "jsesh": "F26",
+   "unik": "F026"
+  },
+  "F27": {
+   "cp": "U+1311B",
+   "func": "Classifier animal",
+   "fval": "ṯsm",
+   "jsesh": "F27",
+   "unik": "F027"
+  },
+  "F28": {
+   "cp": "U+1311C",
+   "func": "Logogram (dappled, many-coloured)",
+   "fval": "sꜣb",
+   "jsesh": "F28",
+   "unik": "F028"
+  },
+  "F29": {
+   "cp": "U+1311D",
+   "func": "Phonemogram",
+   "fval": "st",
+   "jsesh": "F29",
+   "unik": "F029"
+  },
+  "F3": {
+   "cp": "U+13101",
+   "func": "Phonemogram",
+   "fval": "ꜣt",
+   "jsesh": "F3",
+   "unik": "F003"
+  },
+  "F30": {
+   "cp": "U+1311E",
+   "func": "Phonemogram",
+   "fval": "šd",
+   "jsesh": "F30",
+   "unik": "F030"
+  },
+  "F31": {
+   "cp": "U+1311F",
+   "func": "Phonemogram",
+   "fval": "ms",
+   "jsesh": "F31",
+   "unik": "F031"
+  },
+  "F32": {
+   "cp": "U+13121",
+   "func": "Logogram (belly, body)",
+   "fval": "ẖ.t",
+   "jsesh": "F32",
+   "unik": "F032"
+  },
+  "F33": {
+   "cp": "U+13122",
+   "func": "Phonemogram",
+   "fval": "sd",
+   "jsesh": "F33",
+   "unik": "F033"
+  },
+  "F34": {
+   "cp": "U+13123",
+   "func": "Logogram (heart, mind, wish)",
+   "fval": "ꞽb",
+   "jsesh": "F34",
+   "unik": "F034"
+  },
+  "F35": {
+   "cp": "U+13124",
+   "func": "Phonemogram",
+   "fval": "nfr",
+   "jsesh": "F35",
+   "unik": "F035"
+  },
+  "F36": {
+   "cp": "U+13125",
+   "func": "Phonemogram",
+   "fval": "smꜣ",
+   "jsesh": "F36",
+   "unik": "F036"
+  },
+  "F37": {
+   "cp": "U+13126",
+   "func": "Classifier spine, vertebrae",
+   "fval": "ꞽꜣ.t",
+   "jsesh": "F37",
+   "unik": "F037"
+  },
+  "F39": {
+   "cp": "U+1312A",
+   "func": "Phonemogram",
+   "fval": "ꞽmꜣḫ",
+   "jsesh": "F39",
+   "unik": "F039"
+  },
+  "F4": {
+   "cp": "U+13102",
+   "func": "Logogram (beginning, front)",
+   "fval": "ḥꜣ.t",
+   "jsesh": "F4",
+   "unik": "F004"
+  },
+  "F40": {
+   "cp": "U+1312B",
+   "func": "Logogram (to be long, to stretch out)",
+   "fval": "ꜣwꞽ",
+   "jsesh": "F40",
+   "unik": "F040"
+  },
+  "F41": {
+   "cp": "U+1312C",
+   "func": "Classifier slaughter/evil",
+   "fval": "šꜥ.t",
+   "jsesh": "F41",
+   "unik": "F041"
+  },
+  "F42": {
+   "cp": "U+1312D",
+   "func": "Classifier rib",
+   "fval": "spr",
+   "jsesh": "F42",
+   "unik": "F042"
+  },
+  "F43": {
+   "cp": "U+1312E",
+   "func": "Classifier ribs (meat of ribs)",
+   "fval": "spḥ.t",
+   "jsesh": "F43",
+   "unik": "F043"
+  },
+  "F44": {
+   "cp": "U+1312F",
+   "func": "Phono-repeater",
+   "fval": "ꞽwꜥ",
+   "jsesh": "F44",
+   "unik": "F044"
+  },
+  "F45": {
+   "cp": "U+13130",
+   "func": "Logogram (uterus, womb)",
+   "fval": "ꞽd.t",
+   "jsesh": "F45",
+   "unik": "F045"
+  },
+  "F46": {
+   "cp": "U+13132",
+   "func": "Logogram (to go round, to turn round)",
+   "fval": "pẖr",
+   "jsesh": "F46",
+   "unik": "F046"
+  },
+  "F5": {
+   "cp": "U+13103",
+   "func": "Phonemogram",
+   "fval": "šsꜣ",
+   "jsesh": "F5",
+   "unik": "F005"
+  },
+  "F50": {
+   "cp": "U+13138",
+   "func": "Phonemogram",
+   "fval": "spẖr",
+   "jsesh": "F50",
+   "unik": "F050"
+  },
+  "F51": {
+   "cp": "U+13139",
+   "func": "Phonemogram",
+   "fval": "f",
+   "jsesh": "F51",
+   "unik": "F051"
+  },
+  "F52": {
+   "cp": "U+1313D",
+   "func": "Classifier excrement",
+   "fval": "ḥs",
+   "jsesh": "F52",
+   "unik": "F052"
+  },
+  "F7": {
+   "cp": "U+13105",
+   "func": "Classifier worth, dignity, renown",
+   "fval": "šfšf.yt",
+   "jsesh": "F7",
+   "unik": "F007"
+  },
+  "F9": {
+   "cp": "U+13107",
+   "func": "Logogram (strength)",
+   "fval": "pḥ.ty",
+   "jsesh": "F9",
+   "unik": "F009"
+  },
+  "G1": {
+   "cp": "U+1313F",
+   "func": "Phonemogram",
+   "fval": "ꜣ",
+   "jsesh": "G1",
+   "unik": "G001"
+  },
+  "G10": {
+   "cp": "U+1314B",
+   "func": "Classifier bark of Sokar",
+   "fval": "ḥnw",
+   "jsesh": "G10",
+   "unik": "G010"
+  },
+  "G11": {
+   "cp": "U+1314C",
+   "func": "Classifier cult image",
+   "fval": "ꜥẖm",
+   "jsesh": "G11",
+   "unik": "G011"
+  },
+  "G13": {
+   "cp": "U+1314F",
+   "func": "Classifier falcon divinity",
+   "fval": "spd(.w)",
+   "jsesh": "G13",
+   "unik": "G013"
+  },
+  "G14": {
+   "cp": "U+13150",
+   "func": "Logogram (mother)",
+   "fval": "mw.t",
+   "jsesh": "G14",
+   "unik": "G014"
+  },
+  "G15": {
+   "cp": "U+13151",
+   "func": "Logogram (mother)",
+   "fval": "mw.t",
+   "jsesh": "G15",
+   "unik": "G015"
+  },
+  "G16": {
+   "cp": "U+13152",
+   "func": "Logogram (the two ladies (i.e. Nekhbet and Wadjet)",
+   "fval": "nb.ty",
+   "jsesh": "G16",
+   "unik": "G016"
+  },
+  "G17": {
+   "cp": "U+13153",
+   "func": "Phonemogram",
+   "fval": "m",
+   "jsesh": "G17",
+   "unik": "G017"
+  },
+  "G18": {
+   "cp": "U+13154",
+   "func": "Phonemogram",
+   "fval": "mm",
+   "jsesh": "G18",
+   "unik": "G018"
+  },
+  "G2": {
+   "cp": "U+13140",
+   "func": "Phonemogram",
+   "fval": "ꜣꜣ",
+   "jsesh": "G2",
+   "unik": "G002"
+  },
+  "G20": {
+   "cp": "U+13156",
+   "func": "Phonemogram",
+   "fval": "m-ꜥ",
+   "jsesh": "G20",
+   "unik": "G020"
+  },
+  "G21": {
+   "cp": "U+13158",
+   "func": "Phonemogram",
+   "fval": "nḥ",
+   "jsesh": "G21",
+   "unik": "G021"
+  },
+  "G22": {
+   "cp": "U+13159",
+   "func": "Phonemogram",
+   "fval": "ḏb",
+   "jsesh": "",
+   "unik": "G022"
+  },
+  "G23": {
+   "cp": "U+1315A",
+   "func": "Logogram (common folk, subjects, people)",
+   "fval": "rḫ.yt",
+   "jsesh": "G23",
+   "unik": "G023"
+  },
+  "G25": {
+   "cp": "U+1315C",
+   "func": "Phonemogram",
+   "fval": "ꜣḫ",
+   "jsesh": "G25",
+   "unik": "G025"
+  },
+  "G26": {
+   "cp": "U+1315D",
+   "func": "Logogram (Thoth)",
+   "fval": "ḏḥwty",
+   "jsesh": "G26",
+   "unik": "G026"
+  },
+  "G26A": {
+   "cp": "U+1315E",
+   "func": "Classifier ibis",
+   "fval": "hb",
+   "jsesh": "G26A",
+   "unik": "G026A"
+  },
+  "G27": {
+   "cp": "U+1315F",
+   "func": "Logogram (to be red)",
+   "fval": "dšr",
+   "jsesh": "G27",
+   "unik": "G027"
+  },
+  "G28": {
+   "cp": "U+13160",
+   "func": "Phonemogram",
+   "fval": "gm",
+   "jsesh": "G28",
+   "unik": "G028"
+  },
+  "G29": {
+   "cp": "U+13161",
+   "func": "Phonemogram",
+   "fval": "bꜣ",
+   "jsesh": "G29",
+   "unik": "G029"
+  },
+  "G3": {
+   "cp": "U+13141",
+   "func": "Phonemogram",
+   "fval": "mꜣ",
+   "jsesh": "G3",
+   "unik": "G003"
+  },
+  "G30": {
+   "cp": "U+13162",
+   "func": "Logogram (souls)",
+   "fval": "bꜣ.w",
+   "jsesh": "G30",
+   "unik": "G030"
+  },
+  "G31": {
+   "cp": "U+13163",
+   "func": "Classifier heron",
+   "fval": "bnw",
+   "jsesh": "G31",
+   "unik": "G031"
+  },
+  "G32": {
+   "cp": "U+13164",
+   "func": "Logogram (to inundate)",
+   "fval": "bꜥḥ",
+   "jsesh": "G32",
+   "unik": "G032"
+  },
+  "G33": {
+   "cp": "U+13165",
+   "func": "Phonemogram",
+   "fval": "sdꜣ",
+   "jsesh": "G33",
+   "unik": "G033"
+  },
+  "G34": {
+   "cp": "U+13166",
+   "func": "Classifier ostrich",
+   "fval": "nꞽw",
+   "jsesh": "G34",
+   "unik": "G034"
+  },
+  "G35": {
+   "cp": "U+13167",
+   "func": "Phonemogram",
+   "fval": "ꜥḳ",
+   "jsesh": "G35",
+   "unik": "G035"
+  },
+  "G36": {
+   "cp": "U+13168",
+   "func": "Phonemogram",
+   "fval": "wr",
+   "jsesh": "G36",
+   "unik": "G036"
+  },
+  "G37": {
+   "cp": "U+1316A",
+   "func": "Classifier negative, bad",
+   "fval": "ꞽsf.t",
+   "jsesh": "G37",
+   "unik": "G037"
+  },
+  "G38": {
+   "cp": "U+1316C",
+   "func": "Phonemogram",
+   "fval": "gb",
+   "jsesh": "G38",
+   "unik": "G038"
+  },
+  "G39": {
+   "cp": "U+1316D",
+   "func": "Logogram (son)",
+   "fval": "sꜣ ",
+   "jsesh": "G39",
+   "unik": "G039"
+  },
+  "G4": {
+   "cp": "U+13142",
+   "func": "Phonemogram",
+   "fval": "tyw",
+   "jsesh": "G4",
+   "unik": "G004"
+  },
+  "G40": {
+   "cp": "U+1316E",
+   "func": "Phonemogram",
+   "fval": "pꜣ",
+   "jsesh": "G40",
+   "unik": "G040"
+  },
+  "G41": {
+   "cp": "U+1316F",
+   "func": "Phonemogram",
+   "fval": "ḫn",
+   "jsesh": "G41",
+   "unik": "G041"
+  },
+  "G42": {
+   "cp": "U+13170",
+   "func": "Phonemogram",
+   "fval": "ḏfꜣ",
+   "jsesh": "G42",
+   "unik": "G042"
+  },
+  "G43": {
+   "cp": "U+13171",
+   "func": "Phonemogram",
+   "fval": "w",
+   "jsesh": "G43",
+   "unik": "G043"
+  },
+  "G44": {
+   "cp": "U+13173",
+   "func": "Phonemogram",
+   "fval": "ww",
+   "jsesh": "G44",
+   "unik": "G044"
+  },
+  "G45": {
+   "cp": "U+13174",
+   "func": "Phonemogram",
+   "fval": "wꜥ",
+   "jsesh": "G45",
+   "unik": "G045"
+  },
+  "G46": {
+   "cp": "U+13176",
+   "func": "Phonemogram",
+   "fval": "mꜣw",
+   "jsesh": "G46",
+   "unik": "G046"
+  },
+  "G47": {
+   "cp": "U+13177",
+   "func": "Phonemogram",
+   "fval": "ṯꜣ",
+   "jsesh": "G47",
+   "unik": "G047"
+  },
+  "G48": {
+   "cp": "U+13178",
+   "func": "Classifier nest",
+   "fval": "šš",
+   "jsesh": "G48",
+   "unik": "G048"
+  },
+  "G5": {
+   "cp": "U+13143",
+   "func": "Logogram (Horus)",
+   "fval": "ḥr",
+   "jsesh": "G5",
+   "unik": "G005"
+  },
+  "G50": {
+   "cp": "U+1317A",
+   "func": "Phonemogram",
+   "fval": "rḫ.ty",
+   "jsesh": "G50",
+   "unik": "G050"
+  },
+  "G51": {
+   "cp": "U+1317B",
+   "func": "Classifier catching fish",
+   "fval": "ḥꜣm",
+   "jsesh": "G51",
+   "unik": "G051"
+  },
+  "G52": {
+   "cp": "U+1317C",
+   "func": "Classifier feeding, eating",
+   "fval": "snm",
+   "jsesh": "G52",
+   "unik": "G052"
+  },
+  "G53": {
+   "cp": "U+1317D",
+   "func": "Logogram (soul)",
+   "fval": "bꜣ",
+   "jsesh": "G53",
+   "unik": "G053"
+  },
+  "G54": {
+   "cp": "U+1317E",
+   "func": "Phonemogram",
+   "fval": "snḏ",
+   "jsesh": "G54",
+   "unik": "G054"
+  },
+  "G6": {
+   "cp": "U+13144",
+   "func": "Classifier falcon",
+   "fval": "bꞽk",
+   "jsesh": "G6",
+   "unik": "G006"
+  },
+  "G8": {
+   "cp": "U+13149",
+   "func": "Logogram (golden Horus)",
+   "fval": "ḥr-nbw",
+   "jsesh": "G8",
+   "unik": "G008"
+  },
+  "G9": {
+   "cp": "U+1314A",
+   "func": "Logogram (Re-Hor (usually in rꜥ-ḥr-ꜣḫ.ty)",
+   "fval": "rꜥ-ḥr",
+   "jsesh": "G9",
+   "unik": "G009"
+  },
+  "H1": {
+   "cp": "U+1317F",
+   "func": "Logogram (bird, fowl)",
+   "fval": "ꜣpd",
+   "jsesh": "H1",
+   "unik": "H001"
+  },
+  "H2": {
+   "cp": "U+13180",
+   "func": "Phono-repeater",
+   "fval": "wšm",
+   "jsesh": "H2",
+   "unik": "H002"
+  },
+  "H3": {
+   "cp": "U+13181",
+   "func": "Phonemogram",
+   "fval": "pꜣḳ",
+   "jsesh": "H3",
+   "unik": "H003"
+  },
+  "H4": {
+   "cp": "U+13182",
+   "func": "Classifier people",
+   "fval": "rmṯ",
+   "jsesh": "H4",
+   "unik": "H004"
+  },
+  "H5": {
+   "cp": "U+13183",
+   "func": "Classifier wing",
+   "fval": "ḏnḥ",
+   "jsesh": "H5",
+   "unik": "H005"
+  },
+  "H6": {
+   "cp": "U+13184",
+   "func": "Phonemogram",
+   "fval": "šw",
+   "jsesh": "H6",
+   "unik": "H006"
+  },
+  "H7": {
+   "cp": "U+13186",
+   "func": "Classifier claw",
+   "fval": "ꞽꜣf.t",
+   "jsesh": "H7",
+   "unik": "H007"
+  },
+  "H8": {
+   "cp": "U+13187",
+   "func": "Logogram (son)",
+   "fval": "sꜣ",
+   "jsesh": "H8",
+   "unik": "H008"
+  },
+  "I1": {
+   "cp": "U+13188",
+   "func": "Phonemogram",
+   "fval": "ꜥšꜣ",
+   "jsesh": "I1",
+   "unik": "I001"
+  },
+  "I10": {
+   "cp": "U+13193",
+   "func": "Phonemogram",
+   "fval": "ḏ",
+   "jsesh": "I10",
+   "unik": "I010"
+  },
+  "I11": {
+   "cp": "U+13195",
+   "func": "Phonemogram",
+   "fval": "ḏḏ",
+   "jsesh": "I11",
+   "unik": "I011"
+  },
+  "I12": {
+   "cp": "U+13197",
+   "func": "Classifier female divinity",
+   "fval": "nbw.t",
+   "jsesh": "I12",
+   "unik": "I012"
+  },
+  "I13": {
+   "cp": "U+13198",
+   "func": "Classifier female divinity (Wadjet)",
+   "fval": "wꜣḏ.t",
+   "jsesh": "I13",
+   "unik": "I013"
+  },
+  "I14": {
+   "cp": "U+13199",
+   "func": "Classifier coiling, winding",
+   "fval": "ḳꜣb",
+   "jsesh": "I14",
+   "unik": "I014"
+  },
+  "I2": {
+   "cp": "U+13189",
+   "func": "Classifier turtle",
+   "fval": "štw",
+   "jsesh": "I2",
+   "unik": "I002"
+  },
+  "I3": {
+   "cp": "U+1318A",
+   "func": "Classifier aggression",
+   "fval": "ꜣd",
+   "jsesh": "I3",
+   "unik": "I003"
+  },
+  "I4": {
+   "cp": "U+1318B",
+   "func": "Classifier Sobek",
+   "fval": "sbk",
+   "jsesh": "I4",
+   "unik": "I004"
+  },
+  "I5": {
+   "cp": "U+1318C",
+   "func": "Logogram (to gather)",
+   "fval": "sꜣḳ",
+   "jsesh": "I5",
+   "unik": "I005"
+  },
+  "I6": {
+   "cp": "U+1318E",
+   "func": "Phonemogram",
+   "fval": "km",
+   "jsesh": "I6",
+   "unik": "I006"
+  },
+  "I7": {
+   "cp": "U+1318F",
+   "func": "Classifier divinity",
+   "fval": "ḥḳ.t",
+   "jsesh": "I7",
+   "unik": "I007"
+  },
+  "I8": {
+   "cp": "U+13190",
+   "func": "Logogram (one hundred thousand)",
+   "fval": "ḥfn",
+   "jsesh": "I8",
+   "unik": "I008"
+  },
+  "I9": {
+   "cp": "U+13191",
+   "func": "Phonemogram",
+   "fval": "f",
+   "jsesh": "I9",
+   "unik": "I009"
+  },
+  "I9A": {
+   "cp": "U+13192",
+   "func": "Logogram (to go forth)",
+   "fval": "prꞽ",
+   "jsesh": "I24",
+   "unik": "I009A"
+  },
+  "K1": {
+   "cp": "U+1319B",
+   "func": "Phonemogram",
+   "fval": "ꞽn",
+   "jsesh": "K1",
+   "unik": "K001"
+  },
+  "K2": {
+   "cp": "U+1319C",
+   "func": "Phono-repeater",
+   "fval": "bw",
+   "jsesh": "K2",
+   "unik": "K002"
+  },
+  "K3": {
+   "cp": "U+1319D",
+   "func": "Logogram (fish)",
+   "fval": "rm",
+   "jsesh": "K3",
+   "unik": "K003"
+  },
+  "K4": {
+   "cp": "U+1319E",
+   "func": "Phonemogram",
+   "fval": "ẖꜣ",
+   "jsesh": "K4",
+   "unik": "K004"
+  },
+  "K5": {
+   "cp": "U+1319F",
+   "func": "Phono-repeater",
+   "fval": "bs",
+   "jsesh": "K5",
+   "unik": "K005"
+  },
+  "K6": {
+   "cp": "U+131A0",
+   "func": "Logogram (scale)",
+   "fval": "nšm.t",
+   "jsesh": "K6",
+   "unik": "K006"
+  },
+  "K7": {
+   "cp": "U+131A1",
+   "func": "Classifier rage, anger",
+   "fval": "špt",
+   "jsesh": "K7",
+   "unik": "K007"
+  },
+  "L1": {
+   "cp": "U+131A3",
+   "func": "Logogram (to become)",
+   "fval": "ḫpr",
+   "jsesh": "L1",
+   "unik": "L001"
+  },
+  "L2": {
+   "cp": "U+131A4",
+   "func": "Logogram (king of Lower Egypt)",
+   "fval": "bꞽ.ty",
+   "jsesh": "L2",
+   "unik": "L002"
+  },
+  "L4": {
+   "cp": "U+131A7",
+   "func": "Classifier locust",
+   "fval": "snḥm",
+   "jsesh": "L4",
+   "unik": "L004"
+  },
+  "L5": {
+   "cp": "U+131A8",
+   "func": "Classifier centipede",
+   "fval": "spꜣ",
+   "jsesh": "L5",
+   "unik": "L005"
+  },
+  "L6": {
+   "cp": "U+131A9",
+   "func": "Phonemogram",
+   "fval": "ḫꜣ",
+   "jsesh": "L6",
+   "unik": "L006"
+  },
+  "L7": {
+   "cp": "U+131AB",
+   "func": "Classifier scorpion",
+   "fval": "srḳ.t",
+   "jsesh": "L7",
+   "unik": "L007"
+  },
+  "M1": {
+   "cp": "U+131AD",
+   "func": "Classifier tree, product of a tree",
+   "fval": "ꜥš",
+   "jsesh": "M1",
+   "unik": "M001"
+  },
+  "M10": {
+   "cp": "U+131B9",
+   "func": "Classifier lotus bud",
+   "fval": "nḥb.t",
+   "jsesh": "M10",
+   "unik": "M010"
+  },
+  "M104": {
+   "cp": "U+13E5F",
+   "func": "Phonemogram",
+   "fval": "ḫꜣ",
+   "jsesh": "M104",
+   "unik": "M104"
+  },
+  "M12": {
+   "cp": "U+131BC",
+   "func": "Phonemogram",
+   "fval": "ḫꜣ",
+   "jsesh": "M12",
+   "unik": "M012"
+  },
+  "M13": {
+   "cp": "U+131C5",
+   "func": "Phonemogram",
+   "fval": "wꜣḏ",
+   "jsesh": "M13",
+   "unik": "M013"
+  },
+  "M15": {
+   "cp": "U+131C7",
+   "func": "Logogram (Lower Egypt)",
+   "fval": "mḥ.w",
+   "jsesh": "M15",
+   "unik": "M015"
+  },
+  "M16": {
+   "cp": "U+131C9",
+   "func": "Phonemogram",
+   "fval": "ḥꜣ",
+   "jsesh": "M16",
+   "unik": "M016"
+  },
+  "M163": {
+   "cp": "U+13E96",
+   "func": "Logogram (custodian of the property of the king)",
+   "fval": "ꞽr.y-(ꞽ)ḫ.t-n(.y)-sw.t",
+   "jsesh": "M163",
+   "unik": "M163"
+  },
+  "M17": {
+   "cp": "U+131CB",
+   "func": "Phonemogram",
+   "fval": "ꞽ",
+   "jsesh": "M17",
+   "unik": "M017"
+  },
+  "M18": {
+   "cp": "U+131CD",
+   "func": "Phonemogram/logogram (to come)",
+   "fval": "ꞽy(ꞽ)",
+   "jsesh": "M18",
+   "unik": "M018"
+  },
+  "M19": {
+   "cp": "U+131CE",
+   "func": "Phonemogram",
+   "fval": "ꜥꜣb",
+   "jsesh": "M19",
+   "unik": "M019"
+  },
+  "M2": {
+   "cp": "U+131B0",
+   "func": "Phonemogram",
+   "fval": "ḥn",
+   "jsesh": "M2",
+   "unik": "M002"
+  },
+  "M20": {
+   "cp": "U+131CF",
+   "func": "Logogram (marshland, country)",
+   "fval": "sḫ.t",
+   "jsesh": "M20",
+   "unik": "M020"
+  },
+  "M21": {
+   "cp": "U+131D0",
+   "func": "Logogram (herb, plant)",
+   "fval": "sm",
+   "jsesh": "M21",
+   "unik": "M021"
+  },
+  "M22": {
+   "cp": "U+131D1",
+   "func": "Phonemogram",
+   "fval": "nḫb",
+   "jsesh": "M22",
+   "unik": "M022"
+  },
+  "M23": {
+   "cp": "U+131D3",
+   "func": "Logogram (king of Upper Egypt)",
+   "fval": "n(.y)-sw.t",
+   "jsesh": "M23",
+   "unik": "M023"
+  },
+  "M24": {
+   "cp": "U+131D4",
+   "func": "Phonemogram",
+   "fval": "rsw/rsy",
+   "jsesh": "M24",
+   "unik": "M024"
+  },
+  "M26": {
+   "cp": "U+131D7",
+   "func": "Logogram (Upper Egypt)",
+   "fval": "šmꜥ.w",
+   "jsesh": "M26",
+   "unik": "M026"
+  },
+  "M28": {
+   "cp": "U+131D9",
+   "func": "Logogram (the 10 of Upper Egypt)",
+   "fval": "mḏ-šmꜥ.w",
+   "jsesh": "",
+   "unik": "M028"
+  },
+  "M29": {
+   "cp": "U+131DB",
+   "func": "Logogram (to be sweet)",
+   "fval": "nḏm",
+   "jsesh": "M29",
+   "unik": "M029"
+  },
+  "M3": {
+   "cp": "U+131B1",
+   "func": "Phonemogram",
+   "fval": "ḫt",
+   "jsesh": "M3",
+   "unik": "M003"
+  },
+  "M30": {
+   "cp": "U+131DC",
+   "func": "Logogram (to be sweet)",
+   "fval": "bnr/bnꞽ",
+   "jsesh": "M30",
+   "unik": "M030"
+  },
+  "M31": {
+   "cp": "U+131DD",
+   "func": "Classifier growing",
+   "fval": "srd",
+   "jsesh": "M31",
+   "unik": "M031"
+  },
+  "M33": {
+   "cp": "U+131E0",
+   "func": "Logogram (grain, barley, corn)",
+   "fval": "ꞽt",
+   "jsesh": "M33",
+   "unik": "M033"
+  },
+  "M34": {
+   "cp": "U+131E3",
+   "func": "Logogram (emmer)",
+   "fval": "bd.t",
+   "jsesh": "M34",
+   "unik": "M034"
+  },
+  "M35": {
+   "cp": "U+131E4",
+   "func": "Classifier heap, quantity",
+   "fval": "ꜥḥꜥ",
+   "jsesh": "M35",
+   "unik": "M035"
+  },
+  "M36": {
+   "cp": "U+131E5",
+   "func": "Phonemogram",
+   "fval": "ḏr",
+   "jsesh": "M36",
+   "unik": "M036"
+  },
+  "M38": {
+   "cp": "U+131E7",
+   "func": "Classifier flax",
+   "fval": "ḥmꜥ",
+   "jsesh": "M38",
+   "unik": "M038"
+  },
+  "M39": {
+   "cp": "U+131E8",
+   "func": "Classifier granular product",
+   "fval": "snṯr",
+   "jsesh": "M39",
+   "unik": "M039"
+  },
+  "M4": {
+   "cp": "U+131B3",
+   "func": "Logogram (year)",
+   "fval": "rnp.t",
+   "jsesh": "M4",
+   "unik": "M004"
+  },
+  "M40": {
+   "cp": "U+131E9",
+   "func": "Phonemogram",
+   "fval": "ꞽs",
+   "jsesh": "M40",
+   "unik": "M040"
+  },
+  "M41": {
+   "cp": "U+131EB",
+   "func": "Classifier wood/timber",
+   "fval": "ꜥš",
+   "jsesh": "M41",
+   "unik": "M041"
+  },
+  "M42": {
+   "cp": "U+131EC",
+   "func": "Phonemogram",
+   "fval": "wn",
+   "jsesh": "M42",
+   "unik": "M042"
+  },
+  "M43": {
+   "cp": "U+131ED",
+   "func": "Logogram (wine)",
+   "fval": "ꞽrp",
+   "jsesh": "M43",
+   "unik": "M043"
+  },
+  "M44": {
+   "cp": "U+131EE",
+   "func": "Phonemogram",
+   "fval": "spd",
+   "jsesh": "M44",
+   "unik": "M044"
+  },
+  "M46": {
+   "cp": "U+13E03",
+   "func": "Classifier tamarisk wood",
+   "fval": "ꞽsr.t",
+   "jsesh": "M46",
+   "unik": "M046"
+  },
+  "M5": {
+   "cp": "U+131B4",
+   "func": "Logogram (time/season)",
+   "fval": "tr",
+   "jsesh": "M5",
+   "unik": "M005"
+  },
+  "M6": {
+   "cp": "U+131B5",
+   "func": "Logogram (time/season)",
+   "fval": "tr",
+   "jsesh": "M6",
+   "unik": "M006"
+  },
+  "M7": {
+   "cp": "U+131B6",
+   "func": "Classifier youth, vigour, fresh",
+   "fval": "rnp",
+   "jsesh": "M7",
+   "unik": "M007"
+  },
+  "M8": {
+   "cp": "U+131B7",
+   "func": "Phonemogram",
+   "fval": "šꜣ",
+   "jsesh": "M8",
+   "unik": "M008"
+  },
+  "M8E": {
+   "cp": "U+13E2D",
+   "func": "Phonemogram",
+   "fval": "šꜣ",
+   "jsesh": "M8E",
+   "unik": "M008E"
+  },
+  "M9": {
+   "cp": "U+131B8",
+   "func": "Classifier lotus flower",
+   "fval": "sšn",
+   "jsesh": "M9",
+   "unik": "M009"
+  },
+  "N1": {
+   "cp": "U+131EF",
+   "func": "Logogram (sky)",
+   "fval": "p.t",
+   "jsesh": "N1",
+   "unik": "N001"
+  },
+  "N11": {
+   "cp": "U+131F9",
+   "func": "Logogram (month)",
+   "fval": "ꜣbd",
+   "jsesh": "N11",
+   "unik": "N011"
+  },
+  "N12": {
+   "cp": "U+131FA",
+   "func": "Classifier moon",
+   "fval": "ꞽꜥḥ",
+   "jsesh": "N12",
+   "unik": "N012"
+  },
+  "N13": {
+   "cp": "U+131FB",
+   "func": "Logogram (half-month (festival))",
+   "fval": "smd.t",
+   "jsesh": "N13",
+   "unik": "N013"
+  },
+  "N14": {
+   "cp": "U+131FC",
+   "func": "Logogram (star)",
+   "fval": "sbꜣ",
+   "jsesh": "N14",
+   "unik": "N014"
+  },
+  "N15": {
+   "cp": "U+131FD",
+   "func": "Classifier (netherworld)",
+   "fval": "dwꜣ.t",
+   "jsesh": "N15",
+   "unik": "N015"
+  },
+  "N16": {
+   "cp": "U+131FE",
+   "func": "Logogram (land)",
+   "fval": "tꜣ",
+   "jsesh": "N16",
+   "unik": "N016"
+  },
+  "N17": {
+   "cp": "U+131FF",
+   "func": "Logogram (land)",
+   "fval": "tꜣ",
+   "jsesh": "N17",
+   "unik": "N017"
+  },
+  "N18": {
+   "cp": "U+13200",
+   "func": "Logogram (island)",
+   "fval": "ꞽw",
+   "jsesh": "N18",
+   "unik": "N018"
+  },
+  "N19": {
+   "cp": "U+13203",
+   "func": "Logogram (horizon-dweller)",
+   "fval": "ꜣḫ.ty",
+   "jsesh": "N19",
+   "unik": "N019"
+  },
+  "N2": {
+   "cp": "U+131F0",
+   "func": "Classifier night",
+   "fval": "grḥ",
+   "jsesh": "N2",
+   "unik": "N002"
+  },
+  "N20": {
+   "cp": "U+13204",
+   "func": "Classifier riverbank",
+   "fval": "wḏb",
+   "jsesh": "N20",
+   "unik": "N020"
+  },
+  "N21": {
+   "cp": "U+13205",
+   "func": "Logogram (riverbank)",
+   "fval": "ꞽdb",
+   "jsesh": "N21",
+   "unik": "N021"
+  },
+  "N23": {
+   "cp": "U+13207",
+   "func": "Classifier geographical location",
+   "fval": "dmꞽ",
+   "jsesh": "N23",
+   "unik": "N023"
+  },
+  "N24": {
+   "cp": "U+13208",
+   "func": "Logogram (nome, district)",
+   "fval": "spꜣ.t",
+   "jsesh": "N24",
+   "unik": "N024"
+  },
+  "N25": {
+   "cp": "U+13209",
+   "func": "Classifier foreign land, desert",
+   "fval": "ḫꜣs.t",
+   "jsesh": "N25",
+   "unik": "N025"
+  },
+  "N26": {
+   "cp": "U+1320B",
+   "func": "Phonemogram",
+   "fval": "ḏw",
+   "jsesh": "N26",
+   "unik": "N026"
+  },
+  "N27": {
+   "cp": "U+1320C",
+   "func": "Logogram (horizon)",
+   "fval": "ꜣḫ.t",
+   "jsesh": "N27",
+   "unik": "N027"
+  },
+  "N28": {
+   "cp": "U+1320D",
+   "func": "Phonemogram",
+   "fval": "ḫꜥ",
+   "jsesh": "N28",
+   "unik": "N028"
+  },
+  "N29": {
+   "cp": "U+1320E",
+   "func": "Phonemogram",
+   "fval": "ḳ",
+   "jsesh": "N29",
+   "unik": "N029"
+  },
+  "N30": {
+   "cp": "U+1320F",
+   "func": "Logogram hill, mound",
+   "fval": "ꞽꜣ.t",
+   "jsesh": "N30",
+   "unik": "N030"
+  },
+  "N31": {
+   "cp": "U+13210",
+   "func": "Logogram (road)",
+   "fval": "wꜣ.t",
+   "jsesh": "N31",
+   "unik": "N031"
+  },
+  "N32": {
+   "cp": "U+13211",
+   "func": "Classifier clay",
+   "fval": "sꞽn",
+   "jsesh": "N32",
+   "unik": "N032"
+  },
+  "N33": {
+   "cp": "U+13212",
+   "func": "Classifier medicaments, incense, oil",
+   "fval": "snṯr",
+   "jsesh": "N33",
+   "unik": "N033"
+  },
+  "N34": {
+   "cp": "U+13214",
+   "func": "Classifier metal objects",
+   "fval": "ꞽḳḥ.w",
+   "jsesh": "N34",
+   "unik": "N034"
+  },
+  "N35": {
+   "cp": "U+13216",
+   "func": "Phonemogram",
+   "fval": "n",
+   "jsesh": "N35",
+   "unik": "N035"
+  },
+  "N36": {
+   "cp": "U+13218",
+   "func": "Phonemogram",
+   "fval": "mr",
+   "jsesh": "N36",
+   "unik": "N036"
+  },
+  "N37": {
+   "cp": "U+13219",
+   "func": "Phonemogram",
+   "fval": "š",
+   "jsesh": "N37",
+   "unik": "N037"
+  },
+  "N4": {
+   "cp": "U+131F2",
+   "func": "Classifier storm",
+   "fval": "sšn",
+   "jsesh": "N4",
+   "unik": "N004"
+  },
+  "N40": {
+   "cp": "U+1321D",
+   "func": "Logogram (to go)",
+   "fval": "šm",
+   "jsesh": "N40",
+   "unik": "N040"
+  },
+  "N41": {
+   "cp": "U+1321E",
+   "func": "Phonemogram",
+   "fval": "ḥm",
+   "jsesh": "N41",
+   "unik": "N041"
+  },
+  "N5": {
+   "cp": "U+131F3",
+   "func": "Logogram (the sun, Re)",
+   "fval": "rꜥ",
+   "jsesh": "N5",
+   "unik": "N005"
+  },
+  "N6": {
+   "cp": "U+131F4",
+   "func": "Logogram (the sun, Re)",
+   "fval": "rꜥ",
+   "jsesh": "N6",
+   "unik": "N006"
+  },
+  "N64": {
+   "cp": "U+13EF6",
+   "func": "Logogram (month)",
+   "fval": "ꜣbd",
+   "jsesh": "N64",
+   "unik": "N064"
+  },
+  "N7": {
+   "cp": "U+131F5",
+   "func": "Logogram (course (of the day), daily requirements)",
+   "fval": "ẖr.t-hrw",
+   "jsesh": "N7",
+   "unik": "N007"
+  },
+  "N76": {
+   "cp": "U+13F14",
+   "func": "Logogram (12th nome of Upper Egypt)",
+   "fval": "ꜣtf.t",
+   "jsesh": "N76",
+   "unik": "N076"
+  },
+  "N8": {
+   "cp": "U+131F6",
+   "func": "Classifier light, shining, rising",
+   "fval": "psḏ",
+   "jsesh": "",
+   "unik": "N008"
+  },
+  "N9": {
+   "cp": "U+131F7",
+   "func": "Phonemogram",
+   "fval": "psḏ",
+   "jsesh": "N9",
+   "unik": "N009"
+  },
+  "O1": {
+   "cp": "U+13250",
+   "func": "Logogram (house, domain)",
+   "fval": "pr",
+   "jsesh": "O1",
+   "unik": "O001"
+  },
+  "O10": {
+   "cp": "U+13261",
+   "func": "Logogram (Hathor (divinity))",
+   "fval": "ḥw.t-ḥr",
+   "jsesh": "O10",
+   "unik": "O010"
+  },
+  "O11": {
+   "cp": "U+13265",
+   "func": "Logogram (palace)",
+   "fval": "ꜥḥ",
+   "jsesh": "O11",
+   "unik": "O011"
+  },
+  "O13": {
+   "cp": "U+13267",
+   "func": "Classifier enfolding, enclosing, walling in",
+   "fval": "sbḫ",
+   "jsesh": "O13",
+   "unik": "O013"
+  },
+  "O15": {
+   "cp": "U+13269",
+   "func": "Logogram (court)",
+   "fval": "wsḫ.t",
+   "jsesh": "O15",
+   "unik": "O015"
+  },
+  "O16": {
+   "cp": "U+1326A",
+   "func": "Logogram (portal, portico)",
+   "fval": "sbḫ.t",
+   "jsesh": "",
+   "unik": "O016"
+  },
+  "O18": {
+   "cp": "U+1326C",
+   "func": "Classifier shrine, chapel",
+   "fval": "kꜣr",
+   "jsesh": "O18",
+   "unik": "O018"
+  },
+  "O19": {
+   "cp": "U+1326D",
+   "func": "Classifier shrine",
+   "fval": "pr-wr",
+   "jsesh": "O19",
+   "unik": "O019"
+  },
+  "O2": {
+   "cp": "U+13252",
+   "func": "Logogram (treasury)",
+   "fval": "pr-ḥḏ",
+   "jsesh": "O2",
+   "unik": "O002"
+  },
+  "O20": {
+   "cp": "U+1326F",
+   "func": "Classifier sanctuary, shrine",
+   "fval": "ꞽtr.ty",
+   "jsesh": "O20",
+   "unik": "O020"
+  },
+  "O21": {
+   "cp": "U+13271",
+   "func": "Logogram (pavilion, hall, booth)",
+   "fval": "sḥ",
+   "jsesh": "O21",
+   "unik": "O021"
+  },
+  "O22": {
+   "cp": "U+13272",
+   "func": "Classifier booth",
+   "fval": "sḥ",
+   "jsesh": "O22",
+   "unik": "O022"
+  },
+  "O23": {
+   "cp": "U+13273",
+   "func": "Logogram (jubilee, sed-festival)",
+   "fval": "ḥb-sd",
+   "jsesh": "O23",
+   "unik": "O023"
+  },
+  "O24": {
+   "cp": "U+13274",
+   "func": "Classifier pyramid, tomb",
+   "fval": "mr",
+   "jsesh": "O24",
+   "unik": "O024"
+  },
+  "O25": {
+   "cp": "U+13276",
+   "func": "Classifier obelisk",
+   "fval": "tḫn",
+   "jsesh": "O25",
+   "unik": "O025"
+  },
+  "O26": {
+   "cp": "U+13278",
+   "func": "Classifier stela",
+   "fval": "wḏ",
+   "jsesh": "O26",
+   "unik": "O026"
+  },
+  "O27": {
+   "cp": "U+13279",
+   "func": "Classifier hall, office",
+   "fval": "ḫꜣ",
+   "jsesh": "O27",
+   "unik": "O027"
+  },
+  "O28": {
+   "cp": "U+1327A",
+   "func": "Phonemogram",
+   "fval": "ꞽwn",
+   "jsesh": "",
+   "unik": "O028"
+  },
+  "O29": {
+   "cp": "U+1327B",
+   "func": "Phonemogram",
+   "fval": "ꜥꜣ",
+   "jsesh": "O29",
+   "unik": "O029"
+  },
+  "O3": {
+   "cp": "U+13253",
+   "func": "Logogram (invocation offering)",
+   "fval": "pr.t-ḫrw",
+   "jsesh": "O3",
+   "unik": "O003"
+  },
+  "O30": {
+   "cp": "U+1327D",
+   "func": "Logogram (pole, support)",
+   "fval": "sḫn.t",
+   "jsesh": "O30",
+   "unik": "O030"
+  },
+  "O31": {
+   "cp": "U+1327F",
+   "func": "Logogram (gate)",
+   "fval": "ꜥꜣ",
+   "jsesh": "O31",
+   "unik": "O031"
+  },
+  "O32": {
+   "cp": "U+13280",
+   "func": "Classifier doorway",
+   "fval": "sbꜣ",
+   "jsesh": "O32",
+   "unik": "O032"
+  },
+  "O33": {
+   "cp": "U+13281",
+   "func": "Classifier palace façade",
+   "fval": "srḫ",
+   "jsesh": "O33",
+   "unik": "O033"
+  },
+  "O34": {
+   "cp": "U+13283",
+   "func": "Phonemogram",
+   "fval": "s",
+   "jsesh": "O34",
+   "unik": "O034"
+  },
+  "O35": {
+   "cp": "U+13284",
+   "func": "Phonemogram",
+   "fval": "ꞽs",
+   "jsesh": "O35",
+   "unik": "O035"
+  },
+  "O36": {
+   "cp": "U+13285",
+   "func": "Logogram (wall)",
+   "fval": "ꞽnb",
+   "jsesh": "O36",
+   "unik": "O036"
+  },
+  "O37": {
+   "cp": "U+1328A",
+   "func": "Classifier overthrow, demolish",
+   "fval": "whn",
+   "jsesh": "O37",
+   "unik": "O037"
+  },
+  "O38": {
+   "cp": "U+1328B",
+   "func": "Classifier passage",
+   "fval": "ꜥrr.yt",
+   "jsesh": "O38",
+   "unik": "O038"
+  },
+  "O39": {
+   "cp": "U+1328C",
+   "func": "Classifier stone, brick, pebble",
+   "fval": "mꜣṯ",
+   "jsesh": "O39",
+   "unik": "O039"
+  },
+  "O4": {
+   "cp": "U+13254",
+   "func": "Phonemogram",
+   "fval": "h",
+   "jsesh": "O4",
+   "unik": "O004"
+  },
+  "O40": {
+   "cp": "U+1328D",
+   "func": "Logogram stairway",
+   "fval": "rwd",
+   "jsesh": "O40",
+   "unik": "O040"
+  },
+  "O41": {
+   "cp": "U+1328E",
+   "func": "Classifier ascending, being high",
+   "fval": "ḳꜣ.y",
+   "jsesh": "O41",
+   "unik": "O041"
+  },
+  "O43": {
+   "cp": "U+13290",
+   "func": "Phonemogram",
+   "fval": "šsp",
+   "jsesh": "O43",
+   "unik": "O043"
+  },
+  "O44": {
+   "cp": "U+13291",
+   "func": "Logogram (office, rank, function)",
+   "fval": "ꞽꜣw.t",
+   "jsesh": "O44",
+   "unik": "O044"
+  },
+  "O45": {
+   "cp": "U+13292",
+   "func": "Logogram (harim, inner chamber)",
+   "fval": "ꞽp.t",
+   "jsesh": "O45",
+   "unik": "O045"
+  },
+  "O47": {
+   "cp": "U+13294",
+   "func": "Logogram (Hierakonpolis)",
+   "fval": "nḫn",
+   "jsesh": "O47",
+   "unik": "O047"
+  },
+  "O49": {
+   "cp": "U+13296",
+   "func": "Logogram (city, village)",
+   "fval": "nꞽw.t",
+   "jsesh": "O49",
+   "unik": "O049"
+  },
+  "O5": {
+   "cp": "U+13255",
+   "func": "Phonemogram",
+   "fval": "nm",
+   "jsesh": "O5",
+   "unik": "O005"
+  },
+  "O50": {
+   "cp": "U+13297",
+   "func": "Classifier treshing floor",
+   "fval": "sp.t",
+   "jsesh": "O50",
+   "unik": "O050"
+  },
+  "O51": {
+   "cp": "U+1329A",
+   "func": "Logogram (granary)",
+   "fval": "šnw.t",
+   "jsesh": "O51",
+   "unik": "O051"
+  },
+  "O6": {
+   "cp": "U+13257",
+   "func": "Logogram (temple, mansion, estate)",
+   "fval": "ḥw.t",
+   "jsesh": "O6",
+   "unik": "O006"
+  },
+  "O8": {
+   "cp": "U+1325F",
+   "func": "Logogram (the great domain, temple)",
+   "fval": "ḥw.t-ꜥꜣ.t",
+   "jsesh": "O8",
+   "unik": "O008"
+  },
+  "O9": {
+   "cp": "U+13260",
+   "func": "Logogram (Nephthys (divinity))",
+   "fval": "nb.t-ḥw.t",
+   "jsesh": "O9",
+   "unik": "O009"
+  },
+  "P1": {
+   "cp": "U+1329B",
+   "func": "Classifier movement",
+   "fval": "ḫnt",
+   "jsesh": "P1",
+   "unik": "P001"
+  },
+  "P10": {
+   "cp": "U+132A6",
+   "func": "Logogram (steering oar)",
+   "fval": "ḥmw",
+   "jsesh": "P10",
+   "unik": "P010"
+  },
+  "P11": {
+   "cp": "U+132A7",
+   "func": "Classifier mooring post",
+   "fval": "mnꞽ.t",
+   "jsesh": "P11",
+   "unik": "P011"
+  },
+  "P3": {
+   "cp": "U+1329E",
+   "func": "Classifier bark/boat",
+   "fval": "(m)skt.t",
+   "jsesh": "",
+   "unik": "P003"
+  },
+  "P4": {
+   "cp": "U+132A0",
+   "func": "Logogram (to loosen, to explain)",
+   "fval": "wḥꜥ",
+   "jsesh": "P4",
+   "unik": "P004"
+  },
+  "P5": {
+   "cp": "U+132A1",
+   "func": "Logogram (wind, breath, air)",
+   "fval": "ṯꜣw",
+   "jsesh": "P5",
+   "unik": "P005"
+  },
+  "P6": {
+   "cp": "U+132A2",
+   "func": "Phonemogram",
+   "fval": "ꜥḥꜥ",
+   "jsesh": "P6",
+   "unik": "P006"
+  },
+  "P7": {
+   "cp": "U+132A3",
+   "func": "Phonemogram",
+   "fval": "ꜥḥꜥ",
+   "jsesh": "P7",
+   "unik": "P007"
+  },
+  "P8": {
+   "cp": "U+132A4",
+   "func": "Phonemogram",
+   "fval": "ḫrw",
+   "jsesh": "P8",
+   "unik": "P008"
+  },
+  "P9": {
+   "cp": "U+132A5",
+   "func": "Phonemogram",
+   "fval": "ḫrw=f(y)",
+   "jsesh": "P9",
+   "unik": "P009"
+  },
+  "Q1": {
+   "cp": "U+132A8",
+   "func": "Logogram (seat, throne, place)",
+   "fval": "s.t",
+   "jsesh": "Q1",
+   "unik": "Q001"
+  },
+  "Q2": {
+   "cp": "U+132A9",
+   "func": "Phonemogram",
+   "fval": "ws",
+   "jsesh": "Q2",
+   "unik": "Q002"
+  },
+  "Q3": {
+   "cp": "U+132AA",
+   "func": "Phonemogram",
+   "fval": "p",
+   "jsesh": "Q3",
+   "unik": "Q003"
+  },
+  "Q4": {
+   "cp": "U+132AB",
+   "func": "Classifier headrest",
+   "fval": "wrs",
+   "jsesh": "Q4",
+   "unik": "Q004"
+  },
+  "Q5": {
+   "cp": "U+132AC",
+   "func": "Classifier box",
+   "fval": "hn(w)",
+   "jsesh": "Q5",
+   "unik": "Q005"
+  },
+  "Q6": {
+   "cp": "U+132AD",
+   "func": "Classifier coffin",
+   "fval": "ḳrs.w",
+   "jsesh": "Q6",
+   "unik": "Q006"
+  },
+  "Q7": {
+   "cp": "U+132AE",
+   "func": "Classifier fire, flame, heat",
+   "fval": "sḏ.t",
+   "jsesh": "Q7",
+   "unik": "Q007"
+  },
+  "R1": {
+   "cp": "U+132AF",
+   "func": "Classifier altar",
+   "fval": "ḫꜣ(w).t",
+   "jsesh": "R1",
+   "unik": "R001"
+  },
+  "R10": {
+   "cp": "U+132BB",
+   "func": "Logogram (necropolis)",
+   "fval": "ẖr.t-nṯr",
+   "jsesh": "R10",
+   "unik": "R010"
+  },
+  "R11": {
+   "cp": "U+132BD",
+   "func": "Phonemogram",
+   "fval": "ḏd",
+   "jsesh": "R11",
+   "unik": "R011"
+  },
+  "R12": {
+   "cp": "U+132BE",
+   "func": "Classifier standard",
+   "fval": "ꞽꜣ.t",
+   "jsesh": "R12",
+   "unik": "R012"
+  },
+  "R14": {
+   "cp": "U+132C0",
+   "func": "Logogram (west)",
+   "fval": "ꞽmn.t",
+   "jsesh": "R14",
+   "unik": "R014"
+  },
+  "R15": {
+   "cp": "U+132C1",
+   "func": "Phonemogram",
+   "fval": "ꜣb",
+   "jsesh": "R15",
+   "unik": "R015"
+  },
+  "R16": {
+   "cp": "U+132C2",
+   "func": "Classifier fray, battle",
+   "fval": "sk.w",
+   "jsesh": "R16",
+   "unik": "R016"
+  },
+  "R17": {
+   "cp": "U+132C4",
+   "func": "Logogram (8th nome of Upper Egypt)",
+   "fval": "tꜣ-wr",
+   "jsesh": "R17",
+   "unik": "R017"
+  },
+  "R19": {
+   "cp": "U+132C6",
+   "func": "Logogram (Thebes)",
+   "fval": "wꜣs.t",
+   "jsesh": "R19",
+   "unik": "R019"
+  },
+  "R20": {
+   "cp": "U+132C7",
+   "func": "Logogram (Seshat (divinity))",
+   "fval": "sšꜣ.t",
+   "jsesh": "R20",
+   "unik": "R020"
+  },
+  "R22": {
+   "cp": "U+132C9",
+   "func": "Logogram (Letopolis)",
+   "fval": "ḫm",
+   "jsesh": "R22",
+   "unik": "R022"
+  },
+  "R24": {
+   "cp": "U+132CB",
+   "func": "Logogram (Neith (divinity))",
+   "fval": "n.t",
+   "jsesh": "R24",
+   "unik": "R024"
+  },
+  "R3": {
+   "cp": "U+132B2",
+   "func": "Classifier festival",
+   "fval": "ḥ(ꜣ)b",
+   "jsesh": "R3",
+   "unik": "R003"
+  },
+  "R4": {
+   "cp": "U+132B5",
+   "func": "Logogram (offering)",
+   "fval": "ḥtp",
+   "jsesh": "R4",
+   "unik": "R004"
+  },
+  "R5": {
+   "cp": "U+132B6",
+   "func": "Classifier fumigation/censing",
+   "fval": "kꜣp",
+   "jsesh": "R5",
+   "unik": "R005"
+  },
+  "R61": {
+   "cp": "U+1411E",
+   "func": "Logogram (border, boundry)",
+   "fval": "ṯnw",
+   "jsesh": "R61",
+   "unik": "R061"
+  },
+  "R7": {
+   "cp": "U+132B8",
+   "func": "Logogram (incense)",
+   "fval": "snṯr",
+   "jsesh": "R7",
+   "unik": "R007"
+  },
+  "R8": {
+   "cp": "U+132B9",
+   "func": "Logogram (god)",
+   "fval": "nṯr",
+   "jsesh": "R8",
+   "unik": "R008"
+  },
+  "R9": {
+   "cp": "U+132BA",
+   "func": "Classifier natron",
+   "fval": "ḥsmn",
+   "jsesh": "R9",
+   "unik": "R009"
+  },
+  "S1": {
+   "cp": "U+132D1",
+   "func": "Phonemogram",
+   "fval": "ḥḏ",
+   "jsesh": "S1",
+   "unik": "S001"
+  },
+  "S10": {
+   "cp": "U+132DC",
+   "func": "Logogram (strip of cloth, fillet)",
+   "fval": "mḏḥ",
+   "jsesh": "S10",
+   "unik": "S010"
+  },
+  "S11": {
+   "cp": "U+132DD",
+   "func": "Logogram (necklace, collar)",
+   "fval": "wsḫ",
+   "jsesh": "S11",
+   "unik": "S011"
+  },
+  "S116": {
+   "cp": "U+141B4",
+   "func": "Logogram (clothing)",
+   "fval": "mnḫ.t",
+   "jsesh": "S116",
+   "unik": "S116"
+  },
+  "S118": {
+   "cp": "U+141B6",
+   "func": "Logogram (six-weave linen)",
+   "fval": "sꞽs",
+   "jsesh": "S118",
+   "unik": "S118"
+  },
+  "S12": {
+   "cp": "U+132DE",
+   "func": "Logogram (gold)",
+   "fval": "nbw",
+   "jsesh": "S12",
+   "unik": "S012"
+  },
+  "S13": {
+   "cp": "U+132DF",
+   "func": "Phonemogram",
+   "fval": "nb",
+   "jsesh": "S13",
+   "unik": "S013"
+  },
+  "S14": {
+   "cp": "U+132E0",
+   "func": "Logogram (silver)",
+   "fval": "ḥḏ",
+   "jsesh": "S14",
+   "unik": "S014"
+  },
+  "S15": {
+   "cp": "U+132E3",
+   "func": "Logogram (faience, glass)",
+   "fval": "ṯḥn.t",
+   "jsesh": "S15",
+   "unik": "S015"
+  },
+  "S18": {
+   "cp": "U+132E7",
+   "func": "Classifier necklace",
+   "fval": "mnꞽ.t",
+   "jsesh": "S18",
+   "unik": "S018"
+  },
+  "S19": {
+   "cp": "U+132E8",
+   "func": "Logogram (sealbearer)",
+   "fval": "ḫtm.w/y",
+   "jsesh": "S19",
+   "unik": "S019"
+  },
+  "S20": {
+   "cp": "U+132E9",
+   "func": "Logogram (seal, lock, sealing)",
+   "fval": "ḫtm",
+   "jsesh": "S20",
+   "unik": "S020"
+  },
+  "S21": {
+   "cp": "U+132EA",
+   "func": "Logogram (necklace, collar)",
+   "fval": "wsḫ",
+   "jsesh": "S21",
+   "unik": "S021"
+  },
+  "S22": {
+   "cp": "U+132EB",
+   "func": "Phonemogram",
+   "fval": "sṯ",
+   "jsesh": "S22",
+   "unik": "S022"
+  },
+  "S23": {
+   "cp": "U+132EC",
+   "func": "Logogram (to unite, to assemble)",
+   "fval": "dmḏ",
+   "jsesh": "S23",
+   "unik": "S023"
+  },
+  "S24": {
+   "cp": "U+132ED",
+   "func": "Classifier to tie, to bind",
+   "fval": "ṯs",
+   "jsesh": "S24",
+   "unik": "S024"
+  },
+  "S25": {
+   "cp": "U+132EE",
+   "func": "Classifier garment, mantle, kilt",
+   "fval": "mꜣs.t",
+   "jsesh": "S25",
+   "unik": "S025"
+  },
+  "S26": {
+   "cp": "U+132EF",
+   "func": "Classifier kilt, royal apron",
+   "fval": "šnḏ.wt",
+   "jsesh": "S26",
+   "unik": "S026"
+  },
+  "S27": {
+   "cp": "U+132F2",
+   "func": "Logogram (clothing)",
+   "fval": "mnḫ.t",
+   "jsesh": "S27",
+   "unik": "S027"
+  },
+  "S28": {
+   "cp": "U+132F3",
+   "func": "Classifier clothing",
+   "fval": "ḥbs",
+   "jsesh": "S28",
+   "unik": "S028"
+  },
+  "S29": {
+   "cp": "U+132F4",
+   "func": "Phonemogram",
+   "fval": "s",
+   "jsesh": "S29",
+   "unik": "S029"
+  },
+  "S3": {
+   "cp": "U+132D4",
+   "func": "Phonemogram",
+   "fval": "n",
+   "jsesh": "S3",
+   "unik": "S003"
+  },
+  "S30": {
+   "cp": "U+132F5",
+   "func": "Phonemogram",
+   "fval": "sf",
+   "jsesh": "S30",
+   "unik": "S030"
+  },
+  "S31": {
+   "cp": "U+132F6",
+   "func": "Phonemogram",
+   "fval": "smꜣ",
+   "jsesh": "S31",
+   "unik": "S031"
+  },
+  "S32": {
+   "cp": "U+132F7",
+   "func": "Phonemogram",
+   "fval": "sꞽꜣ",
+   "jsesh": "S32",
+   "unik": "S032"
+  },
+  "S33": {
+   "cp": "U+132F8",
+   "func": "Classifier sandal",
+   "fval": "ṯbw.t",
+   "jsesh": "S33",
+   "unik": "S033"
+  },
+  "S34": {
+   "cp": "U+132F9",
+   "func": "Logogram (life)",
+   "fval": "ꜥnḫ",
+   "jsesh": "S34",
+   "unik": "S034"
+  },
+  "S35": {
+   "cp": "U+132FA",
+   "func": "Classifier shadow, shade",
+   "fval": "mnḳb",
+   "jsesh": "S35",
+   "unik": "S035"
+  },
+  "S37": {
+   "cp": "U+132FD",
+   "func": "Logogram (fan)",
+   "fval": "ḫw",
+   "jsesh": "S37",
+   "unik": "S037"
+  },
+  "S38": {
+   "cp": "U+132FE",
+   "func": "Phonemogram",
+   "fval": "ḥḳꜣ",
+   "jsesh": "S38",
+   "unik": "S038"
+  },
+  "S39": {
+   "cp": "U+132FF",
+   "func": "Logogram (shepherd's crook)",
+   "fval": "ꜥw.t",
+   "jsesh": "S39",
+   "unik": "S039"
+  },
+  "S40": {
+   "cp": "U+13300",
+   "func": "Phonemogram",
+   "fval": "wꜣs",
+   "jsesh": "S40",
+   "unik": "S040"
+  },
+  "S41": {
+   "cp": "U+13301",
+   "func": "Classifier sceptre",
+   "fval": "ḏꜥm",
+   "jsesh": "S41",
+   "unik": "S041"
+  },
+  "S42": {
+   "cp": "U+13302",
+   "func": "Phonemogram",
+   "fval": "sḫm",
+   "jsesh": "S42",
+   "unik": "S042"
+  },
+  "S43": {
+   "cp": "U+13303",
+   "func": "Phonemogram",
+   "fval": "md(w)",
+   "jsesh": "S43",
+   "unik": "S043"
+  },
+  "S44": {
+   "cp": "U+13304",
+   "func": "Classifier staff, sceptre",
+   "fval": "ꜣsm",
+   "jsesh": "",
+   "unik": "S044"
+  },
+  "S45": {
+   "cp": "U+13305",
+   "func": "Logogram (flagellum)",
+   "fval": "nḫꜣḫꜣ",
+   "jsesh": "S45",
+   "unik": "S045"
+  },
+  "S5": {
+   "cp": "U+132D6",
+   "func": "Classifier double crown",
+   "fval": "sḫm.ty",
+   "jsesh": "S5",
+   "unik": "S005"
+  },
+  "S7": {
+   "cp": "U+132D9",
+   "func": "Classifier crown",
+   "fval": "ḫprš",
+   "jsesh": "S7",
+   "unik": "S007"
+  },
+  "S8": {
+   "cp": "U+132DA",
+   "func": "Logogram (Atef crown)",
+   "fval": "ꜣtf",
+   "jsesh": "S8",
+   "unik": "S008"
+  },
+  "S9": {
+   "cp": "U+132DB",
+   "func": "Logogram (double plumes/two feather crown)",
+   "fval": "šw.ty",
+   "jsesh": "S9",
+   "unik": "S009"
+  },
+  "T1": {
+   "cp": "U+13307",
+   "func": "Phonemogram",
+   "fval": "mn",
+   "jsesh": "T1",
+   "unik": "T001"
+  },
+  "T11": {
+   "cp": "U+13315",
+   "func": "Phonemogram",
+   "fval": "swn",
+   "jsesh": "T11",
+   "unik": "T011"
+  },
+  "T12": {
+   "cp": "U+13317",
+   "func": "Phonemogram",
+   "fval": "rwḏ",
+   "jsesh": "T12",
+   "unik": "T012"
+  },
+  "T13": {
+   "cp": "U+13318",
+   "func": "Phono-repeater",
+   "fval": "rs",
+   "jsesh": "T13",
+   "unik": "T013"
+  },
+  "T14": {
+   "cp": "U+13319",
+   "func": "Phono-repeater",
+   "fval": "ḳmꜣ",
+   "jsesh": "T14",
+   "unik": "T014"
+  },
+  "T16": {
+   "cp": "U+1331B",
+   "func": "Classifier curved blade, scimitar",
+   "fval": "ḫpš",
+   "jsesh": "T16",
+   "unik": "T016"
+  },
+  "T17": {
+   "cp": "U+1331D",
+   "func": "Logogram (chariot)",
+   "fval": "wrr.t",
+   "jsesh": "T17",
+   "unik": "T017"
+  },
+  "T18": {
+   "cp": "U+1331E",
+   "func": "Logogram (follower, retainer)",
+   "fval": "šms.w",
+   "jsesh": "T18",
+   "unik": "T018"
+  },
+  "T19": {
+   "cp": "U+1331F",
+   "func": "Classifier bone",
+   "fval": "ꜣbw",
+   "jsesh": "T19B",
+   "unik": "T019"
+  },
+  "T2": {
+   "cp": "U+13308",
+   "func": "Classifier striking, hitting",
+   "fval": "sḳr",
+   "jsesh": "T2",
+   "unik": "T002"
+  },
+  "T21": {
+   "cp": "U+13321",
+   "func": "Logogram (one, sole)",
+   "fval": "wꜥ",
+   "jsesh": "T21",
+   "unik": "T021"
+  },
+  "T22": {
+   "cp": "U+13322",
+   "func": "Phonemogram",
+   "fval": "sn",
+   "jsesh": "T22",
+   "unik": "T022"
+  },
+  "T24": {
+   "cp": "U+13324",
+   "func": "Classifier catching, netting",
+   "fval": "ꞽ.ꜥḥ",
+   "jsesh": "T24",
+   "unik": "T024"
+  },
+  "T25": {
+   "cp": "U+13325",
+   "func": "Phonemogram",
+   "fval": "ḏbꜣ",
+   "jsesh": "T25",
+   "unik": "T025"
+  },
+  "T27": {
+   "cp": "U+13327",
+   "func": "Classifier weaving, woven material",
+   "fval": "sḫt",
+   "jsesh": "T27",
+   "unik": "T027"
+  },
+  "T28": {
+   "cp": "U+13328",
+   "func": "Phonemogram",
+   "fval": "ẖr",
+   "jsesh": "T28",
+   "unik": "T028"
+  },
+  "T3": {
+   "cp": "U+13309",
+   "func": "Phonemogram",
+   "fval": "ḥḏ",
+   "jsesh": "T3",
+   "unik": "T003"
+  },
+  "T30": {
+   "cp": "U+1332A",
+   "func": "Classifier cutting, slaughter",
+   "fval": "ds",
+   "jsesh": "T30",
+   "unik": "T030"
+  },
+  "T31": {
+   "cp": "U+1332B",
+   "func": "Phonemogram",
+   "fval": "sšm",
+   "jsesh": "T31",
+   "unik": "T031"
+  },
+  "T34": {
+   "cp": "U+13330",
+   "func": "Classifier knife",
+   "fval": "nm",
+   "jsesh": "T34",
+   "unik": "T034"
+  },
+  "T35": {
+   "cp": "U+13331",
+   "func": "Logogram (knife)",
+   "fval": "nm",
+   "jsesh": "T35",
+   "unik": "T035"
+  },
+  "T5": {
+   "cp": "U+1330C",
+   "func": "Phonemogram",
+   "fval": "ḥḏ",
+   "jsesh": "T5",
+   "unik": "T005"
+  },
+  "T6": {
+   "cp": "U+1330D",
+   "func": "Phonemogram",
+   "fval": "ḥḏḏ",
+   "jsesh": "T6",
+   "unik": "T006"
+  },
+  "T7": {
+   "cp": "U+1330E",
+   "func": "Logogram (carpenter, shipwright)",
+   "fval": "mḏḥ.w",
+   "jsesh": "T7",
+   "unik": "T007"
+  },
+  "T8": {
+   "cp": "U+13310",
+   "func": "Phonemogram",
+   "fval": "tp",
+   "jsesh": "T8",
+   "unik": "T008"
+  },
+  "T9": {
+   "cp": "U+13312",
+   "func": "Classifier bow, weapon",
+   "fval": "pḏ.t",
+   "jsesh": "T9",
+   "unik": "T009"
+  },
+  "U1": {
+   "cp": "U+13333",
+   "func": "Phonemogram",
+   "fval": "mꜣ",
+   "jsesh": "U1",
+   "unik": "U001"
+  },
+  "U10": {
+   "cp": "U+1333E",
+   "func": "Logogram (harvest, crop)",
+   "fval": "šm.w",
+   "jsesh": "U10",
+   "unik": "U010"
+  },
+  "U109": {
+   "cp": "U+1431A",
+   "func": "Classifier sweeping, wiping",
+   "fval": "sk",
+   "jsesh": "U109",
+   "unik": "U109"
+  },
+  "U11": {
+   "cp": "U+1333F",
+   "func": "Logogram (bushel (a corn measure, 10 hin))",
+   "fval": "ḥḳꜣ.t",
+   "jsesh": "U11",
+   "unik": "U011"
+  },
+  "U13": {
+   "cp": "U+13341",
+   "func": "Classifier plough/plowed material",
+   "fval": "skꜣ",
+   "jsesh": "U13",
+   "unik": "U013"
+  },
+  "U15": {
+   "cp": "U+13343",
+   "func": "Phonemogram",
+   "fval": "tm",
+   "jsesh": "U15",
+   "unik": "U015"
+  },
+  "U16": {
+   "cp": "U+13344",
+   "func": "Phonemogram",
+   "fval": "bꞽꜣ",
+   "jsesh": "U16",
+   "unik": "U016"
+  },
+  "U17": {
+   "cp": "U+13345",
+   "func": "Phonemogram",
+   "fval": "grg",
+   "jsesh": "U17",
+   "unik": "U017"
+  },
+  "U19": {
+   "cp": "U+13347",
+   "func": "Phonemogram",
+   "fval": "nw",
+   "jsesh": "U19",
+   "unik": "U019"
+  },
+  "U2": {
+   "cp": "U+13334",
+   "func": "Phonemogram",
+   "fval": "mꜣ",
+   "jsesh": "U2",
+   "unik": "U002"
+  },
+  "U21": {
+   "cp": "U+13349",
+   "func": "Phonemogram",
+   "fval": "stp",
+   "jsesh": "U21",
+   "unik": "U021"
+  },
+  "U22": {
+   "cp": "U+1334A",
+   "func": "Phono-repeater",
+   "fval": "mnḫ",
+   "jsesh": "U22",
+   "unik": "U022"
+  },
+  "U23": {
+   "cp": "U+1334B",
+   "func": "Phonemogram",
+   "fval": "ꜣb/mr",
+   "jsesh": "U23",
+   "unik": "U023"
+  },
+  "U25": {
+   "cp": "U+1334E",
+   "func": "Logogram (craft)",
+   "fval": "ḥmw.t",
+   "jsesh": "U25",
+   "unik": "U025"
+  },
+  "U26": {
+   "cp": "U+1334F",
+   "func": "Logogram (to open)",
+   "fval": "wbꜣ",
+   "jsesh": "U26",
+   "unik": "U026"
+  },
+  "U29": {
+   "cp": "U+13352",
+   "func": "Phonemogram",
+   "fval": "ḏꜣ",
+   "jsesh": "U29",
+   "unik": "U029"
+  },
+  "U3": {
+   "cp": "U+13335",
+   "func": "Phonemogram (in mꜣꜣ, to see)",
+   "fval": "mꜣ",
+   "jsesh": "U3",
+   "unik": "U003"
+  },
+  "U30": {
+   "cp": "U+13354",
+   "func": "Phonemogram",
+   "fval": "tꜣ",
+   "jsesh": "U30",
+   "unik": "U030"
+  },
+  "U31": {
+   "cp": "U+13355",
+   "func": "Classifier to restrain",
+   "fval": "rtḥ",
+   "jsesh": "U31",
+   "unik": "U031"
+  },
+  "U32": {
+   "cp": "U+13356",
+   "func": "Logogram (to pound, to crush)",
+   "fval": "sḥm",
+   "jsesh": "U32",
+   "unik": "U032"
+  },
+  "U33": {
+   "cp": "U+13358",
+   "func": "Phonemogram",
+   "fval": "tꞽ",
+   "jsesh": "U33",
+   "unik": "U033"
+  },
+  "U34": {
+   "cp": "U+13359",
+   "func": "Phonemogram",
+   "fval": "ḫsf",
+   "jsesh": "U34",
+   "unik": "U034"
+  },
+  "U35": {
+   "cp": "U+1335A",
+   "func": "Phonemogram",
+   "fval": "ḫsf",
+   "jsesh": "U35",
+   "unik": "U035"
+  },
+  "U36": {
+   "cp": "U+1335B",
+   "func": "Phonemogram",
+   "fval": "ḥm",
+   "jsesh": "U36",
+   "unik": "U036"
+  },
+  "U37": {
+   "cp": "U+1335C",
+   "func": "Logogram (razor)",
+   "fval": "mẖꜥḳ.t",
+   "jsesh": "U37",
+   "unik": "U037"
+  },
+  "U38": {
+   "cp": "U+1335D",
+   "func": "Logogram (balance)",
+   "fval": "mḫꜣ.t",
+   "jsesh": "U38",
+   "unik": "U038"
+  },
+  "U39": {
+   "cp": "U+1335E",
+   "func": "Classifier balance, scale",
+   "fval": "mḫꜣ.t",
+   "jsesh": "U39",
+   "unik": "U039"
+  },
+  "U4": {
+   "cp": "U+13336",
+   "func": "Phonemogram",
+   "fval": "mꜣꜥ",
+   "jsesh": "U4",
+   "unik": "U004"
+  },
+  "U41": {
+   "cp": "U+13360",
+   "func": "Classifier plummet",
+   "fval": "tḫ",
+   "jsesh": "U41",
+   "unik": "U041"
+  },
+  "U6": {
+   "cp": "U+13338",
+   "func": "Phonemogram",
+   "fval": "mr",
+   "jsesh": "U6",
+   "unik": "U006"
+  },
+  "U7": {
+   "cp": "U+1333B",
+   "func": "Phonemogram",
+   "fval": "mr",
+   "jsesh": "U7",
+   "unik": "U007"
+  },
+  "U8": {
+   "cp": "U+1333C",
+   "func": "Phonemogram",
+   "fval": "ḥn",
+   "jsesh": "U8",
+   "unik": "U008"
+  },
+  "U9": {
+   "cp": "U+1333D",
+   "func": "Classifier grain/barley",
+   "fval": "sšr",
+   "jsesh": "U9",
+   "unik": "U009"
+  },
+  "U91": {
+   "cp": "U+142E4",
+   "func": "Classifier balance, scale",
+   "fval": "mḫꜣ.t",
+   "jsesh": "U91",
+   "unik": "U091"
+  },
+  "US248Y1VARB": {
+   "cp": "U+143CF",
+   "func": "Classifier abstract words",
+   "fval": "gr",
+   "jsesh": "US248Y1VARB",
+   "unik": "Y001B"
+  },
+  "V1": {
+   "cp": "U+13362",
+   "func": "Logogram (100)",
+   "fval": "šn.t",
+   "jsesh": "V1",
+   "unik": "V001"
+  },
+  "V10": {
+   "cp": "U+13377",
+   "func": "Logogram (name)",
+   "fval": "rn",
+   "jsesh": "V10",
+   "unik": "V010"
+  },
+  "V11": {
+   "cp": "U+13378",
+   "func": "Classifier half, part, portion",
+   "fval": "psš",
+   "jsesh": "V11",
+   "unik": "V011"
+  },
+  "V12": {
+   "cp": "U+1337C",
+   "func": "Classifier papyrus/book/document",
+   "fval": "šꜥ.t",
+   "jsesh": "V12",
+   "unik": "V012"
+  },
+  "V13": {
+   "cp": "U+1337F",
+   "func": "Phonemogram",
+   "fval": "ṯ",
+   "jsesh": "V13",
+   "unik": "V013"
+  },
+  "V15": {
+   "cp": "U+13381",
+   "func": "Phonemogram",
+   "fval": "ꞽṯ(ꞽ)",
+   "jsesh": "V15",
+   "unik": "V015"
+  },
+  "V16": {
+   "cp": "U+13382",
+   "func": "Phonemogram",
+   "fval": "sꜣ",
+   "jsesh": "V16",
+   "unik": "V016"
+  },
+  "V19": {
+   "cp": "U+13385",
+   "func": "Logogram (stable)",
+   "fval": "mḏ.t",
+   "jsesh": "V19",
+   "unik": "V019"
+  },
+  "V2": {
+   "cp": "U+1336C",
+   "func": "Logogram (to drag, to pull, to draw)",
+   "fval": "sṯꜣ",
+   "jsesh": "V2",
+   "unik": "V002"
+  },
+  "V20": {
+   "cp": "U+13386",
+   "func": "Logogram (10)",
+   "fval": "mḏ",
+   "jsesh": "V20",
+   "unik": "V020"
+  },
+  "V21": {
+   "cp": "U+13393",
+   "func": "Logogram (stable)",
+   "fval": "mḏ.t",
+   "jsesh": "V21",
+   "unik": "V021"
+  },
+  "V23": {
+   "cp": "U+13395",
+   "func": "Phonemogram",
+   "fval": "mḥ",
+   "jsesh": "V23",
+   "unik": "V023"
+  },
+  "V24": {
+   "cp": "U+13397",
+   "func": "Phonemogram",
+   "fval": "wḏ > wd",
+   "jsesh": "V24",
+   "unik": "V024"
+  },
+  "V26": {
+   "cp": "U+13399",
+   "func": "Phonemogram",
+   "fval": "ꜥnḏ",
+   "jsesh": "V26",
+   "unik": "V026"
+  },
+  "V28": {
+   "cp": "U+1339B",
+   "func": "Phonemogram",
+   "fval": "ḥ",
+   "jsesh": "V28",
+   "unik": "V028"
+  },
+  "V29": {
+   "cp": "U+1339D",
+   "func": "Phonemogram",
+   "fval": "wꜣḥ",
+   "jsesh": "V29",
+   "unik": "V029"
+  },
+  "V3": {
+   "cp": "U+1336E",
+   "func": "Phonemogram",
+   "fval": "sṯꜣ.w",
+   "jsesh": "V3",
+   "unik": "V003"
+  },
+  "V30": {
+   "cp": "U+1339F",
+   "func": "Phonemogram",
+   "fval": "nb",
+   "jsesh": "V30",
+   "unik": "V030"
+  },
+  "V31": {
+   "cp": "U+133A1",
+   "func": "Phonemogram",
+   "fval": "k",
+   "jsesh": "V31",
+   "unik": "V031"
+  },
+  "V32": {
+   "cp": "U+133A3",
+   "func": "Phonemogram",
+   "fval": "msn",
+   "jsesh": "V32",
+   "unik": "V032"
+  },
+  "V33": {
+   "cp": "U+133A4",
+   "func": "Classifier linen",
+   "fval": "sšr",
+   "jsesh": "V33",
+   "unik": "V033"
+  },
+  "V36": {
+   "cp": "U+133A8",
+   "func": "Phonemogram",
+   "fval": "ḥn",
+   "jsesh": "V36",
+   "unik": "V036"
+  },
+  "V37": {
+   "cp": "U+133A9",
+   "func": "Phono-repeater",
+   "fval": "ꞽdr",
+   "jsesh": "V37",
+   "unik": "V037"
+  },
+  "V38": {
+   "cp": "U+133AB",
+   "func": "Classifier to bandage, to wrap",
+   "fval": "wt",
+   "jsesh": "V38",
+   "unik": "V038"
+  },
+  "V39": {
+   "cp": "U+133AC",
+   "func": "Logogram (Tit-amulet)",
+   "fval": "tꞽ.t",
+   "jsesh": "V39",
+   "unik": "V039"
+  },
+  "V4": {
+   "cp": "U+1336F",
+   "func": "Phonemogram",
+   "fval": "wꜣ",
+   "jsesh": "V4",
+   "unik": "V004"
+  },
+  "V5": {
+   "cp": "U+13370",
+   "func": "Logogram (foundation)",
+   "fval": "snṯ",
+   "jsesh": "V5",
+   "unik": "V005"
+  },
+  "V6": {
+   "cp": "U+13371",
+   "func": "Phonemogram",
+   "fval": "šs",
+   "jsesh": "V6",
+   "unik": "V006"
+  },
+  "V7": {
+   "cp": "U+13372",
+   "func": "Phonemogram",
+   "fval": "šn",
+   "jsesh": "V7",
+   "unik": "V007"
+  },
+  "V9": {
+   "cp": "U+13376",
+   "func": "Logogram (to surround, to encircle)",
+   "fval": "šnꞽ",
+   "jsesh": "V9",
+   "unik": "V009"
+  },
+  "W1": {
+   "cp": "U+133AF",
+   "func": "Classifier oil, unguent",
+   "fval": "mrḥ.t",
+   "jsesh": "W1",
+   "unik": "W001"
+  },
+  "W10": {
+   "cp": "U+133BA",
+   "func": "Phonemogram",
+   "fval": "ꜥ",
+   "jsesh": "W10",
+   "unik": "W010"
+  },
+  "W11": {
+   "cp": "U+133BC",
+   "func": "Phonemogram",
+   "fval": "g",
+   "jsesh": "W11",
+   "unik": "W011"
+  },
+  "W12": {
+   "cp": "U+133BD",
+   "func": "Phonemogram",
+   "fval": "g",
+   "jsesh": "W12",
+   "unik": "W012"
+  },
+  "W13": {
+   "cp": "U+133BE",
+   "func": "Classifier red (earthenware) vessel",
+   "fval": "dšr.t",
+   "jsesh": "W13",
+   "unik": "W013"
+  },
+  "W14": {
+   "cp": "U+133BF",
+   "func": "Phonemogram",
+   "fval": "ḥs",
+   "jsesh": "W14",
+   "unik": "W014"
+  },
+  "W15": {
+   "cp": "U+133C1",
+   "func": "Logogram (to be cool, to cool)",
+   "fval": "ḳbḥ",
+   "jsesh": "W15",
+   "unik": "W015"
+  },
+  "W15A": {
+   "cp": "U+1436F",
+   "func": "Classifier cool",
+   "fval": "ḳb",
+   "jsesh": "W15A",
+   "unik": "W015A"
+  },
+  "W18": {
+   "cp": "U+133C5",
+   "func": "Phonemogram",
+   "fval": "ḫnt",
+   "jsesh": "W18",
+   "unik": "W018"
+  },
+  "W19": {
+   "cp": "U+133C7",
+   "func": "Phonemogram",
+   "fval": "mꞽ",
+   "jsesh": "W19",
+   "unik": "W019"
+  },
+  "W2": {
+   "cp": "U+133B0",
+   "func": "Phonemogram",
+   "fval": "bꜣs",
+   "jsesh": "W2",
+   "unik": "W002"
+  },
+  "W20": {
+   "cp": "U+133C8",
+   "func": "Classifier milk",
+   "fval": "ꞽrṯ.t",
+   "jsesh": "W20",
+   "unik": "W020"
+  },
+  "W21": {
+   "cp": "U+133C9",
+   "func": "Classifier wine",
+   "fval": "ꞽrp",
+   "jsesh": "W21",
+   "unik": "W021"
+  },
+  "W22": {
+   "cp": "U+133CA",
+   "func": "Logogram (beer)",
+   "fval": "ḥnḳ.t",
+   "jsesh": "W22",
+   "unik": "W022"
+  },
+  "W24": {
+   "cp": "U+133CC",
+   "func": "Phonemogram",
+   "fval": "nw",
+   "jsesh": "W24",
+   "unik": "W024"
+  },
+  "W25": {
+   "cp": "U+133CE",
+   "func": "Phonemogram",
+   "fval": "ꞽn(ꞽ)",
+   "jsesh": "W25",
+   "unik": "W025"
+  },
+  "W3": {
+   "cp": "U+133B1",
+   "func": "Logogram (festival)",
+   "fval": "ḥ(ꜣ)b",
+   "jsesh": "W3",
+   "unik": "W003"
+  },
+  "W5": {
+   "cp": "U+133B4",
+   "func": "Logogram (lector priest)",
+   "fval": "ẖr.y-ḥ(ꜣ)b.t",
+   "jsesh": "W5",
+   "unik": "W005"
+  },
+  "W54": {
+   "cp": "U+14386",
+   "func": "Logogram (to be pure, to be clean)",
+   "fval": "wꜥb",
+   "jsesh": "W54",
+   "unik": "W054"
+  },
+  "W6": {
+   "cp": "U+133B5",
+   "func": "Classifier cauldron",
+   "fval": "ḥw.t",
+   "jsesh": "W6",
+   "unik": "W006"
+  },
+  "W7": {
+   "cp": "U+133B6",
+   "func": "Classifier granite",
+   "fval": "mꜣṯ",
+   "jsesh": "W7",
+   "unik": "W007"
+  },
+  "W9": {
+   "cp": "U+133B8",
+   "func": "Phonemogram",
+   "fval": "ẖnm",
+   "jsesh": "W9",
+   "unik": "W009"
+  },
+  "X1": {
+   "cp": "U+133CF",
+   "func": "Phonemogram",
+   "fval": "t",
+   "jsesh": "X1",
+   "unik": "X001"
+  },
+  "X2": {
+   "cp": "U+133D0",
+   "func": "Logogram (bread)",
+   "fval": "t",
+   "jsesh": "X2",
+   "unik": "X002"
+  },
+  "X6": {
+   "cp": "U+133D6",
+   "func": "Classifier offering, cake, loaf",
+   "fval": "t-ꜣsr",
+   "jsesh": "X6",
+   "unik": "X006"
+  },
+  "X7": {
+   "cp": "U+133D8",
+   "func": "Classifier food",
+   "fval": "gs",
+   "jsesh": "X7",
+   "unik": "X007"
+  },
+  "X8": {
+   "cp": "U+133D9",
+   "func": "Phonemogram",
+   "fval": "ḏꞽ > dꞽ",
+   "jsesh": "X8",
+   "unik": "X008"
+  },
+  "Y1": {
+   "cp": "U+133DB",
+   "func": "Classifier abstract words",
+   "fval": "sspd.w",
+   "jsesh": "Y1",
+   "unik": "Y001"
+  },
+  "Y2": {
+   "cp": "U+133DD",
+   "func": "Classifier writing, things written",
+   "fval": "mdw",
+   "jsesh": "Y2",
+   "unik": "Y002"
+  },
+  "Y3": {
+   "cp": "U+133DE",
+   "func": "Logogram (scribe)",
+   "fval": "sš",
+   "jsesh": "Y3",
+   "unik": "Y003"
+  },
+  "Y5": {
+   "cp": "U+133E0",
+   "func": "Phonemogram",
+   "fval": "mn",
+   "jsesh": "Y5",
+   "unik": "Y005"
+  },
+  "Y6": {
+   "cp": "U+133E1",
+   "func": "Classifier game, gamepiece",
+   "fval": "sn.t",
+   "jsesh": "Y6",
+   "unik": "Y006"
+  },
+  "Y7": {
+   "cp": "U+133E2",
+   "func": "Classifier harp",
+   "fval": "bn.t",
+   "jsesh": "Y7",
+   "unik": "Y007"
+  },
+  "Y8": {
+   "cp": "U+133E3",
+   "func": "Classifier sistrum",
+   "fval": "sḫm",
+   "jsesh": "Y8",
+   "unik": "Y008"
+  },
+  "Z11": {
+   "cp": "U+133F6",
+   "func": "Phonemogram",
+   "fval": "ꞽm",
+   "jsesh": "Z11",
+   "unik": "Z011"
+  },
+  "Z4": {
+   "cp": "U+133ED",
+   "func": "Phonemogram",
+   "fval": "y",
+   "jsesh": "Z4",
+   "unik": "Z004"
+  },
+  "Z6": {
+   "cp": "U+133F1",
+   "func": "Classifier death",
+   "fval": "ḫp.t",
+   "jsesh": "Z6",
+   "unik": "Z006"
+  },
+  "Z7": {
+   "cp": "U+133F2",
+   "func": "Phonemogram",
+   "fval": "w",
+   "jsesh": "Z7",
+   "unik": "Z007"
+  },
+  "Z8": {
+   "cp": "U+133F3",
+   "func": "Classifier round, oval",
+   "fval": "šn(.w)",
+   "jsesh": "Z8",
+   "unik": "Z008"
+  },
+  "Z9": {
+   "cp": "U+133F4",
+   "func": "Classifier divide",
+   "fval": "psš",
+   "jsesh": "Z9",
+   "unik": "Z009"
+  }
+ }
+}

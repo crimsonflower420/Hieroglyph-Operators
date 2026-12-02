@@ -18,14 +18,15 @@ def main():
             bad += 1
     D = json.load(open(ROOT / 'data/running-text.json', encoding='utf8'))
     rows = {r['i']: r for r in D['rows']}
-    check('open count', D['signRoles']['OPEN'] == 150, str(D['signRoles']['OPEN']))
+    check('open count', D['signRoles']['OPEN'] == 143, str(D['signRoles']['OPEN']))
     qb, hn, sx = rows[82], rows[159], rows[212]
     check('qb det', qb['roles'] == ['PHON', 'PHON', 'DET'] and qb['status'] == 'decided' and qb['hieroAllen'][2] == 'W15')
     check('hnms det', hn['roles'][-1] == 'DET' and hn['status'] == 'decided' and hn['hieroAllen'][-1] == 'A21')
     check('sxa phon', sx['roles'][2] == 'PHON' and sx['hieroAllen'][2] == 'M12' and 'M104:PHON2' in sx['B'])
     nn, n1 = rows[169], rows[179]
     check('nn stays open', nn['roles'] == ['OPEN', 'OPEN'] and nn['hieroAllen'][0] == 'D35')
-    check('bare n stays open', n1['roles'] == ['OPEN'] and n1['hieroAllen'][0] == 'D35')
+    check('bare n from Unikemet', n1['roles'] == ['LOGO'] and n1['B'] == 'D35A:LOGO'
+          and n1['secondSource'][0]['fval'] == 'n' and n1['secondSource'][0]['cp'] == 'U+139C2')
     us = [r for r in D['rows'] if r.get('codes') and 'US248Y1VARB' in r['codes'].split('-')]
     det = open_ = 0
     for r in us:
@@ -38,7 +39,10 @@ def main():
     check('I9A open', rows[147]['roles'][0] == 'OPEN')
     check('U91 open', rows[239]['roles'][2] == 'OPEN')
     check('sn unchanged', rows[0]['B'] == '[CLOSE [CMPL2 T22:PHON2 N35:COMPL] D19:DET]')
-    check('still listed', {'Ff4', 'Y2', 'Z5A', '2', 'M8E', 'P7'} <= set(D['signNotInAllen']))
+    check('still listed', {'Ff4', 'Y2', 'Z5A', '2'} <= set(D['signNotInAllen']))
+    check('P7 unikemet', rows[14]['roles'] == ['PHON', 'PHON', 'DET'] and rows[14]['secondSource'][0]['fval'] == 'ꜥḥꜥ')
+    check('O3 unikemet', rows[63]['roles'] == ['LOGO'] and 'prtḫrw' in rows[63]['secondSource'][0]['value'])
+    check('M8E unikemet', rows[29]['roles'][0] == 'PHON' and rows[29]['roles'][1] == 'COMPL')
     # TLA boundary: "." -> INFL, "," stays PHON and drops a reading that crosses the comma.
     check('n.t infl', rows[20]['roles'] == ['PHON', 'INFL'] and 'X1:INFL' in rows[20]['B'])
     check('mrwt', rows[78]['roles'][2] == 'PHON' and rows[78]['codes'].split('-')[2] == 'X1')
