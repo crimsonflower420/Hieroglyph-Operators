@@ -50,7 +50,7 @@ import rosetta_layers as LY  # noqa: E402
 LEXICON = {
     'δίδωμι', 'δοκέω', 'ἵστημι', 'εἰμί', 'αὐξάνω', 'γίγνομαι', 'συντελέω',
     'ἐπιτίθημι', 'ἄγω', 'ἔξεστι', 'προσαγορεύω', 'καθιδρύω', 'ἱδρύω',
-    'παρατίθημι', 'θεραπεύω', 'δωρέομαι',
+    'παρατίθημι', 'θεραπεύω', 'δωρέομαι', 'ποιεῖν',
 }
 GRAMMAR = {'sḏm.f', 'sḏm.n.f', 'sdm.f', 'sdm.n.f'}
 EGY_MARK = set('ꜣꜥḥḫẖṯḏṱšïı') | {'\ua7bd'}
@@ -145,7 +145,7 @@ def egy_index(align, pilot, dem, grk):
 
 def page_list():
     found = sorted((SITE / 'read').glob('*.html'))
-    for name in ('morphosyntax.html', 'lexical.html', 'frames.html', 'layers.html', 'guide.html'):
+    for name in ('morphosyntax.html', 'lexical.html', 'frames.html', 'causatives.html', 'layers.html', 'guide.html'):
         found.append(SITE / name)
     return found
 
@@ -709,6 +709,39 @@ def check_frames(align, dem, grk, errors):
                 fail(errors, 'frames.html', f'unknown script {script}')
 
 
+def check_causatives(align, dem, grk, errors):
+    """Every form quoted on /causatives is in that section, and the counts match."""
+    import page_causatives as C
+    path = SITE / 'causatives.html'
+    if not path.exists():
+        fail(errors, 'causatives.html', 'page is missing')
+        return
+    page = path.read_text(encoding='utf8')
+    c = C.counts()
+    for key, _ja, _en, _rows in C.STRATS:
+        n = c[key]
+        needle = 'ギリシア語 %d、ヒエログリフ %d、デモティック %d、合わせて %d' % (n['G'], n['H'], n['D'], n['all'])
+        if needle not in page:
+            fail(errors, 'causatives.html', f'count line missing for {key}: {needle}')
+    if 'HYPOTHESIS' not in page:
+        fail(errors, 'causatives.html', 'Allen on the Ptolemaic hieroglyphs is not marked HYPOTHESIS')
+    hiero = {u['rsoSection']: {w.get('translit') or '' for w in u['hieroglyphic']['words']} for u in align['units']}
+    dem_tok = {}
+    for s in dem['sentences']:
+        dem_tok.setdefault(s['locatedBesideSection'], set()).update(s['transliteration'].split())
+    greek = {s['section']: s.get('text') or '' for s in grk['sections']}
+    for m in re.finditer(r'<li data-sec="([^"]+)" data-script="([^"]+)" data-n="(\d+)">(.*?)</li>', page, re.S):
+        sec, script, body = m.group(1), m.group(2), m.group(4)
+        forms = [unescape(re.sub(r'<[^>]+>', '', q)) for q in re.findall(r'<span class="q">(.*?)</span>', body, re.S)]
+        for form in forms:
+            if script == 'G' and form not in (greek.get(sec) or '') and form not in LEXICON:
+                fail(errors, 'causatives.html', f'{sec} Greek {form!r} is not in the OGIS clause')
+            elif script == 'H' and form not in hiero.get(sec, set()):
+                fail(errors, 'causatives.html', f'{sec} hieroglyphic {form!r} is not a word of the section')
+            elif script == 'D' and form not in dem_tok.get(sec, set()):
+                fail(errors, 'causatives.html', f'{sec} Demotic {form!r} is not a token of the placed sentence')
+
+
 def check_licence(errors):
     html = (SITE / 'licences.html').read_text(encoding='utf8')
     if '監査' not in html or 'Audit' not in html:
@@ -739,6 +772,7 @@ def main():
     check_counts('', align, dem, grk, errors)
     check_demotic_counts(errors)
     check_frames(align, dem, grk, errors)
+    check_causatives(align, dem, grk, errors)
     check_licence(errors)
     if errors:
         print(f'{len(errors)} mismatch(es):')
