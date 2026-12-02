@@ -17,8 +17,8 @@
   "withSigns": 274,
   "noSigns": 3,
   "status": {
-   "decided": 167,
-   "partial": 101,
+   "decided": 191,
+   "partial": 77,
    "emend": 5,
    "noparse": 1,
    "no signs in the TLA data": 3
@@ -26,23 +26,22 @@
   "signs": 680
  },
  "signRoles": {
-  "PHON": 366,
+  "PHON": 364,
   "COMPL": 57,
-  "DET": 35,
-  "OPEN": 193,
+  "DET": 71,
+  "OPEN": 158,
   "PL": 15,
-  "LOGO": 10,
+  "LOGO": 11,
   "STROKE": 4
  },
  "openReasons": {
-  "no listed role fits this sign in this word": 82,
-  "sign not in Allen list (or code unknown)": 54,
-  "two or more roles fit equally": 42,
-  "word has editorial braces in the transliteration": 14,
+  "no listed role fits this sign in this word": 83,
+  "two or more roles fit equally": 46,
+  "word has editorial braces in the transliteration": 15,
+  "sign not in Allen list (or code unknown)": 13,
   "no listed value or role fits the word": 1
  },
  "openCodes": {
-  "US248Y1VARB": 37,
   "Z1": 21,
   "X1": 13,
   "W24": 8,
@@ -52,6 +51,7 @@
   "Z4": 4,
   "D46": 4,
   "I9": 3,
+  "US248Y1VARB": 3,
   "Aa1": 3,
   "Ff4": 3,
   "A1": 3,
@@ -69,18 +69,14 @@
   "D35": 2
  },
  "signNotInAllen": {
-  "US248Y1VARB": 37,
   "Ff4": 3,
   "Y2": 3,
   "Z5A": 2,
-  "I9A": 2,
-  "E145A": 1,
   "P7": 1,
   "M8E": 1,
   "Z2A": 1,
   "2": 1,
-  "M46": 1,
-  "U91": 1
+  "M46": 1
  },
  "hieroReading": {
   "rule": "A TLA code absent from Allen is read as the Gardiner number of its HieroJax character only when Unicode names that character with a Gardiner number, that number is in Allen, the other signs of the word match one to one, and this is the only sign without a Unicode character of its own. The role is then decided by the same unique fit as any listed sign. The TLA lemma is already used for restricted phonetic values and determinative words. A sign that still has two fits, or no fit, stays OPEN.",
@@ -268,53 +264,20 @@
  ],
  "detCompare": {
   "previousBand": 64,
-  "thisPassDetWords": 34,
-  "both": 24,
-  "previousOnly": 40,
-  "thisOnly": 10,
+  "thisPassDetWords": 69,
+  "both": 58,
+  "previousOnly": 6,
+  "thisOnly": 11,
   "previousOnlyWords": [
    "bꜣk.t{pl} G29-V31-X1-US248Y1VARB-Z2 [emend]",
    "Ḏd,w R11-R11-G43-O49-Z1 [partial]",
-   "ꜣḫ,pl Aa1-G25-US248Y1VARB-Z2A [partial]",
-   "gr W11-D21-US248Y1VARB [partial]",
-   "rḫ D21-Aa1-US248Y1VARB [partial]",
-   "mdwi̯.w S43-D46-G43-G43-US248Y1VARB [partial]",
-   "rḫ D21-Aa1-US248Y1VARB [partial]",
-   "ṯꜣz(.pl) S24-US248Y1VARB [partial]",
-   "sfn(.w) S29-I9-N35-W24-US248Y1VARB [partial]",
-   "sḏm Ff4-Z1-US248Y1VARB [partial]",
-   "ḫn Aa1-N35-US248Y1VARB [partial]",
-   "ꜣḫ,t Aa1-G25-X1-US248Y1VARB [partial]",
    "mj(,tj) W19-M17-A1 [partial]",
-   "rḫ D21-Aa1-US248Y1VARB [partial]",
-   "pẖr Q3-F32-F46-US248Y1VARB [partial]",
-   "sm S29-G17-F37-US248Y1VARB [partial]",
-   "jḫ,t.pl Aa1-X1-US248Y1VARB-Z2 [partial]",
-   "rḫ D21-Aa1-US248Y1VARB [partial]",
-   "rḫ D21-Aa1-US248Y1VARB [partial]",
-   "sbꜣ S29-D58-N14-US248Y1VARB [partial]",
    "z O34-A1-Z1 [partial]",
-   "mtj D52-X1-D50-D50-US248Y1VARB [partial]",
-   "rḫ D21-Aa1-US248Y1VARB [partial]",
    "ḫꜣ Aa1-G1-O1-Z1 [partial]",
-   "sḏm.w Ff4-G43-US248Y1VARB [partial]",
-   "sḏm Ff4-Z1-US248Y1VARB [partial]",
-   "mꜣꜥ,t Aa11-X1-US248Y1VARB [partial]",
-   "ꜥqꜣ D42-G1-N29-D50-D50-US248Y1VARB [partial]",
-   "mtj D52-X1-D50-D50-US248Y1VARB [partial]",
-   "mn Y5-N35-US248Y1VARB [partial]",
-   "jqr M17-N29-D21-US248Y1VARB [partial]",
-   "sḫr S29-Aa1-D21-US248Y1VARB [partial]",
-   "mḏd Aa23-US248Y1VARB [partial]",
-   "rḫ(.w) D21-Aa1-US248Y1VARB [partial]",
-   "sbꜣ S29-D58-N14-US248Y1VARB [partial]",
-   "rḫ D21-Aa1-US248Y1VARB [partial]",
-   "nḏnḏ N35-Aa27-W24-US248Y1VARB-N35-Aa27-W24-US248Y1VARB [partial]",
-   "mdw.w S43-D46-G43-G43-US248Y1VARB [partial]",
-   "ḫꜣ Aa1-G1-O1-Z1 [partial]",
-   "mꜣꜥ,t Aa11-X1-US248Y1VARB [partial]"
+   "ḫꜣ Aa1-G1-O1-Z1 [partial]"
   ],
   "thisOnlyWords": [
+   "Wp-wꜣ,(w)t F13-N31-E145A",
    "jw N18-Z1-N23",
    "q(ꜣ)ri̯ N29-D21-D41",
    "rk D21-V31-N5",
@@ -329,107 +292,107 @@
  },
  "decided": {
   "all": {
-   "n": 167,
+   "n": 191,
    "hB": {
     "0": 81,
-    "1": 53,
-    "2": 21,
-    "3": 11,
-    "4": 1
+    "1": 55,
+    "2": 38,
+    "3": 14,
+    "4": 3
    },
-   "meanHB": 0.79,
-   "meanHBflat": 0.79,
-   "withCLOSE": 21,
-   "withCMPL": 28,
-   "withSPELL": 56,
-   "withINFL": 10,
-   "withPL": 9,
-   "quadratExactN": 155,
+   "meanHB": 0.969,
+   "meanHBflat": 0.963,
+   "withCLOSE": 45,
+   "withCMPL": 35,
+   "withSPELL": 74,
+   "withINFL": 12,
+   "withPL": 10,
+   "quadratExactN": 175,
    "hBx": {
-    "0": 130,
-    "1": 12,
-    "2": 10,
+    "0": 146,
+    "1": 14,
+    "2": 12,
     "3": 3
    },
    "hBin": {
     "0": 92,
-    "1": 55,
-    "2": 8
+    "1": 59,
+    "2": 24
    },
-   "meanHBx": 0.265,
-   "meanHBin": 0.458,
-   "meanHB_exact": 0.716,
-   "Bx_gt_in": 20,
-   "Bx_eq_in": 83,
-   "Bx_lt_in": 52
+   "meanHBx": 0.269,
+   "meanHBin": 0.611,
+   "meanHB_exact": 0.874,
+   "Bx_gt_in": 21,
+   "Bx_eq_in": 86,
+   "Bx_lt_in": 68
   },
   "multiSign": {
-   "n": 86,
+   "n": 110,
    "hB": {
-    "1": 53,
-    "2": 21,
-    "3": 11,
-    "4": 1
+    "1": 55,
+    "2": 38,
+    "3": 14,
+    "4": 3
    },
-   "meanHB": 1.535,
-   "meanHBflat": 1.535,
-   "withCLOSE": 21,
-   "withCMPL": 28,
-   "withSPELL": 56,
-   "withINFL": 10,
-   "withPL": 9,
-   "quadratExactN": 76,
+   "meanHB": 1.682,
+   "meanHBflat": 1.673,
+   "withCLOSE": 45,
+   "withCMPL": 35,
+   "withSPELL": 74,
+   "withINFL": 12,
+   "withPL": 10,
+   "quadratExactN": 96,
    "hBx": {
-    "0": 51,
-    "1": 12,
-    "2": 10,
+    "0": 67,
+    "1": 14,
+    "2": 12,
     "3": 3
    },
    "hBin": {
     "0": 13,
-    "1": 55,
-    "2": 8
+    "1": 59,
+    "2": 24
    },
-   "meanHBx": 0.539,
-   "meanHBin": 0.934,
-   "meanHB_exact": 1.461,
-   "Bx_gt_in": 20,
-   "Bx_eq_in": 4,
-   "Bx_lt_in": 52
+   "meanHBx": 0.49,
+   "meanHBin": 1.115,
+   "meanHB_exact": 1.594,
+   "Bx_gt_in": 21,
+   "Bx_eq_in": 7,
+   "Bx_lt_in": 68
   },
   "content": {
-   "n": 55,
+   "n": 79,
    "hB": {
-    "1": 22,
-    "2": 21,
-    "3": 11,
-    "4": 1
+    "1": 24,
+    "2": 38,
+    "3": 14,
+    "4": 3
    },
-   "meanHB": 1.836,
-   "meanHBflat": 1.836,
-   "withCLOSE": 21,
-   "withCMPL": 24,
-   "withSPELL": 30,
-   "withINFL": 10,
-   "withPL": 9,
-   "quadratExactN": 47,
+   "meanHB": 1.949,
+   "meanHBflat": 1.937,
+   "withCLOSE": 45,
+   "withCMPL": 31,
+   "withSPELL": 48,
+   "withINFL": 12,
+   "withPL": 10,
+   "quadratExactN": 67,
    "hBx": {
-    "0": 25,
-    "1": 9,
-    "2": 10,
+    "0": 41,
+    "1": 11,
+    "2": 12,
     "3": 3
    },
    "hBin": {
     "0": 10,
-    "1": 29,
-    "2": 8
+    "1": 33,
+    "2": 24
    },
-   "meanHBx": 0.809,
-   "meanHBin": 0.957,
-   "meanHB_exact": 1.745,
-   "Bx_gt_in": 17,
-   "Bx_eq_in": 4,
-   "Bx_lt_in": 26
+   "meanHBx": 0.657,
+   "meanHBin": 1.209,
+   "meanHB_exact": 1.851,
+   "Bx_gt_in": 18,
+   "Bx_eq_in": 7,
+   "Bx_lt_in": 42
   },
   "function": {
    "n": 31,
@@ -463,39 +426,38 @@
  },
  "partial": {
   "multiSign": {
-   "n": 98,
+   "n": 74,
    "hB": {
-    "1": 57,
-    "2": 31,
-    "3": 8,
-    "4": 2
+    "1": 35,
+    "2": 28,
+    "3": 11
    },
-   "meanHB": 1.541,
-   "meanHBflat": 1.531,
-   "withCLOSE": 17,
-   "withCMPL": 17,
-   "withSPELL": 89,
-   "withINFL": 9,
-   "withPL": 6,
-   "quadratExactN": 80,
+   "meanHB": 1.676,
+   "meanHBflat": 1.662,
+   "withCLOSE": 25,
+   "withCMPL": 10,
+   "withSPELL": 64,
+   "withINFL": 7,
+   "withPL": 5,
+   "quadratExactN": 60,
    "hBx": {
-    "0": 44,
-    "1": 24,
-    "2": 9,
+    "0": 28,
+    "1": 15,
+    "2": 14,
     "3": 3
    },
    "hBin": {
-    "0": 20,
-    "1": 50,
-    "2": 9,
+    "0": 17,
+    "1": 35,
+    "2": 7,
     "3": 1
    },
-   "meanHBx": 0.637,
-   "meanHBin": 0.887,
-   "meanHB_exact": 1.5,
+   "meanHBx": 0.867,
+   "meanHBin": 0.867,
+   "meanHB_exact": 1.7,
    "Bx_gt_in": 24,
-   "Bx_eq_in": 12,
-   "Bx_lt_in": 44
+   "Bx_eq_in": 8,
+   "Bx_lt_in": 28
   },
   "note": "OPEN signs are leaves in the stem; this is a lower figure, not a measurement"
  },
@@ -558,16 +520,16 @@
  "y1Sensitivity": {
   "assumption": "HYPOTHESIS: US248Y1VARB read as Y1 (Allen: determinative ABSTRACT/WRITING; Gardiner p. 533), so it can be a determinative",
   "decidedMulti": {
-   "n": 109,
+   "n": 110,
    "hB": {
-    "1": 54,
+    "1": 55,
     "2": 38,
     "3": 14,
     "4": 3
    },
-   "meanHB": 1.688,
-   "meanHBflat": 1.679,
-   "withCLOSE": 44,
+   "meanHB": 1.682,
+   "meanHBflat": 1.673,
+   "withCLOSE": 45,
    "withCMPL": 35,
    "withSPELL": 74,
    "withINFL": 12,
@@ -592,40 +554,40 @@
    "Bx_lt_in": 68
   },
   "partialMulti": {
-   "n": 75,
+   "n": 74,
    "hB": {
-    "1": 36,
+    "1": 35,
     "2": 28,
     "3": 11
    },
-   "meanHB": 1.667,
-   "meanHBflat": 1.653,
+   "meanHB": 1.676,
+   "meanHBflat": 1.662,
    "withCLOSE": 25,
    "withCMPL": 10,
-   "withSPELL": 65,
+   "withSPELL": 64,
    "withINFL": 7,
    "withPL": 5,
    "quadratExactN": 60,
    "hBx": {
     "0": 28,
-    "1": 16,
-    "2": 13,
+    "1": 15,
+    "2": 14,
     "3": 3
    },
    "hBin": {
-    "0": 16,
-    "1": 36,
+    "0": 17,
+    "1": 35,
     "2": 7,
     "3": 1
    },
-   "meanHBx": 0.85,
-   "meanHBin": 0.883,
+   "meanHBx": 0.867,
+   "meanHBin": 0.867,
    "meanHB_exact": 1.7,
-   "Bx_gt_in": 23,
-   "Bx_eq_in": 9,
+   "Bx_gt_in": 24,
+   "Bx_eq_in": 8,
    "Bx_lt_in": 28
   },
-  "signOpenShare": 0.234
+  "signOpenShare": 0.232
  },
  "rows": [
   {
@@ -862,14 +824,14 @@
    "codes": "F13-N31-E145A",
    "nSigns": 3,
    "roles": [
-    "PHON",
     "OPEN",
-    "OPEN"
+    "OPEN",
+    "DET"
    ],
    "openWhy": [
-    "",
-    0,
-    3
+    "ambiguous",
+    "ambiguous",
+    ""
    ],
    "hieroAllen": [
     "",
@@ -879,17 +841,17 @@
    "nOpen": 2,
    "quadratsExact": true,
    "quadrats": 2,
-   "B": "[JOIN2 [SPELL2 F13:PHON2 N31:OPEN] E145A:OPEN]",
+   "B": "[JOIN2 F13:OPEN [CLOSE N31:OPEN E145A:DET]]",
    "ops": [
-    "JOIN",
-    "SPELL"
+    "CLOSE",
+    "JOIN"
    ],
    "hB": 2,
-   "hBx": 1,
-   "hBin": 1,
+   "hBx": 2,
+   "hBin": 0,
    "unit": "multi",
    "hBflat": 2,
-   "nDet": 0,
+   "nDet": 1,
    "status": "partial"
   },
   {
@@ -2797,13 +2759,13 @@
    "roles": [
     "COMPL",
     "PHON",
-    "OPEN",
+    "DET",
     "PL"
    ],
    "openWhy": [
     "",
     "",
-    0,
+    "",
     ""
    ],
    "hieroAllen": [
@@ -2812,21 +2774,21 @@
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": false,
-   "B": "[PL [SPELL2 [CMPL2 Aa1:COMPL G25:PHON2] US248Y1VARB:OPEN] Z2A:PL]",
+   "B": "[PL [CLOSE [CMPL2 Aa1:COMPL G25:PHON2] US248Y1VARB:DET] Z2A:PL]",
    "ops": [
+    "CLOSE",
     "CMPL",
-    "PL",
-    "SPELL"
+    "PL"
    ],
    "hB": 3,
    "hBx": null,
    "hBin": null,
    "unit": "word",
    "hBflat": 3,
-   "nDet": 0,
-   "status": "partial"
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 59,
@@ -3316,32 +3278,33 @@
    "roles": [
     "PHON",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 2,
-   "B": "[SPELL3 W11:PHON1 D21:PHON1 US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL2 W11:PHON1 D21:PHON1] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
+   "hB": 2,
    "hBx": 1,
-   "hBin": 0,
+   "hBin": 1,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
-   "status": "partial"
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 73,
@@ -3849,32 +3812,33 @@
    "roles": [
     "PHON",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL3 D21:PHON1 Aa1:PHON1 US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL2 D21:PHON1 Aa1:PHON1] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
+   "hB": 2,
    "hBx": 0,
-   "hBin": 1,
+   "hBin": 2,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
-   "status": "partial"
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 88,
@@ -4044,14 +4008,14 @@
     "COMPL",
     "PHON",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
@@ -4060,9 +4024,9 @@
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": false,
-   "B": "[CLOSE [INFL2 [SPELL2 [CMPL2 S43:PHON2 D46:COMPL] G43:PHON1] G43:INFL] US248Y1VARB:OPEN]",
+   "B": "[CLOSE [INFL2 [SPELL2 [CMPL2 S43:PHON2 D46:COMPL] G43:PHON1] G43:INFL] US248Y1VARB:DET]",
    "ops": [
     "CLOSE",
     "CMPL",
@@ -4074,8 +4038,8 @@
    "hBin": null,
    "unit": "word",
    "hBflat": 4,
-   "nDet": 0,
-   "status": "partial"
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 93,
@@ -4198,32 +4162,33 @@
    "roles": [
     "PHON",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL3 D21:PHON1 Aa1:PHON1 US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL2 D21:PHON1 Aa1:PHON1] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
+   "hB": 2,
    "hBx": 0,
-   "hBin": 1,
+   "hBin": 2,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
-   "status": "partial"
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 97,
@@ -4236,30 +4201,30 @@
    "nSigns": 2,
    "roles": [
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL2 S24:PHON3 US248Y1VARB:OPEN]",
+   "B": "[CLOSE S24:PHON3 US248Y1VARB:DET]",
    "ops": [
-    "SPELL"
+    "CLOSE"
    ],
    "hB": 1,
    "hBx": 0,
    "hBin": 1,
    "unit": "word",
    "hBflat": 1,
-   "nDet": 0,
-   "status": "partial"
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 98,
@@ -4474,14 +4439,14 @@
     "PHON",
     "PHON",
     "OPEN",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
     "",
     0,
-    0
+    ""
    ],
    "hieroAllen": [
     "",
@@ -4490,19 +4455,20 @@
     "",
     ""
    ],
-   "nOpen": 2,
+   "nOpen": 1,
    "quadratsExact": true,
    "quadrats": 2,
-   "B": "[SPELL5 S29:PHON1 I9:PHON1 N35:PHON1 W24:OPEN US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL4 S29:PHON1 I9:PHON1 N35:PHON1 W24:OPEN] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
+   "hB": 2,
    "hBx": 1,
-   "hBin": 0,
+   "hBin": 1,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
+   "hBflat": 2,
+   "nDet": 1,
    "status": "partial"
   },
   {
@@ -4517,31 +4483,32 @@
    "roles": [
     "OPEN",
     "OPEN",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     0,
-    0,
-    3
+    3,
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 3,
+   "nOpen": 2,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL3 Ff4:OPEN Z1:OPEN US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL2 Ff4:OPEN Z1:OPEN] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
+   "hB": 2,
    "hBx": 0,
-   "hBin": 1,
+   "hBin": 2,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
+   "hBflat": 2,
+   "nDet": 1,
    "status": "partial"
   },
   {
@@ -5147,32 +5114,33 @@
    "roles": [
     "PHON",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL3 Aa1:PHON1 N35:PHON1 US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL2 Aa1:PHON1 N35:PHON1] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
+   "hB": 2,
    "hBx": 0,
-   "hBin": 1,
+   "hBin": 2,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
-   "status": "partial"
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 125,
@@ -5453,13 +5421,13 @@
     "COMPL",
     "PHON",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
@@ -5467,20 +5435,21 @@
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": false,
-   "B": "[SPELL3 [CMPL2 Aa1:COMPL G25:PHON2] X1:PHON1 US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL2 [CMPL2 Aa1:COMPL G25:PHON2] X1:PHON1] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "CMPL",
     "SPELL"
    ],
-   "hB": 2,
+   "hB": 3,
    "hBx": null,
    "hBin": null,
    "unit": "word",
-   "hBflat": 2,
-   "nDet": 0,
-   "status": "partial"
+   "hBflat": 3,
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 134,
@@ -5809,32 +5778,33 @@
    "roles": [
     "PHON",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL3 D21:PHON1 Aa1:PHON1 US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL2 D21:PHON1 Aa1:PHON1] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
+   "hB": 2,
    "hBx": 0,
-   "hBin": 1,
+   "hBin": 2,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
-   "status": "partial"
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 144,
@@ -5847,15 +5817,15 @@
    "nSigns": 4,
    "roles": [
     "PHON",
-    "PHON",
     "OPEN",
-    "OPEN"
+    "OPEN",
+    "DET"
    ],
    "openWhy": [
     "",
-    "",
-    0,
-    1
+    "ambiguous",
+    "ambiguous",
+    ""
    ],
    "hieroAllen": [
     "",
@@ -5866,16 +5836,17 @@
    "nOpen": 2,
    "quadratsExact": true,
    "quadrats": 2,
-   "B": "[SPELL4 Q3:PHON1 F32:PHON1 F46:OPEN US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL3 Q3:PHON1 F32:OPEN F46:OPEN] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
-   "hBx": 1,
+   "hB": 2,
+   "hBx": 2,
    "hBin": 0,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
+   "hBflat": 2,
+   "nDet": 1,
    "status": "partial"
   },
   {
@@ -6705,14 +6676,14 @@
    "roles": [
     "PHON",
     "PHON",
-    "OPEN",
-    "OPEN"
+    "DET",
+    "DET"
    ],
    "openWhy": [
     "",
     "",
-    0,
-    0
+    "",
+    ""
    ],
    "hieroAllen": [
     "",
@@ -6720,20 +6691,21 @@
     "",
     ""
    ],
-   "nOpen": 2,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 2,
-   "B": "[SPELL4 S29:PHON1 G17:PHON1 F37:OPEN US248Y1VARB:OPEN]",
+   "B": "[CLOSE [CLOSE [SPELL2 S29:PHON1 G17:PHON1] F37:DET] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
-   "hBx": 1,
-   "hBin": 0,
+   "hB": 3,
+   "hBx": 2,
+   "hBin": 1,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
-   "status": "partial"
+   "hBflat": 2,
+   "nDet": 2,
+   "status": "decided"
   },
   {
    "i": 168,
@@ -6825,13 +6797,13 @@
    "roles": [
     "OPEN",
     "PHON",
-    "OPEN",
+    "DET",
     "PL"
    ],
    "openWhy": [
     2,
     "",
-    0,
+    "",
     ""
    ],
    "hieroAllen": [
@@ -6840,19 +6812,20 @@
     "",
     ""
    ],
-   "nOpen": 2,
+   "nOpen": 1,
    "quadratsExact": false,
-   "B": "[PL [SPELL3 Aa1:OPEN X1:PHON1 US248Y1VARB:OPEN] Z2:PL]",
+   "B": "[PL [CLOSE [SPELL2 Aa1:OPEN X1:PHON1] US248Y1VARB:DET] Z2:PL]",
    "ops": [
+    "CLOSE",
     "PL",
     "SPELL"
    ],
-   "hB": 2,
+   "hB": 3,
    "hBx": null,
    "hBin": null,
    "unit": "word",
-   "hBflat": 2,
-   "nDet": 0,
+   "hBflat": 3,
+   "nDet": 1,
    "status": "partial"
   },
   {
@@ -7048,32 +7021,33 @@
    "roles": [
     "PHON",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL3 D21:PHON1 Aa1:PHON1 US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL2 D21:PHON1 Aa1:PHON1] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
+   "hB": 2,
    "hBx": 0,
-   "hBin": 1,
+   "hBin": 2,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
-   "status": "partial"
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 177,
@@ -7188,32 +7162,33 @@
    "roles": [
     "PHON",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 2,
-   "B": "[SPELL3 D21:PHON1 Aa1:PHON1 US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL2 D21:PHON1 Aa1:PHON1] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
+   "hB": 2,
    "hBx": 1,
-   "hBin": 0,
+   "hBin": 1,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
-   "status": "partial"
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 181,
@@ -7259,13 +7234,13 @@
     "COMPL",
     "COMPL",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
@@ -7273,21 +7248,21 @@
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL2 [CMPL3 S29:COMPL D58:COMPL N14:PHON3] US248Y1VARB:OPEN]",
+   "B": "[CLOSE [CMPL3 S29:COMPL D58:COMPL N14:PHON3] US248Y1VARB:DET]",
    "ops": [
-    "CMPL",
-    "SPELL"
+    "CLOSE",
+    "CMPL"
    ],
    "hB": 2,
    "hBx": 0,
    "hBin": 2,
    "unit": "word",
    "hBflat": 2,
-   "nDet": 0,
-   "status": "partial"
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 183,
@@ -7510,14 +7485,14 @@
     "COMPL",
     "OPEN",
     "OPEN",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
     0,
-    0,
-    1
+    1,
+    ""
    ],
    "hieroAllen": [
     "",
@@ -7526,20 +7501,21 @@
     "",
     ""
    ],
-   "nOpen": 3,
+   "nOpen": 2,
    "quadratsExact": true,
    "quadrats": 2,
-   "B": "[SPELL4 [CMPL2 D52:PHON2 X1:COMPL] D50:OPEN D50:OPEN US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL3 [CMPL2 D52:PHON2 X1:COMPL] D50:OPEN D50:OPEN] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "CMPL",
     "SPELL"
    ],
-   "hB": 2,
-   "hBx": 1,
+   "hB": 3,
+   "hBx": 2,
    "hBin": 1,
    "unit": "word",
-   "hBflat": 2,
-   "nDet": 0,
+   "hBflat": 3,
+   "nDet": 1,
    "status": "partial"
   },
   {
@@ -7629,32 +7605,33 @@
    "roles": [
     "PHON",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL3 D21:PHON1 Aa1:PHON1 US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL2 D21:PHON1 Aa1:PHON1] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
+   "hB": 2,
    "hBx": 0,
-   "hBin": 1,
+   "hBin": 2,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
-   "status": "partial"
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 193,
@@ -7846,22 +7823,22 @@
    "roles": [
     "OPEN",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     3,
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 2,
+   "nOpen": 1,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[CLOSE [INFL2 Ff4:OPEN G43:INFL] US248Y1VARB:OPEN]",
+   "B": "[CLOSE [INFL2 Ff4:OPEN G43:INFL] US248Y1VARB:DET]",
    "ops": [
     "CLOSE",
     "INFL"
@@ -7871,7 +7848,7 @@
    "hBin": 2,
    "unit": "word",
    "hBflat": 2,
-   "nDet": 0,
+   "nDet": 1,
    "status": "partial"
   },
   {
@@ -7886,31 +7863,32 @@
    "roles": [
     "OPEN",
     "OPEN",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     0,
-    0,
-    3
+    3,
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 3,
+   "nOpen": 2,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL3 Ff4:OPEN Z1:OPEN US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL2 Ff4:OPEN Z1:OPEN] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
+   "hB": 2,
    "hBx": 0,
-   "hBin": 1,
+   "hBin": 2,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
+   "hBflat": 2,
+   "nDet": 1,
    "status": "partial"
   },
   {
@@ -7956,32 +7934,33 @@
    "roles": [
     "PHON",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL3 Aa11:PHON3 X1:PHON1 US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL2 Aa11:PHON3 X1:PHON1] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
+   "hB": 2,
    "hBx": 0,
-   "hBin": 1,
+   "hBin": 2,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
-   "status": "partial"
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 202,
@@ -9263,15 +9242,15 @@
     "OPEN",
     "OPEN",
     "OPEN",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     0,
     "ambiguous",
     "ambiguous",
     0,
-    0,
-    1
+    1,
+    ""
    ],
    "hieroAllen": [
     "",
@@ -9281,19 +9260,20 @@
     "",
     ""
    ],
-   "nOpen": 6,
+   "nOpen": 5,
    "quadratsExact": true,
    "quadrats": 3,
-   "B": "[SPELL6 D42:OPEN G1:OPEN N29:OPEN D50:OPEN D50:OPEN US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL5 D42:OPEN G1:OPEN N29:OPEN D50:OPEN D50:OPEN] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
-   "hBx": 1,
+   "hB": 2,
+   "hBx": 2,
    "hBin": 0,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
+   "hBflat": 2,
+   "nDet": 1,
    "status": "partial"
   },
   {
@@ -9388,14 +9368,14 @@
     "COMPL",
     "OPEN",
     "OPEN",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
     0,
-    0,
-    1
+    1,
+    ""
    ],
    "hieroAllen": [
     "",
@@ -9404,20 +9384,21 @@
     "",
     ""
    ],
-   "nOpen": 3,
+   "nOpen": 2,
    "quadratsExact": true,
    "quadrats": 2,
-   "B": "[SPELL4 [CMPL2 D52:PHON2 X1:COMPL] D50:OPEN D50:OPEN US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL3 [CMPL2 D52:PHON2 X1:COMPL] D50:OPEN D50:OPEN] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "CMPL",
     "SPELL"
    ],
-   "hB": 2,
-   "hBx": 1,
+   "hB": 3,
+   "hBx": 2,
    "hBin": 1,
    "unit": "word",
-   "hBflat": 2,
-   "nDet": 0,
+   "hBflat": 3,
+   "nDet": 1,
    "status": "partial"
   },
   {
@@ -9566,33 +9547,33 @@
    "roles": [
     "PHON",
     "COMPL",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL2 [CMPL2 Y5:PHON2 N35:COMPL] US248Y1VARB:OPEN]",
+   "B": "[CLOSE [CMPL2 Y5:PHON2 N35:COMPL] US248Y1VARB:DET]",
    "ops": [
-    "CMPL",
-    "SPELL"
+    "CLOSE",
+    "CMPL"
    ],
    "hB": 2,
    "hBx": 0,
    "hBin": 2,
    "unit": "word",
    "hBflat": 2,
-   "nDet": 0,
-   "status": "partial"
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 246,
@@ -9643,13 +9624,13 @@
     "PHON",
     "PHON",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
@@ -9657,20 +9638,21 @@
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL4 M17:PHON1 N29:PHON1 D21:PHON1 US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL3 M17:PHON1 N29:PHON1 D21:PHON1] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
+   "hB": 2,
    "hBx": 0,
-   "hBin": 1,
+   "hBin": 2,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
-   "status": "partial"
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 248,
@@ -9685,13 +9667,13 @@
     "PHON",
     "PHON",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
@@ -9699,20 +9681,21 @@
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL4 S29:PHON1 Aa1:PHON1 D21:PHON1 US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL3 S29:PHON1 Aa1:PHON1 D21:PHON1] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
+   "hB": 2,
    "hBx": 0,
-   "hBin": 1,
+   "hBin": 2,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
-   "status": "partial"
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 249,
@@ -9724,30 +9707,30 @@
    "codes": "Aa23-US248Y1VARB",
    "nSigns": 2,
    "roles": [
-    "OPEN",
-    "OPEN"
+    "LOGO",
+    "DET"
    ],
    "openWhy": [
-    0,
-    3
+    "",
+    ""
    ],
    "hieroAllen": [
     "",
     ""
    ],
-   "nOpen": 2,
+   "nOpen": 0,
    "quadratsExact": false,
-   "B": "[SPELL2 Aa23:OPEN US248Y1VARB:OPEN]",
+   "B": "[CLOSE Aa23:LOGO US248Y1VARB:DET]",
    "ops": [
-    "SPELL"
+    "CLOSE"
    ],
    "hB": 1,
    "hBx": null,
    "hBin": null,
    "unit": "word",
    "hBflat": 1,
-   "nDet": 0,
-   "status": "partial"
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 250,
@@ -9951,32 +9934,33 @@
    "roles": [
     "PHON",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL3 D21:PHON1 Aa1:PHON1 US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL2 D21:PHON1 Aa1:PHON1] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
+   "hB": 2,
    "hBx": 0,
-   "hBin": 1,
+   "hBin": 2,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
-   "status": "partial"
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 256,
@@ -9991,13 +9975,13 @@
     "COMPL",
     "COMPL",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
@@ -10005,21 +9989,21 @@
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL2 [CMPL3 S29:COMPL D58:COMPL N14:PHON3] US248Y1VARB:OPEN]",
+   "B": "[CLOSE [CMPL3 S29:COMPL D58:COMPL N14:PHON3] US248Y1VARB:DET]",
    "ops": [
-    "CMPL",
-    "SPELL"
+    "CLOSE",
+    "CMPL"
    ],
    "hB": 2,
    "hBx": 0,
    "hBin": 2,
    "unit": "word",
    "hBflat": 2,
-   "nDet": 0,
-   "status": "partial"
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 257,
@@ -10069,32 +10053,33 @@
    "roles": [
     "PHON",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL3 D21:PHON1 Aa1:PHON1 US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL2 D21:PHON1 Aa1:PHON1] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
+   "hB": 2,
    "hBx": 0,
-   "hBin": 1,
+   "hBin": 2,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
-   "status": "partial"
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 259,
@@ -10113,7 +10098,7 @@
     "COMPL",
     "PHON",
     "OPEN",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
@@ -10123,7 +10108,7 @@
     "",
     "",
     0,
-    0
+    ""
    ],
    "hieroAllen": [
     "",
@@ -10135,20 +10120,21 @@
     "",
     ""
    ],
-   "nOpen": 4,
+   "nOpen": 3,
    "quadratsExact": true,
    "quadrats": 2,
-   "B": "[SPELL6 [CMPL2 N35:COMPL Aa27:PHON2] W24:OPEN US248Y1VARB:OPEN [CMPL2 N35:COMPL Aa27:PHON2] W24:OPEN US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL5 [CMPL2 N35:COMPL Aa27:PHON2] W24:OPEN US248Y1VARB:OPEN [CMPL2 N35:COMPL Aa27:PHON2] W24:OPEN] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "CMPL",
     "SPELL"
    ],
-   "hB": 2,
-   "hBx": 1,
+   "hB": 3,
+   "hBx": 2,
    "hBin": 1,
    "unit": "word",
-   "hBflat": 2,
-   "nDet": 0,
+   "hBflat": 3,
+   "nDet": 1,
    "status": "partial"
   },
   {
@@ -10394,14 +10380,14 @@
     "COMPL",
     "PHON",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
@@ -10410,10 +10396,10 @@
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 2,
-   "B": "[CLOSE [INFL2 [SPELL2 [CMPL2 S43:PHON2 D46:COMPL] G43:PHON1] G43:INFL] US248Y1VARB:OPEN]",
+   "B": "[CLOSE [INFL2 [SPELL2 [CMPL2 S43:PHON2 D46:COMPL] G43:PHON1] G43:INFL] US248Y1VARB:DET]",
    "ops": [
     "CLOSE",
     "CMPL",
@@ -10425,8 +10411,8 @@
    "hBin": 2,
    "unit": "word",
    "hBflat": 4,
-   "nDet": 0,
-   "status": "partial"
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 268,
@@ -10543,32 +10529,33 @@
    "roles": [
     "PHON",
     "PHON",
-    "OPEN"
+    "DET"
    ],
    "openWhy": [
     "",
     "",
-    0
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 1,
+   "nOpen": 0,
    "quadratsExact": true,
    "quadrats": 1,
-   "B": "[SPELL3 Aa11:PHON3 X1:PHON1 US248Y1VARB:OPEN]",
+   "B": "[CLOSE [SPELL2 Aa11:PHON3 X1:PHON1] US248Y1VARB:DET]",
    "ops": [
+    "CLOSE",
     "SPELL"
    ],
-   "hB": 1,
+   "hB": 2,
    "hBx": 0,
-   "hBin": 1,
+   "hBin": 2,
    "unit": "word",
-   "hBflat": 1,
-   "nDet": 0,
-   "status": "partial"
+   "hBflat": 2,
+   "nDet": 1,
+   "status": "decided"
   },
   {
    "i": 272,
