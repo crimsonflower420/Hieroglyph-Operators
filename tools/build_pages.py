@@ -543,6 +543,10 @@ read.mkdir(exist_ok=True)
 for slug, tj, te, body in PREAD.section_pages(bi):
     (read / f'{slug}.html').write_text(
         page('read', tj, te, PG.link_terms(body), ROSETTA), encoding='utf8')
+import greek_line as GL
+(read / 'opening.html').write_text(
+    page('read', '冒頭', 'The opening', PG.link_terms(GL.opening_html(bi)), ROSETTA),
+    encoding='utf8')
 (site / 'layers.html').write_text(
     page('layers', '方形の境目と語の境目', 'Block boundaries and word boundaries',
          PG.link_terms(PLAYERS.pages(bi)), ROSETTA),

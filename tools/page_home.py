@@ -78,8 +78,8 @@ def pages(bi):
  f"デモティック。TLA の v18（CC BY-SA 4.0）から、布告の文を{dem['counts']['sentencesFound']}文取り、RSO の節のデモティック見出し番号で{dem['counts']['sectionsCovered']}節に置いた。",
  f"Demotic. {dem['counts']['sentencesFound']} decree sentences from TLA v18 (CC BY-SA 4.0), placed on {dem['counts']['sectionsCovered']} sections by the Demotic lemma numbers RSO records for those sections.")}</li>
 <li>{bi(
- f"ギリシア語。Dittenberger の OGIS I 90（1903年、パブリックドメイン）。石の行は{grk['counts']['greekLines']}行で、ヒエログリフのある節のうち節を持つのは{grk['counts']['sectionsCovered']}である。§33 には、分かれたギリシア語の節がない。",
- f"Greek. Dittenberger, OGIS I 90 (1903, public domain). The stone has {grk['counts']['greekLines']} lines, and {grk['counts']['sectionsCovered']} of the hieroglyphic sections have a Greek clause. §33 has no Greek clause of its own.")}</li>
+ f"ギリシア語。Dittenberger の OGIS I 90（1903年、パブリックドメイン）。石の行は{grk['counts']['greekLines']}行で、ヒエログリフのある節のうち節を持つのは{grk['counts']['sectionsCovered']}である。§33 には、分かれたギリシア語の節がない。ヒエログリフが欠けている1–26行は<a href=\"/read/opening\">冒頭</a>にある。",
+ f"Greek. Dittenberger, OGIS I 90 (1903, public domain). The stone has {grk['counts']['greekLines']} lines, and {grk['counts']['sectionsCovered']} of the hieroglyphic sections have a Greek clause. §33 has no Greek clause of its own. Lines 1–26, where the hieroglyphs are lost, are on the <a href=\"/read/opening\">opening</a>.")}</li>
 </ul>
 
 <h2>{bi("層", "Layers")}</h2>

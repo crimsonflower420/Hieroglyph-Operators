@@ -189,6 +189,8 @@ def _body(bi, sec, prev, nxt, words, layouts, dem_sents, greek, forms, names):
         g_html += '<p class="meta">' + bi(
             f"OGIS 90 の{greek.get('lineFrom')}–{greek.get('lineTo')}行。パブリックドメイン。",
             f"OGIS 90, lines {greek.get('lineFrom')}–{greek.get('lineTo')}. Public domain.") + '</p>'
+        import greek_line as GL
+        g_html += GL.section_html(bi, sec)
     else:
         g_html = '<p>' + bi('この節には、分かれたギリシア語の節がない。', 'This section has no Greek clause of its own.') + '</p>'
     pairs = ''
