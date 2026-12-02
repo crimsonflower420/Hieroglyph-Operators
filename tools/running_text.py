@@ -356,7 +356,13 @@ def classify_token(t, S, allen_for=None):
         cand = [g for g in cand if not crosses(g[2][0])]
     final, ambig = [], 0
     for k in range(n):
-        kinds = {(g[1][k][0], g[1][k][1] if g[1][k][0] in ('PHON', 'LOGO', 'COMPL') else None) for g in cand}
+        # OPEN readings that cover different consonants are two fits, not one.
+        kinds = set()
+        for g in cand:
+            r = g[1][k]
+            if r[0] == 'OPEN': kinds.add(('OPEN', g[2][0][k]))
+            elif r[0] in ('PHON', 'LOGO', 'COMPL'): kinds.add((r[0], r[1]))
+            else: kinds.add((r[0], None))
         if len(kinds) == 1: final.append(cand[0][1][k])
         else: final.append(('OPEN', 'ambiguous')); ambig += 1
     # when some sign became OPEN through ambiguity the other roles of that parse family stay (they agreed in every parse)

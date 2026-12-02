@@ -137,7 +137,7 @@ def pages(bi):
         roles_ = ' '.join(f'{c}:{ro}' for c, ro in zip(sg.split('-'), r['roles']))
         stj, ste = STATJA[r['status']]
         mq = '' if r.get('quadrats') is None else f'{r["quadrats"]}'
-        return (f'<tr><td class="num">{r["i"]}</td><td>{html.escape(r["tr"])}</td><td><span class="h">{gl}</span></td><td class="mono">{html.escape(roles_)}</td>'
+        return (f'<tr id="w{r["i"]}"><td class="num">{r["i"]}</td><td>{html.escape(r["tr"])}</td><td><span class="h">{gl}</span></td><td class="mono">{html.escape(roles_)}</td>'
                 f'{trees(r)}<td>{bi(stj, ste)}{(" · " + mq + "q") if mq else ""}</td></tr>')
     det = ''
     for ln, rs in sorted(lines.items()):
@@ -162,6 +162,117 @@ def pages(bi):
 
     ex_ok = ', '.join(r['tr'] for r in ROWS if r['status'] == 'decided' and r.get('hB', 0) >= 3)
     gtx = M['Bx_gt_in']; ltx = M['Bx_lt_in']; etx = M['Bx_eq_in']
+
+    # Every OPEN sign, one cause. The counts are the whole of nopen.
+    missing = set(D['signNotInAllen'])
+    cause_of = []
+    for r in ROWS:
+        if not r.get('roles'): continue
+        codes = r['codes'].split('-')
+        for k, (c, ro, why) in enumerate(zip(codes, r['roles'], r['openWhy'])):
+            if ro != 'OPEN': continue
+            prev = r['roles'][k - 1] if k else None
+            if why == 'emend' or r['status'] == 'emend': bk = 'brace'
+            elif c in missing: bk = 'notlist'
+            elif c == 'Z1' and prev in ('PHON', 'COMPL', 'INFL') and why == 0: bk = 'z1phon'
+            elif c == 'Z4' and why == 'ambiguous': bk = 'z4'
+            elif why == 'ambiguous': bk = 'twofit'
+            else: bk = 'novalue'
+            cause_of.append((bk, r, k))
+    by_cause = {}
+    for bk, r, k in cause_of: by_cause.setdefault(bk, []).append((r, k))
+    assert sum(len(v) for v in by_cause.values()) == nopen
+    # A Z1 filler after a phonogram: is it the only sign in its quadrat?
+    _toks, _groups, _owned = RL._tokens_and_owned()
+    from quadrat_census import leaves as _leaves
+    _gsz = [len(_leaves(g)) for g in _groups]
+    z1_alone = 0
+    for r, k in by_cause.get('z1phon', []):
+        codes = r['codes'].split('-'); own = _owned[r['i']]
+        if len(own) == len(codes) and _gsz[own[k][0]] == 1: z1_alone += 1
+    def exlink(i):
+        r = next(x for x in ROWS if x['i'] == i)
+        return f'<a href="#w{i}">{html.escape(r["tr"])}</a> (MdC {html.escape(r["codes"])})'
+    d42_here = sum(1 for r, k in by_cause['novalue'] if r['codes'].split('-')[k] == 'D42')
+    d42_tie = sum(1 for r, k in by_cause['twofit'] if r['codes'].split('-')[k] == 'D42')
+    d50_tie = sum(1 for r, k in by_cause['twofit'] if r['codes'].split('-')[k] == 'D50')
+    z1_else = sum(1 for r, k in by_cause['novalue'] if r['codes'].split('-')[k] == 'Z1')
+    a_hr = html.escape(V[213]['a_bracket'] or '')
+    a_pr = html.escape(V[140]['a_bracket'] or '')
+    cause_rows = [
+        ('z1phon',
+         '表音の直後の Z1。記載の値がない',
+         'Z1 straight after a phonogram, with no listed value',
+         f'{exlink(213)}。層 A は {a_hr}。'),
+        ('brace',
+         '転写に編集記号 {} 〈〉 がある',
+         'an editorial brace in the transliteration',
+         f'{exlink(36)}。語全体を OPEN とし、層 B は作らない。'),
+        ('twofit',
+         '区切りがなく、二つの読みが同じ',
+         'two equal fits, and no TLA mark separates them',
+         f'{exlink(169)}。D50 の対は {d50_tie} 個で、同じ原因である（{exlink(138)}）。'),
+        ('z4',
+         'Z4。双数の限定符と、語尾の j',
+         'Z4, the dual determinative or the ending j',
+         f'{exlink(178)}。もう一つの Z4 は {exlink(165)} で、j をこの記号だけが覆うので双数の限定符とは並ばず、次の行にある。'),
+        ('novalue',
+         'この語に合う記載の値がない',
+         'no listed value fits this word',
+         f'{exlink(241)}。D42 の記載は mḥ の限定符だけで、この語は mꜣꜥ である。D42 の {d42_here + d42_tie} 個のうち {d42_here} 個がこの行で、{d42_tie} 個は二つの読みの行である。前の記号が表音でない Z1 が {z1_else} 個、ここにある。'),
+        ('notlist',
+         'Allen の記号表にない',
+         'not in Allen’s sign list',
+         f'{exlink(105)}。Ff4 は表にない。'),
+    ]
+    # English examples are the same links; the sentence around them is English in the en span.
+    en_ex = {
+        'z1phon': f'{exlink(213)}. Layer A is {a_hr}.',
+        'brace': f'{exlink(36)}. The whole word is OPEN, and no layer B is built.',
+        'twofit': f'{exlink(169)}. The D50 pair is {d50_tie} signs, the same cause ({exlink(138)}).',
+        'z4': f'{exlink(178)}. The other Z4 is {exlink(165)}: that sign alone covers j, so it is not tied with the dual determinative, and it is in the next row.',
+        'novalue': f'{exlink(241)}. D42 is listed only as the determinative of mḥ, and this word is mꜣꜥ. Of the {d42_here + d42_tie} D42, {d42_here} are in this row and {d42_tie} are in the two-fits row. {z1_else} Z1 whose preceding sign is not a phonogram are here.',
+        'notlist': f'{exlink(105)}. Ff4 is not in the list.',
+    }
+    open_tbl = ('<div class="table-scroll"><table><tr><th>' + bi('原因', 'cause') + '</th><th class="num">' + bi('記号数', 'signs')
+                + '</th><th>' + bi('例（転写と MdC）', 'example (transliteration and MdC)') + '</th></tr>'
+                + ''.join(
+                    f'<tr><td>{bi(ja, en)}</td><td class="num">{len(by_cause[key])}</td><td>{bi(jx, en_ex[key])}</td></tr>'
+                    for key, ja, en, jx in cause_rows) + '</table></div>')
+    n_z1 = len(by_cause['z1phon'])
+    if z1_alone == 0:
+        alone_ja, alone_en = 'どれも、その方形の唯一の記号ではない。', 'None of them is the only sign in its quadrat.'
+    else:
+        alone_ja = f'そのうち{z1_alone}個は、方形の唯一の記号である。'
+        alone_en = f'{z1_alone} of them are the only sign in their quadrat.'
+    open_sec = f'''
+<h2>{bi("4. なぜ残りの" + str(nopen) + "は未決か", "4. Why the remaining " + str(nopen) + " stay OPEN")}</h2>
+<p>{bi(
+ f"OPEN は{nopen}個である。下の表はその全部を、一つの原因に一つずつ分けたものである。数を足すと{nopen}になる。例のリンクは、その語の木を開く。",
+ f"There are {nopen} OPEN signs. The table puts each of them under one cause. The counts add up to {nopen}. A link opens that word's tree.")}</p>
+{open_tbl}
+<p>{bi(
+ f"表音の直後で、どの読みでも子音を取らない Z1 は{n_z1}個である。{alone_ja}層 A が取れる語では、Z1 は方形の中の葉である。ḥr は {a_hr}、pr は {a_pr}。これは配置である。規格 v1 §3 の層 B の役割は PHON、SEM、DET、COMPL であり、埋め草はない。§1 の葉は字形と注釈で、注釈の種類はそこで決まっている。表語の直後の Z1 を STROKE とするのは規格の役割ではなく、このページの決め方であり、これらの Z1 は表語の直後ではない。層 B の役割は与えず、OPEN のままである。FILL（表音のあとに立ち、子音を読まない Z1）を提案する。承認はグラントに待つ。役割は加えていない。",
+ f"There are {n_z1} Z1 that stand straight after a phonogram and cover no consonant in any reading. {alone_en} Where layer A is recovered, Z1 is a leaf inside the quadrat:  ḥr is {a_hr} and pr is {a_pr}. That is layout. Standard v1 §3 gives layer B the roles PHON, SEM, DET and COMPL, and no filler. §1's leaf is a glyph plus a gloss, and those glosses are fixed there. Calling a Z1 right after an ideogram STROKE is this page's rule, not a role in the standard, and these Z1 do not follow an ideogram. They are given no layer-B role and stay OPEN. A FILL role is proposed for a Z1 that follows a phonogram and reads no consonant. Approval waits on Grant. The role is not added.")}</p>
+<script>
+(function () {{
+  function openWord() {{
+    var id = location.hash.replace('#', '');
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var node = el;
+    while (node) {{
+      if (node.tagName === 'DETAILS') node.open = true;
+      node = node.parentElement;
+    }}
+  }}
+  window.addEventListener('hashchange', openWord);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openWord);
+  else openWord();
+}})();
+</script>
+'''
 
     body = f'''
 <p class="tag">{bi("探索・2026年12月2日", "Exploration · 2 Dec 2026")}</p>
@@ -209,7 +320,8 @@ def pages(bi):
  f"Extended-A (U+13460–U+143FF) was read from Unikemet.txt, fields kEH_JSesh, kEH_UniK, kEH_Desc, kEH_Func and kEH_FVal (2 Dec 2026). U+143CF is Y001B, JSesh US248Y1VARB: a papyrus roll tied and sealed, classifier of abstract words. Allen's Y1 is the same object, with determinative classes WRITING, ABSTRACT and CONCEPTS. Its ideogram words dmḏ and mḏꜣt are not this sign's recorded function and are not used. DET was taken only where it is the single fit. Of the {us_det + us_open}, {us_det} are decided and {us_open} stay OPEN: in šꜣ.n an N35 follows, the first sign of nḏnḏ is followed by further phonetic signs, and bꜣk.t{{pl}} has editorial braces. U+13A91 (E145C) is a jackal on a standard, value wp-wꜣ.wt. The last sign of Wp-wꜣ.wt is the determinative. The split of the phonetic signs is not unique, so F13 and N31 stay OPEN. U+1430F (AA023M, JSesh Aa23M) is a logogram of mḏd. Allen lists Aa23 as a variant of Aa24, a determinative of mḏd. Read as a logogram, mḏd is uniquely Aa23 as logogram plus the following US248Y1VARB as determinative. U+13D54 (I9A) has the value ꜥḥꜥ, U+142E4 (U91) the value mḫꜣ.t, and U+13989 (D143C, where D9 stands) the value rmj. None of these equals the words here, ḏd, ḏfꜣ, jws.w and rm.w. They stay OPEN.")}</p>
 <details><summary>{bi("よく出る30記号と、その役割（Allen のページつき）", "The 30 commonest signs and their roles (with Allen's page)")}</summary>{sign_tbl}</details>
 
-<h2>{bi("4. 高さの測定：ラフマンの教材と石碑の全語", "4. Measured heights: Rahman's selection and the whole stela")}</h2>
+{open_sec}
+<h2>{bi("5. 高さの測定：ラフマンの教材と石碑の全語", "5. Measured heights: Rahman's selection and the whole stela")}</h2>
 {cmp_tbl}
 {dist_tbl}
 <p>{bi(
@@ -219,7 +331,7 @@ def pages(bi):
  f"<b>読み取れること。</b>（1）石碑の語の層 B は、確定した複数記号の語で平均{f2(M['meanHB'])}、1記号の語を含めると{f2(DEC['all']['meanHB'])}で、漢字の字の中の木（平均{f2(k_mean)}、/depth）より低い。ただし測っているものが違い（語の機能の木と、字の中の配置の木）、直接の優劣ではない。（2）ラフマンの教材より低いのは、教材に限定符と補音の語が多いからだと考えられる。限定符で閉じる語は、石碑で{pc(M['withCLOSE'], M['n'])}、教材で56%である（推論）。（3）機能語は高さがほぼ1（hBx {f2(F['meanHBx'])}）で、内容語は{f2(C['meanHB'])}である。（4）「層 B の深さは方形をまたぐ」という /depth の観察は、ラフマンの教材についてのもので、石碑の語には当てはまらない。石碑では語の多くが一つか二つの方形に収まるので、層 B の節点も方形の中にある。",
  f"<b>What can be read off.</b> (1) In the stela, layer B averages {f2(M['meanHB'])} for decided words of two or more signs and {f2(DEC['all']['meanHB'])} counting one-sign words, below the tree inside a kanji (mean {f2(k_mean)}, /depth). The things measured differ (a function tree of a word against a layout tree inside a character), so this is not a ranking. (2) The lower value than Rahman's is probably because the teaching examples are rich in determinative and complement words: {pc(M['withCLOSE'], M['n'])} of the stela's decided words are closed by a determinative, 56% of the examples (inference). (3) Function words have height about 1 (hBx {f2(F['meanHBx'])}); content words average {f2(C['meanHB'])}. (4) The /depth observation that layer-B depth sits across quadrats is about Rahman's teaching examples; it does not hold for the stela's words. In the stela most words fit one or two quadrats, so the layer-B nodes lie inside a quadrat.")}</p>
 
-<h2>{bi("5. 結果の信頼度と偏り", "5. How far the figures can be trusted, and their bias")}</h2>
+<h2>{bi("6. 結果の信頼度と偏り", "6. How far the figures can be trusted, and their bias")}</h2>
 <ul>
 <li>{bi(f"<b>偏り。</b>確定した語は、記号表の値で説明できる単純な語に偏る。OPEN の語には、Y1 の異体で終わる語（以前の下限の帯の{dcp['previousOnly']}語のうち{prev_y1}語が該当）や、語順の入れ替えのある語が多い。一部 OPEN の複数記号の語（{PM['n']}語）の下限は{f2(PM['meanHB'])}で、これは測定ではない。", f"<b>Bias.</b> Decided words lean toward plain words that the sign list can explain. The OPEN words include many ending in the Y1 variant ({prev_y1} of the {dcp['previousOnly']} words that only the earlier determinative band counted contain the Y1 variant and are OPEN here) and words with a transposed order. The lower figure for the {PM['n']} partly OPEN words of two or more signs is {f2(PM['meanHB'])}; it is not a measurement.")}</li>
 <li>{bi(f"<b>HYPOTHESIS（感度分析）。</b>US248Y1VARB を Y1 と読めば（JSesh の命名規則による推定で、記号表では確かめていない）、確定する複数記号の語は{y1['n']}語に増え、層 B の高さは平均{f2(y1['meanHB'])}、hBin は{f2(y1['meanHBin'])}になる。結論の向き（ラフマンより低く、方形の中に深さがある）は変わらない。", f"<b>HYPOTHESIS (sensitivity).</b> If US248Y1VARB is read as Y1 (inferred from the JSesh naming rule, not checked in a sign list), decided words of two or more signs rise to {y1['n']}, layer B averages {f2(y1['meanHB'])} and hBin {f2(y1['meanHBin'])}. The direction of the result (lower than Rahman, depth inside the quadrat) does not change.")}</li>
@@ -228,7 +340,7 @@ def pages(bi):
 <li>{bi("<b>方形との対応。</b>hBx と hBin は、TLA の記号列と Nederhof の記号列が一対一で合う語でだけ測った。合わない語は hB だけを使う。", "<b>Quadrat match.</b> hBx and hBin are measured only for words whose TLA sign sequence matches Nederhof's one to one. Other words contribute to hB only.")}</li>
 </ul>
 
-<h2>{bi("6. 全語の層 A と層 B（語ごと）", "6. Layer A and layer B, word by word")}</h2>
+<h2>{bi("7. 全語の層 A と層 B（語ごと）", "7. Layer A and layer B, word by word")}</h2>
 <p>{bi(
  "行ごとに開く。層 B は括弧の形を元にして描く。層 A は同じ語の配置で、EA 581 の HieroJax の方形から、その語の記号が一つの構成素として取れるときだけ描く。隣り合う方形にまたがるときは、結合子のない列として LINE を置く。取れないときは OPEN とし、配置は作らない。層 A に主要部はない。節の名は配置の演算子で、方形の中は ⿰・⿱・⿲・⿳、差し込みは INS_、データにあるものだけである。二つの木は同じ記号で結び、層 B の構成素が配置の構成素と一致しないときは、その場に記す。葉の色は層 B のはたらきで、下の凡例のとおりであり、PHON1・PHON2・PHON3 は同じ色である。記法は規格 v1 で、どの木も HYPOTHESIS である。JOIN は TLA の「-」「≡」で結ばれた部分、葉の OPEN は決められなかった記号である。層 A の OPEN は、方形からその語の木が取れなかったことであり、葉の OPEN とは別である。",
  "Open by line. Layer B is drawn from the bracket form, which is the source. Layer A is the same word's layout, drawn only when that word's signs can be taken from the HieroJax quadrats of EA 581 as one constituent. When the signs run across neighbouring quadrats, LINE names that row, which has no joiner. Otherwise layer A is OPEN, and no layout is made up. Layer A is headless. A node's name is the layout operator: ⿰, ⿱, ⿲ and ⿳ inside a quadrat, and INS_ for an insertion, only where the encoding has them. The two trees are linked by the same signs, and where a layer-B constituent coincides with no layout constituent, that is stated there. Leaf colour is the layer-B function, as in the legend below, and PHON1, PHON2 and PHON3 share one colour. The notation is standard v1, and every tree is HYPOTHESIS. JOIN joins parts that the TLA links with “-” or “≡” (their meaning is read from the data, not defined in the BTS help). OPEN on a leaf is a sign that could not be decided. OPEN on layer A means the word's tree could not be taken from the quadrats, which is separate from OPEN on a leaf.")}</p>

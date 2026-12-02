@@ -275,6 +275,7 @@ svg.dtree .leafbg.r-norole { fill: transparent; stroke: var(--muted); stroke-das
 svg.dtree.rtree .op { font-size: 15px; }
 .role-legend { display: flex; flex-wrap: wrap; gap: .35rem 1rem; list-style: none; padding: 0; margin: .4rem 0 1rem; font-family: var(--font-sans); font-size: .85rem; }
 .role-legend .sw { width: .85rem; height: .85rem; border-radius: 50%; display: inline-block; background: hsl(var(--rf) / .55); border: 2px solid hsl(var(--rs)); margin-right: .3rem; vertical-align: -2px; }
+table.words tr:target { background: color-mix(in srgb, var(--accent) 16%, transparent); }
 table.words td.mono { white-space: nowrap; }
 table.words .layers { grid-template-columns: max-content max-content; align-items: start; }
 table.words .layer .svgscroll { overflow: visible; }

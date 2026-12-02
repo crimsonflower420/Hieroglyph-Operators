@@ -84,6 +84,8 @@ def main():
     M = json.load(open(ROOT / 'data/running-text.json', encoding='utf8'))['decided']['multiSign']
     check('means kept', f"{M['meanHB']:.2f}" in body and f"{M['meanHBx']:.2f}" in body and f"{M['meanHBin']:.2f}" in body)
     check('legend', all(x in body for x in ('r-phon', 'r-compl', 'r-det', 'r-logo', 'r-pl', 'r-infl', 'r-stroke', 'r-open')))
+    check('open causes', 'なぜ残りの150は未決か' in body and 'Why the remaining 150 stay OPEN' in body
+          and '役割は加えていない' in body and 'The role is not added' in body and 'r-fill' not in body)
     check('legend paired', '音（表音）' in body and 'phonogram' in body and '語尾' in body and '>ending<' in body)
     n_b = sum(1 for r in ROWS if r.get('B'))
     n_a = len(layouts)
@@ -94,9 +96,12 @@ def main():
     check('OPEN layouts', body.count('<p class="meta"><b>OPEN</b></p>') == open_a, str(open_a))
 
     def row_html(i):
-        parts = body.split('<tr>')
-        hit = [p for p in parts if p.startswith(f'<td class="num">{i}</td>')]
-        return hit[0] if len(hit) == 1 else ''
+        key = f'id="w{i}"'
+        j = body.find(key)
+        if j < 0: return ''
+        k = body.find('<tr id="w', j + len(key))
+        if k < 0: k = body.find('</table>', j)
+        return body[j:k]
 
     sn_row = row_html(0)
     check('sn row', bool(sn_row))

@@ -36,8 +36,8 @@
   "STROKE": 4
  },
  "openReasons": {
-  "no listed role fits this sign in this word": 89,
-  "two or more roles fit equally": 32,
+  "two or more roles fit equally": 62,
+  "no listed role fits this sign in this word": 59,
   "word has editorial braces in the transliteration": 15,
   "sign not in Allen list (or code unknown)": 13,
   "no listed value or role fits the word": 1
@@ -756,7 +756,7 @@
    ],
    "openWhy": [
     "ambiguous",
-    0,
+    "ambiguous",
     "ambiguous"
    ],
    "hieroAllen": [
@@ -910,9 +910,9 @@
     "OPEN"
    ],
    "openWhy": [
-    0,
-    0,
-    1,
+    "ambiguous",
+    "ambiguous",
+    "ambiguous",
     "ambiguous",
     "ambiguous",
     "ambiguous",
@@ -1730,7 +1730,7 @@
    ],
    "openWhy": [
     "",
-    0,
+    "ambiguous",
     "ambiguous",
     "",
     ""
@@ -1930,8 +1930,8 @@
     "DET"
    ],
    "openWhy": [
-    0,
-    4,
+    "ambiguous",
+    "ambiguous",
     ""
    ],
    "hieroAllen": [
@@ -3017,8 +3017,8 @@
     "OPEN"
    ],
    "openWhy": [
-    0,
-    4
+    "ambiguous",
+    "ambiguous"
    ],
    "hieroAllen": [
     "",
@@ -3058,13 +3058,13 @@
     "OPEN"
    ],
    "openWhy": [
-    0,
-    1,
-    5,
+    "ambiguous",
+    "ambiguous",
+    "ambiguous",
     "",
     "",
-    0,
-    1
+    "ambiguous",
+    "ambiguous"
    ],
    "hieroAllen": [
     "",
@@ -3451,7 +3451,7 @@
     "OPEN"
    ],
    "openWhy": [
-    0,
+    "ambiguous",
     "ambiguous",
     "ambiguous"
    ],
@@ -4130,8 +4130,8 @@
     "OPEN"
    ],
    "openWhy": [
-    0,
-    3
+    "ambiguous",
+    "ambiguous"
    ],
    "hieroAllen": [
     "",
@@ -4487,8 +4487,8 @@
     "DET"
    ],
    "openWhy": [
-    0,
-    3,
+    "ambiguous",
+    "ambiguous",
     ""
    ],
    "hieroAllen": [
@@ -5608,8 +5608,8 @@
    "openWhy": [
     "",
     "",
-    0,
-    1
+    "ambiguous",
+    "ambiguous"
    ],
    "hieroAllen": [
     "",
@@ -6072,8 +6072,8 @@
    ],
    "openWhy": [
     "",
-    0,
-    2,
+    "ambiguous",
+    "ambiguous",
     "",
     0
    ],
@@ -7491,8 +7491,8 @@
    "openWhy": [
     "",
     "",
-    0,
-    1,
+    "ambiguous",
+    "ambiguous",
     ""
    ],
    "hieroAllen": [
@@ -7867,8 +7867,8 @@
     "DET"
    ],
    "openWhy": [
-    0,
-    3,
+    "ambiguous",
+    "ambiguous",
     ""
    ],
    "hieroAllen": [
@@ -9246,11 +9246,11 @@
     "DET"
    ],
    "openWhy": [
-    0,
     "ambiguous",
     "ambiguous",
-    0,
-    1,
+    "ambiguous",
+    "ambiguous",
+    "ambiguous",
     ""
    ],
    "hieroAllen": [
@@ -9332,8 +9332,8 @@
    ],
    "openWhy": [
     "",
-    0,
-    1
+    "ambiguous",
+    "ambiguous"
    ],
    "hieroAllen": [
     "",
@@ -9374,8 +9374,8 @@
    "openWhy": [
     "",
     "",
-    0,
-    1,
+    "ambiguous",
+    "ambiguous",
     ""
    ],
    "hieroAllen": [
