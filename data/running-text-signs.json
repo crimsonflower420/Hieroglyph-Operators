@@ -1,0 +1,9597 @@
+{
+ "source": "Allen, J. P. Middle Egyptian, 2nd ed., CUP 2010, Sign List pp. 425-455 (pdftotext -layout of the PDF text layer, font-mapped letters repaired; values only, no running text kept)",
+ "note": "Parsed by tools/running_text.py (--rebuild-signs). Spot-checked against page images (see page running-text).",
+ "signs": {
+  "A1": {
+   "phon": [
+    "j"
+   ],
+   "phonR": [],
+   "logo": [
+    "zj",
+    "rḥw"
+   ],
+   "det": true,
+   "detClass": [
+    "MAN"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 425
+  },
+  "A2": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "SPEAK",
+    "THINK",
+    "EAT",
+    "DRINK",
+    "LOVE",
+    "HATE"
+   ],
+   "detR": [],
+   "alias": [
+    "A68",
+    "A84"
+   ],
+   "page": 425
+  },
+  "A3": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "SIT"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 425
+  },
+  "A4": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "WORSHIP",
+    "HIDE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 425
+  },
+  "A5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "HIDE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 425
+  },
+  "A6": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 425
+  },
+  "A7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "WEARY",
+    "WEAK",
+    "SOFT"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 425
+  },
+  "A8": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "hnw"
+   ],
+   "alias": [],
+   "page": 425
+  },
+  "A9": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ꜣṯp"
+   ],
+   "det": true,
+   "detClass": [
+    "LOAD",
+    "CARRY",
+    "WORK"
+   ],
+   "detR": [],
+   "alias": [
+    "A119"
+   ],
+   "page": 425
+  },
+  "A10": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "SAIL",
+    "ROW"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 425
+  },
+  "A11": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "FRIEND"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 425
+  },
+  "A12": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "mšꜥ"
+   ],
+   "det": true,
+   "detClass": [
+    "SOLDIER"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 425
+  },
+  "A13": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "ENEMY"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 425
+  },
+  "A14": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "DIE",
+    "ENEMY"
+   ],
+   "detR": [],
+   "alias": [
+    "A14A"
+   ],
+   "page": 425
+  },
+  "A426": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 426
+  },
+  "A15": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḫr"
+   ],
+   "det": true,
+   "detClass": [
+    "FALL",
+    "DIE"
+   ],
+   "detR": [],
+   "alias": [
+    "A97"
+   ],
+   "page": 426
+  },
+  "A16": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "BOW"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 426
+  },
+  "A17": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [],
+     "words": [],
+     "rule": "nnj “child” in nnj-nswt “Herakleopolis.”"
+    }
+   ],
+   "logo": [
+    "ẖrd"
+   ],
+   "det": true,
+   "detClass": [
+    "CHILD",
+    "YOUNG",
+    "SIT"
+   ],
+   "detR": [],
+   "alias": [
+    "A17A"
+   ],
+   "page": 426
+  },
+  "A18": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "CHILD",
+    "KING"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 426
+  },
+  "A19": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "jk"
+     ],
+     "words": [
+      "jky",
+      "jꜣk"
+     ],
+     "rule": "jk in jky “miner” (from jꜣk “age”)"
+    }
+   ],
+   "logo": [
+    "jꜣw"
+   ],
+   "det": true,
+   "detClass": [
+    "OLD",
+    "DISTINGUISHED"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 426
+  },
+  "A20": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "smsw"
+   ],
+   "alias": [],
+   "page": 426
+  },
+  "A21": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "srj"
+   ],
+   "det": true,
+   "detClass": [
+    "DIGNITARY"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 426
+  },
+  "A22": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "STATUE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 426
+  },
+  "A23": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "KING"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 426
+  },
+  "A24": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "nḫt"
+   ],
+   "det": true,
+   "detClass": [
+    "FORCE",
+    "EFFORT"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 426
+  },
+  "A25": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḥwj"
+   ],
+   "alias": [],
+   "page": 426
+  },
+  "A59": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "DRIVE",
+    "OFF"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 426
+  },
+  "A26": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "j",
+    "ꜥš"
+   ],
+   "det": true,
+   "detClass": [
+    "CALL"
+   ],
+   "detR": [],
+   "alias": [
+    "A366"
+   ],
+   "page": 426
+  },
+  "A27": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "jn"
+     ],
+     "words": [
+      "jn",
+      "by",
+      "jn"
+     ],
+     "rule": "jn in jn “by” (from jn “messenger”)"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 426
+  },
+  "A28": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "HIGH",
+    "JOY",
+    "MOURN",
+    "FRUSTRATION"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 426
+  },
+  "A359": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḥsj"
+   ],
+   "alias": [],
+   "page": 426
+  },
+  "A29": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "INVERT"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 426
+  },
+  "A30": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "WORSHIP",
+    "RESPECT"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 426
+  },
+  "A31": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "TURN",
+    "AWAY"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 426
+  },
+  "A32": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "DANCE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 426
+  },
+  "A33": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "WANDER",
+    "STRANGER"
+   ],
+   "detR": [
+    "mnjw"
+   ],
+   "alias": [
+    "A166"
+   ],
+   "page": 426
+  },
+  "A34": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḫwsj"
+   ],
+   "alias": [],
+   "page": 426
+  },
+  "A35": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "qd"
+   ],
+   "alias": [],
+   "page": 426
+  },
+  "A37": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜥftj"
+   ],
+   "alias": [
+    "A36"
+   ],
+   "page": 426
+  },
+  "A38": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 426
+  },
+  "A40": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "GOD",
+    "KING"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 427
+  },
+  "A41": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "KING"
+   ],
+   "detR": [],
+   "alias": [
+    "A42"
+   ],
+   "page": 427
+  },
+  "A43": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "nswt",
+    "jsjrt"
+   ],
+   "alias": [
+    "A44"
+   ],
+   "page": 427
+  },
+  "A45": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "bjtj"
+   ],
+   "alias": [
+    "A46"
+   ],
+   "page": 427
+  },
+  "A47": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "mnjw"
+   ],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "zꜣw"
+   ],
+   "alias": [],
+   "page": 427
+  },
+  "A48": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "jr"
+     ],
+     "words": [
+      "jrj"
+     ],
+     "rule": "jr in the nisbe jrj “pertaining to.”"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 427
+  },
+  "A49": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "FOREIGNER"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 427
+  },
+  "A50": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "DIGNITARY",
+    "DECEASED"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 427
+  },
+  "A51": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "DIGNITARY",
+    "DECEASED"
+   ],
+   "detR": [
+    "špsj/špss"
+   ],
+   "alias": [],
+   "page": 427
+  },
+  "A52": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "DIGNITARY",
+    "DECEASED"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 427
+  },
+  "A53": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "twt"
+   ],
+   "det": true,
+   "detClass": [
+    "MUMMY",
+    "STATUE",
+    "LIKENESS",
+    "FORM"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 427
+  },
+  "A54": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "DEAD"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 427
+  },
+  "A55": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "sḏr"
+   ],
+   "det": true,
+   "detClass": [
+    "LIE",
+    "DEAD"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 427
+  },
+  "B1": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "FEMALE"
+   ],
+   "detR": [],
+   "alias": [
+    "B24"
+   ],
+   "page": 427
+  },
+  "B2": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "PREGNANT"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 427
+  },
+  "B3": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "msj"
+   ],
+   "alias": [
+    "B4"
+   ],
+   "page": 427
+  },
+  "B5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mnꜥt"
+   ],
+   "alias": [],
+   "page": 427
+  },
+  "B6": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "rnn"
+   ],
+   "alias": [],
+   "page": 427
+  },
+  "B7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "(actions/other)"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 427
+  },
+  "C1": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "rꜥ"
+   ],
+   "alias": [],
+   "page": 427
+  },
+  "C3": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḏḥwtj"
+   ],
+   "alias": [],
+   "page": 427
+  },
+  "C4": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ẖnmw"
+   ],
+   "alias": [
+    "C5"
+   ],
+   "page": 427
+  },
+  "C428": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 428
+  },
+  "C6": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jnpw"
+   ],
+   "alias": [],
+   "page": 428
+  },
+  "C7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "stẖ/stš"
+   ],
+   "alias": [],
+   "page": 428
+  },
+  "C8": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mnw"
+   ],
+   "alias": [],
+   "page": 428
+  },
+  "C9": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "(actions/other)"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 428
+  },
+  "C10": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mꜣꜥt"
+   ],
+   "alias": [
+    "C10A",
+    "C175A"
+   ],
+   "page": 428
+  },
+  "C11": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḥḥ"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 428
+  },
+  "C12": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jnmw"
+   ],
+   "alias": [],
+   "page": 428
+  },
+  "C17": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mnṯw"
+   ],
+   "alias": [],
+   "page": 428
+  },
+  "C18": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "(actions/other)"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 428
+  },
+  "C19": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ptḥ"
+   ],
+   "alias": [
+    "C20"
+   ],
+   "page": 428
+  },
+  "D1": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "tp"
+     ],
+     "words": [
+      "tpj"
+     ],
+     "rule": "tp in tpj “first.”"
+    }
+   ],
+   "logo": [
+    "ḏꜣḏꜣ"
+   ],
+   "det": true,
+   "detClass": [
+    "HEAD"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 428
+  },
+  "D2": {
+   "phon": [
+    "ḥr"
+   ],
+   "phonR": [],
+   "logo": [
+    "ḥr"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 428
+  },
+  "D3": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "wš"
+   ],
+   "det": true,
+   "detClass": [
+    "HAIR",
+    "SKIN",
+    "COLOR",
+    "BALD",
+    "MOURN",
+    "WIDOW"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 428
+  },
+  "D4": {
+   "phon": [
+    "jr"
+   ],
+   "phonR": [],
+   "logo": [
+    "jrt"
+   ],
+   "det": true,
+   "detClass": [
+    "(actions/other)"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 428
+  },
+  "D5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "(actions/other)"
+   ],
+   "detR": [],
+   "alias": [
+    "D6",
+    "D7A"
+   ],
+   "page": 428
+  },
+  "D140": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ptr"
+   ],
+   "alias": [],
+   "page": 428
+  },
+  "D7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "ADORN"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 428
+  },
+  "D8": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 428
+  },
+  "D9": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "rmj"
+   ],
+   "alias": [],
+   "page": 428
+  },
+  "D10": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "wḏꜣt"
+   ],
+   "alias": [],
+   "page": 428
+  },
+  "D11": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 428
+  },
+  "D12": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 428
+  },
+  "D13": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 428
+  },
+  "D14": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 428
+  },
+  "D15": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 428
+  },
+  "D16": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 428
+  },
+  "D17": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "tjt"
+   ],
+   "alias": [],
+   "page": 428
+  },
+  "D18": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "msḏr"
+   ],
+   "alias": [],
+   "page": 428
+  },
+  "D19": {
+   "phon": [
+    "ḫnt"
+   ],
+   "phonR": [],
+   "logo": [
+    "fnḏ"
+   ],
+   "det": true,
+   "detClass": [
+    "NOSE",
+    "FACE"
+   ],
+   "detR": [],
+   "alias": [
+    "D20"
+   ],
+   "page": 428
+  },
+  "D21": {
+   "phon": [
+    "r"
+   ],
+   "phonR": [],
+   "logo": [
+    "r"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D154": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "(actions/other)"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D22": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D23": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D24": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "spt"
+   ],
+   "alias": [
+    "D24A"
+   ],
+   "page": 429
+  },
+  "D25": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sptj"
+   ],
+   "alias": [],
+   "page": 429
+  },
+  "D26": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "SPIT",
+    "SPEW"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D27": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "mnḏ"
+   ],
+   "det": true,
+   "detClass": [
+    "BREAST",
+    "NURSE"
+   ],
+   "detR": [],
+   "alias": [
+    "D27A"
+   ],
+   "page": 429
+  },
+  "D28": {
+   "phon": [
+    "kꜣ"
+   ],
+   "phonR": [],
+   "logo": [
+    "kꜣ"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D30": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "(actions/other)"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D32": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "EMBRACE",
+    "OPEN"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D31": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D33": {
+   "phon": [
+    "ẖn"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D34a": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ꜥḥꜣ"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "D34"
+   ],
+   "page": 429
+  },
+  "D35": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "nj",
+    "nn",
+    "jwt",
+    "jwtj"
+   ],
+   "det": true,
+   "detClass": [
+    "NEGATION"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D36": {
+   "phon": [
+    "ꜥ"
+   ],
+   "phonR": [],
+   "logo": [
+    "ꜥ"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D36a": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ꜥwj"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D212a": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jꜥj"
+   ],
+   "alias": [],
+   "page": 429
+  },
+  "D37": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "dj"
+     ],
+     "words": [
+      "rdj"
+     ],
+     "rule": "dj in forms of rdj “give.”"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D38": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jmj"
+   ],
+   "alias": [],
+   "page": 429
+  },
+  "D39": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "OFFER"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D218a": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "šzp"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D40": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḫꜣj"
+   ],
+   "det": true,
+   "detClass": [
+    "FORCE",
+    "EFFORT"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D41": {
+   "phon": [
+    "nj"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "ARM"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D42": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mḥ"
+   ],
+   "alias": [],
+   "page": 429
+  },
+  "D43": {
+   "phon": [
+    "ḫw"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D44": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḫrp"
+   ],
+   "alias": [],
+   "page": 429
+  },
+  "D45": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḏsr"
+   ],
+   "alias": [
+    "D251"
+   ],
+   "page": 429
+  },
+  "D46": {
+   "phon": [
+    "d"
+   ],
+   "phonR": [],
+   "logo": [
+    "ḏrt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D46a": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "jdt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D47": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḏrt"
+   ],
+   "alias": [],
+   "page": 429
+  },
+  "D48": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "šzp"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D49": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "GRASP"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D50": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḏbꜥ"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 429
+  },
+  "D430": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 430
+  },
+  "D51": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "FRUIT",
+    "FLOWER"
+   ],
+   "detR": [
+    "ḫꜣj",
+    "ṯꜣj",
+    "dqr",
+    "ꜥnt"
+   ],
+   "alias": [],
+   "page": 430
+  },
+  "D52": {
+   "phon": [
+    "mt"
+   ],
+   "phonR": [],
+   "logo": [
+    "kꜣ"
+   ],
+   "det": true,
+   "detClass": [
+    "MALE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 430
+  },
+  "D53": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "PENIS",
+    "MALE"
+   ],
+   "detR": [
+    "bꜣḥ",
+    "bꜣḥ",
+    "ḏr",
+    "bꜣḥ",
+    "bꜣḥ"
+   ],
+   "alias": [],
+   "page": 430
+  },
+  "D279": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ẖrwj"
+   ],
+   "alias": [],
+   "page": 430
+  },
+  "D280a": {
+   "phon": [
+    "ḥm"
+   ],
+   "phonR": [],
+   "logo": [
+    "jdt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 430
+  },
+  "D54": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "jw"
+     ],
+     "words": [
+      "jwj"
+     ],
+     "rule": "jw in forms of the verb jwj “come.”"
+    }
+   ],
+   "logo": [
+    "nmtt"
+   ],
+   "det": true,
+   "detClass": [
+    "MOTION"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 430
+  },
+  "D55": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "REVERSE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 430
+  },
+  "D56": {
+   "phon": [
+    "pd"
+   ],
+   "phonR": [],
+   "logo": [
+    "rd",
+    "wꜥrt"
+   ],
+   "det": true,
+   "detClass": [
+    "FOOT"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 430
+  },
+  "D57": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "jꜣṯw",
+    "sjꜣt"
+   ],
+   "det": true,
+   "detClass": [
+    "MUTILATE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 430
+  },
+  "D58": {
+   "phon": [
+    "b"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 430
+  },
+  "D59": {
+   "phon": [
+    "ꜥb"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 430
+  },
+  "D60": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "wꜥb"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 430
+  },
+  "D61": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sꜣḥ"
+   ],
+   "alias": [
+    "D62",
+    "D63"
+   ],
+   "page": 430
+  },
+  "E1": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "kꜣ"
+   ],
+   "det": true,
+   "detClass": [
+    "CATTLE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 430
+  },
+  "E166": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 430
+  },
+  "E177": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḫns"
+   ],
+   "alias": [],
+   "page": 430
+  },
+  "E176": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "kꜣ"
+   ],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "rḫs"
+   ],
+   "alias": [],
+   "page": 430
+  },
+  "E2": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "smꜣ"
+   ],
+   "alias": [],
+   "page": 430
+  },
+  "E3": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "bḥz",
+    "wnḏw"
+   ],
+   "alias": [],
+   "page": 430
+  },
+  "E4": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḥzꜣt"
+   ],
+   "alias": [],
+   "page": 430
+  },
+  "E5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜣms"
+   ],
+   "alias": [],
+   "page": 430
+  },
+  "E6": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ssmt"
+   ],
+   "det": true,
+   "detClass": [
+    "HORSE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 430
+  },
+  "E7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜥꜣ",
+    "jꜥꜣ"
+   ],
+   "alias": [],
+   "page": 430
+  },
+  "E8": {
+   "phon": [
+    "jb"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "GOAT"
+   ],
+   "detR": [],
+   "alias": [
+    "E8A"
+   ],
+   "page": 430
+  },
+  "E9": {
+   "phon": [
+    "jw"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 430
+  },
+  "E10": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "bꜣ"
+   ],
+   "det": true,
+   "detClass": [
+    "SHEEP"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 430
+  },
+  "E12": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "PIG"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 430
+  },
+  "E13": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mjw/mjt"
+   ],
+   "alias": [],
+   "page": 430
+  },
+  "E14": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "DOG"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 431
+  },
+  "E15": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jnpw"
+   ],
+   "alias": [
+    "D16"
+   ],
+   "page": 431
+  },
+  "E17": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "zꜣb"
+   ],
+   "alias": [],
+   "page": 431
+  },
+  "E18": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "(actions/other)"
+   ],
+   "detR": [],
+   "alias": [
+    "E19"
+   ],
+   "page": 431
+  },
+  "E20": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "TURMOIL",
+    "CHAOS"
+   ],
+   "detR": [],
+   "alias": [
+    "E21"
+   ],
+   "page": 431
+  },
+  "E22": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mꜣj"
+   ],
+   "alias": [],
+   "page": 431
+  },
+  "E23": {
+   "phon": [
+    "rw"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 431
+  },
+  "E128": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜣkr"
+   ],
+   "alias": [],
+   "page": 431
+  },
+  "E24": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜣby"
+   ],
+   "alias": [],
+   "page": 431
+  },
+  "E25": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "HIPPOPOTAMUS"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 431
+  },
+  "E26": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ꜣbw"
+   ],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜣbw"
+   ],
+   "alias": [],
+   "page": 431
+  },
+  "E27": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sr",
+    "mmj"
+   ],
+   "alias": [],
+   "page": 431
+  },
+  "E28": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mꜣḥḏ"
+   ],
+   "alias": [],
+   "page": 431
+  },
+  "E29": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "gḥs"
+   ],
+   "alias": [],
+   "page": 431
+  },
+  "E30": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "njꜣw",
+    "nrꜣw",
+    "nꜣw"
+   ],
+   "alias": [],
+   "page": 431
+  },
+  "E31": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sꜥḥ"
+   ],
+   "alias": [],
+   "page": 431
+  },
+  "E32": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "BABOON",
+    "MONKEY",
+    "FURIOUS"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 431
+  },
+  "E33": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "gjf"
+   ],
+   "alias": [],
+   "page": 431
+  },
+  "E34": {
+   "phon": [
+    "wn"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 431
+  },
+  "F1": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "kꜣ"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "F63"
+   ],
+   "page": 431
+  },
+  "F2": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḏnd"
+   ],
+   "alias": [],
+   "page": 431
+  },
+  "F3": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜣt",
+    "ꜣt"
+   ],
+   "alias": [],
+   "page": 431
+  },
+  "F4": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḥꜣt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 431
+  },
+  "F5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "šsꜣ",
+    "sšꜣ",
+    "bḫnt"
+   ],
+   "alias": [
+    "F6"
+   ],
+   "page": 431
+  },
+  "F7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "šfyt",
+    "šft"
+   ],
+   "alias": [
+    "F8"
+   ],
+   "page": 431
+  },
+  "F9": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "pḥtj"
+   ],
+   "alias": [],
+   "page": 431
+  },
+  "F11": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "NECK",
+    "THROAT"
+   ],
+   "detR": [],
+   "alias": [
+    "F10"
+   ],
+   "page": 431
+  },
+  "F12": {
+   "phon": [
+    "wsr"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 431
+  },
+  "F13": {
+   "phon": [
+    "wp"
+   ],
+   "phonR": [],
+   "logo": [
+    "wpt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 431
+  },
+  "F432": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 432
+  },
+  "F14": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "F15"
+   ],
+   "page": 432
+  },
+  "F16": {
+   "phon": [
+    "ꜥb"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "HORN"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 432
+  },
+  "F17": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜥbw"
+   ],
+   "alias": [],
+   "page": 432
+  },
+  "F18": {
+   "phon": [
+    "bḥ",
+    "ḥw"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "TOOTH"
+   ],
+   "detR": [
+    "bjꜣ"
+   ],
+   "alias": [],
+   "page": 432
+  },
+  "F19": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜥrt"
+   ],
+   "alias": [],
+   "page": 432
+  },
+  "F20": {
+   "phon": [
+    "ns"
+   ],
+   "phonR": [],
+   "logo": [
+    "ns"
+   ],
+   "det": true,
+   "detClass": [
+    "(actions/other)"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 432
+  },
+  "F21": {
+   "phon": [
+    "sḏm",
+    "jdn"
+   ],
+   "phonR": [],
+   "logo": [
+    "msḏr",
+    "ḏrḏ"
+   ],
+   "det": true,
+   "detClass": [
+    "EAR"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 432
+  },
+  "F22": {
+   "phon": [
+    "pḥ"
+   ],
+   "phonR": [],
+   "logo": [
+    "pḥwj",
+    "kfꜣ"
+   ],
+   "det": true,
+   "detClass": [
+    "END",
+    "BOTTOM"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 432
+  },
+  "F23": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḫpš",
+    "msḫtjw"
+   ],
+   "alias": [
+    "F24"
+   ],
+   "page": 432
+  },
+  "F25": {
+   "phon": [
+    "wḥm"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 432
+  },
+  "F26": {
+   "phon": [
+    "ẖn"
+   ],
+   "phonR": [],
+   "logo": [
+    "ẖnt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 432
+  },
+  "F27": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "HIDE",
+    "MAMMAL"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 432
+  },
+  "F28": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "sꜣb"
+     ],
+     "words": [
+      "sꜣb"
+     ],
+     "rule": "sꜣb in sꜣb “dappled.”"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 432
+  },
+  "F29": {
+   "phon": [
+    "st"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "stj"
+   ],
+   "alias": [],
+   "page": 432
+  },
+  "F30": {
+   "phon": [
+    "šd"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 432
+  },
+  "F31": {
+   "phon": [
+    "ms"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 432
+  },
+  "F32": {
+   "phon": [
+    "ẖ"
+   ],
+   "phonR": [],
+   "logo": [
+    "ẖt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 432
+  },
+  "F33": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sd"
+   ],
+   "alias": [],
+   "page": 432
+  },
+  "F34": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "jb"
+   ],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḥꜣtj"
+   ],
+   "alias": [],
+   "page": 432
+  },
+  "F35": {
+   "phon": [
+    "nfr"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 432
+  },
+  "F36": {
+   "phon": [
+    "zmꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 432
+  },
+  "F37": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "jꜣt"
+   ],
+   "det": true,
+   "detClass": [
+    "BACK"
+   ],
+   "detR": [],
+   "alias": [
+    "F38",
+    "F37B"
+   ],
+   "page": 432
+  },
+  "F39": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jmꜣḫ",
+    "jmꜣḫ"
+   ],
+   "alias": [],
+   "page": 432
+  },
+  "F40": {
+   "phon": [
+    "ꜣw"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 432
+  },
+  "F41": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "psḏ"
+   ],
+   "alias": [],
+   "page": 432
+  },
+  "F42": {
+   "phon": [
+    "spr"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "spr"
+   ],
+   "alias": [],
+   "page": 432
+  },
+  "F43": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "spḥt"
+   ],
+   "alias": [],
+   "page": 432
+  },
+  "F44": {
+   "phon": [
+    "jsw"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jwꜥ",
+    "jwꜥ",
+    "swt"
+   ],
+   "alias": [],
+   "page": 432
+  },
+  "F45": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jdt"
+   ],
+   "alias": [],
+   "page": 432
+  },
+  "F46": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "MIDST",
+    "TURN",
+    "INTESTINE"
+   ],
+   "detR": [
+    "wḏb",
+    "wḏb"
+   ],
+   "alias": [
+    "F47",
+    "F48",
+    "F49"
+   ],
+   "page": 432
+  },
+  "F50": {
+   "phon": [
+    "spẖr"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 432
+  },
+  "F51": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "js"
+     ],
+     "words": [
+      "jst",
+      "jsr"
+     ],
+     "rule": "js in jst “Isis” and jsr “Osiris” in some Coffin Texts"
+    }
+   ],
+   "logo": [
+    "kns"
+   ],
+   "det": true,
+   "detClass": [
+    "FLESH"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 433
+  },
+  "F52": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḥs"
+   ],
+   "alias": [],
+   "page": 433
+  },
+  "G1": {
+   "phon": [
+    "ꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 433
+  },
+  "G2": {
+   "phon": [
+    "ꜣꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 433
+  },
+  "G3": {
+   "phon": [
+    "mꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 433
+  },
+  "G4": {
+   "phon": [
+    "tjw"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "G4A"
+   ],
+   "page": 433
+  },
+  "G5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḥrw"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 433
+  },
+  "G6": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "bjk"
+   ],
+   "alias": [],
+   "page": 433
+  },
+  "G7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "DIVINE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 433
+  },
+  "G7b": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "nmtj"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "G7A"
+   ],
+   "page": 433
+  },
+  "G8": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 433
+  },
+  "G9": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 433
+  },
+  "G10": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "zkr",
+    "ḥnw"
+   ],
+   "alias": [],
+   "page": 433
+  },
+  "G11": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜥẖm/ꜥšm/ꜥḫm",
+    "šnbt"
+   ],
+   "alias": [
+    "G12"
+   ],
+   "page": 433
+  },
+  "G13": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "spdw"
+   ],
+   "alias": [],
+   "page": 433
+  },
+  "G14": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "mjwt",
+      "mjt",
+      "mwt",
+      "mt"
+     ],
+     "words": [
+      "mjwt"
+     ],
+     "rule": "mjwt/mjt/mwt/mt, most common in mjwt “mother.”"
+    }
+   ],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "nrt",
+    "nr"
+   ],
+   "alias": [],
+   "page": 433
+  },
+  "G14a": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "nḫbt"
+   ],
+   "alias": [],
+   "page": 433
+  },
+  "G15": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mjwt"
+   ],
+   "alias": [],
+   "page": 433
+  },
+  "G16": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "nbtj"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 433
+  },
+  "G17": {
+   "phon": [
+    "m"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 433
+  },
+  "G18": {
+   "phon": [
+    "mm"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 433
+  },
+  "G20": {
+   "phon": [
+    "mj",
+    "m"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 433
+  },
+  "G21": {
+   "phon": [
+    "nḥ"
+   ],
+   "phonR": [],
+   "logo": [
+    "nḥ"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 433
+  },
+  "G22": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "ḏb",
+      "db"
+     ],
+     "words": [
+      "ḏbt/dbt"
+     ],
+     "rule": "ḏb/db in ḏbt/dbt “brick.”"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 433
+  },
+  "G23": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "rḫwt/rḫyt"
+   ],
+   "alias": [
+    "G24"
+   ],
+   "page": 433
+  },
+  "G25": {
+   "phon": [
+    "ꜣḫ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 433
+  },
+  "G434": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 434
+  },
+  "G26": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḏḥwtj"
+   ],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "hbj"
+   ],
+   "alias": [
+    "G26A"
+   ],
+   "page": 434
+  },
+  "G27": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "dšr"
+   ],
+   "alias": [],
+   "page": 434
+  },
+  "G28": {
+   "phon": [
+    "gm"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 434
+  },
+  "G29": {
+   "phon": [
+    "bꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 434
+  },
+  "G30": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "bꜣw"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 434
+  },
+  "G31": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "HERON"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 434
+  },
+  "G32": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "bꜥḥj"
+   ],
+   "alias": [],
+   "page": 434
+  },
+  "G33": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sdꜣ/sdꜣdꜣ"
+   ],
+   "alias": [],
+   "page": 434
+  },
+  "G34": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "njw"
+   ],
+   "alias": [],
+   "page": 434
+  },
+  "G35": {
+   "phon": [
+    "ꜥq"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 434
+  },
+  "G36": {
+   "phon": [
+    "wr"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mnt"
+   ],
+   "alias": [],
+   "page": 434
+  },
+  "G37": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "SMALL",
+    "BAD"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 434
+  },
+  "G38": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "gb"
+     ],
+     "words": [
+      "gbb",
+      "gbw"
+     ],
+     "rule": "gb in gbb, gbw “Geb.”"
+    }
+   ],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "BIRD",
+    "INSECT"
+   ],
+   "detR": [
+    "wfꜣ",
+    "wzf",
+    "wdfj",
+    "ḥtm"
+   ],
+   "alias": [],
+   "page": 434
+  },
+  "G39": {
+   "phon": [
+    "zꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "zr/zrt/zj/zjt"
+   ],
+   "alias": [],
+   "page": 434
+  },
+  "G40": {
+   "phon": [
+    "pꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 434
+  },
+  "G41": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "pꜣ"
+     ],
+     "words": [],
+     "rule": "pꜣ, especially in hieratic"
+    }
+   ],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḫnj",
+    "ḫn",
+    "sḥwj",
+    "qmyt"
+   ],
+   "alias": [],
+   "page": 434
+  },
+  "G42": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "wšꜣ",
+    "ḏfꜣw"
+   ],
+   "alias": [],
+   "page": 434
+  },
+  "G43": {
+   "phon": [
+    "w"
+   ],
+   "phonR": [],
+   "logo": [
+    "w"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 434
+  },
+  "G44": {
+   "phon": [
+    "ww"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 434
+  },
+  "G45": {
+   "phon": [
+    "wꜥ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 434
+  },
+  "G46": {
+   "phon": [
+    "mꜣw"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 434
+  },
+  "G47": {
+   "phon": [
+    "ṯꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 434
+  },
+  "G48": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "zš"
+   ],
+   "alias": [
+    "G48A",
+    "G49"
+   ],
+   "page": 434
+  },
+  "G50": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "rḥtj"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 434
+  },
+  "G51": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḥꜣm/ḥjm"
+   ],
+   "alias": [],
+   "page": 434
+  },
+  "G52": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "snm"
+   ],
+   "alias": [],
+   "page": 434
+  },
+  "G53": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "bꜣ"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 434
+  },
+  "G54": {
+   "phon": [
+    "snḏ",
+    "snd"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "wšn"
+   ],
+   "alias": [],
+   "page": 434
+  },
+  "H1": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ꜣpd"
+   ],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "wšn"
+   ],
+   "alias": [],
+   "page": 435
+  },
+  "H2": {
+   "phon": [
+    "pꜣq",
+    "wšm"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mꜣꜥ",
+    "mꜣꜥ"
+   ],
+   "alias": [],
+   "page": 435
+  },
+  "H3": {
+   "phon": [
+    "pꜣq"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 435
+  },
+  "H4": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "rmṯ"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 435
+  },
+  "H5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "WING"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 435
+  },
+  "H6": {
+   "phon": [
+    "šw"
+   ],
+   "phonR": [],
+   "logo": [
+    "šwt"
+   ],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mꜣꜥt"
+   ],
+   "alias": [
+    "H6A",
+    "H6B"
+   ],
+   "page": 435
+  },
+  "H7": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "šꜣ"
+     ],
+     "words": [
+      "šꜣt"
+     ],
+     "rule": "šꜣ in šꜣt “Shat” (a place)"
+    }
+   ],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jꜣft"
+   ],
+   "alias": [],
+   "page": 435
+  },
+  "H8": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "zꜣ"
+   ],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "swḥt",
+    "pꜥt"
+   ],
+   "alias": [],
+   "page": 435
+  },
+  "I1": {
+   "phon": [
+    "ꜥšꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "LIZARD"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 435
+  },
+  "I2": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "štjw"
+   ],
+   "alias": [],
+   "page": 435
+  },
+  "I3": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "CROCODILE",
+    "AGGRESSION"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 435
+  },
+  "I4": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sbkw"
+   ],
+   "alias": [],
+   "page": 435
+  },
+  "I5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sꜣq"
+   ],
+   "alias": [],
+   "page": 435
+  },
+  "I6": {
+   "phon": [
+    "km"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 435
+  },
+  "I7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "FROG"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 435
+  },
+  "I8": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "TADPOLE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 435
+  },
+  "I9": {
+   "phon": [
+    "f"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jtj"
+   ],
+   "alias": [],
+   "page": 435
+  },
+  "I10": {
+   "phon": [
+    "ḏ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 435
+  },
+  "I11": {
+   "phon": [
+    "ḏḏ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 435
+  },
+  "I12": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jꜥrt"
+   ],
+   "alias": [
+    "I64"
+   ],
+   "page": 435
+  },
+  "I13": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "wꜣḏt"
+   ],
+   "alias": [],
+   "page": 435
+  },
+  "I14": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "SNAKE",
+    "WORM"
+   ],
+   "detR": [],
+   "alias": [
+    "I15"
+   ],
+   "page": 435
+  },
+  "K1": {
+   "phon": [
+    "jn"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jnt"
+   ],
+   "alias": [],
+   "page": 435
+  },
+  "K2": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "bwt"
+   ],
+   "alias": [],
+   "page": 435
+  },
+  "K3": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "ꜥḏ"
+     ],
+     "words": [],
+     "rule": "ꜥḏ in ꜥḏ-mr “district administrator.”"
+    }
+   ],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜥdw"
+   ],
+   "alias": [],
+   "page": 435
+  },
+  "K436": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 436
+  },
+  "K4": {
+   "phon": [
+    "ẖꜣ"
+   ],
+   "phonR": [],
+   "logo": [
+    "ẖꜣt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 436
+  },
+  "K5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "FISH",
+    "FISHY"
+   ],
+   "detR": [
+    "bzj"
+   ],
+   "alias": [],
+   "page": 436
+  },
+  "K6": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "nšmt"
+   ],
+   "alias": [],
+   "page": 436
+  },
+  "K7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "špt"
+   ],
+   "alias": [],
+   "page": 436
+  },
+  "L1": {
+   "phon": [
+    "ḫpr"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḫprr"
+   ],
+   "alias": [],
+   "page": 436
+  },
+  "L2": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "bjt",
+    "bjtj"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 436
+  },
+  "L3": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜥff"
+   ],
+   "alias": [],
+   "page": 436
+  },
+  "L4": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "znḥm"
+   ],
+   "alias": [],
+   "page": 436
+  },
+  "L5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "spꜣ"
+   ],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "zpꜣ"
+   ],
+   "alias": [],
+   "page": 436
+  },
+  "L6": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "ḫꜣ"
+     ],
+     "words": [
+      "ḫꜣwt"
+     ],
+     "rule": "ḫꜣ in ḫꜣwt “offering table.”"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 436
+  },
+  "L7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "srqt"
+   ],
+   "alias": [
+    "L7A"
+   ],
+   "page": 436
+  },
+  "M1": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "jmꜣ"
+     ],
+     "words": [
+      "jm"
+     ],
+     "rule": "jmꜣ, often with only G17 m as complement = jm(ꜣ)"
+    }
+   ],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "TREE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 436
+  },
+  "M2": {
+   "phon": [
+    "ḥn"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "PLANT"
+   ],
+   "detR": [
+    "jzj",
+    "jz",
+    "js",
+    "jzw"
+   ],
+   "alias": [],
+   "page": 436
+  },
+  "M3": {
+   "phon": [
+    "ḫt"
+   ],
+   "phonR": [],
+   "logo": [
+    "ḫt"
+   ],
+   "det": true,
+   "detClass": [
+    "WOOD"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 436
+  },
+  "M4": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "rnpt"
+   ],
+   "det": true,
+   "detClass": [
+    "TIME"
+   ],
+   "detR": [
+    "rnpj"
+   ],
+   "alias": [],
+   "page": 436
+  },
+  "M5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "TIME"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 436
+  },
+  "M6": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "TIME"
+   ],
+   "detR": [
+    "tr",
+    "rj"
+   ],
+   "alias": [],
+   "page": 436
+  },
+  "M7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "rnpj"
+   ],
+   "alias": [],
+   "page": 436
+  },
+  "M8": {
+   "phon": [
+    "šꜣ"
+   ],
+   "phonR": [],
+   "logo": [
+    "ꜣḫt",
+    "šꜣ"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 436
+  },
+  "M9": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "zššnj"
+   ],
+   "alias": [],
+   "page": 436
+  },
+  "M10": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "nḥbt"
+   ],
+   "alias": [],
+   "page": 436
+  },
+  "M12": {
+   "phon": [
+    "ḫꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 436
+  },
+  "M13": {
+   "phon": [
+    "wꜣḏ",
+    "wꜣd",
+    "wd"
+   ],
+   "phonR": [],
+   "logo": [
+    "wꜣḏ"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 436
+  },
+  "M15": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "ꜣḫ"
+     ],
+     "words": [],
+     "rule": "ꜣḫ in ꜣḫ-bjt “Chemmis” (Delta town)"
+    }
+   ],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "PAPYRUS",
+    "SWAMP"
+   ],
+   "detR": [
+    "mḥw"
+   ],
+   "alias": [],
+   "page": 437
+  },
+  "M16": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [],
+     "words": [
+      "mḥw"
+     ],
+     "rule": "ḥꜣ.Variant of M15 in mḥw “Delta.”"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 437
+  },
+  "M17": {
+   "phon": [
+    "j"
+   ],
+   "phonR": [],
+   "logo": [
+    "j"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 437
+  },
+  "M18": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "j"
+     ],
+     "words": [
+      "jj"
+     ],
+     "rule": "j in forms of jj “come.”"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 437
+  },
+  "M19": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜥꜣb"
+   ],
+   "alias": [],
+   "page": 437
+  },
+  "M20": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sḫt",
+    "sḫtj"
+   ],
+   "alias": [],
+   "page": 437
+  },
+  "M21": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sm",
+    "sm"
+   ],
+   "alias": [],
+   "page": 437
+  },
+  "M22": {
+   "phon": [
+    "nḫb"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 437
+  },
+  "M23": {
+   "phon": [
+    "sw"
+   ],
+   "phonR": [],
+   "logo": [
+    "nswt",
+    "swt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 437
+  },
+  "M163": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 437
+  },
+  "M24": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "rsw"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "M25"
+   ],
+   "page": 437
+  },
+  "M26": {
+   "phon": [
+    "šmꜥ"
+   ],
+   "phonR": [],
+   "logo": [
+    "šmꜥw"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 437
+  },
+  "M28": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 437
+  },
+  "M29": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 437
+  },
+  "M30": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "bnr"
+   ],
+   "alias": [],
+   "page": 437
+  },
+  "M31": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "rd",
+    "rwḏ"
+   ],
+   "alias": [
+    "M32"
+   ],
+   "page": 437
+  },
+  "M33": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "jtj"
+   ],
+   "det": true,
+   "detClass": [
+    "GRAIN"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 437
+  },
+  "M34": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 437
+  },
+  "M35": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "HEAP"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 437
+  },
+  "M36": {
+   "phon": [
+    "ḏr"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "dmꜣ"
+   ],
+   "alias": [
+    "M37"
+   ],
+   "page": 437
+  },
+  "M38": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mḥꜥw",
+    "dmꜣ"
+   ],
+   "alias": [],
+   "page": 437
+  },
+  "M39": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "VEGETABLES"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 437
+  },
+  "M40": {
+   "phon": [
+    "jz"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 437
+  },
+  "M41": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "WOOD"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 437
+  },
+  "M42": {
+   "phon": [
+    "wn"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 437
+  },
+  "M43": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "jrp",
+    "kꜣny"
+   ],
+   "det": true,
+   "detClass": [
+    "VINE",
+    "WINE",
+    "GARDENER",
+    "FRUIT"
+   ],
+   "detR": [],
+   "alias": [
+    "M43A"
+   ],
+   "page": 437
+  },
+  "M43b": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "šzmw"
+   ],
+   "alias": [],
+   "page": 437
+  },
+  "M44": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "(actions/other)"
+   ],
+   "detR": [
+    "spd",
+    "srt"
+   ],
+   "alias": [],
+   "page": 437
+  },
+  "M438": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 438
+  },
+  "N1": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḥrj"
+   ],
+   "det": true,
+   "detClass": [
+    "SKY",
+    "ABOVE"
+   ],
+   "detR": [
+    "rwt",
+    "hꜣyt"
+   ],
+   "alias": [],
+   "page": 438
+  },
+  "N2": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "grḥ"
+   ],
+   "det": true,
+   "detClass": [
+    "NIGHT"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 438
+  },
+  "N4": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "jꜣdt"
+   ],
+   "det": true,
+   "detClass": [
+    "DEW",
+    "RAIN"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 438
+  },
+  "N5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "rꜥ",
+    "sw"
+   ],
+   "det": true,
+   "detClass": [
+    "SUN",
+    "DAY",
+    "TIME"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 438
+  },
+  "N5a": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "TIME"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 438
+  },
+  "N6": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "rꜥ"
+   ],
+   "alias": [],
+   "page": 438
+  },
+  "N7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 438
+  },
+  "N8": {
+   "phon": [
+    "wbn"
+   ],
+   "phonR": [],
+   "logo": [
+    "ḥnmmt"
+   ],
+   "det": true,
+   "detClass": [
+    "SUNLIGHT"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 438
+  },
+  "N9": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "psḏ"
+     ],
+     "words": [
+      "psḏt",
+      "psḏntjw"
+     ],
+     "rule": "psḏ in psḏt “Ennead” and psḏntjw “newmoon festival.”"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "N10"
+   ],
+   "page": 438
+  },
+  "N11": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jꜥḥ",
+    "wꜥḥ",
+    "šzp"
+   ],
+   "alias": [],
+   "page": 438
+  },
+  "N12": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jꜥḥ"
+   ],
+   "alias": [],
+   "page": 438
+  },
+  "N64": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "jbd"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 438
+  },
+  "N13": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "mḏḏjnt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 438
+  },
+  "N14": {
+   "phon": [
+    "sbꜣ",
+    "dwꜣ"
+   ],
+   "phonR": [],
+   "logo": [
+    "wnwt"
+   ],
+   "det": true,
+   "detClass": [
+    "STAR",
+    "TIME"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 438
+  },
+  "N15": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "dwꜣt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 438
+  },
+  "N16": {
+   "phon": [
+    "tꜣ"
+   ],
+   "phonR": [],
+   "logo": [
+    "tꜣ"
+   ],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḏt",
+    "ḏt"
+   ],
+   "alias": [
+    "N16D",
+    "N17"
+   ],
+   "page": 438
+  },
+  "N18": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "jw",
+    "sṯꜣt"
+   ],
+   "det": true,
+   "detClass": [
+    "DESERT",
+    "FOREIGN",
+    "LAND"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 438
+  },
+  "N19": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ꜣḫt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 438
+  },
+  "N20": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "wḏb",
+      "wdb"
+     ],
+     "words": [
+      "wḏb"
+     ],
+     "rule": "wḏb/wdb in wḏb “turn.”"
+    }
+   ],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "LAND",
+    "(actions/other)"
+   ],
+   "detR": [],
+   "alias": [
+    "N22"
+   ],
+   "page": 438
+  },
+  "N21": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "jdb"
+   ],
+   "det": true,
+   "detClass": [
+    "LAND"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 438
+  },
+  "N23": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "LAND",
+    "IRRIGATED",
+    "LAND"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 438
+  },
+  "N24": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "spꜣt",
+    "ḥzp"
+   ],
+   "alias": [],
+   "page": 438
+  },
+  "N25": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḫꜣst"
+   ],
+   "det": true,
+   "detClass": [
+    "DESERT",
+    "FOREIGN",
+    "LAND"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 438
+  },
+  "N76": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḥꜣ"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 438
+  },
+  "N26": {
+   "phon": [
+    "ḏw"
+   ],
+   "phonR": [],
+   "logo": [
+    "ḏw"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "N27": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ꜣḫt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "N28": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "ḫꜥ"
+     ],
+     "words": [
+      "ḫꜥj"
+     ],
+     "rule": "ḫꜥ, especially in ḫꜥj “appear.”"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "N29": {
+   "phon": [
+    "q"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "N30": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jꜣt"
+   ],
+   "alias": [],
+   "page": 439
+  },
+  "N31": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "ḥr"
+     ],
+     "words": [
+      "ḥrw",
+      "ḥrw",
+      "ḥrj"
+     ],
+     "rule": "ḥr in jn-ḥrt “Onuris” (a god), ḥrw “Horus,” and ḥrw r “excep"
+    }
+   ],
+   "logo": [
+    "wꜣj"
+   ],
+   "det": true,
+   "detClass": [
+    "ROAD",
+    "DISTANCE",
+    "POSITION"
+   ],
+   "detR": [
+    "wꜣt"
+   ],
+   "alias": [
+    "N31E"
+   ],
+   "page": 439
+  },
+  "N32": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "N33": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "SAND",
+    "MINERAL",
+    "PELLET"
+   ],
+   "detR": [
+    "qd",
+    "qdj"
+   ],
+   "alias": [
+    "N33A"
+   ],
+   "page": 439
+  },
+  "N34": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḥmt",
+    "ḥzmn"
+   ],
+   "det": true,
+   "detClass": [
+    "COPPER",
+    "BRONZE"
+   ],
+   "detR": [],
+   "alias": [
+    "N34A"
+   ],
+   "page": 439
+  },
+  "N35": {
+   "phon": [
+    "n"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "N35a": {
+   "phon": [
+    "mw"
+   ],
+   "phonR": [],
+   "logo": [
+    "mw"
+   ],
+   "det": true,
+   "detClass": [
+    "WATER"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "N36": {
+   "phon": [
+    "mr",
+    "mj"
+   ],
+   "phonR": [],
+   "logo": [
+    "mr"
+   ],
+   "det": true,
+   "detClass": [
+    "BODY",
+    "WATER"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "N37": {
+   "phon": [
+    "š"
+   ],
+   "phonR": [],
+   "logo": [
+    "šj"
+   ],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sṯꜣt"
+   ],
+   "alias": [
+    "N37A",
+    "N38",
+    "N39"
+   ],
+   "page": 439
+  },
+  "N40": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "šm"
+     ],
+     "words": [
+      "šmj"
+     ],
+     "rule": "šm in forms of šmj “go.”"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "N41": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "WELL"
+   ],
+   "detR": [
+    "bjꜣ",
+    "bjꜣ",
+    "pḥww"
+   ],
+   "alias": [
+    "N42",
+    "D280A"
+   ],
+   "page": 439
+  },
+  "O1": {
+   "phon": [
+    "pr"
+   ],
+   "phonR": [],
+   "logo": [
+    "pr"
+   ],
+   "det": true,
+   "detClass": [
+    "BUILDING",
+    "PLACE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "O2": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "O3": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "O4": {
+   "phon": [
+    "h"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "O5": {
+   "phon": [
+    "nm"
+   ],
+   "phonR": [
+    {
+     "values": [
+      "mr"
+     ],
+     "words": [],
+     "rule": "mr in mr-wr “Mnevis” (sacred bull of Heliopolis)"
+    }
+   ],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mrrt"
+   ],
+   "alias": [],
+   "page": 439
+  },
+  "O6": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḥwt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "O8": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "O9": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "O10": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "O11": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ꜥḥ"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "O104": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 439
+  },
+  "O440": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 440
+  },
+  "O13": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sbḫ"
+   ],
+   "alias": [
+    "O14"
+   ],
+   "page": 440
+  },
+  "O15": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "wsḫt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "O15A"
+   ],
+   "page": 440
+  },
+  "O16": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "tꜣyt",
+    "tꜣjtj"
+   ],
+   "alias": [
+    "O17"
+   ],
+   "page": 440
+  },
+  "O18": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "kꜣr"
+   ],
+   "alias": [],
+   "page": 440
+  },
+  "O19": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jtrt",
+    "šmꜥt"
+   ],
+   "alias": [],
+   "page": 440
+  },
+  "O20": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "SHRINE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 440
+  },
+  "O21": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "zḥ"
+   ],
+   "alias": [],
+   "page": 440
+  },
+  "O22": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "zḥ",
+    "zḥ"
+   ],
+   "alias": [],
+   "page": 440
+  },
+  "O23": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "(actions/other)"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 440
+  },
+  "O24": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "PYRAMID"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 440
+  },
+  "O25": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "tḫn"
+   ],
+   "alias": [],
+   "page": 440
+  },
+  "O26": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "STELA"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 440
+  },
+  "O27": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "HALL"
+   ],
+   "detR": [
+    "ḫꜣwj",
+    "ḫꜣ"
+   ],
+   "alias": [],
+   "page": 440
+  },
+  "O28": {
+   "phon": [
+    "jwn"
+   ],
+   "phonR": [],
+   "logo": [
+    "jwn"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 440
+  },
+  "O29": {
+   "phon": [
+    "ꜥꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 440
+  },
+  "O30": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "SUPPORT"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 440
+  },
+  "O31": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "OPEN"
+   ],
+   "detR": [
+    "ꜥꜣ"
+   ],
+   "alias": [
+    "O31A"
+   ],
+   "page": 440
+  },
+  "O32": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "DOORWAY"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 440
+  },
+  "O33": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "srḫ"
+   ],
+   "alias": [],
+   "page": 440
+  },
+  "O34": {
+   "phon": [
+    "z"
+   ],
+   "phonR": [],
+   "logo": [
+    "z"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 440
+  },
+  "O35": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "z"
+     ],
+     "words": [
+      "zj",
+      "zy",
+      "zbj"
+     ],
+     "rule": "z in zj “go away, perish,” zy “which?” (§ 5.11), zbj “send a"
+    },
+    {
+     "values": [],
+     "words": [
+      "mz"
+     ],
+     "rule": "z plus determinative in mz “bring.”"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 440
+  },
+  "O36": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "jnb"
+   ],
+   "det": true,
+   "detClass": [
+    "WALL"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 440
+  },
+  "O37": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "TOPPLE",
+    "TILT"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 440
+  },
+  "O38": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "qnbt"
+   ],
+   "det": true,
+   "detClass": [
+    "CORNER"
+   ],
+   "detR": [
+    "tm",
+    "ḥrj",
+    "tm",
+    "tm"
+   ],
+   "alias": [],
+   "page": 440
+  },
+  "O39": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "STONE",
+    "BRICK"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 440
+  },
+  "O40": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "rwd",
+    "ḫtjw"
+   ],
+   "det": true,
+   "detClass": [
+    "STAIRWAY",
+    "TERRACE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 440
+  },
+  "O41": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "STAIRWAY",
+    "ASCEND"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 440
+  },
+  "O43": {
+   "phon": [
+    "šzp",
+    "sšp"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "O42"
+   ],
+   "page": 440
+  },
+  "O44": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "O44A"
+   ],
+   "page": 440
+  },
+  "O45": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jpꜣt"
+   ],
+   "alias": [
+    "O46"
+   ],
+   "page": 441
+  },
+  "O47": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "nḫn",
+    "mḫnt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "O48"
+   ],
+   "page": 441
+  },
+  "O49": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "njwt"
+   ],
+   "det": true,
+   "detClass": [
+    "TOWN",
+    "SETTLEMENT"
+   ],
+   "detR": [],
+   "alias": [
+    "O49A"
+   ],
+   "page": 441
+  },
+  "O50": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "zp"
+     ],
+     "words": [
+      "zp",
+      "zpj"
+     ],
+     "rule": "zp in zp “occasion, event,” zpj “be left over,” and related "
+    }
+   ],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "zpt"
+   ],
+   "alias": [],
+   "page": 441
+  },
+  "O51": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "šnwt"
+   ],
+   "alias": [
+    "O51B"
+   ],
+   "page": 441
+  },
+  "P1": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "BOAT"
+   ],
+   "detR": [],
+   "alias": [
+    "P1C",
+    "P26"
+   ],
+   "page": 441
+  },
+  "P1a": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "pnꜥ"
+   ],
+   "alias": [],
+   "page": 441
+  },
+  "P2": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḫntj"
+   ],
+   "alias": [],
+   "page": 441
+  },
+  "P3": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "wjꜣ"
+   ],
+   "det": true,
+   "detClass": [
+    "GOD",
+    "BOAT"
+   ],
+   "detR": [],
+   "alias": [
+    "P30",
+    "P34"
+   ],
+   "page": 441
+  },
+  "P3a": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 441
+  },
+  "P4": {
+   "phon": [
+    "wḥꜥ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "P4A"
+   ],
+   "page": 441
+  },
+  "P5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ṯꜣw",
+    "nfw"
+   ],
+   "det": true,
+   "detClass": [
+    "WIND",
+    "AIR"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 441
+  },
+  "P5f": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḥtꜣw"
+   ],
+   "alias": [],
+   "page": 441
+  },
+  "P6": {
+   "phon": [
+    "ꜥḥꜥ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 441
+  },
+  "P8": {
+   "phon": [
+    "ḫrw"
+   ],
+   "phonR": [],
+   "logo": [
+    "ḥjpt"
+   ],
+   "det": true,
+   "detClass": [
+    "OAR"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 441
+  },
+  "P9": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 441
+  },
+  "P10": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḥmw",
+    "ḥmy"
+   ],
+   "alias": [],
+   "page": 441
+  },
+  "P11": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mjnj"
+   ],
+   "alias": [],
+   "page": 441
+  },
+  "Q1": {
+   "phon": [
+    "st",
+    "ḥtm"
+   ],
+   "phonR": [
+    {
+     "values": [
+      "js"
+     ],
+     "words": [
+      "jst",
+      "jsjrt"
+     ],
+     "rule": "js in jst “Isis” and jsjrt “Osiris.”"
+    }
+   ],
+   "logo": [
+    "st"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 441
+  },
+  "Q2": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "js"
+     ],
+     "words": [
+      "jsjrt"
+     ],
+     "rule": "js in jsjrt “Osiris.”"
+    }
+   ],
+   "logo": [
+    "st"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 441
+  },
+  "Q3": {
+   "phon": [
+    "p"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 441
+  },
+  "Q4": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "wrsw"
+   ],
+   "alias": [],
+   "page": 441
+  },
+  "Q5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "CHEST",
+    "BOX"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 441
+  },
+  "Q6": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "qrs"
+   ],
+   "alias": [],
+   "page": 441
+  },
+  "Q7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "srf"
+   ],
+   "det": true,
+   "detClass": [
+    "FIRE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 441
+  },
+  "Q442": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 442
+  },
+  "R1": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḫꜣwt/ḫꜣyt"
+   ],
+   "alias": [
+    "R2",
+    "R36A"
+   ],
+   "page": 442
+  },
+  "R3": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "wḏḥw"
+   ],
+   "alias": [],
+   "page": 442
+  },
+  "R4": {
+   "phon": [
+    "ḥtp"
+   ],
+   "phonR": [],
+   "logo": [
+    "ḥtp"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 442
+  },
+  "R5": {
+   "phon": [
+    "kp"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "kꜣp"
+   ],
+   "alias": [
+    "R6"
+   ],
+   "page": 442
+  },
+  "R7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "snṯr"
+   ],
+   "alias": [],
+   "page": 442
+  },
+  "R8": {
+   "phon": [
+    "nṯr"
+   ],
+   "phonR": [],
+   "logo": [
+    "nṯr"
+   ],
+   "det": true,
+   "detClass": [
+    "GOD"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 442
+  },
+  "R9": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "bd"
+   ],
+   "alias": [],
+   "page": 442
+  },
+  "R10": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "R10E",
+    "R50"
+   ],
+   "page": 442
+  },
+  "R11": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "ḏd"
+     ],
+     "words": [
+      "ḏdw"
+     ],
+     "rule": "ḏd, also doubled in ḏdw “Busiris.”"
+    }
+   ],
+   "logo": [
+    "ḏd"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 442
+  },
+  "R12": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jꜣt"
+   ],
+   "alias": [],
+   "page": 442
+  },
+  "R14": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "jmnt",
+    "wnmj"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "R13"
+   ],
+   "page": 442
+  },
+  "R15": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "jꜣb"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "R15B"
+   ],
+   "page": 442
+  },
+  "R16": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "wḫ"
+   ],
+   "alias": [],
+   "page": 442
+  },
+  "R17": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "(actions/other)"
+   ],
+   "detR": [],
+   "alias": [
+    "R17B",
+    "R18"
+   ],
+   "page": 442
+  },
+  "R19": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "wꜣst"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 442
+  },
+  "R20": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "sšꜣt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "R21"
+   ],
+   "page": 442
+  },
+  "R22": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "mnw"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "R22A",
+    "R23",
+    "R23A"
+   ],
+   "page": 442
+  },
+  "R24": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "njt",
+    "nrt"
+   ],
+   "alias": [
+    "R24A",
+    "R24B",
+    "R24C",
+    "R25",
+    "R25A",
+    "R25B"
+   ],
+   "page": 442
+  },
+  "R61": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ṯnjw"
+   ],
+   "alias": [],
+   "page": 442
+  },
+  "S1": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḥḏt"
+   ],
+   "det": true,
+   "detClass": [
+    "WHITE",
+    "CROWN"
+   ],
+   "detR": [],
+   "alias": [
+    "S2"
+   ],
+   "page": 442
+  },
+  "S47a": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "bꜣbꜣy"
+   ],
+   "alias": [],
+   "page": 442
+  },
+  "S3": {
+   "phon": [
+    "n"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "RED",
+    "CROWN"
+   ],
+   "detR": [],
+   "alias": [
+    "S4"
+   ],
+   "page": 442
+  },
+  "S5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "CROWN"
+   ],
+   "detR": [
+    "sḫmtj"
+   ],
+   "alias": [
+    "S6"
+   ],
+   "page": 443
+  },
+  "S7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḫprš"
+   ],
+   "alias": [],
+   "page": 443
+  },
+  "S8": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜣtf"
+   ],
+   "alias": [],
+   "page": 443
+  },
+  "S9": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "šwtj"
+   ],
+   "alias": [],
+   "page": 443
+  },
+  "S10": {
+   "phon": [
+    "mḏḥ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "wꜣḥw",
+    "mḏḥ"
+   ],
+   "alias": [],
+   "page": 443
+  },
+  "S11": {
+   "phon": [
+    "wsḫ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "wsḫ"
+   ],
+   "alias": [],
+   "page": 443
+  },
+  "S12": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "nbw"
+   ],
+   "det": true,
+   "detClass": [
+    "PRECIOUS",
+    "METAL"
+   ],
+   "detR": [],
+   "alias": [
+    "S12A"
+   ],
+   "page": 443
+  },
+  "S13": {
+   "phon": [
+    "nb"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 443
+  },
+  "S14": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḥḏ"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 443
+  },
+  "S14a": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḏꜥm"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 443
+  },
+  "S15": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "šzmt"
+   ],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ṯḥn"
+   ],
+   "alias": [
+    "S16",
+    "S17",
+    "S17A"
+   ],
+   "page": 443
+  },
+  "S18": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mnjt"
+   ],
+   "alias": [],
+   "page": 443
+  },
+  "S19": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḫtm"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 443
+  },
+  "S20": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḫtm"
+   ],
+   "det": true,
+   "detClass": [
+    "SEAL"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 443
+  },
+  "S21": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "RING"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 443
+  },
+  "S22": {
+   "phon": [
+    "sṯ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "(actions/other)"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 443
+  },
+  "S23": {
+   "phon": [
+    "dmḏ",
+    "dmd"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 443
+  },
+  "S24": {
+   "phon": [
+    "ṯꜣz"
+   ],
+   "phonR": [],
+   "logo": [
+    "ṯꜣzt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 443
+  },
+  "S25": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "jꜥꜣw"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 443
+  },
+  "S26": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "šndyt",
+    "šnḏwt"
+   ],
+   "alias": [],
+   "page": 443
+  },
+  "S130a": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "dꜣjw"
+   ],
+   "alias": [],
+   "page": 443
+  },
+  "S27": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mnḫt"
+   ],
+   "alias": [],
+   "page": 443
+  },
+  "S116": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jfdj"
+   ],
+   "alias": [],
+   "page": 443
+  },
+  "S118": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sjsj"
+   ],
+   "alias": [],
+   "page": 443
+  },
+  "S28": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "CLOTH"
+   ],
+   "detR": [],
+   "alias": [
+    "V48"
+   ],
+   "page": 443
+  },
+  "S29": {
+   "phon": [
+    "s"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 443
+  },
+  "S30": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [],
+     "words": [],
+     "rule": "in sf “yesterday.”"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 443
+  },
+  "S31": {
+   "phon": [
+    "smꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 443
+  },
+  "S32": {
+   "phon": [
+    "sjꜣ"
+   ],
+   "phonR": [],
+   "logo": [
+    "sjꜣt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 443
+  },
+  "S33": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ṯbt"
+   ],
+   "det": true,
+   "detClass": [
+    "SANDAL"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 443
+  },
+  "S444": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 444
+  },
+  "S34": {
+   "phon": [
+    "ꜥnḫ"
+   ],
+   "phonR": [],
+   "logo": [
+    "ꜥnḫ"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 444
+  },
+  "S35": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "šwt"
+   ],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sryt"
+   ],
+   "alias": [
+    "S36"
+   ],
+   "page": 444
+  },
+  "S37": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḫw"
+   ],
+   "alias": [],
+   "page": 444
+  },
+  "S38": {
+   "phon": [
+    "ḥqꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḥqꜣt"
+   ],
+   "alias": [],
+   "page": 444
+  },
+  "S39": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "ꜥwt"
+     ],
+     "words": [
+      "ꜥwt",
+      "ꜥwt"
+     ],
+     "rule": "ꜥwt in ꜥwt “flock” (from ꜥwt “crook”)"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 444
+  },
+  "S40": {
+   "phon": [
+    "wꜣs"
+   ],
+   "phonR": [],
+   "logo": [
+    "wꜣs",
+    "jꜣtt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 444
+  },
+  "S40a": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 444
+  },
+  "S41": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "ḏꜥm"
+     ],
+     "words": [
+      "ḏꜥmw",
+      "ḏꜥm"
+     ],
+     "rule": "ḏꜥm in ḏꜥmw “fine gold” (from ḏꜥm “staff ” of this shape)"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 444
+  },
+  "S42": {
+   "phon": [
+    "sḫm",
+    "ꜥbꜣ"
+   ],
+   "phonR": [],
+   "logo": [
+    "ꜥbꜣ",
+    "sḫm"
+   ],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḫrp"
+   ],
+   "alias": [],
+   "page": 444
+  },
+  "S42a": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "nḥbt"
+   ],
+   "alias": [],
+   "page": 444
+  },
+  "S43": {
+   "phon": [
+    "md"
+   ],
+   "phonR": [],
+   "logo": [
+    "mdw"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 444
+  },
+  "S44": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜣms"
+   ],
+   "alias": [],
+   "page": 444
+  },
+  "S45": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "nḫꜣḫꜣw"
+   ],
+   "alias": [],
+   "page": 444
+  },
+  "T1": {
+   "phon": [
+    "mn"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 444
+  },
+  "T2": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "SMITE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 444
+  },
+  "T3": {
+   "phon": [
+    "ḥḏ"
+   ],
+   "phonR": [],
+   "logo": [
+    "ḥḏ"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "T4"
+   ],
+   "page": 444
+  },
+  "T5": {
+   "phon": [
+    "ḥḏ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 444
+  },
+  "T6": {
+   "phon": [
+    "ḥḏḏ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 444
+  },
+  "T7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "AXE"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 444
+  },
+  "T7a": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜣqḥw"
+   ],
+   "alias": [],
+   "page": 444
+  },
+  "T8": {
+   "phon": [
+    "tp"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mṯpnt"
+   ],
+   "alias": [],
+   "page": 444
+  },
+  "T8a": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "bꜣgsw"
+   ],
+   "alias": [],
+   "page": 444
+  },
+  "T9": {
+   "phon": [
+    "pḏ",
+    "pd"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "pḏt"
+   ],
+   "alias": [
+    "T9A",
+    "T10"
+   ],
+   "page": 444
+  },
+  "T11": {
+   "phon": [
+    "zwn"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "ARROW"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 444
+  },
+  "T12": {
+   "phon": [
+    "rwḏ",
+    "rwd"
+   ],
+   "phonR": [],
+   "logo": [
+    "dꜣr"
+   ],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜣr",
+    "ꜣj",
+    "ꜣjr",
+    "ꜣr",
+    "rwḏ"
+   ],
+   "alias": [],
+   "page": 444
+  },
+  "T13": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "rs"
+     ],
+     "words": [
+      "rs"
+     ],
+     "rule": "rs in rs “wake” and related words"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 445
+  },
+  "T14": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ꜥꜣm",
+    "ḥqꜣt",
+    "ḏꜥr",
+    "mjnj",
+    "ꜥwt"
+   ],
+   "det": true,
+   "detClass": [
+    "FOREIGN"
+   ],
+   "detR": [
+    "ṯn/tn",
+    "qmꜣ",
+    "qmꜣj"
+   ],
+   "alias": [
+    "T15"
+   ],
+   "page": 445
+  },
+  "T16": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḫpš"
+   ],
+   "alias": [],
+   "page": 445
+  },
+  "T17": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "wrrt"
+   ],
+   "alias": [],
+   "page": 445
+  },
+  "T18": {
+   "phon": [
+    "šms"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 445
+  },
+  "T19": {
+   "phon": [
+    "qs"
+   ],
+   "phonR": [],
+   "logo": [
+    "gnwt",
+    "gnwtj"
+   ],
+   "det": true,
+   "detClass": [
+    "BONE",
+    "TUBE"
+   ],
+   "detR": [
+    "qrs",
+    "twr",
+    "twr"
+   ],
+   "alias": [
+    "T20"
+   ],
+   "page": 445
+  },
+  "T21": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "wꜥ"
+     ],
+     "words": [
+      "wꜥ"
+     ],
+     "rule": "wꜥ in wꜥ “one” and related words"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 445
+  },
+  "T22": {
+   "phon": [
+    "sn"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "T23"
+   ],
+   "page": 445
+  },
+  "T24": {
+   "phon": [
+    "ꜥḥ",
+    "jḥ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "NET"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 445
+  },
+  "T25": {
+   "phon": [
+    "ḏbꜣ",
+    "dbꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 445
+  },
+  "T27": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sḫt"
+   ],
+   "alias": [
+    "T26"
+   ],
+   "page": 445
+  },
+  "T28": {
+   "phon": [
+    "ẖr"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 445
+  },
+  "T29": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "nmt"
+   ],
+   "alias": [],
+   "page": 445
+  },
+  "T30": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "dmt"
+   ],
+   "det": true,
+   "detClass": [
+    "KNIFE",
+    "SHARP"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 445
+  },
+  "T31": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "sšm"
+     ],
+     "words": [
+      "sšm"
+     ],
+     "rule": "sšm in sšm “guide” and related words"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "T32",
+    "T33"
+   ],
+   "page": 445
+  },
+  "T35": {
+   "phon": [
+    "nm"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "nm"
+   ],
+   "alias": [
+    "T34"
+   ],
+   "page": 445
+  },
+  "U1": {
+   "phon": [
+    "mꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "REAP",
+    "CROOKED"
+   ],
+   "detR": [],
+   "alias": [
+    "U2"
+   ],
+   "page": 445
+  },
+  "U3": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "mꜣ"
+     ],
+     "words": [
+      "mꜣ"
+     ],
+     "rule": "mꜣ in mꜣ “see.”"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 445
+  },
+  "U4": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "mꜣꜥ"
+     ],
+     "words": [
+      "mꜣꜥ"
+     ],
+     "rule": "mꜣꜥ in mꜣꜥ “true, correct,” and related words"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "U5"
+   ],
+   "page": 445
+  },
+  "U6": {
+   "phon": [
+    "mr"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "HACK"
+   ],
+   "detR": [],
+   "alias": [
+    "U7",
+    "U6A",
+    "U7A"
+   ],
+   "page": 445
+  },
+  "U8": {
+   "phon": [
+    "ḥn"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 445
+  },
+  "U9": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḥqꜣt",
+    "jpt"
+   ],
+   "det": true,
+   "detClass": [
+    "GRAIN"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 445
+  },
+  "U10": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "jtj"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 445
+  },
+  "U11": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḥqꜣt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "U12"
+   ],
+   "page": 445
+  },
+  "U109": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sḏb",
+    "ꜥbj",
+    "ꜥbt"
+   ],
+   "alias": [
+    "U109A"
+   ],
+   "page": 445
+  },
+  "U13": {
+   "phon": [
+    "šnꜥ",
+    "hb"
+   ],
+   "phonR": [],
+   "logo": [
+    "prt"
+   ],
+   "det": true,
+   "detClass": [
+    "PLOW"
+   ],
+   "detR": [],
+   "alias": [
+    "U14"
+   ],
+   "page": 445
+  },
+  "U446": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 446
+  },
+  "U15": {
+   "phon": [
+    "tm"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 446
+  },
+  "U16": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "SLED"
+   ],
+   "detR": [
+    "bjꜣ"
+   ],
+   "alias": [],
+   "page": 446
+  },
+  "U17": {
+   "phon": [
+    "grg"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "U18"
+   ],
+   "page": 446
+  },
+  "U19": {
+   "phon": [
+    "nw"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "U20"
+   ],
+   "page": 446
+  },
+  "U21": {
+   "phon": [
+    "stp",
+    "sṯp"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 446
+  },
+  "U22": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "CARVE"
+   ],
+   "detR": [
+    "mnḫ"
+   ],
+   "alias": [],
+   "page": 446
+  },
+  "U23": {
+   "phon": [
+    "ꜣb",
+    "mr"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 446
+  },
+  "U25": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḥmwt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "U24"
+   ],
+   "page": 446
+  },
+  "U26": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "U27"
+   ],
+   "page": 446
+  },
+  "U29": {
+   "phon": [
+    "ḏꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "U28"
+   ],
+   "page": 446
+  },
+  "U30": {
+   "phon": [
+    "tꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 446
+  },
+  "U31": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḫnr",
+    "rtḥ/jtḥ",
+    "rtḥtj"
+   ],
+   "alias": [],
+   "page": 446
+  },
+  "U32": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "POUND",
+    "HEAVY"
+   ],
+   "detR": [
+    "smn",
+    "smn",
+    "ḥzmn"
+   ],
+   "alias": [],
+   "page": 446
+  },
+  "U33": {
+   "phon": [
+    "tj",
+    "t"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 446
+  },
+  "U34": {
+   "phon": [
+    "ḫsf"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḫsf"
+   ],
+   "alias": [
+    "U35"
+   ],
+   "page": 446
+  },
+  "U36": {
+   "phon": [
+    "ḥm"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 446
+  },
+  "U37": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ẖꜥq"
+   ],
+   "alias": [],
+   "page": 446
+  },
+  "U38": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mḫꜣt"
+   ],
+   "alias": [],
+   "page": 446
+  },
+  "U39": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "wṯz",
+    "ṯzj"
+   ],
+   "alias": [
+    "U40",
+    "U40A"
+   ],
+   "page": 446
+  },
+  "U41": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "tḫ"
+   ],
+   "alias": [],
+   "page": 446
+  },
+  "V1": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "šn"
+     ],
+     "words": [
+      "šnt"
+     ],
+     "rule": "šn in šnt “dispute.”"
+    }
+   ],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "ROPE",
+    "TIE",
+    "COIL"
+   ],
+   "detR": [],
+   "alias": [
+    "V1A"
+   ],
+   "page": 446
+  },
+  "V2": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "sṯꜣt"
+   ],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sṯꜣ",
+    "ꜣš"
+   ],
+   "alias": [],
+   "page": 446
+  },
+  "V3": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 446
+  },
+  "V4": {
+   "phon": [
+    "wꜣ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 446
+  },
+  "V5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "snṯj"
+   ],
+   "alias": [],
+   "page": 446
+  },
+  "V6": {
+   "phon": [
+    "šs",
+    "šsr"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 446
+  },
+  "V7": {
+   "phon": [
+    "šn"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "V8"
+   ],
+   "page": 446
+  },
+  "V9": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "šnw",
+    "šnw"
+   ],
+   "alias": [],
+   "page": 447
+  },
+  "V10": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "šnw",
+    "rn"
+   ],
+   "alias": [],
+   "page": 447
+  },
+  "V11": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "dnj",
+    "pḫꜣ"
+   ],
+   "alias": [],
+   "page": 447
+  },
+  "V12": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "fḫ"
+   ],
+   "det": true,
+   "detClass": [
+    "STRING"
+   ],
+   "detR": [
+    "ꜥrq",
+    "ꜥrqy",
+    "ꜥrq",
+    "fnḫw"
+   ],
+   "alias": [],
+   "page": 447
+  },
+  "V13": {
+   "phon": [
+    "ṯ",
+    "t"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "V14"
+   ],
+   "page": 447
+  },
+  "V15": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "jṯ"
+     ],
+     "words": [
+      "jṯj"
+     ],
+     "rule": "jṯ in forms of jṯj “take possession.”"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 447
+  },
+  "V16": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "zꜣ"
+     ],
+     "words": [
+      "zꜣ"
+     ],
+     "rule": "zꜣ in zꜣ “protection” and related words"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "V16A",
+    "V18"
+   ],
+   "page": 447
+  },
+  "V19": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "SHRINE"
+   ],
+   "detR": [
+    "tmꜣ",
+    "ṯmꜣ",
+    "ẖꜣr",
+    "mḏt"
+   ],
+   "alias": [],
+   "page": 447
+  },
+  "V20": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 447
+  },
+  "V21": {
+   "phon": [
+    "mḏ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 447
+  },
+  "V23": {
+   "phon": [
+    "mḥ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "V22"
+   ],
+   "page": 447
+  },
+  "V24": {
+   "phon": [
+    "wḏ",
+    "wd"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "V25"
+   ],
+   "page": 447
+  },
+  "V26": {
+   "phon": [
+    "ꜥḏ",
+    "ꜥd"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ꜥḏ"
+   ],
+   "alias": [],
+   "page": 447
+  },
+  "V28": {
+   "phon": [
+    "ḥ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 447
+  },
+  "V29": {
+   "phon": [
+    "wꜣḥ",
+    "sk"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḫsr"
+   ],
+   "alias": [],
+   "page": 447
+  },
+  "V30": {
+   "phon": [
+    "nb"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 447
+  },
+  "V31": {
+   "phon": [
+    "k"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "V31A"
+   ],
+   "page": 447
+  },
+  "V32": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "msn"
+     ],
+     "words": [
+      "msn"
+     ],
+     "rule": "msn in msn “Mesen” (a Delta town)"
+    }
+   ],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "gꜣwt",
+    "gꜣw",
+    "ḏꜣrw",
+    "msnw"
+   ],
+   "alias": [
+    "V96"
+   ],
+   "page": 447
+  },
+  "V33": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "g"
+     ],
+     "words": [],
+     "rule": "g in a few words"
+    }
+   ],
+   "logo": [
+    "sšrw"
+   ],
+   "det": true,
+   "detClass": [
+    "LINEN"
+   ],
+   "detR": [
+    "ꜥrf",
+    "sṯj",
+    "šs"
+   ],
+   "alias": [
+    "V34",
+    "V35"
+   ],
+   "page": 447
+  },
+  "V36": {
+   "phon": [
+    "ḥn"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 447
+  },
+  "V37": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jdr",
+    "jdr"
+   ],
+   "alias": [],
+   "page": 447
+  },
+  "V38": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "wt"
+   ],
+   "alias": [],
+   "page": 447
+  },
+  "V39": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "tjt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 447
+  },
+  "W1": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "mrḥt"
+   ],
+   "det": true,
+   "detClass": [
+    "OIL"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 447
+  },
+  "W448": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 448
+  },
+  "W2": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "bꜣs"
+     ],
+     "words": [
+      "bꜣstt"
+     ],
+     "rule": "bꜣs in bꜣstt “Bastet” (goddess)"
+    }
+   ],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "bꜣs"
+   ],
+   "alias": [],
+   "page": 448
+  },
+  "W3": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḥꜣb"
+   ],
+   "det": true,
+   "detClass": [
+    "FEAST"
+   ],
+   "detR": [],
+   "alias": [
+    "W4"
+   ],
+   "page": 448
+  },
+  "W5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 448
+  },
+  "W6": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "wḥꜣt"
+   ],
+   "alias": [],
+   "page": 448
+  },
+  "W7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mꜣṯ",
+    "mꜣṯ",
+    "ꜣbw",
+    "ꜣbt"
+   ],
+   "alias": [
+    "W8"
+   ],
+   "page": 448
+  },
+  "W9": {
+   "phon": [
+    "ẖnm"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 448
+  },
+  "W10": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "ḥnw"
+     ],
+     "words": [
+      "ḥnwt",
+      "ḥnt"
+     ],
+     "rule": "ḥnw in ḥnwt “mistress” (from ḥnt “cup”)"
+    }
+   ],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "CUP"
+   ],
+   "detR": [
+    "ꜥb",
+    "wsḫ"
+   ],
+   "alias": [],
+   "page": 448
+  },
+  "W10a": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "bꜣ"
+     ],
+     "words": [],
+     "rule": "bꜣ in conjunction with E10 or G29"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "Aa4"
+   ],
+   "page": 448
+  },
+  "W12": {
+   "phon": [
+    "g"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "nst"
+   ],
+   "alias": [
+    "W11"
+   ],
+   "page": 448
+  },
+  "W13": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "dšrt"
+   ],
+   "alias": [],
+   "page": 448
+  },
+  "W14": {
+   "phon": [
+    "ḥz",
+    "ḥs"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḥzt",
+    "snbt"
+   ],
+   "alias": [],
+   "page": 448
+  },
+  "W15": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "qbb",
+    "qbḥ"
+   ],
+   "alias": [
+    "W16"
+   ],
+   "page": 448
+  },
+  "W18": {
+   "phon": [
+    "ḫnt"
+   ],
+   "phonR": [],
+   "logo": [
+    "ḫntw"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "W17",
+    "W18A",
+    "W17A"
+   ],
+   "page": 448
+  },
+  "W19": {
+   "phon": [
+    "mj"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mhr"
+   ],
+   "alias": [],
+   "page": 448
+  },
+  "W20": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jrṯt"
+   ],
+   "alias": [
+    "W59"
+   ],
+   "page": 448
+  },
+  "W21": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jrp"
+   ],
+   "alias": [],
+   "page": 448
+  },
+  "W22": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "ḥnqt",
+    "wdpw"
+   ],
+   "det": true,
+   "detClass": [
+    "POT"
+   ],
+   "detR": [],
+   "alias": [
+    "W23"
+   ],
+   "page": 448
+  },
+  "W24": {
+   "phon": [
+    "nw"
+   ],
+   "phonR": [
+    {
+     "values": [
+      "jn"
+     ],
+     "words": [
+      "jnk"
+     ],
+     "rule": "jn in jnk (1s pronoun)"
+    }
+   ],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḏꜣḏꜣt",
+    "nḫbt"
+   ],
+   "alias": [],
+   "page": 448
+  },
+  "W24a": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 448
+  },
+  "W25": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "jn"
+     ],
+     "words": [
+      "jnj"
+     ],
+     "rule": "jn in forms of jnj “get, fetch, bring.”"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 448
+  },
+  "W54": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 448
+  },
+  "X1": {
+   "phon": [
+    "t"
+   ],
+   "phonR": [],
+   "logo": [
+    "t"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 448
+  },
+  "X2": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "t",
+    "ḏḥwtj"
+   ],
+   "det": true,
+   "detClass": [
+    "BREAD",
+    "FOOD"
+   ],
+   "detR": [],
+   "alias": [
+    "X3"
+   ],
+   "page": 448
+  },
+  "X4": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "BREAD",
+    "FOOD"
+   ],
+   "detR": [
+    "zn",
+    "znw"
+   ],
+   "alias": [
+    "X4A",
+    "X5"
+   ],
+   "page": 449
+  },
+  "X6": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "pꜣt",
+    "pꜣt"
+   ],
+   "alias": [],
+   "page": 449
+  },
+  "X7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "BREAD"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 449
+  },
+  "X8": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "dj",
+      "d"
+     ],
+     "words": [
+      "rdj"
+     ],
+     "rule": "dj/d (originally ḏj ) in forms of rdj “give,” rarely in othe"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 449
+  },
+  "Y1": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "dmḏ",
+    "mḏꜣt",
+    "mḏꜣt"
+   ],
+   "det": true,
+   "detClass": [
+    "WRITING",
+    "ABSTRACT",
+    "CONCEPTS"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 449
+  },
+  "Y3": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "zḫꜣ"
+   ],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "nꜥꜥ",
+    "ṯms",
+    "mnhd"
+   ],
+   "alias": [
+    "Y4"
+   ],
+   "page": 449
+  },
+  "Y5": {
+   "phon": [
+    "mn"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 449
+  },
+  "Y6": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "jbꜣ",
+    "jbꜣ"
+   ],
+   "alias": [],
+   "page": 449
+  },
+  "Y7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "bjnt"
+   ],
+   "alias": [],
+   "page": 449
+  },
+  "Y8": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "zššt"
+   ],
+   "alias": [],
+   "page": 449
+  },
+  "Y10": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "šꜥt",
+    "šꜥ"
+   ],
+   "alias": [],
+   "page": 449
+  },
+  "Z1": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "wꜥ"
+   ],
+   "alias": [],
+   "page": 449
+  },
+  "Z5": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 449
+  },
+  "Z4": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "j"
+     ],
+     "words": [],
+     "rule": "j as ending"
+    }
+   ],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "DUAL"
+   ],
+   "detR": [],
+   "alias": [
+    "Z49"
+   ],
+   "page": 449
+  },
+  "Z2": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "PLURAL"
+   ],
+   "detR": [
+    "ḫmt",
+    "ḫmtw"
+   ],
+   "alias": [
+    "Z2C",
+    "Z3A",
+    "Z3",
+    "N33A"
+   ],
+   "page": 449
+  },
+  "Z6": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "DIE",
+    "ENEMY"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 449
+  },
+  "Z7": {
+   "phon": [
+    "w"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 449
+  },
+  "Z8": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "ROUND",
+    "OVAL"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 449
+  },
+  "Z9": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "swꜣ",
+      "zwꜣ"
+     ],
+     "words": [
+      "swꜣj",
+      "zwꜣ",
+      "sḏ",
+      "sḏt",
+      "šbn",
+      "šbn",
+      "ḫbs",
+      "ḫbsw",
+      "wp",
+      "wr"
+     ],
+     "rule": "swꜣ/zwꜣ in swꜣj “pass” and zwꜣ “cut off,” sḏ in sḏt “flame,”"
+    }
+   ],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "BREAK",
+    "CROSS",
+    "NUMBER"
+   ],
+   "detR": [],
+   "alias": [
+    "Z10"
+   ],
+   "page": 449
+  },
+  "Z11": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 449
+  },
+  "Z450": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 450
+  },
+  "Aa1": {
+   "phon": [
+    "ḫ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 450
+  },
+  "Aa2": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [
+    "SWELLING",
+    "UNHEALTHY"
+   ],
+   "detR": [],
+   "alias": [],
+   "page": 450
+  },
+  "Aa3": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 450
+  },
+  "Aa4": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 450
+  },
+  "Aa5": {
+   "phon": [
+    "ḥp"
+   ],
+   "phonR": [],
+   "logo": [
+    "ḥjpt"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "AA5A"
+   ],
+   "page": 450
+  },
+  "Aa6": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ṯmꜣ",
+    "tmꜣ"
+   ],
+   "alias": [],
+   "page": 450
+  },
+  "Aa7": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sqr"
+   ],
+   "alias": [],
+   "page": 450
+  },
+  "Aa8": {
+   "phon": [
+    "qn"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "spꜣt",
+    "ḏꜣḏꜣt",
+    "spꜣt",
+    "zmjt",
+    "ꜥḏ"
+   ],
+   "alias": [],
+   "page": 450
+  },
+  "Aa9": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḫwd"
+   ],
+   "alias": [],
+   "page": 450
+  },
+  "Aa10": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "drf"
+   ],
+   "alias": [],
+   "page": 450
+  },
+  "Aa11": {
+   "phon": [
+    "mꜣꜥ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ṯntꜣt"
+   ],
+   "alias": [
+    "Aa12"
+   ],
+   "page": 450
+  },
+  "Aa13": {
+   "phon": [
+    "jm"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "Aa14"
+   ],
+   "page": 450
+  },
+  "Aa16": {
+   "phon": [],
+   "phonR": [],
+   "logo": [
+    "gs"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 450
+  },
+  "Aa17": {
+   "phon": [
+    "sꜣ"
+   ],
+   "phonR": [],
+   "logo": [
+    "sꜣ"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "Aa18"
+   ],
+   "page": 450
+  },
+  "Aa19": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ḥr",
+    "ḥrj",
+    "ṯꜣr"
+   ],
+   "alias": [],
+   "page": 450
+  },
+  "Aa20": {
+   "phon": [
+    "ꜥpr"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 450
+  },
+  "Aa21": {
+   "phon": [
+    "wḏꜥ"
+   ],
+   "phonR": [],
+   "logo": [
+    "wḏꜥw"
+   ],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "Aa22"
+   ],
+   "page": 450
+  },
+  "Aa24": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "mḏd"
+   ],
+   "alias": [
+    "Aa23"
+   ],
+   "page": 450
+  },
+  "Aa25": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 450
+  },
+  "Aa26": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "sbj"
+   ],
+   "alias": [],
+   "page": 450
+  },
+  "Aa27": {
+   "phon": [
+    "nḏ"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 450
+  },
+  "Aa28": {
+   "phon": [
+    "qd"
+   ],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [
+    "Aa29"
+   ],
+   "page": 450
+  },
+  "Aa31": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": true,
+   "detClass": [],
+   "detR": [
+    "ẖkr"
+   ],
+   "alias": [
+    "Aa30"
+   ],
+   "page": 450
+  },
+  "Aa32": {
+   "phon": [],
+   "phonR": [
+    {
+     "values": [
+      "sṯj",
+      "stj"
+     ],
+     "words": [
+      "stj"
+     ],
+     "rule": "sṯj/stj in tꜣ-sṯj “Nubia” and stj “ocher.”"
+    }
+   ],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 450
+  },
+  "Aa452": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 452
+  },
+  "Aa454": {
+   "phon": [],
+   "phonR": [],
+   "logo": [],
+   "det": false,
+   "detClass": [],
+   "detR": [],
+   "alias": [],
+   "page": 454
+  }
+ }
+}
