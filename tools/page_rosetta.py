@@ -1,8 +1,12 @@
 """Page 'rosetta': glyph-side groundwork for the hieroglyphic section of BM EA 24.
-Numbers and brackets are taken from data/rosetta/ (commit 7e645b6). No running text is copied out of the TLA."""
-import html
+Numbers and brackets are taken from data/rosetta/. No running text is copied out of the TLA."""
+import html, json
+from pathlib import Path
 import running_layout as RL
 import quadrat_word_align as QW
+
+ROOT = Path(__file__).resolve().parent.parent
+MDC = json.load(open(ROOT / 'data/rosetta/pilot-mdc.json', encoding='utf8'))
 
 # Disagreement kinds from data/rosetta/tla-map.md (and README.md). Counts only.
 DISAGREE = [
@@ -159,6 +163,24 @@ def pages(bi):
  "The same layer-B method as on EA 581 was applied to the 636 surviving hieroglyphic words. Every tree is HYPOTHESIS. With Allen’s list as it stands, 215 are decided, 231 partly OPEN and 190 open. With three Ptolemaic adjustments, 269 are decided, 204 partly OPEN and 163 open. The three adjustments are: O34 is also given the value s, Aa15 is read as m, and sḫꜥ is looked up under the lemma sḫꜥj. None of the three is written back into the sign list.")}</p>
 {RL.legend_html(bi)}
 {trees}
+<h3>{bi("TLA の符号で同一性を直す", "Sign identity from the TLA codes")}</h3>
+<p>{bi(
+ f"RSO の TEI は、似た形の符号を当てることがある。多いのは D36、Aa15、F45A、Z13、O4、O49 である。見出しで対応し、記号の数が同じで、RSO の符号がその当て字か Allen にないときだけ、TLA の MdC の符号を同一性に使う。配置は RSO の TEI のままである。規則は走る本文と同じで、Allen、次に Unikemet、次に TLA の区切りである。同じ見出しの写し越しは、版をまたいでは使わない。木は HYPOTHESIS のままである。符号を取り替えた語は{MDC['wordsWithAReplacement']}語である。",
+ f"The RSO TEI sometimes uses a look-alike code. The frequent ones are D36, Aa15, F45A, Z13, O4 and O49. The TLA MdC code is used for identity only when the words are paired by lemma, the sign counts are equal, and the RSO code is one of those stand-ins or has no Allen entry. Layout stays the RSO TEI. The rules are the same as on the running-text page: Allen, then Unikemet, then the TLA boundary. The same-lemma carry is not used across editions. The trees stay HYPOTHESIS. {MDC['wordsWithAReplacement']} words had at least one code replaced.")}</p>
+<p>{bi(
+ f"636語について、厳密には確定{MDC['counts']['strict']['decided']}、一部 OPEN {MDC['counts']['strict']['partial']}、全体 OPEN {MDC['counts']['strict']['open']} である（以前は 215 / 231 / 190）。三つの調整を足すと、確定{MDC['counts']['b']['decided']}、一部 OPEN {MDC['counts']['b']['partial']}、全体 OPEN {MDC['counts']['b']['open']} である（以前は 269 / 204 / 163）。同じ規則で RSO の符号のまま数えると、厳密は {MDC['counts']['controlStrict']['decided']} / {MDC['counts']['controlStrict']['partial']} / {MDC['counts']['controlStrict']['open']}、調整つきは {MDC['counts']['controlB']['decided']} / {MDC['counts']['controlB']['partial']} / {MDC['counts']['controlB']['open']} である。TLA の符号そのもので増えた確定は、それぞれ 8 語である。",
+ f"Of the 636 words, the strict run is {MDC['counts']['strict']['decided']} decided, {MDC['counts']['strict']['partial']} partly OPEN and {MDC['counts']['strict']['open']} open (previously 215 / 231 / 190). With the three adjustments it is {MDC['counts']['b']['decided']} decided, {MDC['counts']['b']['partial']} partly OPEN and {MDC['counts']['b']['open']} open (previously 269 / 204 / 163). The same rules on the unchanged RSO codes give {MDC['counts']['controlStrict']['decided']} / {MDC['counts']['controlStrict']['partial']} / {MDC['counts']['controlStrict']['open']} strict and {MDC['counts']['controlB']['decided']} / {MDC['counts']['controlB']['partial']} / {MDC['counts']['controlB']['open']} with the adjustments. The TLA codes themselves add 8 decided words in each run.")}</p>
+<p>{bi(
+ "符号の同一性で最も残っていた節は §58、§49、§43、§52 である。調整つきの確定は、§58 が 14 から 15、§49 が 20 から 21、§43 が 13 から 14、§52 が 15 から 16 になる。増分が大きいのは §40（15 から 19）、§28–30（18 から 21）、§53（3 から 6）である。",
+ "The sections that previously had the most sign-identity problems were §58, §49, §43 and §52. With the adjustments, decided words go from 14 to 15 in §58, 20 to 21 in §49, 13 to 14 in §43 and 15 to 16 in §52. The larger gains are §40 (15 to 19), §28–30 (18 to 21) and §53 (3 to 6).")}</p>
+<figure class="tree-figure"><figcaption><b>wꜥb.(w)</b> <span class="mono">A6H-Z2 → A6-Z2</span> · HYPOTHESIS<br>{bi(
+ "前は A6H が Allen になく OPEN である。TLA の符号は A6 で、表語になる。Z2 は RSO のままである。",
+ "Before, A6H is not in Allen and stays OPEN. The TLA code is A6, which is the ideogram. Z2 stays the RSO code.")}</figcaption>
+<pre class="bracket">[PL A6H:OPEN Z2:PL]</pre>
+<div class="svgscroll">{_b_svg('[PL A6H:OPEN Z2:PL]')}</div>
+<pre class="bracket">[PL A6:LOGO Z2:PL]</pre>
+<div class="svgscroll">{_b_svg('[PL A6:LOGO Z2:PL]')}</div>
+<p class="meta">{bi("符号の出典", "Code source")}: A6 = TLA, Z2 = RSO</p></figure>
 
 <h2>{bi("6. mtw と =tw", "6. mtw and =tw")}</h2>
 <p>{bi(
