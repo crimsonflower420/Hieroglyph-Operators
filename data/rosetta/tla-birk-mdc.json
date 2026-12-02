@@ -1,0 +1,5412 @@
+{
+ "source": "Thesaurus Linguae Aegyptiae, Rosetta Stone hieroglyphic text (BM EA 24), encoding by Ralph Birk; text FNXUNEJ2OBGDPM6HCHZJC2672Q; read by browser 2026-12-02",
+ "licence": "CC BY-SA 4.0 (TLA)",
+ "note": "MdC strings exactly as the TLA shows them, one per word. LAC×n expanded to n lacuna entries; NULL kept as null; line-damage markers and trailers kept as non-word entries. A word whose MdC is only [[-\"...\"-]] is kind lacuna, with its MdC kept.",
+ "layout": "TLA text page: \"Hieroglyphs arranged in quadrats as in original: No\". Every TLA layout here is the edition layout, never the stone. The object layout comes from the RSO TEI (src/tei-hiero-lines.json).",
+ "arrangementNotes": "Arrangement notes:\n- \"Glyphs artificially arranged\" appears under the hieroglyphs of sentences 1–11, 13–28, 30, 31, 32 and 33. Sentences 12 and 29 do not carry it. I checked this by reading the page HTML. The first pass for pages 2 and 3 returned only some sentences because the page had not fully loaded, so I reran them.\n- \"Hieroglyphs arranged in quadrats as in original: No\" is on the text's main page (`/text/FNXUNEJ2OBGDPM6HCHZJC2672Q`), not on the sentence pages. It applies to the whole text.",
+ "sentences": {
+  "1|ICACiLJ9zWYItUbzkXFGCsrw02Y": {
+   "n": 1,
+   "id": "ICACiLJ9zWYItUbzkXFGCsrw02Y",
+   "entries": [
+    {
+     "kind": "null",
+     "mdc": null,
+     "raw": "NULL",
+     "pos": 0
+    },
+    {
+     "kind": "marker",
+     "text": "+lAnfang der Zeile zerstört+s",
+     "raw": "+lAnfang der Zeile zerstört+s",
+     "pos": 1
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "[[-\"...\"-]]-[?-S29-?]-V31",
+     "raw": "[[-\"...\"-]]-[?-S29-?]-V31",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "I10&D46-M39:D40-Z9:V6-Z1",
+     "raw": "I10&D46-M39:D40-Z9:V6-Z1",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "A12-Z2",
+     "raw": "A12-Z2",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "E34:N35",
+     "raw": "E34:N35",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "O34-Z3",
+     "raw": "O34-Z3",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15:D1*Z1",
+     "raw": "Aa15:D1*Z1",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z3",
+     "raw": "O34:N35-Z3",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "S29-D46-G18-W24:D54",
+     "raw": "S29-D46-G18-W24:D54",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z2",
+     "raw": "O34:N35-Z2",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "[[-\"...\"-]]-N37:O49-Z2",
+     "raw": "[[-\"...\"-]]-N37:O49-Z2",
+     "pos": 12
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 13
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-K4A-?]-[?-D58-?]-[?-D13-?]-[?-Z1-?]-Z4A",
+     "raw": "[?-K4A-?]-[?-D58-?]-[?-D13-?]-[?-Z1-?]-Z4A",
+     "pos": 14
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-G17-?]",
+     "raw": "[?-G17-?]",
+     "pos": 15
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-G7D-?]-[[-\"...\"-]]-N23-[[-\"...\"-]]-N23-[[-\"...\"-]]",
+     "raw": "[?-G7D-?]-[[-\"...\"-]]-N23-[[-\"...\"-]]-N23-[[-\"...\"-]]",
+     "pos": 16
+    },
+    {
+     "kind": "marker",
+     "text": "+lRest der Zeile zerstört+s",
+     "raw": "+lRest der Zeile zerstört+s",
+     "pos": 17
+    }
+   ],
+   "counts": {
+    "word": 13,
+    "lacuna": 2,
+    "null": 1,
+    "marker": 2,
+    "trailer": 0
+   },
+   "wordSlots": 16,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 15
+  },
+  "2|ICADIWxo4ZG3DkNYlC7dqLNbsBg": {
+   "n": 2,
+   "id": "ICADIWxo4ZG3DkNYlC7dqLNbsBg",
+   "entries": [
+    {
+     "kind": "null",
+     "mdc": null,
+     "raw": "NULL",
+     "pos": 0
+    },
+    {
+     "kind": "marker",
+     "text": "+lAnfang der Zeile zerstört+s",
+     "raw": "+lAnfang der Zeile zerstört+s",
+     "pos": 1
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-O34-?]-[?-N35-?]",
+     "raw": "[?-O34-?]-[?-N35-?]",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "U36-A40",
+     "raw": "U36-A40",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "D21",
+     "raw": "D21",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "N16:Z1*N21",
+     "raw": "N16:Z1*N21",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "W19-X1*X1:D21-D21:D21",
+     "raw": "W19-X1*X1:D21-D21:D21",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa56",
+     "raw": "Aa56",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "D46:D21-V6:Z1",
+     "raw": "D46:D21-V6:Z1",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "N35",
+     "raw": "N35",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "Q3:W11-H1-V6",
+     "raw": "Q3:W11-H1-V6",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "D21:D36-X1",
+     "raw": "D21:D36-X1",
+     "pos": 13
+    },
+    {
+     "kind": "word",
+     "mdc": "D21",
+     "raw": "D21",
+     "pos": 14
+    },
+    {
+     "kind": "word",
+     "mdc": "M23-X1:O4",
+     "raw": "M23-X1:O4",
+     "pos": 15
+    },
+    {
+     "kind": "word",
+     "mdc": "E34:N35",
+     "raw": "E34:N35",
+     "pos": 16
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa1:D21",
+     "raw": "Aa1:D21",
+     "pos": 17
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15:N33A-O4:Z2-O49",
+     "raw": "Aa15:N33A-O4:Z2-O49",
+     "pos": 18
+    },
+    {
+     "kind": "word",
+     "mdc": "V71",
+     "raw": "V71",
+     "pos": 19
+    },
+    {
+     "kind": "word",
+     "mdc": "V2:D54-D40:Z9",
+     "raw": "V2:D54-D40:Z9",
+     "pos": 20
+    },
+    {
+     "kind": "word",
+     "mdc": "Y5:N35-M17-M17-D40:Z9*V6-Z1",
+     "raw": "Y5:N35-M17-M17-D40:Z9*V6-Z1",
+     "pos": 21
+    },
+    {
+     "kind": "word",
+     "mdc": "X1:D21-V6-[[-\"...\"-]]",
+     "raw": "X1:D21-V6-[[-\"...\"-]]",
+     "pos": 22
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z2",
+     "raw": "O34:N35-Z2",
+     "pos": 23
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-F35-?]-[?-M17-?]-[?-M17-?]-[[-\"...\"-]]-[?-D21-?]",
+     "raw": "[?-F35-?]-[?-M17-?]-[?-M17-?]-[[-\"...\"-]]-[?-D21-?]",
+     "pos": 24
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 25
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 26
+    },
+    {
+     "kind": "marker",
+     "text": "+lRest der Zeile zerstört+s",
+     "raw": "+lRest der Zeile zerstört+s",
+     "pos": 27
+    }
+   ],
+   "counts": {
+    "word": 22,
+    "lacuna": 3,
+    "null": 1,
+    "marker": 2,
+    "trailer": 0
+   },
+   "wordSlots": 26,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 25
+  },
+  "3|ICADJX7MuA9rDk80l1KcmC24Xdg": {
+   "n": 3,
+   "id": "ICADJX7MuA9rDk80l1KcmC24Xdg",
+   "entries": [
+    {
+     "kind": "null",
+     "mdc": null,
+     "raw": "NULL",
+     "pos": 0
+    },
+    {
+     "kind": "marker",
+     "text": "+lAnfang der Zeile zerstört+s",
+     "raw": "+lAnfang der Zeile zerstört+s",
+     "pos": 1
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 2
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 3
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 4
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 5
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 6
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 7
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 8
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-T14-?]-Z7:Z4",
+     "raw": "[?-T14-?]-Z7:Z4",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "O153C",
+     "raw": "O153C",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa1:D43",
+     "raw": "Aa1:D43",
+     "pos": 13
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15:O4-D21:Z7-D21",
+     "raw": "Aa15:O4-D21:Z7-D21",
+     "pos": 14
+    },
+    {
+     "kind": "word",
+     "mdc": "D4",
+     "raw": "D4",
+     "pos": 15
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z3",
+     "raw": "O34:N35-Z3",
+     "pos": 16
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-N35",
+     "raw": "M17-N35",
+     "pos": 17
+    },
+    {
+     "kind": "word",
+     "mdc": "D1*Z1:D36-Z2",
+     "raw": "D1*Z1:D36-Z2",
+     "pos": 18
+    }
+   ],
+   "counts": {
+    "word": 9,
+    "lacuna": 8,
+    "null": 1,
+    "marker": 1,
+    "trailer": 0
+   },
+   "wordSlots": 18,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 17
+  },
+  "4|ICADJX5i8VB7EUrrsW9TSLOKp9A": {
+   "n": 4,
+   "id": "ICADJX5i8VB7EUrrsW9TSLOKp9A",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "F34:Z1",
+     "raw": "F34:Z1",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "W10:N29-D54",
+     "raw": "W10:N29-D54",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "D2:Z1",
+     "raw": "D2:Z1",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "H6-H6-H6",
+     "raw": "H6-H6-H6",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z3",
+     "raw": "O34:N35-Z3",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "F3A-N5",
+     "raw": "F3A-N5",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 8
+    }
+   ],
+   "counts": {
+    "word": 9,
+    "lacuna": 0,
+    "null": 0,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 9,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 9
+  },
+  "5|ICADJekxui9uwEG9l2oo4rBblvg": {
+   "n": 5,
+   "id": "ICADJekxui9uwEG9l2oo4rBblvg",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "D21:X1-D36:N35",
+     "raw": "D21:X1-D36:N35",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-I9-?]",
+     "raw": "[?-I9-?]",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa1:X1",
+     "raw": "Aa1:X1",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "I10&D36-D21:D54",
+     "raw": "I10&D36-D21:D54",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z2",
+     "raw": "O34:N35-Z2",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "D21",
+     "raw": "D21",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "W10-R36C",
+     "raw": "W10-R36C",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "I10&X1-Z1",
+     "raw": "I10&X1-Z1",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z2",
+     "raw": "O34:N35-Z2",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "G36:D21-Z7:X1",
+     "raw": "G36:D21-Z7:X1",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "D45:D21-Z7:X1",
+     "raw": "D45:D21-Z7:X1",
+     "pos": 11
+    }
+   ],
+   "counts": {
+    "word": 12,
+    "lacuna": 0,
+    "null": 0,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 12,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 12
+  },
+  "6|ICADJZ2gpv22V0HRu0g0ZOG22QU": {
+   "n": 6,
+   "id": "ICADJZ2gpv22V0HRu0g0ZOG22QU",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "V15:Z9-D40:N35",
+     "raw": "V15:Z9-D40:N35",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "D189",
+     "raw": "D189",
+     "pos": 2
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z2",
+     "raw": "O34:N35-Z2",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-M17-?]-[?-G43-?]",
+     "raw": "[?-M17-?]-[?-G43-?]",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-R8-?]-[?-O6-?]-[[-\"...\"-]]-[?-O1-?]",
+     "raw": "[?-R8-?]-[?-O6-?]-[[-\"...\"-]]-[?-O1-?]",
+     "pos": 6
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 7
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 8
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 9
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 10
+    },
+    {
+     "kind": "marker",
+     "text": "+lRest der Zeile zerstört+s",
+     "raw": "+lRest der Zeile zerstört+s",
+     "pos": 11
+    }
+   ],
+   "counts": {
+    "word": 6,
+    "lacuna": 5,
+    "null": 0,
+    "marker": 1,
+    "trailer": 0
+   },
+   "wordSlots": 11,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 11
+  },
+  "7|ICADJZ0n1PCxcEDYkhTg5I8Rj6c": {
+   "n": 7,
+   "id": "ICADJZ0n1PCxcEDYkhTg5I8Rj6c",
+   "entries": [
+    {
+     "kind": "null",
+     "mdc": null,
+     "raw": "NULL",
+     "pos": 0
+    },
+    {
+     "kind": "marker",
+     "text": "+lAnfang der Zeile zerstört+s",
+     "raw": "+lAnfang der Zeile zerstört+s",
+     "pos": 1
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 2
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 3
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-S14-?]-N33:N33",
+     "raw": "[?-S14-?]-N33:N33",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "V28-M17-U9:M33",
+     "raw": "V28-M17-U9:M33",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "G36:Z2-D21",
+     "raw": "G36:Z2-D21",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "F18:D21",
+     "raw": "F18:D21",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa1:X1",
+     "raw": "Aa1:X1",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "W19",
+     "raw": "W19",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "D36:N37",
+     "raw": "D36:N37",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z3",
+     "raw": "O34:N35-Z3",
+     "pos": 13
+    },
+    {
+     "kind": "word",
+     "mdc": "D21",
+     "raw": "D21",
+     "pos": 14
+    },
+    {
+     "kind": "word",
+     "mdc": "O6-X1:O1",
+     "raw": "O6-X1:O1",
+     "pos": 15
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:W24*Aa1",
+     "raw": "O34:W24*Aa1",
+     "pos": 16
+    },
+    {
+     "kind": "word",
+     "mdc": "N35:X1*Z4",
+     "raw": "N35:X1*Z4",
+     "pos": 17
+    },
+    {
+     "kind": "word",
+     "mdc": "V28-Aa5A-Q3",
+     "raw": "V28-Aa5A-Q3",
+     "pos": 18
+    },
+    {
+     "kind": "word",
+     "mdc": "S34",
+     "raw": "S34",
+     "pos": 19
+    },
+    {
+     "kind": "word",
+     "mdc": "V71",
+     "raw": "V71",
+     "pos": 20
+    },
+    {
+     "kind": "word",
+     "mdc": "S29-Aa30",
+     "raw": "S29-Aa30",
+     "pos": 21
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-N35",
+     "raw": "M17-N35",
+     "pos": 22
+    },
+    {
+     "kind": "word",
+     "mdc": "U36",
+     "raw": "U36",
+     "pos": 23
+    },
+    {
+     "kind": "word",
+     "mdc": "A9",
+     "raw": "A9",
+     "pos": 24
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 25
+    },
+    {
+     "kind": "word",
+     "mdc": "D28:X1",
+     "raw": "D28:X1",
+     "pos": 26
+    },
+    {
+     "kind": "word",
+     "mdc": "A9",
+     "raw": "A9",
+     "pos": 27
+    },
+    {
+     "kind": "word",
+     "mdc": "U22:X1",
+     "raw": "U22:X1",
+     "pos": 28
+    },
+    {
+     "kind": "word",
+     "mdc": "N35-G3-Y1",
+     "raw": "N35-G3-Y1",
+     "pos": 29
+    }
+   ],
+   "counts": {
+    "word": 25,
+    "lacuna": 3,
+    "null": 1,
+    "marker": 1,
+    "trailer": 0
+   },
+   "wordSlots": 29,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 28
+  },
+  "8|ICADJcjYwstxL0j9tJeNZxHtv90": {
+   "n": 8,
+   "id": "ICADJcjYwstxL0j9tJeNZxHtv90",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "F35-Z7:Z4",
+     "raw": "F35-Z7:Z4",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "S29",
+     "raw": "S29",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15:V6*Z1-H6",
+     "raw": "Aa15:V6*Z1-H6",
+     "pos": 2
+    }
+   ],
+   "counts": {
+    "word": 3,
+    "lacuna": 0,
+    "null": 0,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 3,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 3
+  },
+  "9|ICADJXGnTtfRWkj9h8lbx5Obgn4": {
+   "n": 9,
+   "id": "ICADJXGnTtfRWkj9h8lbx5Obgn4",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "S29-N28:D36-N35",
+     "raw": "S29-N28:D36-N35",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "V28-Aa5A-Q3",
+     "raw": "V28-Aa5A-Q3",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "S34",
+     "raw": "S34",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "D21",
+     "raw": "D21",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "O34",
+     "raw": "O34",
+     "pos": 5
+    }
+   ],
+   "counts": {
+    "word": 6,
+    "lacuna": 0,
+    "null": 0,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 6,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 6
+  },
+  "10|ICADKaHv1Wic9EQOrsVpptJmans": {
+   "n": 10,
+   "id": "ICADKaHv1Wic9EQOrsVpptJmans",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "D36:O34-X1",
+     "raw": "D36:O34-X1",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "F20&N35",
+     "raw": "F20&N35",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "O6-R8-X1:O1-Z3",
+     "raw": "O6-R8-X1:O1-Z3",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa1:Aa15-D35:X1*O1-Z3",
+     "raw": "Aa1:Aa15-D35:X1*O1-Z3",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "M12-G43-[?-R3A-?]-Z2",
+     "raw": "M12-G43-[?-R3A-?]-Z2",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-G17-?]",
+     "raw": "[?-G17-?]",
+     "pos": 6
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 7
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 8
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 9
+    },
+    {
+     "kind": "marker",
+     "text": "+lRest der Zeile zerstört+s",
+     "raw": "+lRest der Zeile zerstört+s",
+     "pos": 10
+    }
+   ],
+   "counts": {
+    "word": 7,
+    "lacuna": 3,
+    "null": 0,
+    "marker": 1,
+    "trailer": 0
+   },
+   "wordSlots": 10,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 9
+  },
+  "11|ICADMGqjwNrMuE0NjsFH8ButoKk": {
+   "n": 11,
+   "id": "ICADMGqjwNrMuE0NjsFH8ButoKk",
+   "entries": [
+    {
+     "kind": "marker",
+     "text": "+lAnfang der Zeile zerstört+s",
+     "raw": "+lAnfang der Zeile zerstört+s",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-S29-G43-Z4:F44",
+     "raw": "M17-S29-G43-Z4:F44",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "M23-M23",
+     "raw": "M23-M23",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "D21:D36-X1",
+     "raw": "D21:D36-X1",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "N35",
+     "raw": "N35",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "R8-R8-R8",
+     "raw": "R8-R8-R8",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "I12-I12-I12",
+     "raw": "I12-I12-I12",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "N29*W24:D40-Z9",
+     "raw": "N29*W24:D40-Z9",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "N35:M3-Aa1*X1:D40-Z9",
+     "raw": "N35:M3-Aa1*X1:D40-Z9",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "S34",
+     "raw": "S34",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "U29A",
+     "raw": "U29A",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "S29",
+     "raw": "S29",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "F18:D21",
+     "raw": "F18:D21",
+     "pos": 13
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa1:X1",
+     "raw": "Aa1:X1",
+     "pos": 14
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 15
+    },
+    {
+     "kind": "word",
+     "mdc": "F35",
+     "raw": "F35",
+     "pos": 16
+    },
+    {
+     "kind": "word",
+     "mdc": "D21:F40",
+     "raw": "D21:F40",
+     "pos": 17
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z3",
+     "raw": "O34:N35-Z3",
+     "pos": 18
+    },
+    {
+     "kind": "word",
+     "mdc": "D21",
+     "raw": "D21",
+     "pos": 19
+    },
+    {
+     "kind": "word",
+     "mdc": "O44",
+     "raw": "O44",
+     "pos": 20
+    },
+    {
+     "kind": "word",
+     "mdc": "A9",
+     "raw": "A9",
+     "pos": 21
+    },
+    {
+     "kind": "word",
+     "mdc": "G36:X1-D21",
+     "raw": "G36:X1-D21",
+     "pos": 22
+    },
+    {
+     "kind": "word",
+     "mdc": "R11-R11-Z7:X1",
+     "raw": "R11-R11-Z7:X1",
+     "pos": 23
+    },
+    {
+     "kind": "word",
+     "mdc": "T28:D21",
+     "raw": "T28:D21",
+     "pos": 24
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 25
+    },
+    {
+     "kind": "word",
+     "mdc": "V71",
+     "raw": "V71",
+     "pos": 26
+    },
+    {
+     "kind": "word",
+     "mdc": "F32:D21-D46-A17-Z2",
+     "raw": "F32:D21-D46-A17-Z2",
+     "pos": 27
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 28
+    },
+    {
+     "kind": "word",
+     "mdc": "I10&X1-N17",
+     "raw": "I10&X1-N17",
+     "pos": 29
+    }
+   ],
+   "counts": {
+    "word": 29,
+    "lacuna": 0,
+    "null": 0,
+    "marker": 1,
+    "trailer": 0
+   },
+   "wordSlots": 29,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 29
+  },
+  "12|ICADMSb6Ov8xrUQTgZapi6lnmGs": {
+   "n": 12,
+   "id": "ICADMSb6Ov8xrUQTgZapi6lnmGs",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "V71",
+     "raw": "V71",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "D189-Y1",
+     "raw": "D189-Y1",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "F35",
+     "raw": "F35",
+     "pos": 2
+    }
+   ],
+   "counts": {
+    "word": 3,
+    "lacuna": 0,
+    "null": 0,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 3,
+   "glyphsArtificiallyArranged": false,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 3
+  },
+  "13|ICADMVOQbWKIAEOEoZzlwojcnJw": {
+   "n": 13,
+   "id": "ICADMVOQbWKIAEOEoZzlwojcnJw",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "W10:N29-D54",
+     "raw": "W10:N29-D54",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "O34",
+     "raw": "O34",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "F34:Z1",
+     "raw": "F34:Z1",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "N35",
+     "raw": "N35",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "A6-Z2",
+     "raw": "A6-Z2",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "W24:Z1",
+     "raw": "W24:Z1",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "O196-O196",
+     "raw": "O196-O196",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "M138",
+     "raw": "M138",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "M15",
+     "raw": "M15",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-W19-?]-[[-\"...\"-]]",
+     "raw": "[?-W19-?]-[[-\"...\"-]]",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-O34-?]-N35",
+     "raw": "[?-O34-?]-N35",
+     "pos": 11
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 12
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 13
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 14
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 15
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 16
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 17
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 18
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 19
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 20
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 21
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 22
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 23
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 24
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 25
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 26
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 27
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 28
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 29
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 30
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 31
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 32
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 33
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 34
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 35
+    },
+    {
+     "kind": "null",
+     "mdc": null,
+     "raw": "NULL",
+     "pos": 36
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-O34-?]-[[-\"...\"-]]-[?-Q3-?]",
+     "raw": "[?-O34-?]-[[-\"...\"-]]-[?-Q3-?]",
+     "pos": 37
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-D4-?]",
+     "raw": "[?-D4-?]",
+     "pos": 38
+    },
+    {
+     "kind": "word",
+     "mdc": "S29-S3-Z3",
+     "raw": "S29-S3-Z3",
+     "pos": 39
+    },
+    {
+     "kind": "word",
+     "mdc": "V77",
+     "raw": "V77",
+     "pos": 40
+    },
+    {
+     "kind": "word",
+     "mdc": "R8-Aa27-R8-Aa27",
+     "raw": "R8-Aa27-R8-Aa27",
+     "pos": 41
+    },
+    {
+     "kind": "word",
+     "mdc": "I10&N35-I9-A53-Z3",
+     "raw": "I10&N35-I9-A53-Z3",
+     "pos": 42
+    },
+    {
+     "kind": "word",
+     "mdc": "S3",
+     "raw": "S3",
+     "pos": 43
+    },
+    {
+     "kind": "word",
+     "mdc": "G43-X1:X1-A53",
+     "raw": "G43-X1:X1-A53",
+     "pos": 44
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z2",
+     "raw": "O34:N35-Z2",
+     "pos": 45
+    }
+   ],
+   "counts": {
+    "word": 21,
+    "lacuna": 24,
+    "null": 1,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 46,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 45
+  },
+  "14|ICADMfiDZ3GQW0QzugeYAuobq9I": {
+   "n": 14,
+   "id": "ICADMfiDZ3GQW0QzugeYAuobq9I",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "Aa15:Z7*X1",
+     "raw": "Aa15:Z7*X1",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "Z7:X1",
+     "raw": "Z7:X1",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "P6-O34:D36-D54",
+     "raw": "P6-O34:D36-D54",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "D33:W24*X1-A310",
+     "raw": "D33:W24*X1-A310",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "S3",
+     "raw": "S3",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "M23-X1-L2-X1",
+     "raw": "M23-X1-L2-X1",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "<-Q3-X1-V4-E23:Aa15-M17-M17-S29-S34-I10&X1-N17:Q3*X1-V28-U6-M17-M17->",
+     "raw": "<-Q3-X1-V4-E23:Aa15-M17-M17-S29-S34-I10&X1-N17:Q3*X1-V28-U6-M17-M17->",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "R8-O4:D21-D54",
+     "raw": "R8-O4:D21-D54",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "V30-F35-F35-F35",
+     "raw": "V30-F35-F35-F35",
+     "pos": 8
+    }
+   ],
+   "counts": {
+    "word": 9,
+    "lacuna": 0,
+    "null": 0,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 9,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 9
+  },
+  "15|ICADMeSyCub5vUNFpOP0vty8L44": {
+   "n": 15,
+   "id": "ICADMeSyCub5vUNFpOP0vty8L44",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "V31-G1-A2",
+     "raw": "V31-G1-A2",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "Z7:X1",
+     "raw": "Z7:X1",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "V10",
+     "raw": "V10",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "<-Q3-X1-V4-E23:Aa15-M17-M17-S29->",
+     "raw": "<-Q3-X1-V4-E23:Aa15-M17-M17-S29->",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa27",
+     "raw": "Aa27",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "W24:Z1",
+     "raw": "W24:Z1",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "D10-X1:O49",
+     "raw": "D10-X1:O49",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "P4:D36",
+     "raw": "P4:D36",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "Q3:Z7",
+     "raw": "Q3:Z7",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "<-Q3-X1-V4-E23:Aa15-M17-M17-S29->",
+     "raw": "<-Q3-X1-V4-E23:Aa15-M17-M17-S29->",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "[[-\"...\"-]]-Z9:D40",
+     "raw": "[[-\"...\"-]]-Z9:D40",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "[[-\"...\"-]]-X1-[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]-X1-[[-\"...\"-]]",
+     "pos": 13
+    },
+    {
+     "kind": "marker",
+     "text": "+lRest der Zeile zerstört+s",
+     "raw": "+lRest der Zeile zerstört+s",
+     "pos": 14
+    }
+   ],
+   "counts": {
+    "word": 14,
+    "lacuna": 0,
+    "null": 0,
+    "marker": 1,
+    "trailer": 0
+   },
+   "wordSlots": 14,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 14
+  },
+  "16|ICICROzQCgJQLEn9gW2NI3vWK88": {
+   "n": 16,
+   "id": "ICICROzQCgJQLEn9gW2NI3vWK88",
+   "entries": [
+    {
+     "kind": "null",
+     "mdc": null,
+     "raw": "NULL",
+     "pos": 0
+    },
+    {
+     "kind": "marker",
+     "text": "+lAnfang der Zeile zerstört+s",
+     "raw": "+lAnfang der Zeile zerstört+s",
+     "pos": 1
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 2
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 3
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 4
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 5
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "[[-\"...\"-]]-O1:O49",
+     "raw": "[[-\"...\"-]]-O1:O49",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "D2:Z1",
+     "raw": "D2:Z1",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "V10",
+     "raw": "V10",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "T18-S29",
+     "raw": "T18-S29",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "D33:W24*Z1-A310-A21A",
+     "raw": "D33:W24*Z1-A310-A21A",
+     "pos": 13
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-Q3:W24",
+     "raw": "M17-Q3:W24",
+     "pos": 14
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 15
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:Q3*O50",
+     "raw": "O34:Q3*O50",
+     "pos": 16
+    },
+    {
+     "kind": "word",
+     "mdc": "Z1:Z1-Z1",
+     "raw": "Z1:Z1-Z1",
+     "pos": 17
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15:T28-D21:N5*O1",
+     "raw": "Aa15:T28-D21:N5*O1",
+     "pos": 18
+    },
+    {
+     "kind": "word",
+     "mdc": "V77",
+     "raw": "V77",
+     "pos": 19
+    },
+    {
+     "kind": "word",
+     "mdc": "D4",
+     "raw": "D4",
+     "pos": 20
+    },
+    {
+     "kind": "word",
+     "mdc": "D21:D36-X1",
+     "raw": "D21:D36-X1",
+     "pos": 21
+    },
+    {
+     "kind": "word",
+     "mdc": "H6-H6-H6-W10",
+     "raw": "H6-H6-H6-W10",
+     "pos": 22
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15:D53",
+     "raw": "Aa15:D53",
+     "pos": 23
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z3",
+     "raw": "O34:N35-Z3",
+     "pos": 24
+    }
+   ],
+   "counts": {
+    "word": 18,
+    "lacuna": 5,
+    "null": 1,
+    "marker": 1,
+    "trailer": 0
+   },
+   "wordSlots": 24,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 23
+  },
+  "17|ICICREmp7vbdDUfrl1O2u8zjcl4": {
+   "n": 17,
+   "id": "ICICREmp7vbdDUfrl1O2u8zjcl4",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "D4:X1*Z4",
+     "raw": "D4:X1*Z4",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z3",
+     "raw": "O34:N35-Z3",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "D1-D56",
+     "raw": "D1-D56",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "G43-X1:X1-A53",
+     "raw": "G43-X1:X1-A53",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "S3",
+     "raw": "S3",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "D29-A40-\"var\"",
+     "raw": "D29-A40-\"var\"",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z2",
+     "raw": "O34:N35-Z2",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "W19-M17",
+     "raw": "W19-M17",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "D4",
+     "raw": "D4",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "S3",
+     "raw": "S3",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "Z3-R8",
+     "raw": "Z3-R8",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "N24:N24-N24",
+     "raw": "N24:N24-N24",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 13
+    },
+    {
+     "kind": "word",
+     "mdc": "W4-Z3",
+     "raw": "W4-Z3",
+     "pos": 14
+    },
+    {
+     "kind": "word",
+     "mdc": "D1:Z1",
+     "raw": "D1:Z1",
+     "pos": 15
+    },
+    {
+     "kind": "word",
+     "mdc": "T76-N5:Z2",
+     "raw": "T76-N5:Z2",
+     "pos": 16
+    },
+    {
+     "kind": "word",
+     "mdc": "V77",
+     "raw": "V77",
+     "pos": 17
+    },
+    {
+     "kind": "word",
+     "mdc": "O4:N5",
+     "raw": "O4:N5",
+     "pos": 18
+    },
+    {
+     "kind": "word",
+     "mdc": "N35",
+     "raw": "N35",
+     "pos": 19
+    },
+    {
+     "kind": "word",
+     "mdc": "N28:D36",
+     "raw": "N28:D36",
+     "pos": 20
+    },
+    {
+     "kind": "word",
+     "mdc": "V71",
+     "raw": "V71",
+     "pos": 21
+    },
+    {
+     "kind": "word",
+     "mdc": "G1-Z4",
+     "raw": "G1-Z4",
+     "pos": 22
+    },
+    {
+     "kind": "word",
+     "mdc": "O4:N5",
+     "raw": "O4:N5",
+     "pos": 23
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 24
+    },
+    {
+     "kind": "word",
+     "mdc": "V10",
+     "raw": "V10",
+     "pos": 25
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 26
+    }
+   ],
+   "counts": {
+    "word": 27,
+    "lacuna": 0,
+    "null": 0,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 27,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 27
+  },
+  "18|ICADSThl3eSjuUx7pcVRMzmSIYU": {
+   "n": 18,
+   "id": "ICADSThl3eSjuUx7pcVRMzmSIYU",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "Aa56-Z7:X1",
+     "raw": "Aa56-Z7:X1",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "Z7:X1",
+     "raw": "Z7:X1",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "F31-S29",
+     "raw": "F31-S29",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-S123-?]-A40-\"var\"",
+     "raw": "[?-S123-?]-A40-\"var\"",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa1:D43",
+     "raw": "Aa1:D43",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "N35",
+     "raw": "N35",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "M23-X1-L2-X1",
+     "raw": "M23-X1-L2-X1",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "<1-Q3-X1-[?-V4-?]-[[-\"...\"-]]-[?-Aa15-?]-[[-\"...\"-]]-0>",
+     "raw": "<1-Q3-X1-[?-V4-?]-[[-\"...\"-]]-[?-Aa15-?]-[[-\"...\"-]]-0>",
+     "pos": 7
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 8
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 9
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 10
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 11
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 12
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 13
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 14
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 15
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 16
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 17
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 18
+    },
+    {
+     "kind": "null",
+     "mdc": null,
+     "raw": "NULL",
+     "pos": 19
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 20
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 21
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-A51-?]-S29",
+     "raw": "[?-A51-?]-S29",
+     "pos": 22
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa56",
+     "raw": "Aa56",
+     "pos": 23
+    },
+    {
+     "kind": "word",
+     "mdc": "S40-Aa15:S12",
+     "raw": "S40-Aa15:S12",
+     "pos": 24
+    },
+    {
+     "kind": "word",
+     "mdc": "V23A",
+     "raw": "V23A",
+     "pos": 25
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 26
+    },
+    {
+     "kind": "word",
+     "mdc": "O29:X1*O1",
+     "raw": "O29:X1*O1",
+     "pos": 27
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 28
+    },
+    {
+     "kind": "word",
+     "mdc": "N35",
+     "raw": "N35",
+     "pos": 29
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa11",
+     "raw": "Aa11",
+     "pos": 30
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa56",
+     "raw": "Aa56",
+     "pos": 31
+    },
+    {
+     "kind": "word",
+     "mdc": "D21:Z2-O1:O49",
+     "raw": "D21:Z2-O1:O49",
+     "pos": 32
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 33
+    },
+    {
+     "kind": "word",
+     "mdc": "D2:Z1",
+     "raw": "D2:Z1",
+     "pos": 34
+    },
+    {
+     "kind": "word",
+     "mdc": "V10",
+     "raw": "V10",
+     "pos": 35
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 36
+    },
+    {
+     "kind": "word",
+     "mdc": "R4",
+     "raw": "R4",
+     "pos": 37
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 38
+    },
+    {
+     "kind": "word",
+     "mdc": "D58-O1",
+     "raw": "D58-O1",
+     "pos": 39
+    },
+    {
+     "kind": "word",
+     "mdc": "D251:D21",
+     "raw": "D251:D21",
+     "pos": 40
+    },
+    {
+     "kind": "word",
+     "mdc": "V77",
+     "raw": "V77",
+     "pos": 41
+    },
+    {
+     "kind": "word",
+     "mdc": "O153C-Z3",
+     "raw": "O153C-Z3",
+     "pos": 42
+    },
+    {
+     "kind": "word",
+     "mdc": "W24:Z1",
+     "raw": "W24:Z1",
+     "pos": 43
+    },
+    {
+     "kind": "word",
+     "mdc": "R8A",
+     "raw": "R8A",
+     "pos": 44
+    },
+    {
+     "kind": "word",
+     "mdc": "N24:N24-N24",
+     "raw": "N24:N24-N24",
+     "pos": 45
+    }
+   ],
+   "counts": {
+    "word": 32,
+    "lacuna": 13,
+    "null": 1,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 46,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 45
+  },
+  "19|ICADST2m1ZJLLUgXjWwuOXJ5Gm4": {
+   "n": 19,
+   "id": "ICADST2m1ZJLLUgXjWwuOXJ5Gm4",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "M17-D21",
+     "raw": "M17-D21",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-D21:I9",
+     "raw": "M17-D21:I9",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa1:Q3",
+     "raw": "Aa1:Q3",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "W4-Z2",
+     "raw": "W4-Z2",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "G36:D21-Z2",
+     "raw": "G36:D21-Z2",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "I24",
+     "raw": "I24",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "R8",
+     "raw": "R8",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa56",
+     "raw": "Aa56",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "W15-X1:O1",
+     "raw": "W15-X1:O1",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "A51-S29",
+     "raw": "A51-S29",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "D21:Aa18",
+     "raw": "D21:Aa18",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "O1:Z1",
+     "raw": "O1:Z1",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 13
+    },
+    {
+     "kind": "word",
+     "mdc": "P1",
+     "raw": "P1",
+     "pos": 14
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z3",
+     "raw": "O34:N35-Z3",
+     "pos": 15
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15:Z7*X1",
+     "raw": "Aa15:Z7*X1",
+     "pos": 16
+    },
+    {
+     "kind": "word",
+     "mdc": "Z7:X1",
+     "raw": "Z7:X1",
+     "pos": 17
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N28-D40",
+     "raw": "O34:N28-D40",
+     "pos": 18
+    },
+    {
+     "kind": "word",
+     "mdc": "O153C",
+     "raw": "O153C",
+     "pos": 19
+    },
+    {
+     "kind": "word",
+     "mdc": "A51-S29",
+     "raw": "A51-S29",
+     "pos": 20
+    },
+    {
+     "kind": "word",
+     "mdc": "S3",
+     "raw": "S3",
+     "pos": 21
+    },
+    {
+     "kind": "word",
+     "mdc": "R8-O4:D21-D54",
+     "raw": "R8-O4:D21-D54",
+     "pos": 22
+    },
+    {
+     "kind": "word",
+     "mdc": "V30-F35-F35-F35",
+     "raw": "V30-F35-F35-F35",
+     "pos": 23
+    },
+    {
+     "kind": "word",
+     "mdc": "F18:D21",
+     "raw": "F18:D21",
+     "pos": 24
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z3",
+     "raw": "O34:N35-Z3",
+     "pos": 25
+    }
+   ],
+   "counts": {
+    "word": 26,
+    "lacuna": 0,
+    "null": 0,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 26,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 26
+  },
+  "20|ICADSQEnRpsLHEceiw17p189lOM": {
+   "n": 20,
+   "id": "ICADSQEnRpsLHEceiw17p189lOM",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "D21",
+     "raw": "D21",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "D21:D36-X1",
+     "raw": "D21:D36-X1",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "S32-G1-A1",
+     "raw": "S32-G1-A1",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "Z7:X1",
+     "raw": "Z7:X1",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "O153C",
+     "raw": "O153C",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "V13:N35",
+     "raw": "V13:N35",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 6
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 7
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "D21",
+     "raw": "D21",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "[[-\"...\"-]]-D12-[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]-D12-[[-\"...\"-]]",
+     "pos": 10
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 11
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 12
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 13
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 14
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 15
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 16
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 17
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 18
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 19
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 20
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 21
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 22
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 23
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 24
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 25
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 26
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 27
+    },
+    {
+     "kind": "null",
+     "mdc": null,
+     "raw": "NULL",
+     "pos": 28
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 29
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 30
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 31
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 32
+    },
+    {
+     "kind": "word",
+     "mdc": "[[-\"...\"-]]-S5",
+     "raw": "[[-\"...\"-]]-S5",
+     "pos": 33
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 34
+    },
+    {
+     "kind": "word",
+     "mdc": "D2:Z1-D1:Z1",
+     "raw": "D2:Z1-D1:Z1",
+     "pos": 35
+    },
+    {
+     "kind": "word",
+     "mdc": "O153C",
+     "raw": "O153C",
+     "pos": 36
+    },
+    {
+     "kind": "word",
+     "mdc": "V13:N35",
+     "raw": "V13:N35",
+     "pos": 37
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 38
+    },
+    {
+     "kind": "word",
+     "mdc": "F44",
+     "raw": "F44",
+     "pos": 39
+    },
+    {
+     "kind": "word",
+     "mdc": "S3",
+     "raw": "S3",
+     "pos": 40
+    },
+    {
+     "kind": "word",
+     "mdc": "G36:D21-X1:X1-I12-I12",
+     "raw": "G36:D21-X1:X1-I12-I12",
+     "pos": 41
+    },
+    {
+     "kind": "word",
+     "mdc": "E34:N35",
+     "raw": "E34:N35",
+     "pos": 42
+    },
+    {
+     "kind": "word",
+     "mdc": "D2:Z1-D1:Z1",
+     "raw": "D2:Z1-D1:Z1",
+     "pos": 43
+    },
+    {
+     "kind": "word",
+     "mdc": "O153C-Z3",
+     "raw": "O153C-Z3",
+     "pos": 44
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-G43",
+     "raw": "M17-G43",
+     "pos": 45
+    },
+    {
+     "kind": "word",
+     "mdc": "S5",
+     "raw": "S5",
+     "pos": 46
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa56-D2:F34",
+     "raw": "Aa56-D2:F34",
+     "pos": 47
+    },
+    {
+     "kind": "word",
+     "mdc": "D21:D21-D21",
+     "raw": "D21:D21-D21",
+     "pos": 48
+    },
+    {
+     "kind": "word",
+     "mdc": "M36A-D21:N35-X1:Z4",
+     "raw": "M36A-D21:N35-X1:Z4",
+     "pos": 49
+    },
+    {
+     "kind": "word",
+     "mdc": "Q3:O34-D46-N8",
+     "raw": "Q3:O34-D46-N8",
+     "pos": 50
+    },
+    {
+     "kind": "word",
+     "mdc": "U36-G5",
+     "raw": "U36-G5",
+     "pos": 51
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 52
+    },
+    {
+     "kind": "word",
+     "mdc": "P1",
+     "raw": "P1",
+     "pos": 53
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 54
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 55
+    },
+    {
+     "kind": "word",
+     "mdc": "O6",
+     "raw": "O6",
+     "pos": 56
+    },
+    {
+     "kind": "word",
+     "mdc": "Q3:X1-V28",
+     "raw": "Q3:X1-V28",
+     "pos": 57
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa56-M3",
+     "raw": "Aa56-M3",
+     "pos": 58
+    },
+    {
+     "kind": "word",
+     "mdc": "D4:N35",
+     "raw": "D4:N35",
+     "pos": 59
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 60
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-D12-A53",
+     "raw": "M17-D12-A53",
+     "pos": 61
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 62
+    },
+    {
+     "kind": "word",
+     "mdc": "N35",
+     "raw": "N35",
+     "pos": 63
+    },
+    {
+     "kind": "word",
+     "mdc": "D58-S29-D54:Z1",
+     "raw": "D58-S29-D54:Z1",
+     "pos": 64
+    },
+    {
+     "kind": "word",
+     "mdc": "M23-A43",
+     "raw": "M23-A43",
+     "pos": 65
+    },
+    {
+     "kind": "word",
+     "mdc": "D21",
+     "raw": "D21",
+     "pos": 66
+    },
+    {
+     "kind": "word",
+     "mdc": "O6-R8-X1:O49",
+     "raw": "O6-R8-X1:O49",
+     "pos": 67
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa1:I9-X1",
+     "raw": "Aa1:I9-X1",
+     "pos": 68
+    },
+    {
+     "kind": "word",
+     "mdc": "O42:N35",
+     "raw": "O42:N35",
+     "pos": 69
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 70
+    },
+    {
+     "kind": "word",
+     "mdc": "O44",
+     "raw": "O44",
+     "pos": 71
+    },
+    {
+     "kind": "word",
+     "mdc": "A9",
+     "raw": "A9",
+     "pos": 72
+    },
+    {
+     "kind": "word",
+     "mdc": "G36:X1-D21",
+     "raw": "G36:X1-D21",
+     "pos": 73
+    }
+   ],
+   "counts": {
+    "word": 50,
+    "lacuna": 23,
+    "null": 1,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 74,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 73
+  },
+  "21|ICADUIGb3bcAeUtJi9XoDLPrhHA": {
+   "n": 21,
+   "id": "ICADUIGb3bcAeUtJi9XoDLPrhHA",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "Aa15:Z7*X1",
+     "raw": "Aa15:Z7*X1",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "Z7:X1",
+     "raw": "Z7:X1",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "D21:D36-X1",
+     "raw": "D21:D36-X1",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15:Z1*D2-N1",
+     "raw": "Aa15:Z1*D2-N1",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "N35",
+     "raw": "N35",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "Q3",
+     "raw": "Q3",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "O38:X1",
+     "raw": "O38:X1",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "N35:X1*Z4",
+     "raw": "N35:X1*Z4",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "G17-O32",
+     "raw": "G17-O32",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "S36-Z3",
+     "raw": "S36-Z3",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-Q3:W24",
+     "raw": "M17-Q3:W24",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa56-D36-T14-T14-T14-[?-N35-?]",
+     "raw": "Aa56-D36-T14-T14-T14-[?-N35-?]",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "S5",
+     "raw": "S5",
+     "pos": 13
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-Q3-?]-W24",
+     "raw": "[?-Q3-?]-W24",
+     "pos": 14
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 15
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 16
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 17
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 18
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 19
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 20
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 21
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 22
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 23
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 24
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 25
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 26
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 27
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 28
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 29
+    },
+    {
+     "kind": "null",
+     "mdc": null,
+     "raw": "NULL",
+     "pos": 30
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 31
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 32
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 33
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 34
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-M15-?]",
+     "raw": "[?-M15-?]",
+     "pos": 35
+    },
+    {
+     "kind": "null",
+     "mdc": null,
+     "raw": "NULL",
+     "pos": 36
+    },
+    {
+     "kind": "null",
+     "mdc": null,
+     "raw": "NULL",
+     "pos": 37
+    },
+    {
+     "kind": "word",
+     "mdc": "D2:Z1",
+     "raw": "D2:Z1",
+     "pos": 38
+    },
+    {
+     "kind": "word",
+     "mdc": "D36:X1-F18:D41",
+     "raw": "D36:X1-F18:D41",
+     "pos": 39
+    },
+    {
+     "kind": "word",
+     "mdc": "S29",
+     "raw": "S29",
+     "pos": 40
+    },
+    {
+     "kind": "word",
+     "mdc": "R15",
+     "raw": "R15",
+     "pos": 41
+    },
+    {
+     "kind": "word",
+     "mdc": "P4:D36",
+     "raw": "P4:D36",
+     "pos": 42
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 43
+    },
+    {
+     "kind": "word",
+     "mdc": "Q3:Z7",
+     "raw": "Q3:Z7",
+     "pos": 44
+    },
+    {
+     "kind": "word",
+     "mdc": "G14-V30-I12-V30",
+     "raw": "G14-V30-I12-V30",
+     "pos": 45
+    },
+    {
+     "kind": "word",
+     "mdc": "S29-T3-I10-N8D",
+     "raw": "S29-T3-I10-N8D",
+     "pos": 46
+    },
+    {
+     "kind": "word",
+     "mdc": "S48-S50",
+     "raw": "S48-S50",
+     "pos": 47
+    }
+   ],
+   "counts": {
+    "word": 26,
+    "lacuna": 19,
+    "null": 3,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 48,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 47
+  },
+  "22|ICICRSP7OWK1GEYcgw4c0UMQer8": {
+   "n": 22,
+   "id": "ICICRSP7OWK1GEYcgw4c0UMQer8",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "M36:D21-N35:X1*Z4",
+     "raw": "M36:D21-N35:X1*Z4",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "E34:N35",
+     "raw": "E34:N35",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "N12:N12-N12:N12",
+     "raw": "N12:N12-N12:N12",
+     "pos": 2
+    },
+    {
+     "kind": "null",
+     "mdc": null,
+     "raw": "NULL",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "N37",
+     "raw": "N37",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "F20&N5",
+     "raw": "F20&N5",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "O4:N5",
+     "raw": "O4:N5",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "F31-S29",
+     "raw": "F31-S29",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "R8-F35",
+     "raw": "R8-F35",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "S34",
+     "raw": "S34",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "I10&X1-N35",
+     "raw": "I10&X1-N35",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "R11-R11-U33",
+     "raw": "R11-R11-U33",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa56",
+     "raw": "Aa56",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "W4",
+     "raw": "W4",
+     "pos": 13
+    },
+    {
+     "kind": "word",
+     "mdc": "N28:D36",
+     "raw": "N28:D36",
+     "pos": 14
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 15
+    },
+    {
+     "kind": "word",
+     "mdc": "G7D-N21:N21-N21:N23-N23:N23",
+     "raw": "G7D-N21:N21-N21:N23-N23:N23",
+     "pos": 16
+    },
+    {
+     "kind": "word",
+     "mdc": "T28:F4",
+     "raw": "T28:F4",
+     "pos": 17
+    },
+    {
+     "kind": "word",
+     "mdc": "W19-X1*X1:D21-D21:D21",
+     "raw": "W19-X1*X1:D21-D21:D21",
+     "pos": 18
+    },
+    {
+     "kind": "word",
+     "mdc": "S3",
+     "raw": "S3",
+     "pos": 19
+    },
+    {
+     "kind": "word",
+     "mdc": "N12:N12",
+     "raw": "N12:N12",
+     "pos": 20
+    },
+    {
+     "kind": "null",
+     "mdc": null,
+     "raw": "NULL",
+     "pos": 21
+    },
+    {
+     "kind": "word",
+     "mdc": "M8:X1",
+     "raw": "M8:X1",
+     "pos": 22
+    },
+    {
+     "kind": "word",
+     "mdc": "N5",
+     "raw": "N5",
+     "pos": 23
+    },
+    {
+     "kind": "word",
+     "mdc": "V20:Z1-Z1:Z1-Z1:Z1-Z1:Z1",
+     "raw": "V20:Z1-Z1:Z1-Z1:Z1-Z1:Z1",
+     "pos": 24
+    },
+    {
+     "kind": "word",
+     "mdc": "D4",
+     "raw": "D4",
+     "pos": 25
+    },
+    {
+     "kind": "word",
+     "mdc": "N35",
+     "raw": "N35",
+     "pos": 26
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 27
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-N21:Z7-A53",
+     "raw": "M17-N21:Z7-A53",
+     "pos": 28
+    },
+    {
+     "kind": "word",
+     "mdc": "W24:Z1",
+     "raw": "W24:Z1",
+     "pos": 29
+    },
+    {
+     "kind": "word",
+     "mdc": "N28:D36",
+     "raw": "N28:D36",
+     "pos": 30
+    },
+    {
+     "kind": "word",
+     "mdc": "M23",
+     "raw": "M23",
+     "pos": 31
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 32
+    },
+    {
+     "kind": "word",
+     "mdc": "O42:Q3-D40-S3",
+     "raw": "O42:Q3-D40-S3",
+     "pos": 33
+    },
+    {
+     "kind": "word",
+     "mdc": "A9",
+     "raw": "A9",
+     "pos": 34
+    },
+    {
+     "kind": "word",
+     "mdc": "M23-X1-M17-M17",
+     "raw": "M23-X1-M17-M17",
+     "pos": 35
+    },
+    {
+     "kind": "word",
+     "mdc": "G20",
+     "raw": "G20",
+     "pos": 36
+    },
+    {
+     "kind": "word",
+     "mdc": "X1:I9-Z1",
+     "raw": "X1:I9-Z1",
+     "pos": 37
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 38
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-M17-S29",
+     "raw": "M17-M17-S29",
+     "pos": 39
+    },
+    {
+     "kind": "word",
+     "mdc": "D21",
+     "raw": "D21",
+     "pos": 40
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 41
+    },
+    {
+     "kind": "word",
+     "mdc": "F63:Z1",
+     "raw": "F63:Z1",
+     "pos": 42
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa56",
+     "raw": "Aa56",
+     "pos": 43
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa1*X1:Y1",
+     "raw": "Aa1*X1:Y1",
+     "pos": 44
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 45
+    },
+    {
+     "kind": "word",
+     "mdc": "H2-Z2",
+     "raw": "H2-Z2",
+     "pos": 46
+    },
+    {
+     "kind": "word",
+     "mdc": "[[-\"...\"-]]-[?-D21-?]",
+     "raw": "[[-\"...\"-]]-[?-D21-?]",
+     "pos": 47
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 48
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 49
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 50
+    },
+    {
+     "kind": "null",
+     "mdc": null,
+     "raw": "NULL",
+     "pos": 51
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 52
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 53
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 54
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 55
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 56
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 57
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 58
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 59
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 60
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]-[[-\"...\"-]]-[[*\"...\"*]]-[[-\"...\"-]]-[[*\"...\"*]]-[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]-[[-\"...\"-]]-[[*\"...\"*]]-[[-\"...\"-]]-[[*\"...\"*]]-[[-\"...\"-]]",
+     "pos": 61
+    },
+    {
+     "kind": "word",
+     "mdc": "U22:X1",
+     "raw": "U22:X1",
+     "pos": 62
+    }
+   ],
+   "counts": {
+    "word": 47,
+    "lacuna": 13,
+    "null": 3,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 63,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 62
+  },
+  "23|ICADU7zXVzW6P0sojFizWXZeLYs": {
+   "n": 23,
+   "id": "ICADU7zXVzW6P0sojFizWXZeLYs",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "M17-G43-G20-M17-M17",
+     "raw": "M17-G43-G20-M17-M17",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "D4",
+     "raw": "D4",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "Z7:X1",
+     "raw": "Z7:X1",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "O4:N5-Z3",
+     "raw": "O4:N5-Z3",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-Q3:W24",
+     "raw": "M17-Q3:W24",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "N5",
+     "raw": "N5",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "V20:Z1-Z1:Z1-Z1:Z1-Z1:Z1",
+     "raw": "V20:Z1-Z1:Z1-Z1:Z1-Z1:Z1",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "F20&N5",
+     "raw": "F20&N5",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "N12:N14*X1-N5",
+     "raw": "N12:N14*X1-N5",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa56",
+     "raw": "Aa56",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "W4",
+     "raw": "W4",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "G17",
+     "raw": "G17",
+     "pos": 13
+    },
+    {
+     "kind": "word",
+     "mdc": "O72",
+     "raw": "O72",
+     "pos": 14
+    },
+    {
+     "kind": "word",
+     "mdc": "W24:Z1",
+     "raw": "W24:Z1",
+     "pos": 15
+    },
+    {
+     "kind": "word",
+     "mdc": "M1-X1:O49",
+     "raw": "M1-X1:O49",
+     "pos": 16
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-G43-F40",
+     "raw": "M17-G43-F40",
+     "pos": 17
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z2",
+     "raw": "O34:N35-Z2",
+     "pos": 18
+    }
+   ],
+   "counts": {
+    "word": 19,
+    "lacuna": 0,
+    "null": 0,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 19,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 19
+  },
+  "24|ICADU1ZhgRRYlEiEv8y2SobmhaA": {
+   "n": 24,
+   "id": "ICADU1ZhgRRYlEiEv8y2SobmhaA",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "Aa56-Z7:X1",
+     "raw": "Aa56-Z7:X1",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "Z7:X1",
+     "raw": "Z7:X1",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "V28",
+     "raw": "V28",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "D36:Aa1-Q7",
+     "raw": "D36:Aa1-Q7",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "S29-W11:D21-D41",
+     "raw": "S29-W11:D21-D41",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "V13-I10&Z2",
+     "raw": "V13-I10&Z2",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "V71",
+     "raw": "V71",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "D4",
+     "raw": "D4",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa1:X1",
+     "raw": "Aa1:X1",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "G43-X1:X1-A53",
+     "raw": "G43-X1:X1-A53",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "N35",
+     "raw": "N35",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "D4",
+     "raw": "D4",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 13
+    },
+    {
+     "kind": "word",
+     "mdc": "W4-Z2",
+     "raw": "W4-Z2",
+     "pos": 14
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 15
+    },
+    {
+     "kind": "word",
+     "mdc": "W3",
+     "raw": "W3",
+     "pos": 16
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-Q3:W24",
+     "raw": "M17-Q3:W24",
+     "pos": 17
+    },
+    {
+     "kind": "word",
+     "mdc": "D1:Z1",
+     "raw": "D1:Z1",
+     "pos": 18
+    },
+    {
+     "kind": "word",
+     "mdc": "N12:N14*X1-N5",
+     "raw": "N12:N14*X1-N5",
+     "pos": 19
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 20
+    }
+   ],
+   "counts": {
+    "word": 21,
+    "lacuna": 0,
+    "null": 0,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 21,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 21
+  },
+  "25|ICADU0NqFB2nLkAJqN1VnGjjJmU": {
+   "n": 25,
+   "id": "ICADU0NqFB2nLkAJqN1VnGjjJmU",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "Aa1*X1:Y1",
+     "raw": "Aa1*X1:Y1",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "D4:Z7*X1",
+     "raw": "D4:Z7*X1",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "W4-Z2",
+     "raw": "W4-Z2",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-Q3:W24",
+     "raw": "M17-Q3:W24",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "S126",
+     "raw": "S126",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-G43",
+     "raw": "M17-G43",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:Z1-A1-V30",
+     "raw": "O34:Z1-A1-V30",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "D4",
+     "raw": "D4",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "N14:X1",
+     "raw": "N14:X1",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z3",
+     "raw": "O34:N35-Z3",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "G17",
+     "raw": "G17",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-O6-?]-[?-R8-?]-[[-\"...\"-]]",
+     "raw": "[?-O6-?]-[?-R8-?]-[[-\"...\"-]]",
+     "pos": 13
+    }
+   ],
+   "counts": {
+    "word": 14,
+    "lacuna": 0,
+    "null": 0,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 14,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 14
+  },
+  "26|ICADU4sjeaqMdk1wj8QnTFNvhGA": {
+   "n": 26,
+   "id": "ICADU4sjeaqMdk1wj8QnTFNvhGA",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "[[-\"...\"-]]-X1-[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]-X1-[[-\"...\"-]]",
+     "pos": 0
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 1
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 2
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 3
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 4
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 5
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 6
+    },
+    {
+     "kind": "null",
+     "mdc": null,
+     "raw": "NULL",
+     "pos": 7
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 8
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 9
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 10
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 11
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 12
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 13
+    },
+    {
+     "kind": "word",
+     "mdc": "[[-\"...\"-]]-<0-[?-V4-?]-E23:Aa15-M17-M17-S29-S34-I10&X1-N17:Q3*X1-V28-M17-M17-2>",
+     "raw": "[[-\"...\"-]]-<0-[?-V4-?]-E23:Aa15-M17-M17-S29-S34-I10&X1-N17:Q3*X1-V28-M17-M17-2>",
+     "pos": 14
+    },
+    {
+     "kind": "word",
+     "mdc": "R8-O4:D21-D54",
+     "raw": "R8-O4:D21-D54",
+     "pos": 15
+    },
+    {
+     "kind": "word",
+     "mdc": "V30-F35-F35-F35",
+     "raw": "V30-F35-F35-F35",
+     "pos": 16
+    },
+    {
+     "kind": "word",
+     "mdc": "D1:Z1",
+     "raw": "D1:Z1",
+     "pos": 17
+    },
+    {
+     "kind": "word",
+     "mdc": "M4-X1:Z1",
+     "raw": "M4-X1:Z1",
+     "pos": 18
+    },
+    {
+     "kind": "word",
+     "mdc": "M8A-D36-G17",
+     "raw": "M8A-D36-G17",
+     "pos": 19
+    },
+    {
+     "kind": "word",
+     "mdc": "T8",
+     "raw": "T8",
+     "pos": 20
+    },
+    {
+     "kind": "word",
+     "mdc": "M8A-N5:Z1",
+     "raw": "M8A-N5:Z1",
+     "pos": 21
+    },
+    {
+     "kind": "word",
+     "mdc": "F35-X1:D21",
+     "raw": "F35-X1:D21",
+     "pos": 22
+    },
+    {
+     "kind": "word",
+     "mdc": "O4:N5",
+     "raw": "O4:N5",
+     "pos": 23
+    },
+    {
+     "kind": "word",
+     "mdc": "Z1:Z1-Z1:Z1-Z1",
+     "raw": "Z1:Z1-Z1:Z1-Z1",
+     "pos": 24
+    }
+   ],
+   "counts": {
+    "word": 12,
+    "lacuna": 12,
+    "null": 1,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 25,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 24
+  },
+  "27|ICADUWK4uhIE6Un8pB90FWQdbvI": {
+   "n": 27,
+   "id": "ICADUWK4uhIE6Un8pB90FWQdbvI",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "V23A:M2",
+     "raw": "V23A:M2",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "D21",
+     "raw": "D21",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "D1:Z1",
+     "raw": "D1:Z1",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z3",
+     "raw": "O34:N35-Z3",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "S29-W4",
+     "raw": "S29-W4",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "M12-Z7:Z4-R3-\"var\"-Z2",
+     "raw": "M12-Z7:Z4-R3-\"var\"-Z2",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "S29-N29:D21-D41",
+     "raw": "S29-N29:D21-D41",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "M11:Z2",
+     "raw": "M11:Z2",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "V71",
+     "raw": "V71",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa1*X1:Y1",
+     "raw": "Aa1*X1:Y1",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "X1:Z7-A53",
+     "raw": "X1:Z7-A53",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "N35",
+     "raw": "N35",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "D4:X1*Z4",
+     "raw": "D4:X1*Z4",
+     "pos": 13
+    }
+   ],
+   "counts": {
+    "word": 14,
+    "lacuna": 0,
+    "null": 0,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 14,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 14
+  },
+  "28|ICADUxTyrfXHCEZsiGhfuB95zbo": {
+   "n": 28,
+   "id": "ICADUxTyrfXHCEZsiGhfuB95zbo",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "A6-A6-A6",
+     "raw": "A6-A6-A6",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "W24:Z1",
+     "raw": "W24:Z1",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "O72",
+     "raw": "O72",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa56",
+     "raw": "Aa56",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "D21:Z2-O4:O49",
+     "raw": "D21:Z2-O4:O49",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "D2:Z1",
+     "raw": "D2:Z1",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "V10",
+     "raw": "V10",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "A9",
+     "raw": "A9",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "V31-G1-A1-Z7:X1",
+     "raw": "V31-G1-A1-Z7:X1",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z2",
+     "raw": "O34:N35-Z2",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "R8-U36-O4:D21-D54:V30-F35-F35-F35",
+     "raw": "R8-U36-O4:D21-D54:V30-F35-F35-F35",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa56-O4:D21-Z7-M17-G43",
+     "raw": "Aa56-O4:D21-Z7-M17-G43",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "O44-Z3",
+     "raw": "O44-Z3",
+     "pos": 13
+    },
+    {
+     "kind": "word",
+     "mdc": "A6-Z3",
+     "raw": "A6-Z3",
+     "pos": 14
+    },
+    {
+     "kind": "word",
+     "mdc": "N35",
+     "raw": "N35",
+     "pos": 15
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z2",
+     "raw": "O34:N35-Z2",
+     "pos": 16
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-G17-M17-M17",
+     "raw": "M17-G17-M17-M17",
+     "pos": 17
+    }
+   ],
+   "counts": {
+    "word": 18,
+    "lacuna": 0,
+    "null": 0,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 18,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 18
+  },
+  "29|ICADUQfTh453bkHKuuwbXVuPZDY": {
+   "n": 29,
+   "id": "ICADUQfTh453bkHKuuwbXVuPZDY",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "[?-S29-?]-[[-\"...\"-]]",
+     "raw": "[?-S29-?]-[[-\"...\"-]]",
+     "pos": 0
+    },
+    {
+     "kind": "null",
+     "mdc": null,
+     "raw": "NULL",
+     "pos": 1
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 2
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 3
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 4
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 5
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 6
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 7
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 8
+    }
+   ],
+   "counts": {
+    "word": 1,
+    "lacuna": 7,
+    "null": 1,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 9,
+   "glyphsArtificiallyArranged": false,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 8
+  },
+  "30|ICADUzHslAo300YGsnAlMZxr1rM": {
+   "n": 30,
+   "id": "ICADUzHslAo300YGsnAlMZxr1rM",
+   "entries": [
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "X1-[[-\"...\"-]]",
+     "raw": "X1-[[-\"...\"-]]",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "O44",
+     "raw": "O44",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "A6-S3-R8-O4:D21-D54:V30-F35-F35-F35",
+     "raw": "A6-S3-R8-O4:D21-D54:V30-F35-F35-F35",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "D2:Z1",
+     "raw": "D2:Z1",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa1*X1:Aa15-V9-A40A",
+     "raw": "Aa1*X1:Aa15-V9-A40A",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "D46:X1*Z1",
+     "raw": "D46:X1*Z1",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z3",
+     "raw": "O34:N35-Z3",
+     "pos": 7
+    }
+   ],
+   "counts": {
+    "word": 7,
+    "lacuna": 1,
+    "null": 0,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 8,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 8
+  },
+  "31|ICADU7dfR07rSE3LuuwZEg8bEyE": {
+   "n": 31,
+   "id": "ICADU7dfR07rSE3LuuwZEg8bEyE",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "M17-S29",
+     "raw": "M17-S29",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-D21:Z1*Z1",
+     "raw": "M17-D21:Z1*Z1",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "M23-G43",
+     "raw": "M23-G43",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "E34:N35",
+     "raw": "E34:N35",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "O34",
+     "raw": "O34",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "G17-D36:D36-Z7:Z4",
+     "raw": "G17-D36:D36-Z7:Z4",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "E34:N35-N35-M17-M17-A1-Z2",
+     "raw": "E34:N35-N35-M17-M17-A1-Z2",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "N35:X1*Z4",
+     "raw": "N35:X1*Z4",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z3",
+     "raw": "O34:N35-Z3",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "R15-D58-A1",
+     "raw": "R15-D58-A1",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "S29-P6-D36:D54",
+     "raw": "S29-P6-D36:D54",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "W19-X1:X1",
+     "raw": "W19-X1:X1",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "O153C",
+     "raw": "O153C",
+     "pos": 13
+    },
+    {
+     "kind": "word",
+     "mdc": "X1:W24",
+     "raw": "X1:W24",
+     "pos": 14
+    },
+    {
+     "kind": "word",
+     "mdc": "S3",
+     "raw": "S3",
+     "pos": 15
+    },
+    {
+     "kind": "word",
+     "mdc": "R8-O4:D21-D54",
+     "raw": "R8-O4:D21-D54",
+     "pos": 16
+    },
+    {
+     "kind": "word",
+     "mdc": "V30-F35-F35-F35",
+     "raw": "V30-F35-F35-F35",
+     "pos": 17
+    },
+    {
+     "kind": "word",
+     "mdc": "D21",
+     "raw": "D21",
+     "pos": 18
+    },
+    {
+     "kind": "word",
+     "mdc": "D21:D36-X1",
+     "raw": "D21:D36-X1",
+     "pos": 19
+    },
+    {
+     "kind": "word",
+     "mdc": "E34:N35-N35",
+     "raw": "E34:N35-N35",
+     "pos": 20
+    },
+    {
+     "kind": "word",
+     "mdc": "O34",
+     "raw": "O34",
+     "pos": 21
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 22
+    },
+    {
+     "kind": "word",
+     "mdc": "O1:Z1",
+     "raw": "O1:Z1",
+     "pos": 23
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z2",
+     "raw": "O34:N35-Z2",
+     "pos": 24
+    }
+   ],
+   "counts": {
+    "word": 25,
+    "lacuna": 0,
+    "null": 0,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 25,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 25
+  },
+  "32|ICADU9pAhm4wJUWuqDCa5kVj2DU": {
+   "n": 32,
+   "id": "ICADU9pAhm4wJUWuqDCa5kVj2DU",
+   "entries": [
+    {
+     "kind": "word",
+     "mdc": "Aa56-Z7:Z7",
+     "raw": "Aa56-Z7:Z7",
+     "pos": 0
+    },
+    {
+     "kind": "word",
+     "mdc": "O34:N35-Z3",
+     "raw": "O34:N35-Z3",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "D4",
+     "raw": "D4",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "W3:Z2",
+     "raw": "W3:Z2",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "N28:D36-Z2",
+     "raw": "N28:D36-Z2",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "M17-Q3:W24",
+     "raw": "M17-Q3:W24",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "D1:Z1",
+     "raw": "D1:Z1",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "N12:N14*N5",
+     "raw": "N12:N14*N5",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "D1:Z1",
+     "raw": "D1:Z1",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "M4-X1:Z1",
+     "raw": "M4-X1:Z1",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "D21",
+     "raw": "D21",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "D21:D36-X1",
+     "raw": "D21:D36-X1",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "S32:Z7-A1",
+     "raw": "S32:Z7-A1",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "Z7:X1",
+     "raw": "Z7:X1",
+     "pos": 13
+    },
+    {
+     "kind": "word",
+     "mdc": "E34:N35-N35",
+     "raw": "E34:N35-N35",
+     "pos": 14
+    },
+    {
+     "kind": "word",
+     "mdc": "Z11-Aa15:Z7-Z2",
+     "raw": "Z11-Aa15:Z7-Z2",
+     "pos": 15
+    },
+    {
+     "kind": "word",
+     "mdc": "N16:X1*Z1-O5-X1:O49",
+     "raw": "N16:X1*Z1-O5-X1:O49",
+     "pos": 16
+    },
+    {
+     "kind": "word",
+     "mdc": "D2:Z1",
+     "raw": "D2:Z1",
+     "pos": 17
+    },
+    {
+     "kind": "word",
+     "mdc": "D251:D21",
+     "raw": "D251:D21",
+     "pos": 18
+    },
+    {
+     "kind": "null",
+     "mdc": null,
+     "raw": "NULL",
+     "pos": 19
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 20
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 21
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 22
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 23
+    }
+   ],
+   "counts": {
+    "word": 19,
+    "lacuna": 4,
+    "null": 1,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 24,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 23
+  },
+  "33|ICADU9brm7GUCEe5qtKqJiij1UM": {
+   "n": 33,
+   "id": "ICADU9brm7GUCEe5qtKqJiij1UM",
+   "entries": [
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 0
+    },
+    {
+     "kind": "lacuna",
+     "mdc": "[[-\"...\"-]]",
+     "raw": "[[-\"...\"-]]",
+     "pos": 1
+    },
+    {
+     "kind": "word",
+     "mdc": "[?-S29-?]-M12-Z7:Z4-A1",
+     "raw": "[?-S29-?]-M12-Z7:Z4-A1",
+     "pos": 2
+    },
+    {
+     "kind": "word",
+     "mdc": "Q3:W24",
+     "raw": "Q3:W24",
+     "pos": 3
+    },
+    {
+     "kind": "word",
+     "mdc": "D2:Z1",
+     "raw": "D2:Z1",
+     "pos": 4
+    },
+    {
+     "kind": "word",
+     "mdc": "P6-D36-M17-M17-O26",
+     "raw": "P6-D36-M17-M17-O26",
+     "pos": 5
+    },
+    {
+     "kind": "word",
+     "mdc": "N35:X1*Z4",
+     "raw": "N35:X1*Z4",
+     "pos": 6
+    },
+    {
+     "kind": "word",
+     "mdc": "O29:X1*O1-T12",
+     "raw": "O29:X1*O1-T12",
+     "pos": 7
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 8
+    },
+    {
+     "kind": "word",
+     "mdc": "Y3",
+     "raw": "Y3",
+     "pos": 9
+    },
+    {
+     "kind": "word",
+     "mdc": "N35",
+     "raw": "N35",
+     "pos": 10
+    },
+    {
+     "kind": "word",
+     "mdc": "R8-S43-Z3",
+     "raw": "R8-S43-Z3",
+     "pos": 11
+    },
+    {
+     "kind": "word",
+     "mdc": "Y3",
+     "raw": "Y3",
+     "pos": 12
+    },
+    {
+     "kind": "word",
+     "mdc": "S3",
+     "raw": "S3",
+     "pos": 13
+    },
+    {
+     "kind": "word",
+     "mdc": "N37:D36-M17-M17-F20",
+     "raw": "N37:D36-M17-M17-F20",
+     "pos": 14
+    },
+    {
+     "kind": "word",
+     "mdc": "S29-M12-M17-M17-F20",
+     "raw": "S29-M12-M17-M17-F20",
+     "pos": 15
+    },
+    {
+     "kind": "word",
+     "mdc": "S3",
+     "raw": "S3",
+     "pos": 16
+    },
+    {
+     "kind": "word",
+     "mdc": "M15-Z7*Z4:V30-V30-A1-Z2",
+     "raw": "M15-Z7*Z4:V30-V30-A1-Z2",
+     "pos": 17
+    },
+    {
+     "kind": "word",
+     "mdc": "D21:D36-X1",
+     "raw": "D21:D36-X1",
+     "pos": 18
+    },
+    {
+     "kind": "word",
+     "mdc": "P6-D36:D54",
+     "raw": "P6-D36:D54",
+     "pos": 19
+    },
+    {
+     "kind": "word",
+     "mdc": "I9",
+     "raw": "I9",
+     "pos": 20
+    },
+    {
+     "kind": "word",
+     "mdc": "G17",
+     "raw": "G17",
+     "pos": 21
+    },
+    {
+     "kind": "word",
+     "mdc": "O72",
+     "raw": "O72",
+     "pos": 22
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa15",
+     "raw": "Aa15",
+     "pos": 23
+    },
+    {
+     "kind": "word",
+     "mdc": "D21:Z2-O4:O49",
+     "raw": "D21:Z2-O4:O49",
+     "pos": 24
+    },
+    {
+     "kind": "word",
+     "mdc": "V30",
+     "raw": "V30",
+     "pos": 25
+    },
+    {
+     "kind": "word",
+     "mdc": "D2:Z1",
+     "raw": "D2:Z1",
+     "pos": 26
+    },
+    {
+     "kind": "word",
+     "mdc": "V10",
+     "raw": "V10",
+     "pos": 27
+    },
+    {
+     "kind": "word",
+     "mdc": "A9",
+     "raw": "A9",
+     "pos": 28
+    },
+    {
+     "kind": "word",
+     "mdc": "Aa56-Z1",
+     "raw": "Aa56-Z1",
+     "pos": 29
+    },
+    {
+     "kind": "word",
+     "mdc": "V23A:Z1",
+     "raw": "V23A:Z1",
+     "pos": 30
+    },
+    {
+     "kind": "word",
+     "mdc": "V23A:Z1*Z1",
+     "raw": "V23A:Z1*Z1",
+     "pos": 31
+    },
+    {
+     "kind": "word",
+     "mdc": "V23A:Z1*Z1-Z1",
+     "raw": "V23A:Z1*Z1-Z1",
+     "pos": 32
+    },
+    {
+     "kind": "word",
+     "mdc": "D21:Aa15-Z1",
+     "raw": "D21:Aa15-Z1",
+     "pos": 33
+    },
+    {
+     "kind": "word",
+     "mdc": "D33:W24*X1-A23D-\"var\"",
+     "raw": "D33:W24*X1-A23D-\"var\"",
+     "pos": 34
+    },
+    {
+     "kind": "word",
+     "mdc": "S3",
+     "raw": "S3",
+     "pos": 35
+    },
+    {
+     "kind": "word",
+     "mdc": "M23-X1-L2-X1",
+     "raw": "M23-X1-L2-X1",
+     "pos": 36
+    },
+    {
+     "kind": "word",
+     "mdc": "<-Q3-X1:E23-Aa15-M17-M17-S29-S34-I10&X1-N17:Q3*X1-V28-U6-M17-M17->",
+     "raw": "<-Q3-X1:E23-Aa15-M17-M17-S29-S34-I10&X1-N17:Q3*X1-V28-U6-M17-M17->",
+     "pos": 37
+    },
+    {
+     "kind": "word",
+     "mdc": "R8-O4:D21-D54",
+     "raw": "R8-O4:D21-D54",
+     "pos": 38
+    },
+    {
+     "kind": "word",
+     "mdc": "V30-F35-F35-F35",
+     "raw": "V30-F35-F35-F35",
+     "pos": 39
+    }
+   ],
+   "counts": {
+    "word": 38,
+    "lacuna": 2,
+    "null": 0,
+    "marker": 0,
+    "trailer": 0
+   },
+   "wordSlots": 40,
+   "glyphsArtificiallyArranged": true,
+   "layout": "edition (TLA), not the stone",
+   "translitLemmas": 40
+  }
+ },
+ "totals": {
+  "word": 602,
+  "lacuna": 147,
+  "null": 17,
+  "marker": 11,
+  "trailer": 0
+ },
+ "countCheck": {
+  "against": "tla-birk-translit-counts.json",
+  "mismatches": [
+   {
+    "sentence": 1,
+    "id": "ICACiLJ9zWYItUbzkXFGCsrw02Y",
+    "mdcSlots": 16,
+    "translitLemmas": 15,
+    "diff": 1,
+    "lineNumbers": [
+     1
+    ],
+    "superfluous": [],
+    "explained": true
+   },
+   {
+    "sentence": 2,
+    "id": "ICADIWxo4ZG3DkNYlC7dqLNbsBg",
+    "mdcSlots": 26,
+    "translitLemmas": 25,
+    "diff": 1,
+    "lineNumbers": [
+     2
+    ],
+    "superfluous": [],
+    "explained": true
+   },
+   {
+    "sentence": 3,
+    "id": "ICADJX7MuA9rDk80l1KcmC24Xdg",
+    "mdcSlots": 18,
+    "translitLemmas": 17,
+    "diff": 1,
+    "lineNumbers": [
+     3
+    ],
+    "superfluous": [],
+    "explained": true
+   },
+   {
+    "sentence": 7,
+    "id": "ICADJZ0n1PCxcEDYkhTg5I8Rj6c",
+    "mdcSlots": 29,
+    "translitLemmas": 28,
+    "diff": 1,
+    "lineNumbers": [
+     4
+    ],
+    "superfluous": [],
+    "explained": true
+   },
+   {
+    "sentence": 10,
+    "id": "ICADKaHv1Wic9EQOrsVpptJmans",
+    "mdcSlots": 10,
+    "translitLemmas": 9,
+    "diff": 1,
+    "lineNumbers": [],
+    "superfluous": [
+     "{ꜥst}"
+    ],
+    "explained": true
+   },
+   {
+    "sentence": 13,
+    "id": "ICADMVOQbWKIAEOEoZzlwojcnJw",
+    "mdcSlots": 46,
+    "translitLemmas": 45,
+    "diff": 1,
+    "lineNumbers": [
+     6
+    ],
+    "superfluous": [],
+    "explained": true
+   },
+   {
+    "sentence": 16,
+    "id": "ICICROzQCgJQLEn9gW2NI3vWK88",
+    "mdcSlots": 24,
+    "translitLemmas": 23,
+    "diff": 1,
+    "lineNumbers": [
+     7
+    ],
+    "superfluous": [],
+    "explained": true
+   },
+   {
+    "sentence": 18,
+    "id": "ICADSThl3eSjuUx7pcVRMzmSIYU",
+    "mdcSlots": 46,
+    "translitLemmas": 45,
+    "diff": 1,
+    "lineNumbers": [
+     8
+    ],
+    "superfluous": [],
+    "explained": true
+   },
+   {
+    "sentence": 20,
+    "id": "ICADSQEnRpsLHEceiw17p189lOM",
+    "mdcSlots": 74,
+    "translitLemmas": 73,
+    "diff": 1,
+    "lineNumbers": [
+     9
+    ],
+    "superfluous": [],
+    "explained": true
+   },
+   {
+    "sentence": 21,
+    "id": "ICADUIGb3bcAeUtJi9XoDLPrhHA",
+    "mdcSlots": 48,
+    "translitLemmas": 47,
+    "diff": 1,
+    "lineNumbers": [
+     10
+    ],
+    "superfluous": [],
+    "explained": true
+   },
+   {
+    "sentence": 22,
+    "id": "ICICRSP7OWK1GEYcgw4c0UMQer8",
+    "mdcSlots": 63,
+    "translitLemmas": 62,
+    "diff": 1,
+    "lineNumbers": [
+     11
+    ],
+    "superfluous": [],
+    "explained": true
+   },
+   {
+    "sentence": 26,
+    "id": "ICADU4sjeaqMdk1wj8QnTFNvhGA",
+    "mdcSlots": 25,
+    "translitLemmas": 24,
+    "diff": 1,
+    "lineNumbers": [
+     12
+    ],
+    "superfluous": [],
+    "explained": true
+   },
+   {
+    "sentence": 29,
+    "id": "ICADUQfTh453bkHKuuwbXVuPZDY",
+    "mdcSlots": 9,
+    "translitLemmas": 8,
+    "diff": 1,
+    "lineNumbers": [
+     13
+    ],
+    "superfluous": [],
+    "explained": true
+   },
+   {
+    "sentence": 32,
+    "id": "ICADU9pAhm4wJUWuqDCa5kVj2DU",
+    "mdcSlots": 24,
+    "translitLemmas": 23,
+    "diff": 1,
+    "lineNumbers": [
+     14
+    ],
+    "superfluous": [],
+    "explained": true
+   }
+  ]
+ }
+}

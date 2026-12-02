@@ -46,6 +46,12 @@ def main():
     check('variation B open', var.count('<p class="meta"><b>OPEN</b></p>') == 4)
     check('variation line', 'LINE2' in var and '[⿱ R4 X1] | Q3' in var)
     check('no sentence level', 'sentence level' not in depth and 'sentence level' not in det and 'sentence level' not in var)
+    import page_rosetta as PRO
+    ros = PRO.pages(bi)
+    check('rosetta counts', '95.0%' in ros and '269' in ros and '215' in ros and '⿳' in ros)
+    check('rosetta grant', 'グラントへの未決の問い' in ros and 'Open question for Grant' in ros)
+    check('rosetta trees', ros.count('class="dtree rtree"') == 4)
+    check('rosetta no syntax jargon', 'sentence level' not in ros and 'Merge' not in ros and 'X-bar' not in ros and 'θ' not in ros)
 
     print('ok' if not bad else f'{bad} failed')
     sys.exit(1 if bad else 0)
