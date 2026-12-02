@@ -51,8 +51,11 @@ def pages(bi):
 <h2 id="path">{bi("読み方", "How to read this")}</h2>
 <ol class="steps">
 <li>{bi(
- "<strong>ここから始める。</strong>このページで、石が何か、三つの文字、層の分け方を読む。",
- "<strong>Start here.</strong> On this page: what the stone is, the three scripts, and how the layers are kept apart.")}</li>
+ "<strong>まず手引きを読む。</strong>あとのページで使う言葉は、<a href=\"/guide\">読み方の手引き</a>に、石の短い例とともにまとめてある。",
+ "<strong>Read the guide first.</strong> The words used on the later pages are gathered, each with a short example from the stone, in the <a href=\"/guide\">reader’s guide</a>.")}</li>
+<li>{bi(
+ "<strong>次にこのページ。</strong>石が何か、三つの文字、層の分け方を読む。",
+ "<strong>Then this page.</strong> What the stone is, the three scripts, and how the layers are kept apart.")}</li>
 <li>{bi(
  "<strong>次に一つの節を選ぶ。</strong>下の表で、ヒエログリフ・デモティック・ギリシア語の揃いを見る。まず " + start + " のいずれかから入る。節を開くページでは、三つの文字を並べ、語ごとに記号と方形と層 B を添える。",
  "<strong>Then one section.</strong> The table below shows where the hieroglyphic, Demotic and Greek texts are present. Begin with " + start + ". The section page sets the three scripts side by side, and with each word its signs, its quadrat and its layer B.")}</li>
