@@ -519,6 +519,7 @@ ROSETTA = [
     ('/lexical', '語彙', 'Lexicon', 'lex'),
     ('/frames', '枠', 'Frames', 'frames'),
     ('/causatives', '使役', 'Causatives', 'caus'),
+    ('/voice', '態', 'Voice', 'voice'),
     ('/hieroglyphs/', 'ヒエログリフ', 'Hieroglyphs', 'hiero'),
     ('/licences', 'ライセンス', 'Licences', 'lic'),
 ]
@@ -570,6 +571,11 @@ import page_causatives as PCAUS
 (site / 'causatives.html').write_text(
     page('caus', '使役', 'Causatives',
          PG.link_terms(PCAUS.pages(bi)), ROSETTA),
+    encoding='utf8')
+import page_voice as PVOICE
+(site / 'voice.html').write_text(
+    page('voice', '受動と中動', 'Passive and middle',
+         PG.link_terms(PVOICE.pages(bi)), ROSETTA),
     encoding='utf8')
 (site / 'guide.html').write_text(
     page('guide', '読み方の手引き', "A reader's guide", PG.pages(bi), ROSETTA),

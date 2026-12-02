@@ -337,8 +337,8 @@ enter 3SG.F</pre>
  "例。§36 は、ギリシア語の与格 αὐτῶι と、ヒエログリフとデモティックの前置詞 n と接尾 =f を並べる。",
  "Example. §36 sets the Greek dative αὐτῶι beside the hieroglyphic and Demotic preposition n and the suffix =f.")}</p>
 <p>{bi(
- "与える＋動詞と、s の接頭辞と、ギリシア語の他動詞は、<a href=\"/causatives\">使役</a>に分けてある。",
- "Give plus a verb, the s- prefix, and the Greek transitive stems are divided on <a href=\"/causatives\">Causatives</a>.")}</p>
+ "与える＋動詞と、s の接頭辞と、ギリシア語の他動詞は、<a href=\"/causatives\">使役</a>に分けてある。受動と中動は<a href=\"/voice\">受動と中動</a>にある。",
+ "Give plus a verb, the s- prefix, and the Greek transitive stems are divided on <a href=\"/causatives\">Causatives</a>. Passive and middle are on <a href=\"/voice\">Passive and middle</a>.")}</p>
 
 <h2 id="hypothesis">{bi("HYPOTHESIS", "HYPOTHESIS")}</h2>
 <p>{bi(
