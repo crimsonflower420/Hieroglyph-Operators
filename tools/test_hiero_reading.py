@@ -18,7 +18,7 @@ def main():
             bad += 1
     D = json.load(open(ROOT / 'data/running-text.json', encoding='utf8'))
     rows = {r['i']: r for r in D['rows']}
-    check('open count', D['signRoles']['OPEN'] == 158, str(D['signRoles']['OPEN']))
+    check('open count', D['signRoles']['OPEN'] == 150, str(D['signRoles']['OPEN']))
     qb, hn, sx = rows[82], rows[159], rows[212]
     check('qb det', qb['roles'] == ['PHON', 'PHON', 'DET'] and qb['status'] == 'decided' and qb['hieroAllen'][2] == 'W15')
     check('hnms det', hn['roles'][-1] == 'DET' and hn['status'] == 'decided' and hn['hieroAllen'][-1] == 'A21')
@@ -39,6 +39,13 @@ def main():
     check('U91 open', rows[239]['roles'][2] == 'OPEN')
     check('sn unchanged', rows[0]['B'] == '[CLOSE [CMPL2 T22:PHON2 N35:COMPL] D19:DET]')
     check('still listed', {'Ff4', 'Y2', 'Z5A', '2', 'M8E', 'P7'} <= set(D['signNotInAllen']))
+    # TLA boundary: "." -> INFL, "," stays PHON and drops a reading that crosses the comma.
+    check('n.t infl', rows[20]['roles'] == ['PHON', 'INFL'] and 'X1:INFL' in rows[20]['B'])
+    check('mrwt', rows[78]['roles'][2] == 'PHON' and rows[78]['codes'].split('-')[2] == 'X1')
+    check('aw-drt', rows[172]['roles'][2] == 'PHON' and rows[172]['roles'][1] == 'OPEN')
+    check('jwn', rows[56]['roles'] == ['PHON', 'OPEN', 'DET'])
+    check('nn still open', rows[169]['roles'] == ['OPEN', 'OPEN'])
+    check('z1 filler', rows[141]['roles'] == ['PHON', 'OPEN'])
     check('Y1 variant not missing-list', 'US248Y1VARB' not in D['signNotInAllen'])
     print('ok' if not bad else f'{bad} failed')
     print('OPEN', D['signRoles']['OPEN'])
