@@ -244,4 +244,39 @@ main > .wrap > .study { max-width: 100%; }
 .study table.diag td:first-child { white-space: nowrap; font-weight: 600; }
 @media (max-width: 640px) { .study table.diag td:first-child { white-space: normal; } }
 .study .tree-figure.xbar:not(.full) { --tree-min-scale: 0; }
+
+/* /running-text only. Leaf colour is the layer-B role. Circles without r-* (Rahman, Ptolemy) keep --h.
+   IDC operators in .op already use KM IDC Dotted, which is limited to U+2FF0–2FFF. */
+.r-phon { --rf: 210 52% 36%; --rs: 210 55% 28%; }
+.r-compl { --rf: 174 48% 30%; --rs: 174 52% 24%; }
+.r-det { --rf: 8 58% 40%; --rs: 8 62% 32%; }
+.r-logo { --rf: 28 62% 36%; --rs: 28 64% 28%; }
+.r-pl { --rf: 282 42% 40%; --rs: 282 45% 32%; }
+.r-infl { --rf: 128 42% 32%; --rs: 128 45% 24%; }
+.r-stroke { --rf: 48 70% 36%; --rs: 48 75% 28%; }
+.r-open { --rf: 30 6% 42%; --rs: 30 6% 32%; }
+html[data-theme="dark"] .r-phon { --rf: 210 70% 72%; --rs: 210 85% 84%; }
+html[data-theme="dark"] .r-compl { --rf: 174 55% 62%; --rs: 174 70% 78%; }
+html[data-theme="dark"] .r-det { --rf: 8 75% 68%; --rs: 8 85% 80%; }
+html[data-theme="dark"] .r-logo { --rf: 28 80% 64%; --rs: 28 90% 76%; }
+html[data-theme="dark"] .r-pl { --rf: 282 60% 74%; --rs: 282 75% 86%; }
+html[data-theme="dark"] .r-infl { --rf: 128 45% 62%; --rs: 128 55% 76%; }
+html[data-theme="dark"] .r-stroke { --rf: 48 85% 64%; --rs: 48 95% 78%; }
+html[data-theme="dark"] .r-open { --rf: 30 8% 68%; --rs: 30 10% 80%; }
+svg.dtree .leafbg.r-phon,
+svg.dtree .leafbg.r-compl,
+svg.dtree .leafbg.r-det,
+svg.dtree .leafbg.r-logo,
+svg.dtree .leafbg.r-pl,
+svg.dtree .leafbg.r-infl,
+svg.dtree .leafbg.r-stroke,
+svg.dtree .leafbg.r-open { fill: hsl(var(--rf) / .32); stroke: hsl(var(--rs)); }
+svg.dtree .leafbg.r-norole { fill: transparent; stroke: var(--muted); stroke-dasharray: 3 2; }
+svg.dtree.rtree .op { font-size: 15px; }
+.role-legend { display: flex; flex-wrap: wrap; gap: .35rem 1rem; list-style: none; padding: 0; margin: .4rem 0 1rem; font-family: var(--font-sans); font-size: .85rem; }
+.role-legend .sw { width: .85rem; height: .85rem; border-radius: 50%; display: inline-block; background: hsl(var(--rf) / .55); border: 2px solid hsl(var(--rs)); margin-right: .3rem; vertical-align: -2px; }
+table.words td.mono { white-space: nowrap; }
+table.words .layers { grid-template-columns: max-content max-content; align-items: start; }
+table.words .layer .svgscroll { overflow: visible; }
+table.words .layer pre.bracket { margin: .15rem 0 .35rem; }
 .tree-figure.xbar span[lang="ja"] .tree-svg .gloss { font-family: "Source Sans 3", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; letter-spacing: 0; }
