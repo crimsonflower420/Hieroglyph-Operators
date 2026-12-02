@@ -14,6 +14,9 @@ Output
 What decides a sign's function
   The TLA gives, per word, (a) the transliteration of what is written (written_form) and (b) the signs in order.
   Allen's Sign List gives, per sign, its phonogram values, the words it is an ideogram for, and its determinative uses.
+  Where Allen has no value that fits, Unicode Unikemet kEH_Func/kEH_FVal is the one second source
+  (data/unikemet-ea581.json, from Unikemet.txt read 2 Dec 2026). It never replaces an Allen value,
+  and it is not used to break a tie between Allen readings. A tree that uses it records that basis.
   A sign's function is DECIDED only when an assignment of roles to ALL signs of the word exists in which
     PHON   a listed value equals the next written consonants,
     COMPL  a listed value repeats consonants read by an adjacent multiliteral (PHON2/3), adding none,
@@ -254,10 +257,71 @@ def parse_written(wf):
             k += 1
     return out, flags, len(parts)
 
-def classify_token(t, S, allen_for=None):
+def _fval_forms(s):
+    """Unikemet kEH_FVal → consonant strings. Dots and hyphens are punctuation.
+    Parentheses are optional. 'a > b' records two spellings of one value. U+A7BD is j."""
+    import itertools
+    s = unicodedata.normalize('NFC', s).strip().lower().replace('\ua7bd', 'j')
+    out = []
+    for part in (p.strip() for p in re.split(r'\s*>\s*', s) if p.strip()):
+        segs = re.split(r'(\([^)]*\))', part)
+        groups = [x for x in segs if x.startswith('(')]
+        for mask in itertools.product((0, 1), repeat=len(groups)):
+            it = iter(mask); bits = []
+            for x in segs:
+                if x.startswith('('):
+                    if next(it): bits.append(x[1:-1])
+                else: bits.append(x)
+            w = ''.join(bits).replace('.', '').replace('-', '').replace(' ', '')
+            u = units(w)
+            if u and all(x in ALPHA or x in SKIP for x in u) and any(x in ALPHA for x in u) and w not in out:
+                out.append(w)
+    return out
+
+def load_unikemet():
+    """kEH_Func and kEH_FVal from data/unikemet-ea581.json, keyed by TLA/JSesh code.
+    Built from Unicode Unikemet.txt (read 2 Dec 2026). A missing code has no second value."""
+    data = json.load(open(ROOT / 'data/unikemet-ea581.json', encoding='utf8'))
+    return data['byCode']
+
+def unikemet_record(entry):
+    """Map one Unikemet entry onto Allen-shaped fields. No value is invented from the English gloss.
+    A phonemogram supplies PHON, a logogram supplies LOGO, a classifier supplies a word-specific DET.
+    An entry with no kEH_FVal supplies nothing."""
+    if not entry or not entry.get('fval') or not entry.get('func'): return None
+    forms = _fval_forms(entry['fval'])
+    if not forms: return None
+    kind = entry['func'].lower()
+    phon, logo, det = 'phonemogram' in kind, 'logogram' in kind, 'classifier' in kind
+    rec = {'phon': forms if phon else [], 'logo': forms if logo else [],
+           'detR': forms if det and not phon and not logo else [],
+           'func': entry['func'], 'fval': entry['fval'], 'cp': entry.get('cp', '')}
+    if not rec['phon'] and not rec['logo'] and not rec['detR']: return None
+    return rec
+
+def merge_info(info, extra):
+    """Allen's values stay. Unikemet adds only a value Allen does not already list."""
+    if not extra: return info, []
+    if info is None:
+        info = {'phon': [], 'phonR': [], 'logo': [], 'det': False, 'detClass': [], 'detR': [], 'alias': [], 'page': None}
+    else:
+        info = dict(info)
+        info['phon'] = list(info.get('phon') or [])
+        info['logo'] = list(info.get('logo') or [])
+        info['detR'] = list(info.get('detR') or [])
+    added = []
+    for key, role in (('phon', 'PHON'), ('logo', 'LOGO'), ('detR', 'DET')):
+        for v in extra.get(key) or []:
+            if v in info[key]: continue
+            info[key].append(v); added.append((role, v))
+    if info['detR']: info['det'] = True
+    return info, added
+
+def classify_token(t, S, allen_for=None, extra=None):
     """Roles for the signs of one token. Returns dict or None.
     allen_for: per sign, an Allen code to use when the TLA code itself is not in the list
-    (the HieroJax character's Gardiner number). The TLA code stays the leaf's name."""
+    (the HieroJax character's Gardiner number). The TLA code stays the leaf's name.
+    extra: per sign, a Unikemet record already merged, or None. Used only where Allen has no fit."""
     codes = [c for c in re.split(r'[-:*&\s()]+', t.get('hiero') or '') if c]
     wf = t['written_form']
     if not codes: return None
@@ -269,6 +333,8 @@ def classify_token(t, S, allen_for=None):
         info, base = sign_info(S, c)
         if info is None and allen_for and i < len(allen_for) and allen_for[i]:
             info, base = sign_info(S, allen_for[i])
+        if extra and i < len(extra) and extra[i]:
+            info, _added = merge_info(info, extra[i])
         rec.append((c, info, base))
     if flags['emend']:
         return {'codes': codes, 'roles': [('OPEN', 'emend') for _ in codes], 'W': W, 'flags': flags, 'emend': True, 'ambig': 0, 'nparts': nparts}
@@ -503,6 +569,41 @@ def shown_role(res, k):
         if b > a and {res['W'][x][2] for x in range(a, b)} == {'dot'}: return 'INFL'
     return 'OPEN' if r[0] == 'OPEN' else r[0]
 
+def apply_unikemet(t, res, S, allen_for, uni):
+    """Where a sign is OPEN and it is not a tie between Allen readings, add Unikemet's value
+    if Allen does not already list it, and keep the new reading when no Allen-decided sign becomes OPEN."""
+    if not res or res.get('emend'): return res, []
+    extra = [None] * len(res['codes'])
+    for k, c in enumerate(res['codes']):
+        role = res['roles'][k]
+        if role[0] != 'OPEN' or role[1] == 'ambiguous': continue
+        ent = uni.get(c)
+        rec = unikemet_record(ent) if ent else None
+        if not rec: continue
+        info, _ = sign_info(S, c)
+        if info is None and allen_for and k < len(allen_for) and allen_for[k]:
+            info, _ = sign_info(S, allen_for[k])
+        _, added = merge_info(info, rec)
+        if added: extra[k] = rec
+    if not any(extra): return res, []
+    res2 = classify_token(t, S, allen_for, extra)
+    old = [shown_role(res, k) for k in range(len(res['codes']))]
+    new = [shown_role(res2, k) for k in range(len(res2['codes']))]
+    if any(a != 'OPEN' and b == 'OPEN' for a, b in zip(old, new)): return res, []
+    if old == new: return res, []
+    uses = []
+    for k, (a, b) in enumerate(zip(old, new)):
+        if a == b: continue
+        role = res2['roles'][k]
+        val = ''.join(role[1]) if role[0] in ('PHON', 'LOGO', 'COMPL') and isinstance(role[1], tuple) else ''
+        item = {'code': res['codes'][k], 'from': a, 'role': b, 'value': val}
+        if extra[k]:
+            item.update({'source': 'Unikemet', 'cp': extra[k]['cp'], 'func': extra[k]['func'], 'fval': extra[k]['fval']})
+        else:
+            item['source'] = 'Allen'
+        uses.append(item)
+    return res2, uses
+
 # ------------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--rebuild-signs', action='store_true'); a = ap.parse_args()
@@ -520,11 +621,16 @@ def main():
         for si, lab in enumerate(g['labels']):
             if lab is not None: by_tok[lab].append((gi, g['signs'][si]))
     allen_by = hiero_allen_map(toks, by_tok, S)
+    uni = load_unikemet()
     def process(S):
         rows, rolecount = [], Counter()
         for i, t in enumerate(rtok):
             tt = toks[i]
-            res = classify_token(t, S, allen_by.get(i))
+            af = allen_by.get(i)
+            res = classify_token(t, S, af)
+            uses = []
+            if res is not None:
+                res, uses = apply_unikemet(t, res, S, af, uni)
             row = {'i': i, 'line': tt['line'], 'tr': t['written_form'], 'lemma': t.get('lemma_form'), 'pos': t.get('pos'),
                    'gloss': t.get('cotext_translation'), 'codes': '-'.join(tt['codes'])}
             if res is None:
@@ -534,6 +640,9 @@ def main():
             shown = [shown_role(res, k) for k in range(len(res['roles']))]
             row['roles'] = shown
             row['openWhy'] = [r[1] if r[0] == 'OPEN' else '' for r in res['roles']]
+            if uses:
+                row['secondSource'] = uses
+                row['Bbasis'] = 'Unicode Unikemet kEH_Func/kEH_FVal (2 Dec 2026)'
             row['hieroAllen'] = [a or '' for a in allen_by.get(i, [])]
             nopen = sum(r == 'OPEN' for r in shown)
             row['nOpen'] = nopen
