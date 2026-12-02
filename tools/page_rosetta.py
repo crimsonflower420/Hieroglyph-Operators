@@ -1,0 +1,176 @@
+"""Page 'rosetta': glyph-side groundwork for the hieroglyphic section of BM EA 24.
+Numbers and brackets are taken from data/rosetta/ (commit 7e645b6). No running text is copied out of the TLA."""
+import html
+import running_layout as RL
+import quadrat_word_align as QW
+
+# Disagreement kinds from data/rosetta/tla-map.md (and README.md). Counts only.
+DISAGREE = [
+    ('TLA が括弧で補い、RSO が欠落とすること', 'TLA restores in brackets a word RSO leaves as a lacuna', 135),
+    ('同じ語で、見出しの ID が違う', 'same word, different lemma ID', 114),
+    ('転写が違い、見出しは同じ', 'transliteration differs, same lemma', 90),
+    ('語の区切りが違う', 'word division differs', 78),
+    ('ID の細かさが違う', 'ID granularity differs', 50),
+    ('読みが違う', 'different reading', 36),
+    ('TLA にだけあり、括弧の補いではない', 'TLA word with no RSO partner, not bracketed', 35),
+    ('書いた語は同じで、見出しの取り方が違う', 'same written word, different lemmatisation', 18),
+    ('RSO にだけある', 'RSO word with no TLA partner', 7),
+]
+
+SHAPES = [
+    ('·', 692),
+    ('[⿱ · ·]', 271),
+    ('[⿱ · [⿰ · ·]]', 33),
+    ('[⿱ [⿰ · ·] ·]', 10),
+    ('[INS_bs · ·]', 7),
+    ('[INS_b · ·]', 3),
+    ('[⿴ · …]', 6),
+]
+SIGNS_PER_Q = [(1, 692), (2, 281), (3, 43), (6, 1), (8, 2), (15, 1), (17, 1), (18, 1)]
+OPS = [('⿱', 322), ('LINE', 283), ('⿰', 46), ('INS_bs', 10), ('⿴', 6), ('INS_b', 3), ('⿳', 0)]
+
+# Codes not in Allen, highest token counts (ptolemaic-signs.md).
+NOT_ALLEN = [
+    ('Aa56', 16, 'basic-lettered', 'F45A'),
+    ('O153C', 7, 'ext-a', '—'),
+    ('V71', 7, 'basic-lettered', 'V28A'),
+    ('V23A', 5, 'basic-lettered', 'V23A'),
+    ('V77', 4, 'unencoded', '—'),
+    ('O72', 3, 'ext-a', '—'),
+    ('A310', 2, 'unencoded', '—'),
+    ('D189', 2, 'unencoded', '—'),
+    ('G7D', 2, 'ext-a', '—'),
+    ('M8A', 2, 'ext-a', '—'),
+    ('O196', 2, 'gardiner', 'R29'),
+]
+
+# Variant b, HYPOTHESIS. Brackets from pilot-trees.md.
+EXAMPLES = [
+    ('jr', 'M17-D21', '[SPELL2 M17:PHON1 D21:PHON1]',
+     '両方の読みで決まる。調整は要らない。',
+     'Decided in both runs. No adjustment is needed.'),
+    ('=sn', 'O34-N35-Z3', '[CLOSE [SPELL2 O34:PHON1 N35:PHON1] Z3:DET]',
+     '調整の一つ。O34 に音 s を足した読みである。Allen は z だけを挙げる。HYPOTHESIS。',
+     'One adjustment: O34 is given the value s. Allen lists z only. HYPOTHESIS.'),
+    ('sḫꜥ', 'O34-N28-D40', '[CLOSE [SPELL2 O34:PHON1 N28:PHON2] D40:DET]',
+     '調整の一つ。見出しを sḫꜥj として引き、N28 の ḫꜥ を使う。HYPOTHESIS。',
+     'One adjustment: the lemma is looked up as sḫꜥj, so N28’s ḫꜥ applies. HYPOTHESIS.'),
+]
+
+
+def _b_svg(bracket):
+    tree, signs = RL.parse_b(bracket)
+    for s in signs:
+        s['glyph'] = QW.gardiner_to_char(s['code']) or ''
+        s['head'] = False
+    return RL.draw(tree, signs, 'B', bracket)
+
+
+def _a_svg(expr):
+    tree, signs = RL.parse_layout_expr(expr)
+    return RL.draw(tree, signs, 'A', expr)
+
+
+def pages(bi):
+    dis = ('<div class="table-scroll"><table><tr><th>' + bi('食い違いの種類', 'kind of disagreement')
+           + '</th><th class="num">' + bi('件数', 'count') + '</th></tr>'
+           + ''.join(f'<tr><td>{bi(ja, en)}</td><td class="num">{n}</td></tr>' for ja, en, n in DISAGREE)
+           + '</table></div>')
+    shapes = ('<div class="table-scroll"><table><tr><th>' + bi('形', 'shape')
+              + '</th><th class="num">' + bi('方形数', 'quadrats') + '</th></tr>'
+              + ''.join(f'<tr><td class="mono">{html.escape(s)}</td><td class="num">{n}</td></tr>' for s, n in SHAPES)
+              + '</table></div>')
+    perq = ('<div class="table-scroll"><table><tr><th class="num">' + bi('方形の中の記号数', 'signs in the quadrat')
+            + '</th><th class="num">' + bi('方形数', 'quadrats') + '</th></tr>'
+            + ''.join(f'<tr><td class="num">{k}</td><td class="num">{n}</td></tr>' for k, n in SIGNS_PER_Q)
+            + '</table></div>')
+    ops = ('<div class="table-scroll"><table><tr><th>' + bi('演算子', 'operator')
+           + '</th><th class="num">' + bi('節点数', 'nodes') + '</th></tr>'
+           + ''.join(f'<tr><td class="mono">{html.escape(op)}</td><td class="num">{n}</td></tr>' for op, n in OPS)
+           + '</table></div>')
+    signs = ('<div class="table-scroll"><table><tr><th>' + bi('符号', 'code')
+             + '</th><th class="num">' + bi('出現', 'tokens') + '</th><th>' + bi('分類', 'class')
+             + '</th><th>' + bi('Unicode 名', 'Unicode name') + '</th></tr>'
+             + ''.join(f'<tr><td class="mono">{html.escape(c)}</td><td class="num">{n}</td><td>{html.escape(k)}</td><td class="mono">{html.escape(u)}</td></tr>'
+                       for c, n, k, u in NOT_ALLEN)
+             + '</table></div>')
+
+    trees = ''
+    for word, mdc, bracket, ja, en in EXAMPLES:
+        trees += (f'<figure class="tree-figure"><figcaption><b>{html.escape(word)}</b> '
+                  f'<span class="mono">{html.escape(mdc)}</span> · HYPOTHESIS<br>{bi(ja, en)}</figcaption>'
+                  f'<pre class="bracket">{html.escape(bracket)}</pre>'
+                  f'<div class="svgscroll">{_b_svg(bracket)}</div></figure>')
+    stone = '[⿳ Aa15 [⿰ Z7 Z7] [⿰ X1 X1]]'
+    stone_svg = _a_svg(stone)
+
+    return f'''
+<p class="tag">{bi("探索・2026年12月2日", "Exploration · 2 Dec 2026")}</p>
+<h1>{bi("ロゼッタ・ストーンのヒエログリフ", "The Rosetta Stone hieroglyphs")}</h1>
+<p class="lede">{bi(
+ "大英博物館 EA 24（メンフィス布告、紀元前196年）のヒエログリフ部分を読むための準備である。後に、ヒエログリフ・デモティック・ギリシア語の三つの版を比べる予定である。このページが扱うのは字形の側だけであり、統語の主張はしない。",
+ "This is groundwork toward reading the hieroglyphic section of British Museum EA 24, the Memphis decree of 196 BCE. Later, the three versions, hieroglyphic, Demotic and Greek, are to be compared. This page covers the glyph side only and makes no claim about syntax.")}</p>
+
+<h2>{bi("1. 出典とライセンス", "1. Sources and licences")}</h2>
+<ul>
+<li>{bi(
+ "Rosetta Stone Online（Werning ほか）の TEI は OSF にあり、CC BY-SA 4.0 である。表示は Werning ほかとする。層 A の石の側は、この TEI の配置から取る。",
+ "The TEI of Rosetta Stone Online (Werning et al.) is on OSF and is CC BY-SA 4.0, attributed to Werning et al. The stone side of layer A is taken from that TEI layout.")} <a href="https://osf.io/">OSF</a></li>
+<li>{bi(
+ "TLA の本文 FNXUNEJ2OBGDPM6HCHZJC2672Q は、Birk（本文）、Treptow（ヒエログリフ）、Schweitzer による。コーパス版は 21 である。学術的な引用として短く引く。TLA の文とドイツ語訳は、ここでは写さない。言い換えにとどめる。TLA は、ヒエログリフが原石の方形どおりに並んでいない、と記している。したがって TLA の MdC は版の配置であり、石の配置ではない。",
+ "TLA text FNXUNEJ2OBGDPM6HCHZJC2672Q is by Birk (text), Treptow (hieroglyphs) and Schweitzer, corpus edition 21. It is cited as academic quotation, and only in short examples. The TLA sentences and the German translations are not reproduced here; they are paraphrased. The TLA states that its hieroglyphs are not arranged in quadrats as on the original, so the TLA MdC is an edition layout, not the stone’s.")} <a href="https://thesaurus-linguae-aegyptiae.de/text/FNXUNEJ2OBGDPM6HCHZJC2672Q">TLA</a></li>
+<li>{bi(
+ "ギリシア語は OGIS 90 であり、パブリックドメインである。",
+ "The Greek is OGIS 90, which is in the public domain.")}</li>
+</ul>
+
+<h2>{bi("2. 二つの版の食い違い", "2. Where the two editions disagree")}</h2>
+<p>{bi(
+ "TLA（Birk）の33文を、Rosetta Stone Online の語の並びに当てた。食い違いは次のとおりである。読みが違う36件には、欠落のそばで対応がずれたものも少し混じる。",
+ "The 33 sentences of the TLA (Birk) were set against the word sequence of Rosetta Stone Online. The disagreements are below. The 36 different readings include a few alignment slips beside lacunae.")}</p>
+{dis}
+<p>{bi(
+ "kꜣr と gꜣj.t は、食い違いとして8回確かめられた。RSO が kꜣr と読むところを、TLA は gꜣj.t（祠）と読む。r-sꜣ と qb.t は、両方の版が同じに読む。r-rw.t と qbḥ.t は Thissen の読みであり、この二つの版の読みではない。",
+ "kꜣr against gꜣj.t is confirmed eight times: where RSO reads kꜣr, the TLA reads gꜣj.t, a shrine. r-sꜣ and qb.t are read the same in both editions. r-rw.t and qbḥ.t are Thissen’s readings, not readings of these two editions.")}</p>
+<p>{bi(
+ "§25 の読みの違いの一例である。TLA は ẖꜣb.t のあとに m と取り、「誤って、その中に」と読む。RSO は jꜣṯ =sn と取り、「彼らは傷つけた」と読む。前後の文は写さない。",
+ "One reading difference in §25: the TLA takes ẖꜣb.t followed by m, read as “wrong, in …”. RSO takes jꜣṯ =sn, read as “they injured”. The surrounding text is not copied.")}</p>
+
+<h2>{bi("3. 層 A：版の配置であり、石ではない", "3. Layer A: edition layout, not the stone")}</h2>
+<p>{bi(
+ "ここからの方形の形は、TLA の MdC から取った版の配置である。石ではない。記号のある語は602、配置が一つに取れたものは565、OPEN は37である。方形は1022である。演算子に ⿳ はない。",
+ "The quadrat shapes below are the edition layout taken from the TLA MdC. They are not the stone. Of the words with signs, 602 have an entry, 565 have one layout, and 37 are OPEN. There are 1022 quadrats. The operator ⿳ does not occur.")}</p>
+{ops}
+{perq}
+{shapes}
+
+<h2>{bi("4. 記号の内訳", "4. Sign inventory")}</h2>
+<p>{bi(
+ "TLA の MdC にある記号は1453回、異なる符号は199である。Allen の表にあるものは1380回で、95.0% である。残りは、基本ブロックの字母つき異体が34回（2.3%）、拡張A（プトレマイオス時代のレパートリー）が25回（1.7%）、符号点のないものが10回（0.7%）、Allen の抜き出しにない Gardiner 番号が4回（0.3%）である。数は規則ではない。",
+ "The TLA MdC has 1453 sign tokens and 199 distinct codes. 1380 tokens, 95.0%, are in Allen’s list. The rest are 34 lettered variants of the basic block (2.3%), 25 in Extended-A, the Ptolemaic repertoire (1.7%), 10 with no code point (0.7%), and 4 Gardiner numbers absent from the Allen extract (0.3%). A count is not a rule.")}</p>
+<p>{bi(
+ "Allen にない符号のうち、多いものから順に挙げる。拡張Aの最も多い符号は O153C（7回）である。",
+ "Of the codes absent from Allen, the most frequent are listed below. The most frequent Extended-A code is O153C (7 tokens).")}</p>
+{signs}
+
+<h2>{bi("5. 機能の木の試し", "5. A pilot of the function trees")}</h2>
+<p>{bi(
+ "残っているヒエログリフの語636語に、EA 581 と同じ層 B の方法を当てた。状態はすべて HYPOTHESIS である。Allen の表をそのまま使うと、確定215、一部 OPEN 231、全体 OPEN 190 である。プトレマイオス時代向けの調整を三つ足すと、確定269、一部 OPEN 204、全体 OPEN 163 である。三つの調整は、O34 に音 s を足すこと、Aa15 を音 m とすること、sḫꜥ を見出し sḫꜥj として引くことである。どれも記号表には書き戻していない。",
+ "The same layer-B method as on EA 581 was applied to the 636 surviving hieroglyphic words. Every tree is HYPOTHESIS. With Allen’s list as it stands, 215 are decided, 231 partly OPEN and 190 open. With three Ptolemaic adjustments, 269 are decided, 204 partly OPEN and 163 open. The three adjustments are: O34 is also given the value s, Aa15 is read as m, and sḫꜥ is looked up under the lemma sḫꜥj. None of the three is written back into the sign list.")}</p>
+{RL.legend_html(bi)}
+{trees}
+
+<h2>{bi("6. mtw と =tw", "6. mtw and =tw")}</h2>
+<p>{bi(
+ "石の TEI では、同じ記号が一つの方形になる。三か所とも同じである。既定の歩きは Aa15、Z7、Z7、X1、X1 である。読みは m-w-t と w-t であり、左の列が mtw、右の列が =tw である。列ごとに読むと、二つの語になる。",
+ "In the TEI of the stone the same signs make one quadrat, the same way in all three places. The default walk is Aa15, Z7, Z7, X1, X1. The reading is m-w-t and w-t: the left column is mtw and the right column is =tw. Read column by column, the block is two words.")}</p>
+<figure class="tree-figure"><figcaption>{bi("石の方形。版の配置ではない。", "The stone’s quadrat. Not the edition layout.")} <span class="mono">{html.escape(stone)}</span></figcaption>
+<div class="svgscroll">{stone_svg}</div></figure>
+<p>{bi(
+ "TLA はこれを二つの語に分ける。一つ目は Aa15 の下に Z7 と X1、二つ目は Z7 の下に X1 である。版の配置を歩くと読みの順になる。これは版の並べ方であり、石の証拠ではない。",
+ "The TLA splits this into two words. The first is Z7 and X1 under Aa15, and the second is X1 under Z7. Walking that edition layout gives the reading order. That arrangement is the edition’s, and it is not evidence about the stone.")}</p>
+<div class="flag spec"><h3>{bi("グラントへの未決の問い", "Open question for Grant")}</h3>
+<p>{bi(
+ "規格は、この列ごとの読みを名前で呼ぶべきか。ここでは名前を付けず、規格にも足さない。",
+ "Should the standard name this column-wise reading? It is not named here, and it is not added.")}</p></div>
+'''
