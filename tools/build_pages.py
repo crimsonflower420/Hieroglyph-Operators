@@ -20,6 +20,7 @@ import page_variation as PV
 import page_running_text as PRT
 import page_rosetta as PRO
 import page_home as PHOME
+import page_layers as PLAYERS
 import page_reader as PREAD
 import page_study as PSTUDY
 
@@ -511,6 +512,7 @@ ROSETTA = [
     ('/', 'ロゼッタ', 'Rosetta', 'home'),
     ('/#path', '読み方', 'How to read', 'path'),
     ('/read/section-37', '節', 'A section', 'read'),
+    ('/layers', '方形と語', 'Blocks and words', 'layers'),
     ('/morphosyntax', '形態', 'Morphology', 'morph'),
     ('/lexical', '語彙', 'Lexicon', 'lex'),
     ('/hieroglyphs/', 'ヒエログリフ', 'Hieroglyphs', 'hiero'),
@@ -538,6 +540,9 @@ read = site / 'read'
 read.mkdir(exist_ok=True)
 for slug, tj, te, body in PREAD.section_pages(bi):
     (read / f'{slug}.html').write_text(page('read', tj, te, body, ROSETTA), encoding='utf8')
+(site / 'layers.html').write_text(
+    page('layers', '方形の境目と語の境目', 'Block boundaries and word boundaries', PLAYERS.pages(bi), ROSETTA),
+    encoding='utf8')
 (site / 'morphosyntax.html').write_text(
     page('morph', '形態と clause', 'Morphology and the clause', PSTUDY.morphosyntax(bi), ROSETTA),
     encoding='utf8')
