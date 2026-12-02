@@ -26,31 +26,31 @@
   "signs": 680
  },
  "signRoles": {
-  "PHON": 364,
+  "PHON": 352,
   "COMPL": 57,
   "DET": 71,
-  "OPEN": 158,
+  "OPEN": 150,
   "PL": 15,
+  "INFL": 20,
   "LOGO": 11,
   "STROKE": 4
  },
  "openReasons": {
-  "no listed role fits this sign in this word": 83,
-  "two or more roles fit equally": 46,
+  "no listed role fits this sign in this word": 89,
+  "two or more roles fit equally": 32,
   "word has editorial braces in the transliteration": 15,
   "sign not in Allen list (or code unknown)": 13,
   "no listed value or role fits the word": 1
  },
  "openCodes": {
   "Z1": 21,
-  "X1": 13,
+  "X1": 9,
   "W24": 8,
   "D50": 8,
   "D42": 6,
   "N35": 5,
   "Z4": 4,
   "D46": 4,
-  "I9": 3,
   "US248Y1VARB": 3,
   "Aa1": 3,
   "Ff4": 3,
@@ -66,7 +66,8 @@
   "Z5A": 2,
   "E2": 2,
   "Z9": 2,
-  "D35": 2
+  "D35": 2,
+  "I5": 2
  },
  "signNotInAllen": {
   "Ff4": 3,
@@ -587,7 +588,7 @@
    "Bx_eq_in": 8,
    "Bx_lt_in": 28
   },
-  "signOpenShare": 0.232
+  "signOpenShare": 0.221
  },
  "rows": [
   {
@@ -955,13 +956,13 @@
     "PHON",
     "OPEN",
     "OPEN",
-    "OPEN"
+    "PHON"
    ],
    "openWhy": [
     "",
     "ambiguous",
     "ambiguous",
-    "ambiguous"
+    ""
    ],
    "hieroAllen": [
     "",
@@ -969,10 +970,10 @@
     "",
     ""
    ],
-   "nOpen": 3,
+   "nOpen": 2,
    "quadratsExact": true,
    "quadrats": 2,
-   "B": "[JOIN3 [SPELL2 W25:PHON2 N35:OPEN] X1:OPEN I9:OPEN]",
+   "B": "[JOIN3 [SPELL2 W25:PHON2 N35:OPEN] X1:OPEN I9:PHON1]",
    "ops": [
     "JOIN",
     "SPELL"
@@ -1212,7 +1213,7 @@
    "nSigns": 2,
    "roles": [
     "PHON",
-    "PHON"
+    "INFL"
    ],
    "openWhy": [
     "",
@@ -1350,7 +1351,7 @@
    "nSigns": 2,
    "roles": [
     "PHON",
-    "PHON"
+    "INFL"
    ],
    "openWhy": [
     "",
@@ -1682,7 +1683,7 @@
     "OPEN",
     "PHON",
     "OPEN",
-    "PHON"
+    "INFL"
    ],
    "openWhy": [
     1,
@@ -1810,7 +1811,7 @@
    "roles": [
     "PHON",
     "COMPL",
-    "PHON"
+    "INFL"
    ],
    "openWhy": [
     "",
@@ -2356,7 +2357,7 @@
    "nSigns": 2,
    "roles": [
     "PHON",
-    "PHON"
+    "INFL"
    ],
    "openWhy": [
     "",
@@ -2428,7 +2429,7 @@
    "nSigns": 3,
    "roles": [
     "OPEN",
-    "PHON",
+    "INFL",
     "DET"
    ],
    "openWhy": [
@@ -2650,8 +2651,8 @@
    "roles": [
     "PHON",
     "COMPL",
-    "PHON",
-    "PHON",
+    "INFL",
+    "INFL",
     "OPEN"
    ],
    "openWhy": [
@@ -2695,13 +2696,13 @@
    "codes": "O28-W24-O49",
    "nSigns": 3,
    "roles": [
-    "OPEN",
+    "PHON",
     "OPEN",
     "DET"
    ],
    "openWhy": [
-    "ambiguous",
-    "ambiguous",
+    "",
+    1,
     ""
    ],
    "hieroAllen": [
@@ -2709,10 +2710,10 @@
     "",
     ""
    ],
-   "nOpen": 2,
+   "nOpen": 1,
    "quadratsExact": true,
    "quadrats": 2,
-   "B": "[CLOSE [SPELL2 O28:OPEN W24:OPEN] O49:DET]",
+   "B": "[CLOSE [SPELL2 O28:PHON3 W24:OPEN] O49:DET]",
    "ops": [
     "CLOSE",
     "SPELL"
@@ -2803,7 +2804,7 @@
     "PHON",
     "COMPL",
     "COMPL",
-    "PHON"
+    "INFL"
    ],
    "openWhy": [
     "",
@@ -3100,24 +3101,24 @@
    "codes": "W25-X1-I9",
    "nSigns": 3,
    "roles": [
+    "PHON",
     "OPEN",
-    "OPEN",
-    "OPEN"
+    "PHON"
    ],
    "openWhy": [
-    "ambiguous",
-    "ambiguous",
-    "ambiguous"
+    "",
+    2,
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 3,
+   "nOpen": 1,
    "quadratsExact": true,
    "quadrats": 2,
-   "B": "[JOIN3 W25:OPEN X1:OPEN I9:OPEN]",
+   "B": "[JOIN3 W25:PHON2 X1:OPEN I9:PHON1]",
    "ops": [
     "JOIN"
    ],
@@ -3485,22 +3486,22 @@
    "roles": [
     "PHON",
     "OPEN",
-    "OPEN"
+    "PHON"
    ],
    "openWhy": [
     "",
-    "ambiguous",
-    "ambiguous"
+    3,
+    ""
    ],
    "hieroAllen": [
     "",
     "",
     ""
    ],
-   "nOpen": 2,
+   "nOpen": 1,
    "quadratsExact": true,
    "quadrats": 2,
-   "B": "[JOIN2 N35:PHON1 [SPELL2 U7:OPEN X1:OPEN]]",
+   "B": "[JOIN2 N35:PHON1 [SPELL2 U7:OPEN X1:PHON1]]",
    "ops": [
     "JOIN",
     "SPELL"
@@ -3928,7 +3929,7 @@
     "OPEN",
     "PHON",
     "OPEN",
-    "PHON"
+    "INFL"
    ],
    "openWhy": [
     0,
@@ -4007,7 +4008,7 @@
     "PHON",
     "COMPL",
     "PHON",
-    "PHON",
+    "INFL",
     "DET"
    ],
    "openWhy": [
@@ -4720,7 +4721,7 @@
     "PHON",
     "COMPL",
     "PHON",
-    "PHON"
+    "INFL"
    ],
    "openWhy": [
     "",
@@ -4881,7 +4882,7 @@
    "nSigns": 2,
    "roles": [
     "OPEN",
-    "PHON"
+    "INFL"
    ],
    "openWhy": [
     3,
@@ -5047,7 +5048,7 @@
    "nSigns": 2,
    "roles": [
     "OPEN",
-    "PHON"
+    "INFL"
    ],
    "openWhy": [
     2,
@@ -5934,8 +5935,8 @@
     "OPEN"
    ],
    "openWhy": [
-    0,
-    5
+    2,
+    3
    ],
    "hieroAllen": [
     "",
@@ -6066,14 +6067,14 @@
     "PHON",
     "OPEN",
     "OPEN",
-    "OPEN",
+    "PHON",
     "OPEN"
    ],
    "openWhy": [
     "",
     0,
-    "ambiguous",
-    "ambiguous",
+    2,
+    "",
     0
    ],
    "hieroAllen": [
@@ -6083,10 +6084,10 @@
     "",
     ""
    ],
-   "nOpen": 4,
+   "nOpen": 3,
    "quadratsExact": true,
    "quadrats": 2,
-   "B": "[JOIN2 [SPELL2 F40:PHON2 D36:OPEN] [SPELL3 D46:OPEN X1:OPEN Z1:OPEN]]",
+   "B": "[JOIN2 [SPELL2 F40:PHON2 D36:OPEN] [SPELL3 D46:OPEN X1:PHON1 Z1:OPEN]]",
    "ops": [
     "JOIN",
     "SPELL"
@@ -6593,14 +6594,14 @@
    "nSigns": 5,
    "roles": [
     "OPEN",
-    "OPEN",
+    "PHON",
     "OPEN",
     "PHON",
     "PHON"
    ],
    "openWhy": [
-    "ambiguous",
-    "ambiguous",
+    2,
+    "",
     1,
     "",
     ""
@@ -6612,10 +6613,10 @@
     "",
     ""
    ],
-   "nOpen": 3,
+   "nOpen": 2,
    "quadratsExact": true,
    "quadrats": 2,
-   "B": "[JOIN3 [SPELL3 D35:OPEN X1:OPEN Z4:OPEN] N35:PHON1 I9:PHON1]",
+   "B": "[JOIN3 [SPELL3 D35:OPEN X1:PHON1 Z4:OPEN] N35:PHON1 I9:PHON1]",
    "ops": [
     "JOIN",
     "SPELL"
@@ -6871,13 +6872,13 @@
    "roles": [
     "PHON",
     "OPEN",
-    "OPEN",
+    "PHON",
     "OPEN"
    ],
    "openWhy": [
     "",
-    "ambiguous",
-    "ambiguous",
+    2,
+    "",
     0
    ],
    "hieroAllen": [
@@ -6886,10 +6887,10 @@
     "",
     ""
    ],
-   "nOpen": 3,
+   "nOpen": 2,
    "quadratsExact": true,
    "quadrats": 2,
-   "B": "[JOIN2 F40:PHON2 [SPELL3 D46:OPEN X1:OPEN Z1:OPEN]]",
+   "B": "[JOIN2 F40:PHON2 [SPELL3 D46:OPEN X1:PHON1 Z1:OPEN]]",
    "ops": [
     "JOIN",
     "SPELL"
@@ -7315,7 +7316,7 @@
    "roles": [
     "COMPL",
     "PHON",
-    "PHON"
+    "INFL"
    ],
    "openWhy": [
     "",
@@ -7645,7 +7646,7 @@
    "roles": [
     "PHON",
     "PHON",
-    "PHON"
+    "INFL"
    ],
    "openWhy": [
     "",
@@ -7822,7 +7823,7 @@
    "nSigns": 3,
    "roles": [
     "OPEN",
-    "PHON",
+    "INFL",
     "DET"
    ],
    "openWhy": [
@@ -8339,7 +8340,7 @@
     "PHON",
     "COMPL",
     "PHON",
-    "PHON"
+    "INFL"
    ],
    "openWhy": [
     "",
@@ -9083,7 +9084,7 @@
     "PHON",
     "PHON",
     "COMPL",
-    "PHON"
+    "INFL"
    ],
    "openWhy": [
     "",
@@ -10379,7 +10380,7 @@
     "PHON",
     "COMPL",
     "PHON",
-    "PHON",
+    "INFL",
     "DET"
    ],
    "openWhy": [

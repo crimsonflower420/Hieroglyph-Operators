@@ -28,7 +28,11 @@ What decides a sign's function
   Written units in round brackets (TLA: phonemes added by the editor) and i̯ / ʾ are not required to be covered.
   Words with editorial braces {} or 〈〉 in the transliteration are left OPEN as a whole.
   Boundary marks of the TLA transliteration (BTS: "," = ending within a word-stem, "." = grammatical ending,
-  "-" = join, "≡" / "=" = suffix) place signs in the tree: a sign whose first unit comes after "." is INFL.
+  "-" = join, "≡" / "=" = suffix) are a tie-break, not a new value. When two assignments have the same
+  number of OPEN signs, an assignment that lets one sign read consonants on both sides of a mark is dropped
+  if another assignment does not. A sign that then reads only the consonants after "." is INFL; a sign that
+  reads only the consonants after "," is PHON of that piece of the stem. Where the marks do not separate
+  the remaining readings, the sign stays OPEN.
 Tree rules (the repertoire of the 26 derivations, same height rule as depth_compare.py)
   stem units -> one unit alone | SPELLk (k >= 2); multiliteral + complements -> CMPLk; ideogram + stroke -> LOGO node;
   then, in sign order, INFL (grammatical ending), CLOSE (stem + determinative, determinative is head),
@@ -340,6 +344,16 @@ def classify_token(t, S, allen_for=None):
                 'noparse': True}
     best = min(g[0] for g in good)
     cand = [g for g in good if g[0] == best]
+    # TLA morpheme boundary (BTS). A span crosses when one sign reads units from two sides of
+    # "." / "," / "-" / "≡". Among equal-OPEN assignments, drop the crossing ones if any assignment
+    # stays inside the marks. This chooses INFL (after ".") against PHON (the stem, or after ",")
+    # and does not invent a role where every equal assignment still crosses, or none does.
+    def crosses(spans):
+        for a, b in spans:
+            if b - a >= 2 and len({(W[x][1], W[x][2]) for x in range(a, b)}) > 1: return True
+        return False
+    if any(not crosses(g[2][0]) for g in cand):
+        cand = [g for g in cand if not crosses(g[2][0])]
     final, ambig = [], 0
     for k in range(n):
         kinds = {(g[1][k][0], g[1][k][1] if g[1][k][0] in ('PHON', 'LOGO', 'COMPL') else None) for g in cand}
@@ -473,6 +487,16 @@ def measure(tree, qof):
         out['hBin'] = path_count(tree, lambda x: span(x) == 1)
     return out
 
+def shown_role(res, k):
+    """PHON whose consonants are only the TLA grammatical ending (after ".") is INFL.
+    A comma is an ending inside the stem (BTS), so that sign stays PHON."""
+    r = res['roles'][k]
+    spans = res.get('spans')
+    if r[0] == 'PHON' and spans:
+        a, b = spans[k]
+        if b > a and {res['W'][x][2] for x in range(a, b)} == {'dot'}: return 'INFL'
+    return 'OPEN' if r[0] == 'OPEN' else r[0]
+
 # ------------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--rebuild-signs', action='store_true'); a = ap.parse_args()
@@ -501,12 +525,13 @@ def main():
                 row.update({'status': 'no signs in the TLA data'}); rows.append(row); continue
             codes = res['codes']
             row['nSigns'] = len(codes)
-            row['roles'] = [r[0] if r[0] != 'OPEN' else 'OPEN' for r in res['roles']]
+            shown = [shown_role(res, k) for k in range(len(res['roles']))]
+            row['roles'] = shown
             row['openWhy'] = [r[1] if r[0] == 'OPEN' else '' for r in res['roles']]
             row['hieroAllen'] = [a or '' for a in allen_by.get(i, [])]
-            nopen = sum(r[0] == 'OPEN' for r in res['roles'])
+            nopen = sum(r == 'OPEN' for r in shown)
             row['nOpen'] = nopen
-            for r in res['roles']: rolecount[r[0]] += 1
+            for r in shown: rolecount[r] += 1
             tree = build(res) if not res.get('emend') and not res.get('noparse') else None
             # quadrats
             qof = {}
