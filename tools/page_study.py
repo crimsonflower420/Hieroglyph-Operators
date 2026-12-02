@@ -12,6 +12,8 @@ import page_reader as PR
 
 ROOT = Path(__file__).resolve().parent.parent
 
+SIMPSON = PR.SIMPSON
+
 
 def _word(bi, section, translit):
     pilot = json.load(open(ROOT / 'data/rosetta/pilot-mdc.json', encoding='utf8'))
@@ -39,8 +41,8 @@ def morphosyntax(bi):
  "範囲は §37、§38、§43、§45、§47 である。書く層は各語の節のページにあり、ここで取り上げる語だけ再掲する。句の層と clause の層は、綴りに現れている形についてだけ書く。記号の並びは clause の順ではない。",
  "The range is §37, §38, §43, §45 and §47. The writing layer of every word is on that section’s page. Only the words discussed here are repeated. Phrase level and clause level are written only for forms visible in the spelling. The order of the signs is not the order of a clause.")}</p>
 <p>{bi(
- "文法書は言い換えて引く。頁は、この作業では開いて確かめていない。James P. Allen, Middle Egyptian。Antonio Loprieno, Ancient Egyptian。R. S. Simpson, Demotic Grammar in the Ptolemaic Sacerdotal Decrees。Herbert Weir Smyth, Greek Grammar。",
- "The grammars are paraphrased. Their pages were not checked in this pass. James P. Allen, Middle Egyptian. Antonio Loprieno, Ancient Egyptian. R. S. Simpson, Demotic Grammar in the Ptolemaic Sacerdotal Decrees. Herbert Weir Smyth, Greek Grammar.")}</p>
+ "文法書は言い換える。頁の中は、この作業では開いて確かめていない。James P. Allen, Middle Egyptian。Antonio Loprieno, Ancient Egyptian。" + SIMPSON + "。Herbert Weir Smyth, Greek Grammar。" + SIMPSON + " はデモティックの文法である。ヒエログリフに当てることは HYPOTHESIS である。",
+ "The grammars are paraphrased. Pages inside the books were not checked in this pass. James P. Allen, Middle Egyptian. Antonio Loprieno, Ancient Egyptian. " + SIMPSON + ". Herbert Weir Smyth, Greek Grammar. " + SIMPSON + " is a grammar of Demotic. Applying it to the hieroglyphs is HYPOTHESIS.")}</p>
 
 <h2><a href="/read/section-37">§37</a></h2>
 <p>{bi(
@@ -56,8 +58,8 @@ def morphosyntax(bi):
  "ギリシア語 στῆσαι は ἵστημι のアオリスト不定詞である。§37 の ἔδοξεν から続く決議の不定詞である。ἐν ἑκάστῳ ἱερῷ は前置詞句である。διδούς は δίδωμι の現在分詞である。",
  "Greek στῆσαι is the aorist infinitive of ἵστημι. It continues the resolution’s infinitive after ἔδοξεν in §37. ἐν ἑκάστῳ ἱερῷ is a prepositional phrase. διδούς is the present participle of δίδωμι.")}</p>
 <p>{bi(
- "ヒエログリフの転写は mtw =tw s:ꜥḥꜥ で始まる。s: は語幹 ꜥḥꜥ の上の使役の接頭辞である。mtw は、Simpson がプトレマイオス時代の神官布告のデモティックで接続法として扱う形と同形である。この節のヒエログリフにその呼び方を当てることは HYPOTHESIS である。",
- "The hieroglyphic transliteration begins mtw =tw s:ꜥḥꜥ. s: is the causative prefix on the stem ꜥḥꜥ. mtw has the same shape as the form Simpson treats as the conjunctive in the Demotic of the Ptolemaic priestly decrees. Applying that name to the hieroglyphs of this section is HYPOTHESIS.")}</p>
+ "ヒエログリフの転写は mtw =tw s:ꜥḥꜥ で始まる。s: は語幹 ꜥḥꜥ の上の使役の接頭辞である。mtw は、" + SIMPSON + " がデモティックで接続法として扱う形と同形である。この書はデモティックの文法である。この節のヒエログリフにその呼び方を当てることは HYPOTHESIS である。",
+ "The hieroglyphic transliteration begins mtw =tw s:ꜥḥꜥ. s: is the causative prefix on the stem ꜥḥꜥ. mtw has the same shape as the form " + SIMPSON + " treats as the conjunctive in Demotic. The book is a grammar of Demotic. Applying that name to the hieroglyphs of this section is HYPOTHESIS.")}</p>
 {_word(bi, 'section-38', 's:ꜥḥꜥ')}
 
 <h2><a href="/read/section-45">§45</a></h2>
@@ -101,8 +103,8 @@ def morphosyntax(bi):
  "狭い数え方。最初の語が動詞の語幹、不定詞、または定動詞であるときだけ「動詞が先」とする。接続法の mtw と助動詞の jr は、この数え方では数えない。",
  "Narrow count. “Verb first” means the first word is a verb stem, an infinitive, or a finite verb. The conjunctive mtw and the auxiliary jr are not counted here.")}</p>
 <p>{bi(
- "広い数え方。狭い数え方に加えて、最初の語が接続法の mtw であるとき、または助動詞の jr であるときも「動詞が先」とする。デモティックの mtw も同じである。デモティックの j.jr は助動詞の jr として数える。Simpson は、プトレマイオス時代の神官布告のデモティック文法で、接続法を動詞の形として扱う。広い数え方はその分類に従い、助動詞の jr も同じように扱う。前置詞と接続詞は広い数え方でも外す。r、ḫft、jm、ḏr-ntt、(n-)ḏr.t、ὅπως、ὅτι、ἐπεί である。Allen は、中エジプト語の動詞の clause を、動詞、その次に主語、として記述する。語幹だけを見る狭い数え方は、その記述より少ない。頁は開いて確かめていないので、頁番号は書かない。",
- "Wide count. Besides the narrow count, a clause is also verb-first when its first word is the conjunctive mtw, or the auxiliary jr. Demotic mtw is treated the same way. Demotic j.jr is counted as the auxiliary jr. Simpson, in Demotic Grammar in the Ptolemaic Sacerdotal Decrees, treats the conjunctive as a verb form. The wide count follows that classification, and treats the auxiliary jr the same way. Prepositions and conjunctions stay out of the wide count too: r, ḫft, jm, ḏr-ntt, (n-)ḏr.t, ὅπως, ὅτι and ἐπεί. Allen describes a Middle Egyptian verbal clause as the verb and then the subject. The narrow count, which looks only for a bare stem, is smaller than that description. The pages were not checked, so no page number is given.")}</p>
+ "広い数え方。狭い数え方に加えて、最初の語が接続法の mtw であるとき、または助動詞の jr であるときも「動詞が先」とする。デモティックの mtw も同じである。デモティックの j.jr は助動詞の jr として数える。" + SIMPSON + " はデモティックの文法であり、接続法を動詞の形として扱う。デモティックの広い数え方はその分類に従う。同じ分類をヒエログリフの mtw に当てることは HYPOTHESIS である。前置詞と接続詞は広い数え方でも外す。r、ḫft、jm、ḏr-ntt、(n-)ḏr.t、ὅπως、ὅτι、ἐπεί である。Allen は、中エジプト語の動詞の clause を、動詞、その次に主語、として記述する。語幹だけを見る狭い数え方は、その記述より少ない。書物の頁は開いて確かめていないので、頁番号は書かない。",
+ "Wide count. Besides the narrow count, a clause is also verb-first when its first word is the conjunctive mtw, or the auxiliary jr. Demotic mtw is treated the same way. Demotic j.jr is counted as the auxiliary jr. " + SIMPSON + " is a grammar of Demotic, and it treats the conjunctive as a verb form. The wide Demotic count follows that classification. Applying the same classification to hieroglyphic mtw is HYPOTHESIS. Prepositions and conjunctions stay out of the wide count too: r, ḫft, jm, ḏr-ntt, (n-)ḏr.t, ὅπως, ὅτι and ἐπεί. Allen describes a Middle Egyptian verbal clause as the verb and then the subject. The narrow count, which looks only for a bare stem, is smaller than that description. Pages inside the book were not checked, so no page number is given.")}</p>
 <div class="table-scroll"><table>
 <tr><th>{bi("文字", "script")}</th><th class="num">{bi("狭い", "narrow")}</th><th class="num">{bi("広い", "wide")}</th><th class="num">{bi("節の数", "sections")}</th></tr>
 <tr><td>{bi("ヒエログリフ", "hieroglyphic")}</td><td class="num">1</td><td class="num">6</td><td class="num">19</td></tr>
@@ -138,37 +140,111 @@ def morphosyntax(bi):
 
 
 def lexical(bi):
-    return f'''
-<p class="tag">{bi("五つの節・2026年12月2日", "Five sections · 2 Dec 2026")}</p>
-<h1>{bi("語の意味", "Lexical semantics")}</h1>
-<p class="lede">{bi(
- "§37、§38、§43、§45、§47 で、綴りに見える述語を取る。立てる、与える、栄誉を増やす、現す、解釈する。二つの文字の述語を一つに結ぶことは、そう書いたところだけ HYPOTHESIS である。項の役割の話は、下の並行の枠だけに置く。記号の順が統語だとは言わない。",
- "From §37, §38, §43, §45 and §47, the predicates visible in the spelling: to set up, to give, to increase honours, to cause to appear, and to interpret. Joining a predicate across two scripts is HYPOTHESIS, and only where it is marked. Talk of argument roles is only in the parallel box below. The order of the signs is not treated as syntax.")}</p>
-<ul>
-<li>{bi(
- "立てる。ギリシア語 στῆσαι（ἵστημι のアオリスト不定詞）。ヒエログリフは s:ꜥḥꜥ で、立つことを表す語幹に使役の s: が付く。対象は像、場所は神殿、とギリシア語の ἐν 句が書く。",
- "To set up. Greek στῆσαι, the aorist infinitive of ἵστημι. The hieroglyphs write s:ꜥḥꜥ, the stem “stand” with the causative s:. The Greek ἐν phrase writes the place as the temple, and the thing set up is the image.")}</li>
-<li>{bi(
- "与える。ギリシア語 διδούς（δίδωμι の現在分詞）。与えるものと、与えられるものは、分詞の隣の名詞句として現れる。ヒエログリフ側の一語への対応は、ここでは決めない。",
- "To give. Greek διδούς, the present participle of δίδωμι. What is given, and the person it is given to, appear as noun phrases next to the participle. A one-word match on the hieroglyphic side is not decided here.")}</li>
-<li>{bi(
- "栄誉を増やす。ギリシア語 ἐπαύξειν（αὐξάνω の現在不定詞に ἐπι-）。§37 の決議の不定詞である。目的語は τὰ ὑπάρχοντα τίμια、「今ある栄誉」である。",
- "To increase honours. Greek ἐπαύξειν, the present infinitive of αὐξάνω with ἐπι-. It is the infinitive of the resolution in §37. The object is τὰ ὑπάρχοντα τίμια, the honours already in place.")}</li>
-<li>{bi(
- "現す。§43 のヒエログリフは sḫꜥ、デモティックは dy ḫꜥ と書く。ギリシア語は συνεξοδεύειν である。同じ出来事を指すと読むことは HYPOTHESIS である。綴りが同じだとは言わない。",
- "To cause to appear. §43 writes sḫꜥ in hieroglyphs and dy ḫꜥ in Demotic. The Greek writes συνεξοδεύειν. Reading them as one event is HYPOTHESIS. The spellings are not the same.")}</li>
-<li>{bi(
- "解釈する。§47 のヒエログリフは wḥꜥ =f pw と書く。ギリシア語は ἐστίν と属格で、「誰のものか」を書く。二つを一つの述語だとは、ここでは言わない。使役 s:ḥḏ とギリシア語の ἐπιφανῆ を一つに結ぶことも、HYPOTHESIS にとどめる。",
- "To interpret. §47 writes wḥꜥ =f pw in hieroglyphs. The Greek writes ἐστίν and a genitive, saying whose it is. They are not called one predicate here. Joining the causative s:ḥḏ with Greek ἐπιφανῆ also stays HYPOTHESIS.")}</li>
-</ul>
-<div class="flag spec"><h3>{bi("並行（グラントの承認待ち）", "Parallel (for Grant to approve)")}</h3>
-<p>{bi(
- "στῆσαι は、立てられるもの（像）と、場所（神殿）を項に取る、と役割で言うことができる。διδούς は、与えるもの、与えられるもの、受け取る者を項に取る、と役割で言うことができる。これは項の役割の言い方であり、方形の中の記号の順の記述ではない。承認されるまで、層の定義には入れない。",
- "στῆσαι can be described, in terms of roles, as taking the thing set up (the image) and the place (the temple). διδούς can be described as taking the thing given, the person it is given to, and the giver. That is a description of argument roles. It is not a description of the order of signs inside a quadrat. It is not part of the definition of the layers until it is approved.")}</p></div>
-<p>{bi(
- "書く層の記号と木は、<a href=\"/read/section-37\">§37</a>、<a href=\"/read/section-38\">§38</a>、<a href=\"/read/section-43\">§43</a>、<a href=\"/read/section-45\">§45</a>、<a href=\"/read/section-47\">§47</a> にある。",
- "The signs and trees of the writing layer are on <a href=\"/read/section-37\">§37</a>, <a href=\"/read/section-38\">§38</a>, <a href=\"/read/section-43\">§43</a>, <a href=\"/read/section-45\">§45</a> and <a href=\"/read/section-47\">§47</a>.")}</p>
-'''
+    """One main predicate per readable section, in each script that has one."""
+    # sec, href, event ja/en, then H, D, G as (ja, en). Argument shape is the spelling, not a role.
+    rows = [
+        ('§28–30', '/read/sections-28-30', '与える。デモティックは「する」。', 'Giving. The Demotic writes “doing”.',
+         'rd.t.n、与える。接尾 =f。前置詞 m と r はそのあとにある。', 'rd.t.n, give. Suffix =f. The prepositions m and r come after it.',
+         'jr、する。接尾 =f。名詞 md.t-nfr.t。', 'jr, do. Suffix =f. Noun md.t-nfr.t.',
+         'ἐδωρήσατο（δωρέομαι）、贈る。与格と、対格 πολλά。', 'ἐδωρήσατο (δωρέομαι), present. A dative, and accusative πολλά.'),
+        ('§36', '/read/section-36', '与える。', 'Giving.',
+         'rd、与える。前置詞 n、接尾 =f、名詞 nṯr.w。', 'rd, give. Preposition n, suffix =f, noun nṯr.w.',
+         'dy、与える。前置詞 n、接尾 =f、名詞 nꜣ nṯr.w。', 'dy, give. Preposition n, suffix =f, noun nꜣ nṯr.w.',
+         'δεδώκασιν（δίδωμι）、与えた。与格 αὐτῶι、主格 οἱ θεοί、対格。', 'δεδώκασιν (δίδωμι), have given. Dative αὐτῶι, nominative οἱ θεοί, accusatives.'),
+        ('§37', '/read/section-37', '入る、達する、決める、栄誉を増やす。一つの述語にはしない。', 'Entering, reaching, deciding, increasing honours. Not one predicate.',
+         'ꜥq、入る。接尾 =s。前置詞 m、名詞 jb。', 'ꜥq, enter. Suffix =s. Preposition m, noun jb.',
+         'pḥ、達する。接尾 =s。前置詞 n、名詞 ḥꜣty。', 'pḥ, reach. Suffix =s. Preposition n, noun ḥꜣty.',
+         'ἔδοξεν（δοκέω）、よいと決まる。与格 τοῖς ἱερεῦσι。ἐπαύξειν（αὐξάνω）、増やす。対格 τὰ ὑπάρχοντα τίμια。', 'ἔδοξεν (δοκέω), it is resolved. Dative τοῖς ἱερεῦσι. ἐπαύξειν (αὐξάνω), increase. Accusative τὰ ὑπάρχοντα τίμια.'),
+        ('§38', '/read/section-38', '立てる。三つの文字を一つの出来事と読むことは HYPOTHESIS である。', 'Setting up. Reading the three scripts as one event is HYPOTHESIS.',
+         's:ꜥḥꜥ、立たせる。うしろの名詞 ẖn.tj。間接属格 n(j)。', 's:ꜥḥꜥ, cause to stand. Noun ẖn.tj after it. Indirect genitive n(j).',
+         'dy.t-ꜥḥꜥ、立たせる。mtw =w のあと。名詞 twtw。', 'dy.t-ꜥḥꜥ, cause to stand. After mtw =w. Noun twtw.',
+         'στῆσαι（ἵστημι）、立てる。対格 εἰκόνα。前置詞 ἐν。διδούς（δίδωμι）、与える、は分詞である。', 'στῆσαι (ἵστημι), set up. Accusative εἰκόνα. Preposition ἐν. διδούς (δίδωμι), give, is a participle.'),
+        ('§39', '/read/section-39', '仕える、敬う。デモティックの文はない。', 'Serving, honouring. No Demotic sentence.',
+         'šms、仕える。前に名詞 rꜥ-pr。前置詞 m。', 'šms, serve. Noun rꜥ-pr before it. Preposition m.',
+         '—', '—',
+         'θεραπεύειν（θεραπεύω）、敬う。対格 τοὺς ἱερεῖς と τὰς εἰκόνας。', 'θεραπεύειν (θεραπεύω), honour. Accusatives τοὺς ἱερεῖς and τὰς εἰκόνας.'),
+        ('§40', '/read/section-40', '供える。デモティックの文はない。', 'Offering. No Demotic sentence.',
+         'rd、与える。名詞 dbḥ.w。前置詞 m-bꜣḥ、接尾 =sn。', 'rd, give. Noun dbḥ.w. Preposition m-bꜣḥ, suffix =sn.',
+         '—', '—',
+         'παρατιθέναι（παρατίθημι）、前に置く。与格 αὐτοῖς、対格 ἱερὸν κόσμον。', 'παρατιθέναι (παρατίθημι), set before. Dative αὐτοῖς, accusative ἱερὸν κόσμον.'),
+        ('§41', '/read/section-41', '形作る、立てる。デモティックの文はない。', 'Forming, setting up. No Demotic sentence.',
+         'ms.t、形作る。mtw =tw のあと。名詞 sḫm。間接属格 n(j)。前置詞 m。', 'ms.t, form. After mtw =tw. Noun sḫm. Indirect genitive n(j). Preposition m.',
+         '—', '—',
+         'ἱδρύσασθαι（ἱδρύω）、立てる。与格 βασιλεῖ。対格 ξόανον と ναόν。', 'ἱδρύσασθαι (ἱδρύω), set up. Dative βασιλεῖ. Accusatives ξόανον and ναόν.'),
+        ('§42', '/read/section-42', '休む、立てる。同じ出来事ではない。デモティックの文はない。', 'Resting, setting up. Not the same event. No Demotic sentence.',
+         'ḥtp、休む。前置詞 m、名詞 bw-ḏsr。', 'ḥtp, rest. Preposition m, noun bw-ḏsr.',
+         '—', '—',
+         'καθιδρῦσαι（καθιδρύω）、立てる。前置詞 ἐν、与格。', 'καθιδρῦσαι (καθιδρύω), set up. Preposition ἐν, a dative.'),
+        ('§43', '/read/section-43', '起こる、現す。sḫꜥ と συνεξοδεύειν を一つの出来事と読むことは HYPOTHESIS である。', 'Happening, causing to appear. Reading sḫꜥ and συνεξοδεύειν as one event is HYPOTHESIS.',
+         'ḫpr、起こる。のちに sḫꜥ、現す。sḫꜥ は mtw =tw のあとにある。', 'ḫpr, happen. Later sḫꜥ, cause to appear. sḫꜥ stands after mtw =tw.',
+         'ḫpr、起こる。のちに dy.t ḫꜥ、現す。', 'ḫpr, happen. Later dy.t ḫꜥ, cause to appear.',
+         'γίνονται（γίγνομαι）、起こる。συνεξοδεύειν、共に出る。対格 τὸν ναόν。', 'γίνονται (γίγνομαι), happen. συνεξοδεύειν, go out together. Accusative τὸν ναόν.'),
+        ('§44', '/read/section-44', '知らせる、目立つ。デモティックの文はない。', 'Making known, being conspicuous. No Demotic sentence.',
+         'rd.t、与える、のちに sjꜣ、知る。接尾 =tw。前置詞 r。', 'rd.t, give, then sjꜣ, know. Suffix =tw. Preposition r.',
+         '—', '—',
+         'ἦι（εἰμί）、である、形容詞 εὔσημος。ἐπικεῖσθαι、上に置かれる。与格 τῶι ναῶι、対格 βασιλείας。', 'ἦι (εἰμί), be, with the adjective εὔσημος. ἐπικεῖσθαι, lie upon. Dative τῶι ναῶι, accusative βασιλείας.'),
+        ('§45', '/read/section-45', '受け取る、起こる、完了する。一つの述語にはしない。', 'Receiving, happening, being completed. Not one predicate.',
+         'šsp.n、受け取る。接尾 =f。名詞 jꜣw.t。前置詞 ḫft がその前にある。', 'šsp.n, receive. Suffix =f. Noun jꜣw.t. The preposition ḫft is written before it.',
+         'ḫpr、起こる。mtw と名詞 pꜣ sḫnt のあと。', 'ḫpr, happen. After mtw and the noun pꜣ sḫnt.',
+         'συντελεσθῇ（συντελέω）、完了する。対格 τὰ νομιζόμενα。', 'συντελεσθῇ (συντελέω), be completed. Accusative τὰ νομιζόμενα.'),
+        ('§46', '/read/section-46', '置く。ヒエログリフの目的の名詞は読めない。デモティックの文はない。', 'Placing. The hieroglyphic object noun cannot be read. No Demotic sentence.',
+         'rd.t、置く。mtw =tw のあと。前置詞 m、名詞 gs。n(j) の名詞は欠ける。', 'rd.t, place. After mtw =tw. Preposition m, noun gs. The noun of n(j) is missing.',
+         '—', '—',
+         'ἐπιθεῖναι（ἐπιτίθημι）、上に置く。ἐπί のあと属格。対格 φυλακτήρια。', 'ἐπιθεῖναι (ἐπιτίθημι), put upon. A genitive after ἐπί. Accusative φυλακτήρια.'),
+        ('§47', '/read/section-47', '解釈する、置く、である。一つの述語にはしない。', 'Interpreting, putting, being. Not one predicate.',
+         'wḥꜥ、解釈する。接尾 =f。pw。', 'wḥꜥ, interpret. Suffix =f. pw.',
+         'ḫꜣꜥ、置く。mtw =w のあと。', 'ḫꜣꜥ, put. After mtw =w.',
+         'ἐστίν（εἰμί）、である。属格 τοῦ βασιλέως。', 'ἐστίν (εἰμί), be. Genitive τοῦ βασιλέως.'),
+        ('§48', '/read/section-48', 'ある、起こる、祝われる。', 'Existing, happening, being celebrated.',
+         'wn、ある。ḏr-ntt のあと。名詞 ꜣbd。', 'wn, exist. After ḏr-ntt. Noun ꜣbd.',
+         'ḫpr、起こる。(n-)ḏr.t-ḫpr=f の中。接尾 =f。', 'ḫpr, happen, inside (n-)ḏr.t-ḫpr=f. Suffix =f.',
+         'ἄγεται（ἄγω）、祝われる。対格 τὰ γενέθλια。', 'ἄγεται (ἄγω), be celebrated. Accusative τὰ γενέθλια.'),
+        ('§50', '/read/section-50', '置く、行う。デモティックの文はない。', 'Placing, performing. No Demotic sentence.',
+         'wꜣḥ、置く。mtw のあと。名詞 ꜥḫ。前置詞 m。', 'wꜣḥ, place. After mtw. Noun ꜥḫ. Preposition m.',
+         '—', '—',
+         'συντελεῖν（συντελέω）、行う。対格 θυσίας と σπονδάς。前置詞 ἐν。', 'συντελεῖν (συντελέω), perform. Accusatives θυσίας and σπονδάς. Preposition ἐν.'),
+        ('§51', '/read/section-51', 'する、起こる。デモティックの文はない。', 'Doing, occurring. No Demotic sentence.',
+         'jr、する。接尾 =tw。名詞 ḫ.t nb が動詞より前にある。', 'jr, do. Suffix =tw. The noun ḫ.t nb is written before the verb.',
+         '—', '—',
+         'γινομένας（γίγνομαι）、起こる。対格 προθέσεις。与格 τοῖς παρεχομένοις。', 'γινομένας (γίγνομαι), occurring. Accusative προθέσεις. Dative τοῖς παρεχομένοις.'),
+        ('§53', '/read/section-53', '呼ぶ。', 'Naming.',
+         'kꜣ.tw、呼ばれる。接尾 =tw。名詞 wꜥb.w が先に立つ。', 'kꜣ.tw, be called. Suffix =tw. The noun wꜥb.w stands first.',
+         'ḏd、言う。mtw =w のあと。', 'ḏd, say. After mtw =w.',
+         'προσαγορεύεσθαι（προσαγορεύω）、呼びかけられる。対格 τοὺς ἱερεῖς。不定詞の中の文字は版が補う。', 'προσαγορεύεσθαι (προσαγορεύω), be addressed. Accusative τοὺς ἱερεῖς. The edition restores letters inside the infinitive.'),
+        ('§56', '/read/section-56', 'ある、許される。', 'Existing, being permitted.',
+         'wn、ある。接尾 =s。小辞 js が先に立つ。', 'wn, exist. Suffix =s. The particle js stands first.',
+         'ḫpr、起こる。mtw =s のあと。', 'ḫpr, happen. After mtw =s.',
+         'ἐξεῖναι（ἔξεστι）、許される。与格 τοῖς ἰδιώταις。不定詞 ἄγειν、行う。', 'ἐξεῖναι (ἔξεστι), be permitted. Dative τοῖς ἰδιώταις. Infinitive ἄγειν, celebrate.'),
+        ('§57', '/read/section-57', '知らせる、敬う。', 'Making known, honouring.',
+         'rd.t、させる、sjꜣ.w、知る。接尾 .tw。前置詞 r。', 'rd.t, cause, sjꜣ.w, know. Suffix .tw. Preposition r.',
+         'jr、する。mtw =w のあと。のちに swn、知る。', 'jr, do. After mtw =w. Later swn, know.',
+         'ἦι（εἰμί）、である、形容詞 γνώριμον。αὔξουσι、増やす、τιμῶσι、敬う。対格 τὸν θεόν と βασιλέα。', 'ἦι (εἰμί), be, with the adjective γνώριμον. αὔξουσι, increase, and τιμῶσι, honour. Accusatives τὸν θεόν and βασιλέα.'),
+    ]
+    items = []
+    for sec, href, ev_ja, ev_en, h_ja, h_en, d_ja, d_en, g_ja, g_en in rows:
+        items.append(
+            '<li><a href="%s">%s</a>. %s %s %s %s</li>' % (
+                href, sec,
+                bi(ev_ja, ev_en),
+                bi('ヒエログリフ。' + h_ja, 'Hieroglyphic. ' + h_en),
+                bi('デモティック。' + d_ja, 'Demotic. ' + d_en),
+                bi('ギリシア語。' + g_ja, 'Greek. ' + g_en)))
+    return (
+        '<p class="tag">' + bi('読める十九節・2026年12月2日', 'Nineteen readable sections · 2 Dec 2026') + '</p>'
+        + '<h1>' + bi('語の意味', 'Lexical semantics') + '</h1>'
+        + '<p class="lede">' + bi(
+            '数に入れた十九節について、各文字の主な述語を書く。見出し、グロス、出来事の種類、項が綴りにどう現れるか、である。二つの文字を一つの述語に結ぶことは、そう書いたところだけ HYPOTHESIS である。項の役割は、下の並行の枠だけに置く。',
+            'For the nineteen sections in the count, the main predicate of each script: lemma, gloss, the kind of event in plain words, and how the arguments are written. Joining two scripts into one predicate is HYPOTHESIS, and only where it is marked. Argument roles stay in the parallel box below.') + '</p>'
+        + '<ul>' + ''.join(items) + '</ul>'
+        + '<div class="flag spec"><h3>' + bi('並行（グラントの承認待ち）', 'Parallel (for Grant to approve)') + '</h3><p>'
+        + bi(
+            '上の一覧は役割を付けない。役割で言うなら、στῆσαι は立てられるもの（像）と場所（神殿）を項に取り、διδούς は与えるもの、与えられるもの、受け取る者を項に取る。これは項の役割の言い方であり、方形の中の記号の順の記述ではない。承認されるまで、層の定義には入れない。',
+            'The list above assigns no roles. In terms of roles, στῆσαι takes the thing set up (the image) and the place (the temple), and διδούς takes the thing given, the person it is given to, and the giver. That is a description of argument roles. It is not a description of the order of signs inside a quadrat. It is not part of the definition of the layers until it is approved.')
+        + '</p></div>'
+        + '<p>' + bi(
+            '書く層の記号と木は、各節のページにある。',
+            'The signs and trees of the writing layer are on each section’s page.') + '</p>'
+    )
 
 
 ANALYSED = {
@@ -225,8 +301,8 @@ def reader_block(bi, sec):
     """Phrase, clause and the comparison table for three sections. None elsewhere."""
     if sec == 'section-37':
         phrase = bi(
-            'ヒエログリフ。sḫn nfr は名詞と直後の形容詞である。m jb は前置詞句である。n(j) wꜥb.w と n(j) jtr.tj は間接属格で、Allen が n(j) による属格として述べる形である。jtr.tj と Šmꜥ.w のあいだに n(j) はなく、名詞の並置である。デモティック。n ḥꜣty は前置詞句、(n) nꜣ wꜥb.w は冠詞 nꜣ のある名詞句に n が付く。Simpson は、布告のデモティックで n が前置詞にも属格にも書かれる、と扱う。ギリシア語。ἀγαθῆι τύχηι は与格の名詞句、τοῖς ἱερεῦσι も与格、τῶν ἱερῶν は属格、τὰ ὑπάρχοντα τίμια は対格である。',
-            'Hieroglyphic. sḫn nfr is a noun and the adjective written straight after it. m jb is a prepositional phrase. n(j) wꜥb.w and n(j) jtr.tj are indirect genitives, the genitive with n(j) as Allen describes it. There is no n(j) between jtr.tj and Šmꜥ.w: the nouns are juxtaposed. Demotic. n ḥꜣty is a prepositional phrase, and (n) nꜣ wꜥb.w is n on a noun phrase with the article nꜣ. Simpson treats n in the Demotic of the decrees as both the preposition and the genitive. Greek. ἀγαθῆι τύχηι is a dative noun phrase, τοῖς ἱερεῦσι is dative too, τῶν ἱερῶν is genitive, and τὰ ὑπάρχοντα τίμια is accusative.')
+            'ヒエログリフ。sḫn nfr は名詞と直後の形容詞である。m jb は前置詞句である。n(j) wꜥb.w と n(j) jtr.tj は間接属格で、Allen が n(j) による属格として述べる形である。jtr.tj と Šmꜥ.w のあいだに n(j) はなく、名詞の並置である。デモティック。n ḥꜣty は前置詞句、(n) nꜣ wꜥb.w は冠詞 nꜣ のある名詞句に n が付く。' + SIMPSON + ' は、デモティックで n が前置詞にも属格にも書かれる、と扱う。ギリシア語。ἀγαθῆι τύχηι は与格の名詞句、τοῖς ἱερεῦσι も与格、τῶν ἱερῶν は属格、τὰ ὑπάρχοντα τίμια は対格である。',
+            'Hieroglyphic. sḫn nfr is a noun and the adjective written straight after it. m jb is a prepositional phrase. n(j) wꜥb.w and n(j) jtr.tj are indirect genitives, the genitive with n(j) as Allen describes it. There is no n(j) between jtr.tj and Šmꜥ.w: the nouns are juxtaposed. Demotic. n ḥꜣty is a prepositional phrase, and (n) nꜣ wꜥb.w is n on a noun phrase with the article nꜣ. ' + SIMPSON + ' treats n in the Demotic of the decrees as both the preposition and the genitive. Greek. ἀγαθῆι τύχηι is a dative noun phrase, τοῖς ἱερεῦσι is dative too, τῶν ἱερῶν is genitive, and τὰ ὑπάρχοντα τίμια is accusative.')
         clause = bi(
             'ヒエログリフで、この範囲に現れている順は sḫn、nfr、ꜥq、=s、m、jb である。動詞の語幹 ꜥq の直後が接尾代名詞 =s で、そのあとが前置詞である。デモティックで、この範囲に現れている順は pḥ、=s、n、ḥꜣty である。動詞が接尾代名詞より前にある。ギリシア語では ἀγαθῆι τύχηι が ἔδοξεν より前にあり、動詞が最初の語ではない。ἔδοξεν はアオリスト直説法で、ἐπαύξειν は現在不定詞である。Smyth は、決定の動詞の補いを不定詞として述べる。三つの文字で、動詞が最初かどうかは揃わない。',
             'In the hieroglyphs the order attested in this stretch is sḫn, nfr, ꜥq, =s, m, jb. The suffix pronoun =s is written straight after the stem ꜥq, and the preposition follows. In the Demotic the order attested in this stretch is pḥ, =s, n, ḥꜣty. The verb is written before the suffix pronoun. In the Greek, ἀγαθῆι τύχηι stands before ἔδοξεν, so the verb is not the first word. ἔδοξεν is an aorist indicative and ἐπαύξειν is a present infinitive. Smyth describes the infinitive as the complement of a verb of deciding. Whether the verb comes first is not the same in the three scripts.')
@@ -542,6 +618,6 @@ def licences(bi):
  "The annotations on the RSO website, and tla-lemmas.json, are internal. They are not published. The section pages do not carry the RSO glosses.")}</li>
 </ul>
 <p>{bi(
- "Allen、Loprieno、Simpson、Smyth は著作権のある文法書である。ページでは言い換える。頁番号は、開いて確かめたときだけ書く。",
- "Allen, Loprieno, Simpson and Smyth are copyrighted grammars. The pages paraphrase them. A page number is given only when the printed page was checked.")}</p>
+ "Allen、Loprieno、Smyth、および " + SIMPSON + " は著作権のある文法書である。ページでは言い換える。頁番号は、開いて確かめたときだけ書く。" + SIMPSON + " の題と年は、Griffith Institute 自身の目録（1996年、ISBN 0 900416 65 3）に合わせた。出版地 Oxford と出版社 Griffith Institute は、図書館の書誌（BYU、MARC 260）に合わせた。その目録の題には sacerdoral という綴りがある。出版社の頁は Sacerdotal と書く。こちらは出版社の綴りを使う。この書はデモティックの文法である。ヒエログリフに当てることは HYPOTHESIS である。",
+ "Allen, Loprieno, Smyth, and " + SIMPSON + " are copyrighted grammars. The pages paraphrase them. A page number is given only when the printed page was checked. The title and year of " + SIMPSON + " follow the Griffith Institute’s own list (1996, ISBN 0 900416 65 3). The place Oxford and the publisher Griffith Institute follow a library record (BYU, MARC 260). That record’s title line spells sacerdoral. The publisher’s page spells Sacerdotal. This site uses the publisher’s spelling. The book is a grammar of Demotic. Applying it to the hieroglyphs is HYPOTHESIS.")}</p>
 '''
