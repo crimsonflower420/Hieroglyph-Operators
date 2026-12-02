@@ -1,6 +1,8 @@
 """Page 'depth' (where the depth sits). Imported by build_pages.py; numbers from data/depth-compare.json."""
 import json
 from pathlib import Path
+import derivations as DV
+import running_layout as RL
 ROOT = Path(__file__).resolve().parent.parent
 KANJI = 'https://kanji-morphology.pages.dev/'
 REPO = 'https://github.com/crimsonflower420/Hieroglyph-Operators'
@@ -62,6 +64,14 @@ def pages(bi):
                 f'<th class="num">{bi("方形", "quadrats")}</th><th class="num">hQ</th><th class="num">hA</th><th class="num">hB</th>'
                 f'<th class="num">hBx</th><th class="num">hBin</th></tr>{per}</table></div>')
 
+    drv = {d['id']: d for d in DV.load(ROOT / 'data/derivations/rahman.drv')}
+    forest = RL.legend_html(bi)
+    for r in rows:
+        d = drv[r['id']]
+        b_tree = d['B_tree']
+        forest += (f'<h3>{r["id"]}</h3>' + RL.layers_html(
+            bi, d['signs_list'], d['A_tree'], d['A'], b_tree, d['B'] if b_tree else None, d.get('mismatch')))
+
     body = f'''
 <p class="tag">{bi("探索・2026年11月21日", "Exploration · 21 Nov 2026")}</p>
 <h1>{bi("深さの在りか", "Where the depth sits")}</h1>
@@ -98,6 +108,11 @@ def pages(bi):
  f"名や句（GEN・NAME・PHRASE・COORD・ATTR を含むもの：{', '.join(R['multi'])}）を除いた語だけの{W['n']}件でも形は同じである。hQ 平均{W['meanHQ']:.2f}、hB 平均{W['meanHB']:.2f}、hB が hQ より高いのは{W['n']}件中{W['B_gt_Q']}件。d03 の層 B は、2026年11月27日に限定符で閉じる木に決めた（<a href=\"resolutions\">未決の解決</a>）。このため hB は以前の補音の木の1から{d03['hB']}になった。増えた段は方形をまたぐ段である。",
  f"Keeping only the {W['n']} single words (leaving out names and phrases, i.e. trees with GEN, NAME, PHRASE, COORD or ATTR: {', '.join(R['multi'])}) gives the same shape: hQ mean {W['meanHQ']:.2f}, hB mean {W['meanHB']:.2f}, hB above hQ in {W['B_gt_Q']} of {W['n']}. For d03, layer B was decided on 27 Nov 2026 as the tree closed by a determinative (<a href=\"resolutions\">Resolutions</a>), so hB is now {d03['hB']} instead of 1 for the earlier complement tree; the added step is across quadrats.")}</p>
 {per_html}
+<h3>{bi("各導出の木", "Each derivation, drawn")}</h3>
+<p>{bi(
+ "下の木は、上の表の高さを数えたのと同じ括弧から描いたものである。数は変えていない。層 A に主要部はなく、節の名は配置の演算子である。葉の色は層 B のはたらきで、凡例のとおりである。層 B が OPEN の導出は、木を作らず OPEN と書く。どの木も HYPOTHESIS である。",
+ "The trees below are drawn from the same brackets the heights in the table were counted on. The counts are unchanged. Layer A is headless, and a node's name is the layout operator. Leaf colour is the layer-B function, as in the legend. A derivation whose layer B is OPEN is left OPEN, with no tree made up. Every tree is HYPOTHESIS.")}</p>
+{forest}
 
 <h3>{bi("インテフの石碑（EA 581）：配置だけ", "Intef stela (EA 581): layout only")}</h3>
 <p>{bi(

@@ -2,6 +2,7 @@
 Imported by build_pages.py; numbers from data/variation.json (tools/variation.py)."""
 import json
 from pathlib import Path
+import running_layout as RL
 ROOT = Path(__file__).resolve().parent.parent
 D = json.load(open(ROOT / 'data/variation.json', encoding='utf8'))
 G, W, T, WC = D['groups'], D['words'], D['texts'], D['westcar']
@@ -103,6 +104,15 @@ def pages(bi):
     nj_en = (f"In nswt, ꜥnḫ and jt, stacking the last two signs is the same in every group. What differs is whether the first sign joins them side by side in one group (⿰): for nswt {jn['nswt']['hieraticRES'][0]}/{jn['nswt']['hieraticRES'][1]} in the hieratic transcriptions, {jn['nswt']['urkNK'][0]}/{jn['nswt']['urkNK'][1]} in Urk. IV and {man[0]}/{man[1]} in Nederhof's own encodings of monuments; for jt {jn['it']['hieraticRES'][0]}/{jn['it']['hieraticRES'][1]} in the transcriptions and {jn['it']['urkNK'][0]}/{jn['it']['urkNK'][1]} in Urk. IV. Here too it is ⿰ that varies.")
     q_st = U['D2'] + VJ + U['Z1']; q_sd = U['D2'] + HJ + U['Z1']
     q_hm = U['R4'] + VJ + U['X1'] + HJ + U['Q3']; q_hh = U['R4'] + VJ + U['X1']
+    ex_trees = RL.legend_html(bi)
+    for ja, en, expr in (
+        ('ḥr・上下', 'ḥr, one above the other', '[⿱ D2 Z1]'),
+        ('ḥr・左右', 'ḥr, side by side', '[⿰ D2 Z1]'),
+        ('ḥtp・一つの方形', 'ḥtp, one quadrat', '[⿱ R4 [⿰ X1 Q3]]'),
+        ('ḥtp・二つの群', 'ḥtp, two groups', '[⿱ R4 X1] | Q3'),
+    ):
+        tree, signs = RL.parse_layout_expr(expr)
+        ex_trees += f'<h3>{bi(ja, en)}</h3>' + RL.layers_html(bi, signs, tree, expr, None, None)
 
     body = f'''
 <p class="tag">{bi("探索・2026年12月1日", "Exploration · 1 Dec 2026")}</p>
@@ -131,6 +141,10 @@ def pages(bi):
 </ul>
 <div class="qrow"><span data-q="{q_st}" data-size="2.6em"></span><span data-q="{q_sd}" data-size="2.6em"></span><span data-q="{q_hm}" data-size="2.6em"></span><span data-q="{q_hh}" data-size="2.6em"></span><span data-q="{U['Q3']}" data-size="2.6em"></span></div>
 <p><small>{bi("左から：ḥr [⿱ D2 Z1]、ḥr [⿰ D2 Z1]、ḥtp [⿱ R4 [⿰ X1 Q3]]、ḥtp [⿱ R4 X1] | Q3（二つの群）。このサイトの簡易レイアウトで描いた説明図である。", "From left: ḥr [⿱ D2 Z1], ḥr [⿰ D2 Z1], ḥtp [⿱ R4 [⿰ X1 Q3]], ḥtp [⿱ R4 X1] | Q3 (two groups). Explanatory drawings in this site's schematic layout.")}</small></p>
+<p>{bi(
+ "下の四つの木は、いま挙げた配置の括弧そのものである。群の境「|」は、結合子のない列として LINE と描く。このページは配置だけを数えるので、層 B は OPEN であり、はたらきは作らない。層 A に主要部はない。数は変えていない。どの木も HYPOTHESIS である。",
+ "The four trees below are those layout brackets. The group boundary “|” is drawn as LINE, a row with no joiner. This page counts layout only, so layer B is OPEN and no function is made up. Layer A is headless. The counts are unchanged. Every tree is HYPOTHESIS.")}</p>
+{ex_trees}
 
 <h2>{bi("3. 二記号の語：⿱ / ⿰ / 別の群", "3. Two-sign words: ⿱ / ⿰ / apart")}</h2>
 {wtable}
