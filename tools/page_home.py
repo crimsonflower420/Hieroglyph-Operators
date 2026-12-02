@@ -54,6 +54,9 @@ def pages(bi):
  "<strong>まず手引きを読む。</strong>あとのページで使う言葉は、<a href=\"/guide\">読み方の手引き</a>に、石の短い例とともにまとめてある。",
  "<strong>Read the guide first.</strong> The words used on the later pages are gathered, each with a short example from the stone, in the <a href=\"/guide\">reader’s guide</a>.")}</li>
 <li>{bi(
+ "<strong>次に、ここまでの数を見る。</strong>三つの文字で分かったことは、<a href=\"/findings\">所見</a>に、話題ごとの数と、未決の問いとしてまとめてある。",
+ "<strong>Then the counts so far.</strong> What the three scripts have established is on <a href=\"/findings\">Findings</a>, one count per topic, with the open questions.")}</li>
+<li>{bi(
  "<strong>次にこのページ。</strong>石が何か、三つの文字、層の分け方を読む。",
  "<strong>Then this page.</strong> What the stone is, the three scripts, and how the layers are kept apart.")}</li>
 <li>{bi(

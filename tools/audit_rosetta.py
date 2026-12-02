@@ -145,7 +145,7 @@ def egy_index(align, pilot, dem, grk):
 
 def page_list():
     found = sorted((SITE / 'read').glob('*.html'))
-    for name in ('morphosyntax.html', 'lexical.html', 'frames.html', 'causatives.html', 'voice.html', 'layers.html', 'guide.html'):
+    for name in ('morphosyntax.html', 'lexical.html', 'frames.html', 'causatives.html', 'voice.html', 'layers.html', 'guide.html', 'findings.html'):
         found.append(SITE / name)
     return found
 
@@ -775,6 +775,34 @@ def check_voice(align, dem, grk, errors):
                 fail(errors, 'voice.html', f'{sec} Demotic {form!r} is not a token of the placed sentence')
 
 
+def check_findings(errors):
+    """Every number on /findings matches the page that established it."""
+    import page_findings as F
+    path = SITE / 'findings.html'
+    if not path.exists():
+        fail(errors, 'findings.html', 'page is missing')
+        return
+    page = path.read_text(encoding='utf8')
+    exp = F.expected()
+    found = {}
+    for key, value in re.findall(r'data-k="([^"]+)">(\d+)<', page):
+        found.setdefault(key, set()).add(int(value))
+    for key, value in exp.items():
+        got = found.get(key)
+        if got != {value}:
+            fail(errors, 'findings.html', f'{key} is {got}, source page has {value}')
+    body = re.sub(r'<head[\s\S]*?</head>', '', page)
+    body = re.sub(r'<header[\s\S]*?</header>', '', body)
+    body = re.sub(r'<footer[\s\S]*?</footer>', '', body)
+    body = re.sub(r'<p class="tag">.*?</p>', '', body, flags=re.S)
+    body = body.split('未決の問い')[0]
+    body = re.sub(r'<span data-k="[^"]+">\d+</span>', '', body)
+    body = re.sub(r'<[^>]+>', ' ', body)
+    leftover = re.findall(r'\d+', body)
+    if leftover:
+        fail(errors, 'findings.html', f'numbers outside a checked count: {leftover}')
+
+
 def check_licence(errors):
     html = (SITE / 'licences.html').read_text(encoding='utf8')
     if '監査' not in html or 'Audit' not in html:
@@ -807,6 +835,7 @@ def main():
     check_frames(align, dem, grk, errors)
     check_causatives(align, dem, grk, errors)
     check_voice(align, dem, grk, errors)
+    check_findings(errors)
     check_licence(errors)
     if errors:
         print(f'{len(errors)} mismatch(es):')
