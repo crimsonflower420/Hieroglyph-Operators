@@ -43,6 +43,7 @@ python3 tools/second_text.py         # add --fetch to rebuild data/second-text-l
 python3 tools/variation.py --fetch   # HieroJax pages at da318801 into /tmp, writes data/variation.json
 python3 tools/running_text.py        # add --rebuild-signs to re-read Allen's sign list from the PDF
 python3 tools/build_pages.py
+python3 tools/audit_rosetta.py   # or: make audit
 WRANGLER_CACHE_DIR=/tmp/wrangler-cache npx wrangler pages deploy site --project-name hieroglyph-operators --branch main --commit-hash "$(git rev-parse HEAD)"
 ```
 

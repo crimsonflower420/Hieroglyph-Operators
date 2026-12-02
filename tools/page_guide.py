@@ -190,7 +190,7 @@ def pages(bi):
 <h2 id="scripts">{bi("三つの文字", "The three scripts")}</h2>
 <p>{bi(
  "石には同じ布告が三度刻まれている。ヒエログリフ、デモティック、ギリシア語である。石の末尾は、神の文字と、この国の文字と、ギリシアの文字で布告を書くよう求めている。読む人の文字に合わせて、同じ決定を三度書いた、と石自身が言う。ヒエログリフは石の上が欠け、残るのは28節である。",
- "The same decree is cut on the stone three times: hieroglyphic, Demotic, and Greek. The end of the stone asks that the decree be written in the script of the gods, the script of the country, and the script of the Greeks. The stone itself says the same decision was written three times, for the script of the reader. The upper hieroglyphs are lost. Twenty-eight sections remain.")}</p>
+ "The same decree is cut on the stone three times: hieroglyphic, Demotic, and Greek. The end of the stone asks that the decree be written in the script of the gods, the script of the country, and the script of the Greeks. The stone itself says the same decision was written three times, for the script of the reader. The upper hieroglyphs are lost. 28 sections remain.")}</p>
 <p>{bi(
  "例。§58 のギリシア語は、三つの文字を ἱεροῖς、ἐγχωρίοις、Ἑλληνικοῖς γράμμασιν と並べる。パブリックドメインの OGIS 90 である。",
  "Example. The Greek of §58 names the three scripts as ἱεροῖς, ἐγχωρίοις, Ἑλληνικοῖς γράμμασιν. That is OGIS 90, which is in the public domain.")}</p>
@@ -273,8 +273,8 @@ enter 3SG.F</pre>
  "状態形は、語尾 .tj などの綴りにつける Allen の名前である。ここではその名前を綴りに対して使う。clause の中の働きは決めない。",
  "The stative is Allen’s name for a spelling with an ending such as .tj. The name is used here for the spelling. Its role inside the clause is not decided.")}</p>
 <p>{bi(
- "例。§36 は ḏd.tj と書く。サイトの転写は ḏd.ṱ である。",
- "Example. §36 writes ḏd.tj. The site’s transliteration is ḏd.ṱ.")}</p>
+ "例。§36 の転写は ḏd.ṱ である。語尾は状態形の形である。",
+ "Example. The transliteration in §36 is ḏd.ṱ. The ending has the shape of the stative.")}</p>
 <h3 id="infinitive">{bi("不定詞", "The infinitive")}</h3>
 <p>{bi(
  "エジプト語の不定詞は、語尾 .t のことが多い。前置詞 r のあと、または mtw のあとに出る。ギリシア語の不定詞とは別である。",
@@ -302,15 +302,15 @@ enter 3SG.F</pre>
  "分詞は、動詞から作った形容の形である。名詞のうしろ、または名詞の代わりに書かれる。",
  "A participle is an adjectival form made from a verb. It is written after a noun, or in place of a noun.")}</p>
 <p>{bi(
- "例。§38 の διδούς は δίδωμι の現在分詞である。§47 の ποιήσαντος はアオリストの分詞で、属格 τοῦ βασιλέως のあとにある。",
- "Example. διδούς in §38 is the present participle of δίδωμι. ποιήσαντος in §47 is an aorist participle, written after the genitive τοῦ βασιλέως.")}</p>
+ "例。§38 の διδοὺς は δίδωμι の現在分詞である。§47 の ποιήσαντος はアオリストの分詞で、属格 τοῦ βασιλέως のあとにある。",
+ "Example. διδοὺς in §38 is the present participle of δίδωμι. ποιήσαντος in §47 is an aorist participle, written after the genitive τοῦ βασιλέως.")}</p>
 <h3 id="hopos">{bi("ὅπως とアオリストの接続法", "ὅπως with the aorist subjunctive")}</h3>
 <p>{bi(
  "ὅπως のあとに接続法が続く。Smyth は、ὅπως と接続法を目的の clause の形として述べる。動詞は ὅπως より前にはない。",
  "The subjunctive follows ὅπως. Smyth describes ὅπως with the subjunctive as the shape of a purpose clause. The verb is not written before ὅπως.")}</p>
 <p>{bi(
- "例。§45 の συντελεσθῇ。アオリスト受動の接続法である。",
- "Example. συντελεσθῇ in §45. It is the aorist passive subjunctive.")}</p>
+ "例。§45 の συντελεσθῆι。アオリスト受動の接続法である。",
+ "Example. συντελεσθῆι in §45. It is the aorist passive subjunctive.")}</p>
 
 <h2 id="quadrat">{bi("方形", "The quadrat")}</h2>
 <p>{bi(
