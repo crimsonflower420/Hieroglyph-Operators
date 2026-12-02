@@ -191,8 +191,8 @@ def pages(bi):
         + '</p>'
         + blocks
         + '<p>' + bi(
-            '一覧は <a href="/frames">述語の枠</a> と <a href="/lexical">語の意味</a> から続く。',
-            'The list continues <a href="/frames">Predicate frames</a> and <a href="/lexical">Lexical semantics</a>.')
+            '受動と中動は<a href="/voice">受動と中動</a>にある。一覧は <a href="/frames">述語の枠</a> と <a href="/lexical">語の意味</a> から続く。',
+            'Passive and middle are on <a href="/voice">Passive and middle</a>. The list continues <a href="/frames">Predicate frames</a> and <a href="/lexical">Lexical semantics</a>.')
         + '</p>'
         + '<div class="flag spec"><h3>' + bi('並行（グラントの承認待ち）', 'Parallel (for Grant to approve)') + '</h3><p>' + bi(
             '上の一覧は綴りと内側の動詞である。分解で言うなら、与える＋動詞と s の接頭辞は CAUSE であり、内側の ḫpr は BECOME で生じ、ꜥḥꜥ は BECOME で立ち、ḫꜥ は BECOME で現れる。ラーソンの殻で言うなら、CAUSE は上の殻、内側の動詞は下の殻である。同じ節の三つの文字を一つの CAUSE と読むことも、この分解である。承認されるまで、層の定義には入れない。',

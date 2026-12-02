@@ -138,7 +138,9 @@ def morphosyntax(bi):
 </ul>
 '''
     import demotic_pages as DP
-    return body + DP.summary_html(bi)
+    return body + DP.summary_html(bi) + '<p>' + bi(
+        '受動、非人称、中動は<a href="/voice">受動と中動</a>に、書き方ごとに数えてある。',
+        'Passive, impersonal and middle are counted by how they are written on <a href="/voice">Passive and middle</a>.') + '</p>'
 
 
 def lexical(bi):
@@ -630,6 +632,6 @@ def licences(bi):
  "Allen, Loprieno, Smyth, and " + SIMPSON + " are copyrighted grammars. The pages paraphrase them. A page number is given only when the printed page was checked. The title and year of " + SIMPSON + " follow the Griffith Institute’s own list (1996, ISBN 0 900416 65 3). The place Oxford and the publisher Griffith Institute follow a library record (BYU, MARC 260). That record’s title line spells sacerdoral. The publisher’s page spells Sacerdotal. This site uses the publisher’s spelling. The book is a grammar of Demotic. Applying it to the hieroglyphs is HYPOTHESIS.")}</p>
 <h2>{bi("監査", "Audit")}</h2>
 <p>{bi(
- "2026年12月2日に tools/audit_rosetta.py を /read/、/morphosyntax、/lexical、/frames、/causatives、/layers、/guide に対して走らせた。転写、見出し、ギリシア語、ギリシア語のグロス、デモティック、デモティックのグロス、枠の引用、使役の引用、数、日英の数字、sentence level、並行の枠を見た。不一致はなかった。",
- "On 2026-12-02, tools/audit_rosetta.py was run on /read/, /morphosyntax, /lexical, /frames, /causatives, /layers and /guide. It checked transliterations, lemmas, Greek, the Greek glosses, Demotic, the Demotic glosses, the forms quoted on the frames page, the forms quoted on the causatives page, counts, the digits in Japanese and English, the phrase sentence level, and the Parallel boxes. There was no mismatch.")}</p>
+ "2026年12月2日に tools/audit_rosetta.py を /read/、/morphosyntax、/lexical、/frames、/causatives、/voice、/layers、/guide に対して走らせた。転写、見出し、ギリシア語、ギリシア語のグロス、デモティック、デモティックのグロス、枠の引用、使役の引用、態の引用、数、日英の数字、sentence level、並行の枠を見た。不一致はなかった。",
+ "On 2026-12-02, tools/audit_rosetta.py was run on /read/, /morphosyntax, /lexical, /frames, /causatives, /voice, /layers and /guide. It checked transliterations, lemmas, Greek, the Greek glosses, Demotic, the Demotic glosses, the forms quoted on the frames page, the forms quoted on the causatives page, the forms quoted on the voice page, counts, the digits in Japanese and English, the phrase sentence level, and the Parallel boxes. There was no mismatch.")}</p>
 '''
