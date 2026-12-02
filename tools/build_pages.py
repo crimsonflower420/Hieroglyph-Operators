@@ -512,6 +512,7 @@ HIERO = [('/', 'ロゼッタ', 'Rosetta', 'home')] + HIERO
 ROSETTA = [
     ('/', 'ロゼッタ', 'Rosetta', 'home'),
     ('/guide', '手引き', 'Guide', 'guide'),
+    ('/findings', '所見', 'Findings', 'findings'),
     ('/#path', '読み方', 'How to read', 'path'),
     ('/read/section-37', '節', 'A section', 'read'),
     ('/layers', '方形と語', 'Blocks and words', 'layers'),
@@ -576,6 +577,11 @@ import page_voice as PVOICE
 (site / 'voice.html').write_text(
     page('voice', '受動と中動', 'Passive and middle',
          PG.link_terms(PVOICE.pages(bi)), ROSETTA),
+    encoding='utf8')
+import page_findings as PFIND
+(site / 'findings.html').write_text(
+    page('findings', '所見', 'Findings',
+         PG.link_terms(PFIND.pages(bi)), ROSETTA),
     encoding='utf8')
 (site / 'guide.html').write_text(
     page('guide', '読み方の手引き', "A reader's guide", PG.pages(bi), ROSETTA),
