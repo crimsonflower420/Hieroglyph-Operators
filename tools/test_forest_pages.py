@@ -50,7 +50,8 @@ def main():
     ros = PRO.pages(bi)
     check('rosetta counts', '95.0%' in ros and '269' in ros and '215' in ros and '⿳' in ros)
     check('rosetta grant', 'グラントへの未決の問い' in ros and 'Open question for Grant' in ros)
-    check('rosetta trees', ros.count('class="dtree rtree"') == 4)
+    check('rosetta trees', ros.count('class="dtree rtree"') == 6)
+    check('rosetta identity', '273' in ros and '297' in ros and 'A6 = TLA' in ros)
     check('rosetta no syntax jargon', 'sentence level' not in ros and 'Merge' not in ros and 'X-bar' not in ros and 'θ' not in ros)
 
     print('ok' if not bad else f'{bad} failed')
