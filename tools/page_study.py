@@ -34,7 +34,7 @@ def _word(bi, section, translit):
 
 
 def morphosyntax(bi):
-    return f'''
+    body = f'''
 <p class="tag">{bi("五つの節・2026年12月2日", "Five sections · 2 Dec 2026")}</p>
 <h1>{bi("形態と clause", "Morphology and the clause")}</h1>
 <p class="lede">{bi(
@@ -137,6 +137,8 @@ def morphosyntax(bi):
 <li>§57. {bi("ヒエログリフ r（前置詞）。デモティック mtw（接続法）。ギリシア語 ὅπως（接続詞）。", "Hieroglyphic r (preposition). Demotic mtw (conjunctive). Greek ὅπως (conjunction).")}</li>
 </ul>
 '''
+    import demotic_pages as DP
+    return body + DP.summary_html(bi)
 
 
 def lexical(bi):
@@ -292,7 +294,10 @@ def _cmp(bi, rows):
             + '</th><th>' + bi('デモティック', 'Demotic')
             + '</th><th>' + bi('ギリシア語', 'Greek') + '</th></tr>')
     body = ''
+    absent = bi('この節に置いた文はない。', 'No sentence is placed on this section.')
     for ja, en, h, d, g in rows:
+        if d == '—':
+            d = absent
         body += '<tr><th>' + bi(ja, en) + '</th><td>' + h + '</td><td>' + d + '</td><td>' + g + '</td></tr>'
     return head + body + '</table></div>'
 
@@ -553,8 +558,8 @@ def _more(bi, sec):
                        'The first word is lost. The hieroglyphic clause stops here.'),
         'section-32': ('最初の語が欠けている。ヒエログリフの clause はここで止める。',
                        'The first word is lost. The hieroglyphic clause stops here.'),
-        'section-33': ('この節にはギリシア語の節がない。句と clause は書かない。',
-                       'This section has no Greek clause. Phrase and clause are not written.'),
+        'section-33': ('この節にはギリシア語の節がない。ヒエログリフの clause は書かない。',
+                       'This section has no Greek clause. The hieroglyphic clause is not written.'),
         'section-34': ('末尾が欠けて、語が六つしか残らない。ヒエログリフの clause はここで止める。',
                        'The end is lost, and only six words remain. The hieroglyphic clause stops here.'),
         'section-49': ('補いが節の途中に何度もある。ヒエログリフの clause はここで止める。',
@@ -570,7 +575,10 @@ def _more(bi, sec):
         ja, en = stopped[sec]
         phrase = bi(ja, en)
         clause = phrase
-        table = '<p class="meta">' + bi('表は作らない。', 'No table is made.') + '</p>'
+        import demotic_pages as DP
+        table = DP.comparison_table(bi, sec)
+        if not table:
+            table = '<p class="meta">' + bi('表は作らない。', 'No table is made.') + '</p>'
         return phrase, clause, table, ''
     return None
 
@@ -622,6 +630,6 @@ def licences(bi):
  "Allen, Loprieno, Smyth, and " + SIMPSON + " are copyrighted grammars. The pages paraphrase them. A page number is given only when the printed page was checked. The title and year of " + SIMPSON + " follow the Griffith Institute’s own list (1996, ISBN 0 900416 65 3). The place Oxford and the publisher Griffith Institute follow a library record (BYU, MARC 260). That record’s title line spells sacerdoral. The publisher’s page spells Sacerdotal. This site uses the publisher’s spelling. The book is a grammar of Demotic. Applying it to the hieroglyphs is HYPOTHESIS.")}</p>
 <h2>{bi("監査", "Audit")}</h2>
 <p>{bi(
- "2026年12月2日に tools/audit_rosetta.py を /read/、/morphosyntax、/lexical、/layers、/guide に対して走らせた。転写、見出し、ギリシア語、デモティック、数、日英の数字、sentence level、並行の枠を見た。不一致はなかった。",
- "On 2026-12-02, tools/audit_rosetta.py was run on /read/, /morphosyntax, /lexical, /layers and /guide. It checked transliterations, lemmas, Greek, Demotic, counts, the digits in Japanese and English, the phrase sentence level, and the Parallel boxes. There was no mismatch.")}</p>
+ "2026年12月2日に tools/audit_rosetta.py を /read/、/morphosyntax、/lexical、/layers、/guide に対して走らせた。転写、見出し、ギリシア語、デモティック、デモティックのグロス、数、日英の数字、sentence level、並行の枠を見た。不一致はなかった。",
+ "On 2026-12-02, tools/audit_rosetta.py was run on /read/, /morphosyntax, /lexical, /layers and /guide. It checked transliterations, lemmas, Greek, Demotic, the Demotic glosses, counts, the digits in Japanese and English, the phrase sentence level, and the Parallel boxes. There was no mismatch.")}</p>
 '''
