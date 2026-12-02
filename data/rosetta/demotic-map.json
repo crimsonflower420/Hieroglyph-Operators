@@ -1,0 +1,2586 @@
+{
+ "meta": {
+  "dataset": "thesaurus-linguae-aegyptiae/tla-demotic-v18-premium",
+  "url": "https://huggingface.co/datasets/thesaurus-linguae-aegyptiae/tla-demotic-v18-premium",
+  "config": "default",
+  "split": "train",
+  "rows": 13383,
+  "licence": "CC BY-SA 4.0",
+  "attribution": "Thesaurus Linguae Aegyptiae, Demotic v18 premium, curated by Daniel A. Werning / Berlin-Brandenburg Academy of Sciences and Humanities. CC BY-SA 4.0.",
+  "read": "2026-12-02",
+  "note": "The train split shuffles intact sentences and carries no text id. It is not a reconstruction of a source text. Translations are stored here for the mapping and are not copied onto the public page.",
+  "howSentencesWereFound": "A sentence is counted when dateNotBefore is -200 and dateNotAfter is -176, and the longest common subsequence of its lemma ids with one RSO section’s Demotic lemma ids is at least 3. The 40 most frequent lemma ids in the split are left out of that comparison, and a repeated id is kept once. RSO stores the Demotic lemma number without the d prefix that this dataset uses; the prefix is added before comparing. This locates a sentence beside a section. It is not a claim about word order, and it does not use the hieroglyphic lemma ids.",
+  "hieroglyphicComparison": "Each located sentence’s lemma ids, with the leading d removed, were intersected with the lemma ids of data/rosetta/tla-birk-sentences.json, grouped by RSO section through data/rosetta/tla-map.json. The two lists do not meet.",
+  "number73": {
+   "hieroglyphic": {
+    "lemma": [
+     "ꜣbi̯"
+    ],
+    "translit": "ꜣbi̯(.t)"
+   },
+   "demoticLemma": [
+    "ꜣbyn"
+   ],
+   "sameLemma": false,
+   "note": "The string 73 occurs in the hieroglyphic sentences and d73 occurs in the Demotic split. They are not the same lemma."
+  }
+ },
+ "counts": {
+  "datasetRows": 13383,
+  "keywordRosettaOrMemphis": 49,
+  "keywordInsideDateWindow": 1,
+  "dateWindowSentences": 139,
+  "sentencesFound": 20,
+  "sectionsCovered": 0,
+  "sharedLemmasPerSection": {
+   "section-25": 0,
+   "section-26": 0,
+   "sections-28-30": 0,
+   "section-32": 0,
+   "section-33": 0,
+   "section-34": 0,
+   "section-36": 0,
+   "section-37": 0,
+   "section-38": 0,
+   "section-39": 0,
+   "section-40": 0,
+   "section-41": 0,
+   "section-42": 0,
+   "section-43": 0,
+   "section-44": 0,
+   "section-45": 0,
+   "section-46": 0,
+   "section-47": 0,
+   "section-48": 0,
+   "section-49": 0,
+   "section-50": 0,
+   "section-51": 0,
+   "section-52": 0,
+   "section-53": 0,
+   "sections-54-55": 0,
+   "section-56": 0,
+   "section-57": 0,
+   "section-58": 0
+  },
+  "sectionsBesideWhichASentenceWasLocated": {
+   "section-25": 2,
+   "section-26": 1,
+   "section-32": 1,
+   "section-33": 1,
+   "section-34": 1,
+   "section-36": 1,
+   "section-37": 1,
+   "section-38": 2,
+   "section-43": 1,
+   "section-45": 1,
+   "section-47": 1,
+   "section-48": 1,
+   "section-53": 1,
+   "section-56": 1,
+   "section-57": 1,
+   "section-58": 1,
+   "sections-28-30": 1,
+   "sections-54-55": 1
+  }
+ },
+ "sections": [
+  {
+   "unit": "R01",
+   "section": "section-25",
+   "hieroglyphicLemmaIds": 9,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R02",
+   "section": "section-26",
+   "hieroglyphicLemmaIds": 17,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R03",
+   "section": "sections-28-30",
+   "hieroglyphicLemmaIds": 20,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R04",
+   "section": "section-32",
+   "hieroglyphicLemmaIds": 14,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R05",
+   "section": "section-33",
+   "hieroglyphicLemmaIds": 14,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R06",
+   "section": "section-34",
+   "hieroglyphicLemmaIds": 6,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R07",
+   "section": "section-36",
+   "hieroglyphicLemmaIds": 26,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R08",
+   "section": "section-37",
+   "hieroglyphicLemmaIds": 14,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R09",
+   "section": "section-38",
+   "hieroglyphicLemmaIds": 9,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R10",
+   "section": "section-39",
+   "hieroglyphicLemmaIds": 12,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R11",
+   "section": "section-40",
+   "hieroglyphicLemmaIds": 22,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R12",
+   "section": "section-41",
+   "hieroglyphicLemmaIds": 18,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R13",
+   "section": "section-42",
+   "hieroglyphicLemmaIds": 5,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R14",
+   "section": "section-43",
+   "hieroglyphicLemmaIds": 19,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R15",
+   "section": "section-44",
+   "hieroglyphicLemmaIds": 23,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R16",
+   "section": "section-45",
+   "hieroglyphicLemmaIds": 14,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R17",
+   "section": "section-46",
+   "hieroglyphicLemmaIds": 11,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R18",
+   "section": "section-47",
+   "hieroglyphicLemmaIds": 9,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R19",
+   "section": "section-48",
+   "hieroglyphicLemmaIds": 10,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R20",
+   "section": "section-49",
+   "hieroglyphicLemmaIds": 38,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R21",
+   "section": "section-50",
+   "hieroglyphicLemmaIds": 18,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R22",
+   "section": "section-51",
+   "hieroglyphicLemmaIds": 12,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R23",
+   "section": "section-52",
+   "hieroglyphicLemmaIds": 18,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R24",
+   "section": "section-53",
+   "hieroglyphicLemmaIds": 12,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R25",
+   "section": "sections-54-55",
+   "hieroglyphicLemmaIds": 3,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R26",
+   "section": "section-56",
+   "hieroglyphicLemmaIds": 22,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R27",
+   "section": "section-57",
+   "hieroglyphicLemmaIds": 9,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  },
+  {
+   "unit": "R28",
+   "section": "section-58",
+   "hieroglyphicLemmaIds": 23,
+   "sharedLemmaIds": [],
+   "sharedLemmas": 0
+  }
+ ],
+ "sentences": [
+  {
+   "transliteration": "dy =f smꜣ =w st (n) pꜣ ḫt",
+   "lemmatization": [
+    {
+     "id": "d7055",
+     "lemma": "dy"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "d5282",
+     "lemma": "sm(ꜣ)"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d5701",
+     "lemma": "s(t)"
+    },
+    {
+     "id": "d2871",
+     "lemma": "n"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "d4610",
+     "lemma": "ḫt"
+    }
+   ],
+   "translation_de": "Er ließ sie pfählen (wörtl. am Holz töten).",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-25",
+   "demoticLemmaSequenceOverlap": 3,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "ꞽ.ꞽr twt n ḥ.t-nṯr (n) mn-nfr (nꜣ) ꞽ:ꞽr ḏd",
+   "lemmatization": [
+    {
+     "id": "d304",
+     "lemma": "ꞽ.ꞽr"
+    },
+    {
+     "id": "d7156",
+     "lemma": "twt(w)"
+    },
+    {
+     "id": "d2871",
+     "lemma": "n"
+    },
+    {
+     "id": "d3914",
+     "lemma": "ḥ.t-nṯr"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d2438",
+     "lemma": "Mn-nfr"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d304",
+     "lemma": "ꞽ.ꞽr"
+    },
+    {
+     "id": "d7853",
+     "lemma": "ḏd"
+    }
+   ],
+   "translation_de": "(alle die genannten Priester), die sich im Tempel von Memphis versammelt haben, (sind es,) welche gesagt haben:",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-25",
+   "demoticLemmaSequenceOverlap": 3,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "pꜣy=s-smt n swn nꜣ šs-(n-)nsw.w nty (r-)ꜥ.wy nꜣ ꞽrpy.w ẖn nꜣ nty-ꞽw =w ꞽr =w (r) pr-pr-ꜥꜣ ꞽrm pꜣ sṯꜣ.ṱ nty mn (n) nꜣ.w ꞽr =w r-hn(-r) pꜣ ṱꜣ (n-)rn =f",
+   "lemmatization": [
+    {
+     "id": "d1929",
+     "lemma": "pꜣy=s-smt"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d5122",
+     "lemma": "swn"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d6146",
+     "lemma": "šs-(n-)nsw"
+    },
+    {
+     "id": "d3301",
+     "lemma": "nty"
+    },
+    {
+     "id": "d3345",
+     "lemma": "(r-)ꜥ.wy"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d3474",
+     "lemma": "rpy"
+    },
+    {
+     "id": "d4768",
+     "lemma": "ẖn"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d3304",
+     "lemma": "nty-ꞽw"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d592",
+     "lemma": "ꞽr"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d3338",
+     "lemma": "r"
+    },
+    {
+     "id": "d2028",
+     "lemma": "pr-pr-ꜥꜣ"
+    },
+    {
+     "id": "d646",
+     "lemma": "ꞽrm"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "d5717",
+     "lemma": "sṯꜣ.ṱ"
+    },
+    {
+     "id": "d3301",
+     "lemma": "nty"
+    },
+    {
+     "id": "d2429",
+     "lemma": "mn"
+    },
+    {
+     "id": "d2870",
+     "lemma": "n"
+    },
+    {
+     "id": "dm2362",
+     "lemma": "ꞽ:"
+    },
+    {
+     "id": "d592",
+     "lemma": "ꞽr"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d3378",
+     "lemma": "(r-)hn-(r)"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "d6982",
+     "lemma": "tꜣ"
+    },
+    {
+     "id": "d2924",
+     "lemma": "n-rn-(n)"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    }
+   ],
+   "translation_de": "Ebenso (erließ er) den Wert der Byssosstoffe, die zu Lasten der Tempel  gingen (als Teil) von dem, was sie an den Palast liefern (wörtl. tun), sowie den Rest (o.ä.), der festgestellt wird bei dem, was sie bis zum genannten Zeitpunkt geliefert (wörtl. getan) haben",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-26",
+   "demoticLemmaSequenceOverlap": 6,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "dy =f nb ḥḏ pr.t ꜥšꜣy ꞽrm k.t-ẖ.t nkt wbꜣ tꜣ s.t-ḥp",
+   "lemmatization": [
+    {
+     "id": "d7055",
+     "lemma": "dy"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "d3106",
+     "lemma": "nb"
+    },
+    {
+     "id": "d4309",
+     "lemma": "ḥḏ"
+    },
+    {
+     "id": "d1989",
+     "lemma": "pr(.t)"
+    },
+    {
+     "id": "dm939",
+     "lemma": "ꜥšꜣ"
+    },
+    {
+     "id": "d646",
+     "lemma": "ꞽrm"
+    },
+    {
+     "id": "d6502",
+     "lemma": "k.t-ẖ.t"
+    },
+    {
+     "id": "d3290",
+     "lemma": "nkt"
+    },
+    {
+     "id": "d1305",
+     "lemma": "wbꜣ"
+    },
+    {
+     "id": "d6978",
+     "lemma": "tꜣ"
+    },
+    {
+     "id": "dm2018",
+     "lemma": "s.t-Ḥp"
+    }
+   ],
+   "translation_de": "Er gab viel Gold, Silber, Getreide und andere Dinge für die Stätte des Apis.",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-32",
+   "demoticLemmaSequenceOverlap": 6,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "dy =f mnq =w tꜣ wpe(.t) (n)-mꜣy n wpe(.t) (ꞽw) nꜣ-ꜥn =s m-šs",
+   "lemmatization": [
+    {
+     "id": "d7055",
+     "lemma": "dy"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "d2478",
+     "lemma": "mnq(e)"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d6978",
+     "lemma": "tꜣ"
+    },
+    {
+     "id": "d1323",
+     "lemma": "wp(e.t)"
+    },
+    {
+     "id": "dm267",
+     "lemma": "n-mꜣy"
+    },
+    {
+     "id": "d2871",
+     "lemma": "n"
+    },
+    {
+     "id": "d1323",
+     "lemma": "wp(e.t)"
+    },
+    {
+     "id": "dm15",
+     "lemma": "ꞽw"
+    },
+    {
+     "id": "dm1348",
+     "lemma": "ꜥn"
+    },
+    {
+     "id": "d4934",
+     "lemma": "=s"
+    },
+    {
+     "id": "d2254",
+     "lemma": "m-šs"
+    }
+   ],
+   "translation_de": "Er ließ die Arbeit aufs neue vollenden als sehr schöne Arbeit.",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-33",
+   "demoticLemmaSequenceOverlap": 3,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "dy =f mnq =w ḥ.t-nṯr qnḥy h̭w (n-)mꜣy (n) nꜣ nṯr.w",
+   "lemmatization": [
+    {
+     "id": "d7055",
+     "lemma": "dy"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "d2478",
+     "lemma": "mnq(e)"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d3914",
+     "lemma": "ḥ.t-nṯr"
+    },
+    {
+     "id": "d6371",
+     "lemma": "qnḥ(y.t)"
+    },
+    {
+     "id": "d4444",
+     "lemma": "ḫwy"
+    },
+    {
+     "id": "dm267",
+     "lemma": "n-mꜣy"
+    },
+    {
+     "id": "d2870",
+     "lemma": "n"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d3321",
+     "lemma": "nṯr.w"
+    }
+   ],
+   "translation_de": "Er ließ Tempel, Kapellen und Altäre aufs neue für die Götter herrichten.",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-34",
+   "demoticLemmaSequenceOverlap": 4,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "dy n =f nꜣ nṯr.w (n) tꜣ šb.t (n) nꜣy pꜣ ḏrꜣ pꜣ qny pꜣ nꜥš pꜣ wḏꜣ pꜣ snby ꞽrm nꜣ ky.w md.t-nfr.w ḏr =w (r) tꜣy =f ꞽꜣw.t-(n-)pr-ꜥꜣ smn ẖr.r =f ꞽrm nꜣy =f ẖrd.w šꜥ ḏ.t",
+   "lemmatization": [
+    {
+     "id": "d7055",
+     "lemma": "dy"
+    },
+    {
+     "id": "d2870",
+     "lemma": "n"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d3321",
+     "lemma": "nṯr.w"
+    },
+    {
+     "id": "d2871",
+     "lemma": "n"
+    },
+    {
+     "id": "d6978",
+     "lemma": "tꜣ"
+    },
+    {
+     "id": "d5919",
+     "lemma": "šb(.t)"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d3017",
+     "lemma": "nꜣy"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "dm7964",
+     "lemma": "ḏr(e)"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "d6356",
+     "lemma": "qny"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "dm916",
+     "lemma": "nꜥš"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "dm7704",
+     "lemma": "wḏꜣ"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "d5348",
+     "lemma": "snb(y)"
+    },
+    {
+     "id": "d646",
+     "lemma": "ꞽrm"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d6525",
+     "lemma": "ky"
+    },
+    {
+     "id": "dm209",
+     "lemma": "md.t-nfr.t"
+    },
+    {
+     "id": "d7343",
+     "lemma": "ḏr="
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "dm15",
+     "lemma": "ꞽw"
+    },
+    {
+     "id": "d7044",
+     "lemma": "tꜣy="
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "dm7556",
+     "lemma": "ꞽꜣw.t-n-pr-ꜥꜣ"
+    },
+    {
+     "id": "d5298",
+     "lemma": "smn"
+    },
+    {
+     "id": "d4797",
+     "lemma": "ẖr"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "d646",
+     "lemma": "ꞽrm"
+    },
+    {
+     "id": "d3021",
+     "lemma": "nꜣy="
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "d4870",
+     "lemma": "ẖrd(.ṱ)"
+    },
+    {
+     "id": "d5830",
+     "lemma": "šꜥ"
+    },
+    {
+     "id": "d7836",
+     "lemma": "ḏ.t"
+    }
+   ],
+   "translation_de": "Zur Belohnung dafür gaben ihm die Götter die Kraft, den Sieg, die Stärke, das Heil, die Gesundheit und alle anderen Wohltaten, indem sein Königsamt bei ihm und seinen Kindern bis in Ewigkeit etabliert ist.",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-36",
+   "demoticLemmaSequenceOverlap": 11,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "pḥ =s n ḥꜣty (n) nꜣ wꜥb.w (n) nꜣ ꞽrpy.w (n) kmy ḏr =w nꜣ md.t-pḥ.w nty mtw pr-ꜥꜣ ptlwmyꜣs ꜥnḫ-ḏ.t pꜣ nṯr-pr nty-nꜣ-ꜥn-tꜣy =f-md.t-nfr.t ẖn nꜣ ꞽrpy.w ꞽrm nꜣ nty mtw nꜣ nṯr.w-mr-ꞽt.ṱ=w ꞽ.ꞽr dy.t ḫpr =f ꞽrm nty mtw nꜣ nṯr.w-mnḫ.w ꞽ.ꞽr dy.t ḫpr nꜣ ꞽ.ꞽr dy.t ḫpr =f ꞽrm nꜣ nty mtw nꜣ nṯr.w-sn.w ꞽ.ꞽr dy.t ḫpr nꜣ ꞽ.ꞽr dy.t ḫpr =w ꞽrm nꜣ nty mtw nꜣ nṯr.w-nty-nḥm nꜣ ꞽt.ṱ.w (n) nꜣy =f ꞽt.ṱ.w r dy.t ꜥy =w",
+   "lemmatization": [
+    {
+     "id": "d2120",
+     "lemma": "pḥ"
+    },
+    {
+     "id": "d4934",
+     "lemma": "=s"
+    },
+    {
+     "id": "d2871",
+     "lemma": "n"
+    },
+    {
+     "id": "d3947",
+     "lemma": "ḥꜣty(.ṱ)"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d1276",
+     "lemma": "wꜥb"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d3474",
+     "lemma": "rpy"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d6581",
+     "lemma": "Km(y)"
+    },
+    {
+     "id": "d7343",
+     "lemma": "ḏr="
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "dm564",
+     "lemma": "md.t-pḥṱ"
+    },
+    {
+     "id": "d3301",
+     "lemma": "nty"
+    },
+    {
+     "id": "d2781",
+     "lemma": "mtw"
+    },
+    {
+     "id": "d2002",
+     "lemma": "pr-ꜥꜣ"
+    },
+    {
+     "id": "dm263",
+     "lemma": "Ptlwmys"
+    },
+    {
+     "id": "dm3092",
+     "lemma": "ꜥnḫ-ḏ.t"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "dm4400",
+     "lemma": "nṯr-nty-pr"
+    },
+    {
+     "id": "dm5363",
+     "lemma": "nty-nꜣ-ꜥn-tꜣy=f-md.t-nfr.t"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "d4768",
+     "lemma": "ẖn"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d3474",
+     "lemma": "rpy"
+    },
+    {
+     "id": "d646",
+     "lemma": "ꞽrm"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d3301",
+     "lemma": "nty"
+    },
+    {
+     "id": "d2781",
+     "lemma": "mtw"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "dm4638",
+     "lemma": "nṯr.w-mr-ꞽt=w"
+    },
+    {
+     "id": "d304",
+     "lemma": "ꞽ.ꞽr"
+    },
+    {
+     "id": "d7055",
+     "lemma": "dy"
+    },
+    {
+     "id": "d4467",
+     "lemma": "ḫpr"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "d646",
+     "lemma": "ꞽrm"
+    },
+    {
+     "id": "d3301",
+     "lemma": "nty"
+    },
+    {
+     "id": "d2781",
+     "lemma": "mtw"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "dm4398",
+     "lemma": "nṯr.w-mnḫ.w"
+    },
+    {
+     "id": "d304",
+     "lemma": "ꞽ.ꞽr"
+    },
+    {
+     "id": "d7055",
+     "lemma": "dy"
+    },
+    {
+     "id": "d4467",
+     "lemma": "ḫpr"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d304",
+     "lemma": "ꞽ.ꞽr"
+    },
+    {
+     "id": "d7055",
+     "lemma": "dy"
+    },
+    {
+     "id": "d4467",
+     "lemma": "ḫpr"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "d646",
+     "lemma": "ꞽrm"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d3301",
+     "lemma": "nty"
+    },
+    {
+     "id": "d2781",
+     "lemma": "mtw"
+    },
+    {
+     "id": "d2953",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "dm4397",
+     "lemma": "nṯr.w-sn.w"
+    },
+    {
+     "id": "d304",
+     "lemma": "ꞽ.ꞽr"
+    },
+    {
+     "id": "d7055",
+     "lemma": "dy"
+    },
+    {
+     "id": "d4467",
+     "lemma": "ḫpr"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d304",
+     "lemma": "ꞽ.ꞽr"
+    },
+    {
+     "id": "d7055",
+     "lemma": "dy"
+    },
+    {
+     "id": "d4467",
+     "lemma": "ḫpr"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d646",
+     "lemma": "ꞽrm"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d3301",
+     "lemma": "nty"
+    },
+    {
+     "id": "d2781",
+     "lemma": "mtw"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "dm4406",
+     "lemma": "nṯr.w-nty-nḥm"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d727",
+     "lemma": "ꞽt"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d3021",
+     "lemma": "nꜣy="
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "d727",
+     "lemma": "ꞽt"
+    },
+    {
+     "id": "dm22",
+     "lemma": "r"
+    },
+    {
+     "id": "d7055",
+     "lemma": "dy"
+    },
+    {
+     "id": "d824",
+     "lemma": "ꜥꜣ"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    }
+   ],
+   "translation_de": "Es gelangte ins Herz der Priester aller Tempel von Ägypten (in Bezug auf) die Ehren, die dem König Ptolemaios, ewiglebend, dem erscheinenden Gott, dessen Güte schön ist, in den Tempeln zustehen, sowie die (Ehren), die den vaterliebenden Göttern, die ihn entstehen ließen, zustehen, sowie (die Ehren,) die den wohltätigen Göttern, die diejenigen  entstehen ließen, die ihn entstehen ließen, zustehen, sowie die (Ehren), die den Geschwistergöttern, die diejenigen entstehen ließen, die sie (die wohltätigen Götter) entstehen ließen, zustehen, sowie die (Ehren), die den Rettergöttern, den Vätern seiner Väter, zustehen, sie (die Ehren) zu vergrößern.",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-37",
+   "demoticLemmaSequenceOverlap": 10,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "mtw =w dy.t-ꜥḥꜥ wꜥ twtw (n) pr-ꜥꜣ ptlwmyꜣs ꜥnḫ-ḏ.t pꜣ nṯr-pr nty-nꜣ-ꜥn-tꜣy=f-md.t-nfr.t mtw =w ḏd n =f ptlwmyꜣs nḏ bqy nty-ꞽw pꜣy =f wḥm ptlwmyꜣs ꞽ.ꞽr nḫt.ṱ kmy ꞽrm wꜥ twtw (n) pꜣ nṯr (n) tꜣ nw.t ꞽw =f dy.t n =f ḫpš qny n pꜣ ꞽrpy ꞽrpy sp-2 (n) pꜣ mꜣꜥ nty wnḥ n pꜣ ꞽrpy",
+   "lemmatization": [
+    {
+     "id": "d2779",
+     "lemma": "mtw"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "dm568",
+     "lemma": "dy.t-ꜥḥꜥ"
+    },
+    {
+     "id": "d1256",
+     "lemma": "wꜥ"
+    },
+    {
+     "id": "d7155",
+     "lemma": "twtw"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d2002",
+     "lemma": "pr-ꜥꜣ"
+    },
+    {
+     "id": "dm263",
+     "lemma": "Ptlwmys"
+    },
+    {
+     "id": "dm3092",
+     "lemma": "ꜥnḫ-ḏ.t"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "dm4400",
+     "lemma": "nṯr-nty-pr"
+    },
+    {
+     "id": "dm5363",
+     "lemma": "nty-nꜣ-ꜥn-tꜣy=f-md.t-nfr.t"
+    },
+    {
+     "id": "d2779",
+     "lemma": "mtw"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d7853",
+     "lemma": "ḏd"
+    },
+    {
+     "id": "d2870",
+     "lemma": "n"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "dm263",
+     "lemma": "Ptlwmys"
+    },
+    {
+     "id": "d3328",
+     "lemma": "nḏ"
+    },
+    {
+     "id": "d1805",
+     "lemma": "Bqy"
+    },
+    {
+     "id": "d3304",
+     "lemma": "nty-ꞽw"
+    },
+    {
+     "id": "d1925",
+     "lemma": "pꜣy="
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "dm7720",
+     "lemma": "wḥm"
+    },
+    {
+     "id": "dm263",
+     "lemma": "Ptlwmys"
+    },
+    {
+     "id": "d304",
+     "lemma": "ꞽ.ꞽr"
+    },
+    {
+     "id": "d3252",
+     "lemma": "nḫṱ"
+    },
+    {
+     "id": "d6581",
+     "lemma": "Km(y)"
+    },
+    {
+     "id": "d646",
+     "lemma": "ꞽrm"
+    },
+    {
+     "id": "d1256",
+     "lemma": "wꜥ"
+    },
+    {
+     "id": "d7155",
+     "lemma": "twtw"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "d3318",
+     "lemma": "nṯr"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d6978",
+     "lemma": "tꜣ"
+    },
+    {
+     "id": "d3090",
+     "lemma": "nw.t"
+    },
+    {
+     "id": "dm15",
+     "lemma": "ꞽw"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "d7055",
+     "lemma": "dy"
+    },
+    {
+     "id": "d2870",
+     "lemma": "n"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "d4475",
+     "lemma": "ḫpš"
+    },
+    {
+     "id": "d6356",
+     "lemma": "qny"
+    },
+    {
+     "id": "d2871",
+     "lemma": "n"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "d3474",
+     "lemma": "rpy"
+    },
+    {
+     "id": "d3474",
+     "lemma": "rpy"
+    },
+    {
+     "id": "d5241",
+     "lemma": "sp-2"
+    },
+    {
+     "id": "d2871",
+     "lemma": "n"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "d2291",
+     "lemma": "mꜣꜥ"
+    },
+    {
+     "id": "d3301",
+     "lemma": "nty"
+    },
+    {
+     "id": "d1393",
+     "lemma": "wnḥ"
+    },
+    {
+     "id": "d2871",
+     "lemma": "n"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "d3474",
+     "lemma": "rpy"
+    }
+   ],
+   "translation_de": "und (sie beschlossen,) eine Statue des Königs Ptolemaios, ewiglebend, des erscheinenden Gottes, dessen Güte schön ist, aufzustellen und sie \"Ptolemaios, nḏ Bꜣq.t\", übersetzt \"Ptolemaios, der Ägypten beschützt hat\", zu nennen, und eine Statue des Stadtgottes, wie er ihm (dem König) ein Siegesschwert gibt, (und zwar) in jedem einzelnen Tempel am sichtbar(st)en Ort des Tempels,",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-38",
+   "demoticLemmaSequenceOverlap": 14,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "ꞽw =w r r-ẖ wp(.t) rmṯ-(n-)km(y)",
+   "lemmatization": [
+    {
+     "id": "dm15",
+     "lemma": "ꞽw"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d3342",
+     "lemma": "r"
+    },
+    {
+     "id": "d3390",
+     "lemma": "r-ẖ(.t)-(n)"
+    },
+    {
+     "id": "d1323",
+     "lemma": "wp(e.t)"
+    },
+    {
+     "id": "dm175",
+     "lemma": "rmṯ-n-Kmy"
+    }
+   ],
+   "translation_de": "indem sie (die beiden erwähnten Statuen) in ägyptischer Arbeit gemacht sind,",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-38",
+   "demoticLemmaSequenceOverlap": 3,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "ꞽ.ꞽr nꜣ ḥb.w ꜥy.w nty-ꞽw =w dy.t ḫꜥ nꜣ nṯr.w n.ꞽm =w ḫpr mtw =w dy.t ḫꜥ tꜣ gꜣ(.t) (n) pꜣ nṯr-nty-pr nty-nꜣ-ꜥn-tꜣy=f-md.t-nfr.t ꞽrm =w",
+   "lemmatization": [
+    {
+     "id": "dm15",
+     "lemma": "ꞽw"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d4014",
+     "lemma": "ḥb"
+    },
+    {
+     "id": "d825",
+     "lemma": "ꜥꜣ"
+    },
+    {
+     "id": "d3304",
+     "lemma": "nty-ꞽw"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d7055",
+     "lemma": "dy"
+    },
+    {
+     "id": "d4428",
+     "lemma": "ḫꜥ"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d3321",
+     "lemma": "nṯr.w"
+    },
+    {
+     "id": "d2941",
+     "lemma": "n.ꞽm="
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d4467",
+     "lemma": "ḫpr"
+    },
+    {
+     "id": "d2779",
+     "lemma": "mtw"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d7055",
+     "lemma": "dy"
+    },
+    {
+     "id": "d4428",
+     "lemma": "ḫꜥ"
+    },
+    {
+     "id": "d6978",
+     "lemma": "tꜣ"
+    },
+    {
+     "id": "d6678",
+     "lemma": "gꜣ.t"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "dm4400",
+     "lemma": "nṯr-nty-pr"
+    },
+    {
+     "id": "dm5363",
+     "lemma": "nty-nꜣ-ꜥn-tꜣy=f-md.t-nfr.t"
+    },
+    {
+     "id": "d646",
+     "lemma": "ꞽrm"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    }
+   ],
+   "translation_de": "Wenn die großen Feste stattfinden, an denen sie die Götter (in Prozession) erscheinen lassen, sollen sie den Schrein des erscheinenden Gottes, dessen Güte schön ist, zusammen mit ihnen (d.h. mit den Schreinen der Götter) erscheinen lassen.",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-43",
+   "demoticLemmaSequenceOverlap": 4,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "mtw pꜣ sḫnt ḫpr (n) tꜣ mtre.t (n) nꜣ sḥn.w",
+   "lemmatization": [
+    {
+     "id": "d2779",
+     "lemma": "mtw"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "d5529",
+     "lemma": "sḫnt"
+    },
+    {
+     "id": "d4467",
+     "lemma": "ḫpr"
+    },
+    {
+     "id": "d2871",
+     "lemma": "n"
+    },
+    {
+     "id": "d6978",
+     "lemma": "tꜣ"
+    },
+    {
+     "id": "d2800",
+     "lemma": "mtr(e.t)"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d5460",
+     "lemma": "sḥn(e)"
+    }
+   ],
+   "translation_de": "und in der Mitte der Diademe soll die Doppelkrone sein.",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-45",
+   "demoticLemmaSequenceOverlap": 3,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "mtw =w ḫꜣꜥ wꜥ.t ꜥrꜥy r (wn) wꜥ.t nbw ẖr.r =s ḥr wꜥ wt r smḥ nty-ꞽw pꜣy =f wḥm pr-ꜥꜣ ꞽ.ꞽr sḥḏ šmꜥ mḥw",
+   "lemmatization": [
+    {
+     "id": "d2779",
+     "lemma": "mtw"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d4386",
+     "lemma": "ḫꜣꜥ"
+    },
+    {
+     "id": "d1256",
+     "lemma": "wꜥ"
+    },
+    {
+     "id": "d1028",
+     "lemma": "ꜥrꜥy(.t)"
+    },
+    {
+     "id": "dm15",
+     "lemma": "ꞽw"
+    },
+    {
+     "id": "d1355",
+     "lemma": "wn"
+    },
+    {
+     "id": "d1256",
+     "lemma": "wꜥ"
+    },
+    {
+     "id": "d3131",
+     "lemma": "nbw"
+    },
+    {
+     "id": "d4797",
+     "lemma": "ẖr"
+    },
+    {
+     "id": "d4934",
+     "lemma": "=s"
+    },
+    {
+     "id": "d4158",
+     "lemma": "ḥr"
+    },
+    {
+     "id": "d1256",
+     "lemma": "wꜥ"
+    },
+    {
+     "id": "d1557",
+     "lemma": "wt"
+    },
+    {
+     "id": "d3338",
+     "lemma": "r"
+    },
+    {
+     "id": "dm7438",
+     "lemma": "smḥ"
+    },
+    {
+     "id": "d3304",
+     "lemma": "nty-ꞽw"
+    },
+    {
+     "id": "d1925",
+     "lemma": "pꜣy="
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "dm7720",
+     "lemma": "wḥm"
+    },
+    {
+     "id": "d2002",
+     "lemma": "pr-ꜥꜣ"
+    },
+    {
+     "id": "d304",
+     "lemma": "ꞽ.ꞽr"
+    },
+    {
+     "id": "d5483",
+     "lemma": "sḥḏ"
+    },
+    {
+     "id": "d6019",
+     "lemma": "šmꜥ(ꜣ)"
+    },
+    {
+     "id": "d2634",
+     "lemma": "Mḥw"
+    }
+   ],
+   "translation_de": "und man soll eine Uräusschlange, unter der ein Korb ist, links auf einen Papyrus setzen, dessen Bedeutung \"Der König, der Ober- und Unterägypten erleuchtet hat\" ist.",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-47",
+   "demoticLemmaSequenceOverlap": 10,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "(n-)ḏr.t-ḫpr=f ꞽw ꞽbd-4 šmw sw ꜥrqy nty-ꞽw =w ꞽr pꜣ hrw-ms pr-ꜥꜣ n.ꞽm =f ḫpr ꞽw =f smn (n) ḥb ḫꜥ (n) nꜣ ꞽrpy.w tꜣ-ḥꜣ.t",
+   "lemmatization": [
+    {
+     "id": "dm560",
+     "lemma": "n-ḏr.t-ḫpr=f"
+    },
+    {
+     "id": "dm15",
+     "lemma": "ꞽw"
+    },
+    {
+     "id": "d446",
+     "lemma": "ꞽbd"
+    },
+    {
+     "id": "d5995",
+     "lemma": "šmw"
+    },
+    {
+     "id": "d5108",
+     "lemma": "sw"
+    },
+    {
+     "id": "d1045",
+     "lemma": "ꜥrqy"
+    },
+    {
+     "id": "d3304",
+     "lemma": "nty-ꞽw"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d592",
+     "lemma": "ꞽr"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "dm225",
+     "lemma": "hrw-ms"
+    },
+    {
+     "id": "d2002",
+     "lemma": "pr-ꜥꜣ"
+    },
+    {
+     "id": "d2941",
+     "lemma": "n.ꞽm="
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "dm897",
+     "lemma": "ḫpr"
+    },
+    {
+     "id": "dm15",
+     "lemma": "ꞽw"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "d5298",
+     "lemma": "smn"
+    },
+    {
+     "id": "d2871",
+     "lemma": "n"
+    },
+    {
+     "id": "d4014",
+     "lemma": "ḥb"
+    },
+    {
+     "id": "dm699",
+     "lemma": "ḫꜥ"
+    },
+    {
+     "id": "d2871",
+     "lemma": "n"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d3474",
+     "lemma": "rpy"
+    },
+    {
+     "id": "dm1091",
+     "lemma": "n-tꜣ-ḥꜣ.t"
+    }
+   ],
+   "translation_de": "Da es nun geschah, daß der 30. Mesore, an dem der Geburtstag des Königs begangen wird, früher als Fest und Prozession in den Tempeln festgesetzt war,",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-48",
+   "demoticLemmaSequenceOverlap": 5,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "nꜣ wꜥb.w nty n nꜣ ꞽrpy.w (n) km(y) ꞽrpy sp-2 mtw =w ḏd n =w nꜣ wꜥb.w (n) pꜣ nṯr-pr nty-nꜣ-ꜥn-tꜣy=f-md.t-nfr.t n-wꜣḥ-(r) nꜣ ky.w rn n wꜥb",
+   "lemmatization": [
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d1276",
+     "lemma": "wꜥb"
+    },
+    {
+     "id": "d3301",
+     "lemma": "nty"
+    },
+    {
+     "id": "d2871",
+     "lemma": "n"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d3474",
+     "lemma": "rpy"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d6581",
+     "lemma": "Km(y)"
+    },
+    {
+     "id": "d3474",
+     "lemma": "rpy"
+    },
+    {
+     "id": "d5241",
+     "lemma": "sp-2"
+    },
+    {
+     "id": "d2779",
+     "lemma": "mtw"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d7853",
+     "lemma": "ḏd"
+    },
+    {
+     "id": "d2870",
+     "lemma": "n"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d1276",
+     "lemma": "wꜥb"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "dm4400",
+     "lemma": "nṯr-nty-pr"
+    },
+    {
+     "id": "dm5363",
+     "lemma": "nty-nꜣ-ꜥn-tꜣy=f-md.t-nfr.t"
+    },
+    {
+     "id": "d2881",
+     "lemma": "n-wꜣḥ-r"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d6525",
+     "lemma": "ky"
+    },
+    {
+     "id": "d3515",
+     "lemma": "rn"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d1276",
+     "lemma": "wꜥb"
+    }
+   ],
+   "translation_de": "Die Priester, die in den Tempeln Ägyptens in jedem einzelnen Tempel sind, die soll man \"Priester des erscheinenden Gottes, dessen Güte schön ist\" zusätzlich zu den anderen Priesternamen nennen.",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-53",
+   "demoticLemmaSequenceOverlap": 6,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "mtw =s ḫpr ꞽw =s ꜥ.wy-(n-)ḏr.t nꜣ rmṯ.w-mšꜥ ꜥn nty-ꞽw =w wḫꜣ (r) dy.t ḫꜥ pꜣ smt (n) tꜣ gꜣ.t (n) nb (n) pꜣ nṯr-pr nty-nꜣ-ꜥn-tꜣy=f-md.t-nfr.t nty-ḥry (r) dy.t ḫpr =s (n) nꜣy =w mꜣꜥ.w",
+   "lemmatization": [
+    {
+     "id": "d2779",
+     "lemma": "mtw"
+    },
+    {
+     "id": "d4934",
+     "lemma": "=s"
+    },
+    {
+     "id": "d4467",
+     "lemma": "ḫpr"
+    },
+    {
+     "id": "dm15",
+     "lemma": "ꞽw"
+    },
+    {
+     "id": "d4934",
+     "lemma": "=s"
+    },
+    {
+     "id": "d815",
+     "lemma": "ꜥ.wy-(n-)ḏr.t"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "dm2108",
+     "lemma": "rmṯ-mšꜥ"
+    },
+    {
+     "id": "d973",
+     "lemma": "ꜥn"
+    },
+    {
+     "id": "d3304",
+     "lemma": "nty-ꞽw"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d1490",
+     "lemma": "wḫꜣ"
+    },
+    {
+     "id": "dm22",
+     "lemma": "r"
+    },
+    {
+     "id": "d7055",
+     "lemma": "dy"
+    },
+    {
+     "id": "d4428",
+     "lemma": "ḫꜥ"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "d5318",
+     "lemma": "smt(e)"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d6978",
+     "lemma": "tꜣ"
+    },
+    {
+     "id": "d6678",
+     "lemma": "gꜣ.t"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d3106",
+     "lemma": "nb"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "dm4400",
+     "lemma": "nṯr-nty-pr"
+    },
+    {
+     "id": "dm5363",
+     "lemma": "nty-nꜣ-ꜥn-tꜣy=f-md.t-nfr.t"
+    },
+    {
+     "id": "dm6678",
+     "lemma": "nty-ḥry"
+    },
+    {
+     "id": "dm22",
+     "lemma": "r"
+    },
+    {
+     "id": "d7055",
+     "lemma": "dy"
+    },
+    {
+     "id": "d4467",
+     "lemma": "ḫpr"
+    },
+    {
+     "id": "d4934",
+     "lemma": "=s"
+    },
+    {
+     "id": "d2871",
+     "lemma": "n"
+    },
+    {
+     "id": "d3021",
+     "lemma": "nꜣy="
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d2291",
+     "lemma": "mꜣꜥ"
+    }
+   ],
+   "translation_de": "und es soll den Privatleuten, die (es) wünschen werden, gestattet sein, einen derartigen goldenen Schrein des erscheinenden Gottes, dessen Güte schön ist, (wie er) oben genannt (ist), herzustellen (wörtl. erscheinen zu lassen), um ihn an ihren Orten (d.h. in ihren Häusern) aufzubewahren,",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-56",
+   "demoticLemmaSequenceOverlap": 8,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "mtw =w ꞽr nꜣ ḥb.w nꜣ ḫꜥ.w nty sẖ ḥry ẖr-rnp.t mtw =f ḫpr ꞽw =s swn ḏd nꜣ nty n km(y) dy.t pḥ(ṱ) (n) pꜣ nṯr-pr nty-nꜣ-ꜥn-tꜣy=f-md.t-nfr.t (r-)ẖ pꜣ nty n hp n ꞽr =f",
+   "lemmatization": [
+    {
+     "id": "d2779",
+     "lemma": "mtw"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d592",
+     "lemma": "ꞽr"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d4014",
+     "lemma": "ḥb"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "dm699",
+     "lemma": "ḫꜥ"
+    },
+    {
+     "id": "d3301",
+     "lemma": "nty"
+    },
+    {
+     "id": "d5552",
+     "lemma": "sẖ"
+    },
+    {
+     "id": "dm6679",
+     "lemma": "ḥry"
+    },
+    {
+     "id": "d4828",
+     "lemma": "ẖr-rnp.t"
+    },
+    {
+     "id": "d2779",
+     "lemma": "mtw"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "d4467",
+     "lemma": "ḫpr"
+    },
+    {
+     "id": "dm15",
+     "lemma": "ꞽw"
+    },
+    {
+     "id": "d4934",
+     "lemma": "=s"
+    },
+    {
+     "id": "d5121",
+     "lemma": "swn(e)"
+    },
+    {
+     "id": "d7854",
+     "lemma": "ḏd"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d3301",
+     "lemma": "nty"
+    },
+    {
+     "id": "d2871",
+     "lemma": "n"
+    },
+    {
+     "id": "d6581",
+     "lemma": "Km(y)"
+    },
+    {
+     "id": "d7055",
+     "lemma": "dy"
+    },
+    {
+     "id": "d2124",
+     "lemma": "pḥṱ(.t)"
+    },
+    {
+     "id": "d2870",
+     "lemma": "n"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "dm4400",
+     "lemma": "nṯr-nty-pr"
+    },
+    {
+     "id": "dm5363",
+     "lemma": "nty-nꜣ-ꜥn-tꜣy=f-md.t-nfr.t"
+    },
+    {
+     "id": "d3390",
+     "lemma": "r-ẖ(.t)-(n)"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "d3301",
+     "lemma": "nty"
+    },
+    {
+     "id": "d2871",
+     "lemma": "n"
+    },
+    {
+     "id": "d3801",
+     "lemma": "hp(e)"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d592",
+     "lemma": "ꞽr"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    }
+   ],
+   "translation_de": "und sie sollen die oben beschriebenen Feste und Prozessionen alljährlich abhalten, damit bekannt wird, daß die, die in Ägypten sind, den erscheinenden Gott, dessen Güte schön ist, ehren, wie es sich gebührt.",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-57",
+   "demoticLemmaSequenceOverlap": 4,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "mtw =w dy.t-ꜥḥꜥ =f n nꜣ ꞽrpy.w mḥ-1 nꜣ ꞽrpy.w mḥ-2 nꜣ ꞽrpy.w mḥ-3 ꞽ.ꞽr-ḏr.t pꜣ twtw n pr-ꜥꜣ ꜥnḫ-ḏ.t",
+   "lemmatization": [
+    {
+     "id": "d2779",
+     "lemma": "mtw"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "dm568",
+     "lemma": "dy.t-ꜥḥꜥ"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "d2871",
+     "lemma": "n"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d3474",
+     "lemma": "rpy"
+    },
+    {
+     "id": "d2597",
+     "lemma": "mḥ"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d3474",
+     "lemma": "rpy"
+    },
+    {
+     "id": "d2597",
+     "lemma": "mḥ"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d3474",
+     "lemma": "rpy"
+    },
+    {
+     "id": "d2597",
+     "lemma": "mḥ"
+    },
+    {
+     "id": "d318",
+     "lemma": "ꞽ.ꞽr-ḏr.t"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "d7155",
+     "lemma": "twtw"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d2002",
+     "lemma": "pr-ꜥꜣ"
+    },
+    {
+     "id": "dm3092",
+     "lemma": "ꜥnḫ-ḏ.t"
+    }
+   ],
+   "translation_de": "und man soll sie (die Stele) in den Tempeln ersten, zweiten und dritten Ranges neben der Statue des ewiglebenden Königs aufstellen.",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "section-58",
+   "demoticLemmaSequenceOverlap": 5,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "ꞽr =f md(.t)-nfr.t ꜥšꜣy (n) ḥp mr-wr ꞽrm nꜣ ky.w ꜥꜥe.w nty h̭wy (n) km(y) (n-)ḥw-(r) nꜣ.w wn-nꜣ.w nꜣ.w wn-nꜣ.w ḥ(ꜣ) =f ꞽr =w",
+   "lemmatization": [
+    {
+     "id": "d592",
+     "lemma": "ꞽr"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "dm209",
+     "lemma": "md.t-nfr.t"
+    },
+    {
+     "id": "dm939",
+     "lemma": "ꜥšꜣ"
+    },
+    {
+     "id": "d2870",
+     "lemma": "n"
+    },
+    {
+     "id": "d4038",
+     "lemma": "Ḥp"
+    },
+    {
+     "id": "d2510",
+     "lemma": "Mr-wr"
+    },
+    {
+     "id": "d646",
+     "lemma": "ꞽrm"
+    },
+    {
+     "id": "d2952",
+     "lemma": "nꜣ"
+    },
+    {
+     "id": "d6525",
+     "lemma": "ky"
+    },
+    {
+     "id": "d882",
+     "lemma": "ꜥꜥ(e)"
+    },
+    {
+     "id": "d3301",
+     "lemma": "nty"
+    },
+    {
+     "id": "d4446",
+     "lemma": "ḫwy"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d6581",
+     "lemma": "Km(y)"
+    },
+    {
+     "id": "d2899",
+     "lemma": "n-ḥw-(r)"
+    },
+    {
+     "id": "dm2362",
+     "lemma": "ꞽ:"
+    },
+    {
+     "id": "d1368",
+     "lemma": "wn-nꜣ.w"
+    },
+    {
+     "id": "dm2362",
+     "lemma": "ꞽ:"
+    },
+    {
+     "id": "d1368",
+     "lemma": "wn-nꜣ.w"
+    },
+    {
+     "id": "d3933",
+     "lemma": "ḥꜣ(.t)"
+    },
+    {
+     "id": "d2193",
+     "lemma": "=f"
+    },
+    {
+     "id": "d592",
+     "lemma": "ꞽr"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    }
+   ],
+   "translation_de": "Er tat viel Gutes für Apis, Mnevis und die anderen heiligen Tiere von Ägypten, mehr als das, was die (Könige), die vor ihm waren, zu tun pflegten.",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "sections-28-30",
+   "demoticLemmaSequenceOverlap": 8,
+   "hieroglyphicLemmaIdsShared": []
+  },
+  {
+   "transliteration": "mtw =w sẖ tꜣ ꞽꜣw.t (n) wꜥb (n) pꜣ nṯr-pr nty-nꜣ-ꜥn-tꜣy=f-md.t-nfr.t (n) nꜣy =w glṱ.w mtw =w šf =s ḥr-ꜣt =w",
+   "lemmatization": [
+    {
+     "id": "d2779",
+     "lemma": "mtw"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d5552",
+     "lemma": "sẖ"
+    },
+    {
+     "id": "d6978",
+     "lemma": "tꜣ"
+    },
+    {
+     "id": "d328",
+     "lemma": "ꞽꜣw.t"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d1276",
+     "lemma": "wꜥb"
+    },
+    {
+     "id": "d2869",
+     "lemma": "n"
+    },
+    {
+     "id": "d1839",
+     "lemma": "pꜣ"
+    },
+    {
+     "id": "dm4400",
+     "lemma": "nṯr-nty-pr"
+    },
+    {
+     "id": "dm5363",
+     "lemma": "nty-nꜣ-ꜥn-tꜣy=f-md.t-nfr.t"
+    },
+    {
+     "id": "d2871",
+     "lemma": "n"
+    },
+    {
+     "id": "d3021",
+     "lemma": "nꜣy="
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d6915",
+     "lemma": "glṱ(.t)"
+    },
+    {
+     "id": "d2779",
+     "lemma": "mtw"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    },
+    {
+     "id": "d5970",
+     "lemma": "šf"
+    },
+    {
+     "id": "d4934",
+     "lemma": "=s"
+    },
+    {
+     "id": "d4167",
+     "lemma": "ḥr-ꜣt"
+    },
+    {
+     "id": "d1172",
+     "lemma": "=w"
+    }
+   ],
+   "translation_de": "und man soll das Priesteramt des erscheinenden Gottes, dessen Güte schön ist, auf ihre Ringe schreiben und es auf sie gravieren,",
+   "dateNotBefore": "-200",
+   "dateNotAfter": "-176",
+   "authors": "Günter Vittmann;AV Altägyptisches Wörterbuch, AV Wortschatz der ägyptischen Sprache",
+   "locatedBesideSection": "sections-54-55",
+   "demoticLemmaSequenceOverlap": 5,
+   "hieroglyphicLemmaIdsShared": []
+  }
+ ]
+}
