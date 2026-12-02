@@ -18,7 +18,7 @@ def main():
             bad += 1
     D = json.load(open(ROOT / 'data/running-text.json', encoding='utf8'))
     rows = {r['i']: r for r in D['rows']}
-    check('open count', D['signRoles']['OPEN'] == 143, str(D['signRoles']['OPEN']))
+    check('open count', D['signRoles']['OPEN'] == 141, str(D['signRoles']['OPEN']))
     qb, hn, sx = rows[82], rows[159], rows[212]
     check('qb det', qb['roles'] == ['PHON', 'PHON', 'DET'] and qb['status'] == 'decided' and qb['hieroAllen'][2] == 'W15')
     check('hnms det', hn['roles'][-1] == 'DET' and hn['status'] == 'decided' and hn['hieroAllen'][-1] == 'A21')
@@ -49,6 +49,9 @@ def main():
     check('aw-drt', rows[172]['roles'][2] == 'PHON' and rows[172]['roles'][1] == 'OPEN')
     check('jwn', rows[56]['roles'] == ['PHON', 'OPEN', 'DET'])
     check('nn still open', rows[169]['roles'] == ['OPEN', 'OPEN'])
+    check('title carry', rows[8]['roles'][4] == 'PHON' and rows[8]['roles'][5] == 'PHON'
+          and rows[8]['carry'][0]['sources'] == [66] and rows[8]['carry'][1]['sources'] == [66]
+          and rows[66]['roles'][3] == 'PHON' and 'carry' not in rows[66])
     check('z1 filler', rows[141]['roles'] == ['PHON', 'OPEN'])
     check('Y1 variant not missing-list', 'US248Y1VARB' not in D['signNotInAllen'])
     print('ok' if not bad else f'{bad} failed')

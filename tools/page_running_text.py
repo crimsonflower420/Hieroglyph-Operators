@@ -121,14 +121,20 @@ def pages(bi):
         else:
             b_inner = (f'<pre class="bracket">{html.escape(v["b_bracket"])}</pre>'
                        f'<div class="svgscroll">{RL.draw(v["b"], v["b_signs"], "B", v["b_bracket"])}</div>')
-        basis = r.get('Bbasis')
-        if basis and r.get('secondSource'):
+        if r.get('secondSource'):
             bits = []
             for u in r['secondSource']:
                 if u.get('source') != 'Unikemet': continue
                 bits.append(f"{u['code']} {u['fval']} ({u['func']}, {u['cp']}) → {u['role']}")
             if bits:
-                b_inner += '<p class="meta">' + bi('層 B の根拠', 'Layer B basis') + ': ' + html.escape(basis) + ' — ' + html.escape('; '.join(bits)) + '</p>'
+                b_inner += '<p class="meta">' + bi('層 B の根拠', 'Layer B basis') + ': Unicode Unikemet kEH_Func/kEH_FVal (2 Dec 2026) — ' + html.escape('; '.join(bits)) + '</p>'
+        if r.get('carry'):
+            bits = []
+            for u in r['carry']:
+                links = ', '.join(
+                    f'<a href="#w{j}">{html.escape(ROWS[j]["tr"])}</a>' for j in u['sources'])
+                bits.append(html.escape(f"{u['code']} → {u['role']}") + ' ← ' + links)
+            b_inner += '<p class="meta">' + bi('層 B の根拠', 'Layer B basis') + ': same-lemma spelling elsewhere — ' + '; '.join(bits) + '</p>'
         mm = ''
         for m in v['mismatches']:
             leaves = ', '.join(html.escape(c) for c in m['codes'])
@@ -313,6 +319,9 @@ def pages(bi):
 <p>{bi(
  "第二の出典。Allen の記号表にその語へ合う値がない記号にだけ、Unicode Unikemet.txt の kEH_Func と kEH_FVal を使う（2026年12月2日に公開ファイルを読んだ。英語の説明からは値を作らない）。音価は PHON、表語の値は LOGO、分類符の値はその語と一致するときだけ DET である。kEH_FVal がないものは使わない。Allen の値がすでに合う記号は Allen のままである。この値を使った木は、層 B の根拠にその出典を記す。状態は HYPOTHESIS のままである。Unikemet は規格が層 B の SETTLED に求める文法書ではない。",
  "A second source. Only a sign for which Allen's list has no value that fits the word takes kEH_Func and kEH_FVal from Unicode Unikemet.txt (the public file, read 2 Dec 2026; no value is made up from the English description). A phonemogram is PHON, a logogram is LOGO, and a classifier is DET only when its value is this word. An entry with no kEH_FVal is not used. A sign Allen already fits stays with Allen. A tree that uses such a value records that source as the layer B basis. The status stays HYPOTHESIS: Unikemet is not a grammar of the kind standard §6 requires for a SETTLED layer B.")}</p>
+<p>{bi(
+ "同じ見出しの別の書き方。TLA の区切りがなく、二つの読みが同じ記号について、この石碑の別の箇所に同じ見出しがあり、そこで同じ記号が語幹の子音に対して同じ位置に、Allen または Unikemet で一つに決まっているとき、その読みを写す。決まった書き方が食い違うか、ないときは OPEN のままである。写した読みを、さらに別の語の根拠にはしない。状態は HYPOTHESIS のままである。層 B の根拠は same-lemma spelling elsewhere とし、元の語へリンクする。jm,j-rʾ-ꜥ-ẖn,wtj の W24 と X1 は、もう一方の書き方で PHON に決まっているので、それを写した。",
+ "Another spelling of the same lemma. For a sign with two equal fits and no TLA mark, if another token of the same TLA lemma in this text decides the same sign at the same place among the stem consonants, by Allen or by Unikemet and with no tie, that reading is copied. If the decided spellings disagree, or none exist, the sign stays OPEN. A copied reading is never itself a source for a further word. The status stays HYPOTHESIS. The layer B basis is same-lemma spelling elsewhere, with a link to the source word. W24 and X1 in jm,j-rʾ-ꜥ-ẖn,wtj are copied as PHON from the other spelling of that lemma.")}</p>
 <p>{bi(
  f"木の作り方はラフマンの導出と同じ道具立てである。語幹は一つの単位か SPELLk、多子音記号と補音は CMPLk、表語と線は LOGO、そのあとに記号の順で INFL・CLOSE（限定符が主要部）・PL が前にあるものを包む。高さの数え方は /depth と同じ（項数2以上の演算子の節点の最大数）。hBx は葉が二つ以上の方形に散る節点、hBin は一つの方形の中に収まる節点の、一本の道での最大数である。Allen の表の機械読みは、ページ画像と抜き取りで照らした（p. 432 の F20・F26・F34・F35・F39・F40、p. 447 の V13・V28〜V31 が一致）。全行を画像で確かめたわけではない。Gardiner 1957 でページ画像から確かめ済みの限定符の用法{len(gc)}記号は、Allen の記載と{g_agree}件が一致する（{gc_txt}）。",
  f"Trees use the same repertoire as the Rahman derivations: a stem is one unit or SPELLk; a multiliteral with complements is CMPLk; an ideogram with its stroke is LOGO; then, in sign order, INFL, CLOSE (the determinative is head) and PL wrap what precedes. Height is counted as on /depth (largest number of operator nodes of arity 2 or more on one path). hBx is the largest number on one path of nodes whose leaves fall in two or more quadrats, hBin of nodes whose leaves lie inside one quadrat. The machine reading of Allen's table was spot-checked against page images (F20, F26, F34, F35, F39, F40 on p. 432 and V13, V28–V31 on p. 447 match); not every row was checked on the image. For the {len(gc)} signs whose determinative use in Gardiner 1957 was already checked on the page image, Allen's entry agrees in {g_agree} cases ({gc_txt}).")}</p>
