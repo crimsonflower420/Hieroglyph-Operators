@@ -296,3 +296,132 @@ def draw(tree, signs, layer, label):
     svg = svg.replace('class="dtree"', 'class="dtree rtree"', 1)
     esc = html.escape(label, quote=True)
     return re.sub(r'aria-label="[^"]*"', f'aria-label="{esc}"', svg, count=1)
+
+
+_LEGEND = [
+    ('phon', 'PHON', '音（表音）', 'phonogram'),
+    ('compl', 'COMPL', '補音', 'complement'),
+    ('det', 'DET', '限定符', 'determinative'),
+    ('logo', 'LOGO', '表語', 'ideogram'),
+    ('pl', 'PL', '複数の印', 'plural mark'),
+    ('infl', 'INFL', '語尾', 'ending'),
+    ('stroke', 'STROKE', '表語の線', 'ideogram stroke'),
+    ('open', 'OPEN', '決められなかった記号', 'a sign not decided'),
+]
+
+
+def legend_html(bi):
+    return '<ul class="role-legend">' + ''.join(
+        f'<li><span class="sw r-{k}" aria-hidden="true"></span><b>{code}</b> {bi(ja, en)}</li>'
+        for k, code, ja, en in _LEGEND) + '</ul>'
+
+
+def _roles_of(tree):
+    out = {}
+
+    def walk(n):
+        if not n:
+            return
+        if 'id' in n:
+            out[n['id']] = n.get('role')
+        else:
+            for k in n.get('kids') or []:
+                walk(k)
+
+    walk(tree)
+    return out
+
+
+def paint_signs(signs, role_tree):
+    """Copy signs and attach the layer-B role of each id, so both layers take the same colour."""
+    roles = _roles_of(role_tree)
+    out = []
+    for s in signs:
+        code = s.get('code') or ''
+        glyph = s.get('glyph') or (QW.gardiner_to_char(code) if code else '') or ''
+        out.append({'id': s['id'], 'code': code or s['id'], 'glyph': glyph, 'role': roles.get(s['id'])})
+    return out
+
+
+def layers_html(bi, signs, a_tree, a_bracket, b_tree, b_bracket, mismatches=None):
+    """Layer A beside layer B. A missing tree is OPEN. No operator or role is added here."""
+    painted = paint_signs(signs, b_tree)
+
+    def box(lab, inner):
+        return f'<div class="layer"><div class="lab">{lab}</div>{inner}</div>'
+
+    if a_tree is None:
+        a_inner = '<p class="meta"><b>OPEN</b></p>'
+    else:
+        a_inner = (f'<pre class="bracket">{html.escape(a_bracket)}</pre>'
+                   f'<div class="svgscroll">{draw(a_tree, painted, "A", a_bracket)}</div>')
+    if b_tree is None:
+        b_inner = '<p class="meta"><b>OPEN</b></p>'
+    else:
+        b_inner = (f'<pre class="bracket">{html.escape(b_bracket)}</pre>'
+                   f'<div class="svgscroll">{draw(b_tree, painted, "B", b_bracket)}</div>')
+    mm = ''
+    if mismatches and a_tree is not None and b_tree is not None:
+        by = {s['id']: s.get('code') or s['id'] for s in signs}
+        for m in mismatches:
+            leaves = ', '.join(html.escape(by.get(i, i)) for i in m['leaves'])
+            mm += (f'<p class="mm">MISMATCH · {html.escape(m["op"])} {{{leaves}}} — '
+                   f'{bi("配置のどの構成素とも一致しない", "coincides with no layout constituent")}</p>')
+    return (f'<div class="layers">{box(bi("層 A・配置（主要部なし）", "Layer A · layout (headless)"), a_inner)}'
+            f'{box(bi("層 B・記号のはたらき", "Layer B · sign function"), b_inner)}</div>{mm}')
+
+
+_LAY = re.compile(r'\[|\]|\||[^\s\[\]|]+')
+
+
+def parse_layout_expr(s):
+    """A layout bracket from the variation page, such as '[⿱ D2 Z1]' or '[⿱ R4 X1] | Q3'.
+    '|' separates groups and is drawn as LINE, the site's name for a row with no joiner.
+    Leaves stay the Gardiner codes as written. No role is added. 'enc' is the site's CARTOUCHE."""
+    toks = _LAY.findall(s)
+    parts, buf, depth = [], [], 0
+    for t in toks:
+        if t == '|' and depth == 0:
+            parts.append(buf)
+            buf = []
+            continue
+        buf.append(t)
+        if t == '[':
+            depth += 1
+        elif t == ']':
+            depth -= 1
+    parts.append(buf)
+    signs = []
+
+    def parse_part(pt):
+        i = 0
+
+        def node():
+            nonlocal i
+            t = pt[i]
+            i += 1
+            if t == '[':
+                op = pt[i]
+                i += 1
+                if op == 'enc':
+                    op = 'CARTOUCHE'
+                kids = []
+                while pt[i] != ']':
+                    kids.append(node())
+                i += 1
+                if not kids:
+                    raise ValueError(f'empty {op} in {s!r}')
+                return {'op': op, 'kids': kids}
+            lid = f'n{len(signs)}'
+            signs.append({'id': lid, 'code': t, 'glyph': QW.gardiner_to_char(t) or ''})
+            return {'id': lid, 'role': None, 'head': False}
+
+        tree = node()
+        if i != len(pt):
+            raise ValueError(f'trailing tokens in {s!r}')
+        return tree
+
+    trees = [parse_part(p) for p in parts if p]
+    if len(trees) == 1:
+        return trees[0], signs
+    return {'op': f'LINE{len(trees)}', 'kids': trees}, signs

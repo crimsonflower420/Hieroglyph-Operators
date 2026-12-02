@@ -2,6 +2,8 @@
 Imported by build_pages.py; numbers from data/determinatives.json (tools/determinatives.py)."""
 import json
 from pathlib import Path
+import derivations as DV
+import running_layout as RL
 ROOT = Path(__file__).resolve().parent.parent
 D = json.load(open(ROOT / 'data/determinatives.json', encoding='utf8'))
 A, B, G = D['rahman'], D['intef'], D['gardiner']
@@ -81,6 +83,13 @@ def pages(bi):
               bi('限定符', 'determinative') + '</th><th class="num">' + bi('根の項数', 'root arity') + '</th><th class="num">' + bi('記号数', 'signs') +
               '</th><th class="num">' + bi('語の高さ', 'word height') + '</th><th class="num">hB → ' + bi('CLOSE なし', 'no CLOSE') + '</th><th>CLOSE</th><th>' +
               bi('限定符の位置', 'determinative placed') + '</th></tr>' + ''.join(rrow(r) for r in rows) + '</table></div>')
+    drv = {d['id']: d for d in DV.load(ROOT / 'data/derivations/rahman.drv')}
+    forest = RL.legend_html(bi)
+    for r in rows:
+        d = drv[r['id']]
+        b_tree = d['B_tree']
+        forest += (f'<h3>{r["id"]}</h3>' + RL.layers_html(
+            bi, d['signs_list'], d['A_tree'], d['A'], b_tree, d['B'] if b_tree else None, d.get('mismatch')))
 
     gused = sorted({r['det'] for r in rows} | set(B['detSigns']) | {'Y1'}, key=lambda c: (c[0], int(''.join(ch for ch in c if ch.isdigit()))))
     gtable = ('<div class="table-scroll"><table><tr><th>' + bi('記号', 'sign') + '</th><th class="num">Gardiner 1957</th><th>' + bi('記号表の記述（要約）', 'sign-list entry (summary)') +
@@ -136,6 +145,11 @@ def pages(bi):
  f"層 B が OPEN の d25 を除く25件のうち、CLOSE をもつのは{nA}件（{', '.join(r['id'] for r in rows)}）である。残る{A['nNoCloseWithB']}件（{', '.join(x['id'] for x in A['noClose'] if x['why'] == 'no CLOSE')}）には CLOSE がない（本の図に限定符は描かれていない）。{nA}件のうち{A['context'].get('root', 0)}件では CLOSE が語の根にあり、d15 では PL の中、d20 では ATTR の中にある（句の一部の語を閉じる）。",
  f"Of the 25 derivations with a layer B (d25 is OPEN), {nA} contain a CLOSE ({', '.join(r['id'] for r in rows)}). The other {A['nNoCloseWithB']} ({', '.join(x['id'] for x in A['noClose'] if x['why'] == 'no CLOSE')}) have no CLOSE (the book's figure shows no determinative). In {A['context'].get('root', 0)} of the {nA}, CLOSE is the root of the word; in d15 it sits inside PL, and in d20 inside ATTR (it closes one word of a phrase).")}</p>
 {atable}
+<h3>{bi("これらの導出の木", "These derivations, drawn")}</h3>
+<p>{bi(
+ "下の木は、表の id の導出そのものである。閉じられる語の括弧と、項数・記号数・高さの数は変えていない。層 A に主要部はない。葉の色は層 B のはたらきである。どの木も HYPOTHESIS である。",
+ "The trees below are the derivations named in the table. The bracket of the closed word, and the counts of arity, signs and height, are unchanged. Layer A is headless. Leaf colour is the layer-B function. Every tree is HYPOTHESIS.")}</p>
+{forest}
 <p>{bi(
  f"閉じられる語の根の項数は、2が{A['rootArity'].get('2', 0)}件、3が{A['rootArity'].get('3', 0)}件で、平均{A['meanRootArity']}である。記号数は2が{A['signs'].get('2', 0)}件、3が{A['signs'].get('3', 0)}件、4が{A['signs'].get('4', 0)}件、10が{A['signs'].get('10', 0)}件（d26 クレオパトラ）で、平均{A['meanSigns']}、中央値{med([r['signs'] for r in rows]):g}である。語尾の節点 INFL が根になる{A['rootOp'].get('INFL', 0)}件では、根の項数はつねに2だが、記号数は2から10まで動く。つまり根の項数は記号数をほとんど反映しない（観察）。",
  f"The root arity of the closed word is 2 in {A['rootArity'].get('2', 0)} cases and 3 in {A['rootArity'].get('3', 0)}, mean {A['meanRootArity']}. The sign count is 2 in {A['signs'].get('2', 0)}, 3 in {A['signs'].get('3', 0)}, 4 in {A['signs'].get('4', 0)} and 10 in {A['signs'].get('10', 0)} (d26 Cleopatra), mean {A['meanSigns']}, median {med([r['signs'] for r in rows]):g}. In the {A['rootOp'].get('INFL', 0)} cases where the ending node INFL is the root, the root arity is always 2 while the sign count runs from 2 to 10. So root arity hardly reflects sign count (observation).")}</p>
