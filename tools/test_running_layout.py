@@ -76,7 +76,8 @@ def main():
           == '[LINE2 [⿰ V4 G1] [⿲ V28 V29 F34]]')
 
     body = P.pages(bi)
-    check('parallel box', '並行関係（グラントの承認待ち）' in body and 'Parallel (for Grant to approve).' in body)
+    check('parallel box', '並行関係（グラントの承認待ち）' in body and 'Parallel (for Grant to approve).' in body
+          and '98.5%' in body and '1,045' in body and 'nearly coincide' not in body)
     check('disclaimer', body.count('X-bar') == 1 and body.count('Merge') == 2 and '統語・Merge・X バー・θ役割' in body
           and 'Nothing is claimed as syntax, Merge, X-bar or θ-roles.' in body)
     check('no new syntax claim', body.count('θ') == 2)
