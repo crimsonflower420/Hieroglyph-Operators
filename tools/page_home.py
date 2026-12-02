@@ -57,8 +57,8 @@ def pages(bi):
  "<strong>次に一つの節を選ぶ。</strong>下の表で、ヒエログリフ・デモティック・ギリシア語の揃いを見る。まず " + start + " のいずれかから入る。節を開くページでは、三つの文字を並べ、語ごとに記号と方形と層 B を添える。",
  "<strong>Then one section.</strong> The table below shows where the hieroglyphic, Demotic and Greek texts are present. Begin with " + start + ". The section page sets the three scripts side by side, and with each word its signs, its quadrat and its layer B.")}</li>
 <li>{bi(
- "<strong>そのあと層をこの順に読む。</strong>書く層、語の層、句の層、clause の層。書く層は、描かれた記号、方形の配置（層 A の演算子の木）、層 B の役割である。四つの層は並べるだけで、混ぜない。記号の並びを clause の順だとは言わない。書く層の詳しい参照は<a href=\"/hieroglyphs/\">ヒエログリフ</a>にある。",
- "<strong>Then the layers, in this order.</strong> The writing layer, the word level, the phrase level, and the clause level. The writing layer is the signs as drawn, the quadrat layout (the layer-A operator tree), and the layer-B roles. The four layers stay side by side and are not folded together. The order of the signs is not treated as the order of the clause. The deep account of the writing layer is <a href=\"/hieroglyphs/\">Hieroglyphs</a>.")}</li>
+ "<strong>そのあと層をこの順に読む。</strong>書く層は節のページにある。語の層、句の層、clause の層は<a href=\"/morphosyntax\">形態と clause</a>、述語は<a href=\"/lexical\">語の意味</a>である。四つの層は並べるだけで、混ぜない。記号の並びを clause の順だとは言わない。書く層の詳しい参照は<a href=\"/hieroglyphs/\">ヒエログリフ</a>にある。",
+ "<strong>Then the layers, in this order.</strong> The writing layer is on the section page. Word level, phrase level and clause level are on <a href=\"/morphosyntax\">Morphology and the clause</a>, and the predicates are on <a href=\"/lexical\">Lexical semantics</a>. The four layers stay side by side and are not folded together. The order of the signs is not treated as the order of the clause. The deep account of the writing layer is <a href=\"/hieroglyphs/\">Hieroglyphs</a>.")}</li>
 </ol>
 
 <h2>{bi("石", "The stone")}</h2>
