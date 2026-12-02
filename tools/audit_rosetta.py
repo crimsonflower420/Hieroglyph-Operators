@@ -1,0 +1,545 @@
+#!/usr/bin/env python3
+"""Consistency audit of the Rosetta study pages.
+
+Run: python3 tools/audit_rosetta.py
+
+Checks site/read/, site/morphosyntax.html, site/lexical.html, site/layers.html
+and site/guide.html against data/rosetta.
+
+(a) A hieroglyphic transliteration on the page is a word, or a piece of a word,
+    in alignment.json or pilot-mdc.json. A lemma in a form-matched or
+    name-matched pair is that pair in demotic-map.json or greek-map.json.
+    Grammatical names sḏm.f and sdm.n.f are labels, not quotations.
+(b) A Greek word of four letters or more is in the OGIS 90 text in
+    greek-map.json, after Unicode NFC. LEXICON holds dictionary headwords,
+    which are not words of the inscription. A section's mono paragraph is
+    that section's clause.
+(c) A section's Demotic mono paragraph is a sentence in demotic-map.json,
+    and the lemma line under it is that sentence's lemmatization.
+(d) The verb-first table, the block table, and the sentences that state
+    those counts match a fresh count from the data.
+(e) Outside the date tag, the Japanese and the English of a page contain
+    the same digits.
+(f) The phrase "sentence level" does not occur. A Parallel box carries the
+    Japanese label and the English label.
+The licences page must carry the audit note.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import unicodedata
+from collections import Counter
+from html import unescape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / 'site'
+DATA = ROOT / 'data' / 'rosetta'
+sys.path.insert(0, str(ROOT / 'tools'))
+
+import rosetta_layers as LY  # noqa: E402
+
+# Dictionary headwords. They name a lexeme; they are not words of OGIS 90.
+LEXICON = {
+    'δίδωμι', 'δοκέω', 'ἵστημι', 'εἰμί', 'αὐξάνω', 'γίγνομαι', 'συντελέω',
+    'ἐπιτίθημι', 'ἄγω', 'ἔξεστι', 'προσαγορεύω', 'καθιδρύω', 'ἱδρύω',
+    'παρατίθημι', 'θεραπεύω', 'δωρέομαι',
+}
+GRAMMAR = {'sḏm.f', 'sḏm.n.f', 'sdm.f', 'sdm.n.f'}
+EGY_MARK = set('ꜣꜥḥḫẖṯḏṱšïı') | {'\ua7bd'}
+PREP_GLOSS = {'to=', 'in=', 'in', 'since=COMP', 'together_with'}
+NOT_VERB_GLOSS = PREP_GLOSS | {'COORD', 'TOPZ', 'PTCL'}
+
+
+def fail(errors, where, msg):
+    errors.append(f'{where}: {msg}')
+
+
+def fold_eg(s):
+    s = (s or '').strip()
+    s = s.replace('i\u032f', 'i').replace('u\u032f', 'u')
+    s = s.replace('\ua7bc', 'j').replace('\ua7bd', 'j').replace('ï', 'j').replace('ı͗', 'j').replace('ı', 'j')
+    s = s.replace('ṱ', 'tj')
+    # The alignment sometimes writes ayin with a curly quote.
+    s = s.replace('\u2018', 'ꜥ').replace('\u2019', 'ꜥ').replace("'", 'ꜥ').replace('’', 'ꜥ')
+    s = s.replace('⌈', '').replace('⌉', '').replace('⸢', '').replace('⸣', '')
+    s = re.sub(r'[\[\]{}]', '', s)
+    return s
+
+
+def norm_eg(s):
+    """Keep optional endings, drop the parentheses and dots that mark them."""
+    s = fold_eg(s)
+    s = re.sub(r'[()]', '', s)
+    return s.replace('.', '').replace('-', '')
+
+
+def norm_stem(s):
+    """Drop optional endings written in parentheses."""
+    s = fold_eg(s)
+    s = re.sub(r'\([^)]*\)', '', s)
+    return s.replace('.', '').replace('-', '')
+
+
+def greek_letters(s):
+    s = unicodedata.normalize('NFC', strip_editorial(s or ''))
+    return ''.join(ch for ch in s if 'GREEK' in unicodedata.name(ch, ''))
+
+
+def strip_editorial(s):
+    return re.sub(r'[<>{}\[\]]', '', s or '')
+
+
+def load():
+    align = json.loads((DATA / 'alignment.json').read_text(encoding='utf8'))
+    pilot = json.loads((DATA / 'pilot-mdc.json').read_text(encoding='utf8'))
+    dem = json.loads((DATA / 'demotic-map.json').read_text(encoding='utf8'))
+    grk = json.loads((DATA / 'greek-map.json').read_text(encoding='utf8'))
+    return align, pilot, dem, grk
+
+
+def egy_index(align, pilot, dem, grk):
+    by_sec = {}
+    ids = set()
+
+    def add(sec, val):
+        if not (val or '').strip():
+            return
+        bag = by_sec.setdefault(sec, set())
+        bag.add(val)
+        for piece in re.split(r'[\s]+', val):
+            if piece:
+                bag.add(piece)
+
+    for u in align['units']:
+        sec = u['rsoSection']
+        for w in u['hieroglyphic']['words']:
+            add(sec, w.get('translit') or '')
+            add(sec, w.get('tlaTranslit') or '')
+            for n in w.get('tlaLemmaIds') or []:
+                ids.add(str(n))
+            if w.get('tlaWn'):
+                ids.add(str(w['tlaWn']))
+    for w in pilot['wordsOut']:
+        add(w['section'], w.get('translit') or '')
+    for p in dem['formMatched']:
+        add(p['section'], p['hieroglyphic']['lemma'])
+        add(p['section'], p['demotic']['lemma'])
+    for p in grk['nameMatched']:
+        add(p['section'], p['hieroglyphic']['lemma'])
+    for s in dem['sentences']:
+        ids.update(str(t.get('id') or '').lstrip('d') for t in s.get('lemmatization') or [])
+        ids.discard('')
+    all_forms = set()
+    for bag in by_sec.values():
+        all_forms |= bag
+    return by_sec, all_forms, ids
+
+
+def page_list():
+    found = sorted((SITE / 'read').glob('*.html'))
+    for name in ('morphosyntax.html', 'lexical.html', 'layers.html', 'guide.html'):
+        found.append(SITE / name)
+    return found
+
+
+def section_of(path):
+    return path.stem if path.stem.startswith('section') else None
+
+
+def drop_tag(html):
+    return re.sub(r'<p class="tag">.*?</p>', '', html, flags=re.S)
+
+
+def ja_en(html):
+    html = drop_tag(html)
+
+    def grab(cls):
+        bits = []
+        for m in re.finditer(rf'<span class="{cls}(?:\s[^"]*)?"[^>]*>(.*?)</span>', html, re.S):
+            bits.append(re.sub(r'<[^>]+>', '', m.group(1)))
+        return unescape(' '.join(bits))
+
+    return grab('ja'), grab('en')
+
+
+def visible(html):
+    html = re.sub(r'<script[\s\S]*?</script>', ' ', html)
+    html = re.sub(r'<style[\s\S]*?</style>', ' ', html)
+    return unescape(re.sub(r'<[^>]+>', ' ', html))
+
+
+def egy_tokens(text):
+    """Transliteration tokens. A parenthesis alone does not make an English word Egyptian."""
+    pat = re.compile(r"[⌈⌉⸢⸣…\[\]{}<>A-Za-z0-9ꜣꜥḥḫẖṯḏjïıŠḤḪḎṮ\ua7bc\ua7bd=.():\-ṱš]+")
+    out = []
+    for m in pat.finditer(text):
+        tok = m.group(0).strip('.,;:、。・')
+        if not tok or tok in GRAMMAR or re.fullmatch(r'[\[\]{}()….<>\-]+', tok):
+            continue
+        if len(norm_eg(tok)) < 2 and tok not in SUFFIXES:
+            continue
+        marked = any(ch in EGY_MARK for ch in tok)
+        suffix = bool(re.fullmatch(r'=[A-Za-z]+', tok))
+        genitive = tok in {'n(j)', 'n(ï)', 'n(y)'}
+        if not (marked or suffix or genitive):
+            continue
+        out.append(tok)
+    return out
+
+
+def body_prose(html):
+    """Page text without the chrome, the full script paragraphs, or gloss lines."""
+    html = re.sub(r'<footer[\s\S]*?</footer>', ' ', html)
+    html = re.sub(r'<header[\s\S]*?</header>', ' ', html)
+    html = re.sub(r'<p class="mono">.*?</p>', ' ', html, flags=re.S)
+    html = re.sub(r'<pre[\s\S]*?</pre>', ' ', html)
+    return visible(html)
+
+
+def greek_tokens(text):
+    return re.findall(r'[\u0370-\u03FF\u1F00-\u1FFF]{4,}', text)
+
+
+SUFFIXES = {'=f', '=s', '=tw', '=sn', '=w', '=k', '=tn', '=t'}
+
+
+def _close(a, b):
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    # A plural .w may be kept on one side and folded into the stem on the other.
+    if a.startswith(b) and a[len(b):] in ('w',):
+        return True
+    if b.startswith(a) and b[len(a):] in ('w',):
+        return True
+    return False
+
+
+def in_forms(token, allowed):
+    if not token:
+        return True
+    keys = {norm_eg(token), norm_stem(token)}
+    for form in allowed:
+        forms = {norm_eg(form), norm_stem(form)}
+        if any(_close(a, b) for a in keys for b in forms):
+            return True
+    if token in SUFFIXES:
+        body = token[1:]
+        for form in allowed:
+            if norm_eg(form).endswith(body) or ('.' + body) in form or ('=' + body) in form:
+                return True
+    return False
+
+
+def check_numbers(path, html, errors):
+    ja, en = ja_en(html)
+    cj, ce = Counter(re.findall(r'\d+', ja)), Counter(re.findall(r'\d+', en))
+    if cj != ce:
+        fail(errors, path.name, f'JA/EN digits differ: only JA {dict(cj - ce)}, only EN {dict(ce - cj)}')
+
+
+def check_labels(path, html, errors):
+    if re.search(r'sentence level', visible(html), re.I):
+        fail(errors, path.name, 'contains "sentence level"')
+    for m in re.finditer(r'<div class="flag spec">(.*?)</div>', html, re.S):
+        block = m.group(1)
+        if '並行（グラントの承認待ち）' not in block:
+            fail(errors, path.name, 'Parallel box is missing the Japanese label')
+        if 'Parallel (for Grant to approve)' not in block:
+            fail(errors, path.name, 'Parallel box is missing the English label')
+
+
+def demotic_index(dem):
+    by_sec = {}
+    all_forms = set()
+    for s in dem['sentences']:
+        sec = s['locatedBesideSection']
+        bag = by_sec.setdefault(sec, set())
+        src = s.get('transliteration') or ''
+        if src:
+            bag.add(src)
+            all_forms.add(src)
+            for tok in re.split(r'\s+', src):
+                if tok:
+                    bag.add(tok)
+                    all_forms.add(tok)
+        for t in s.get('lemmatization') or []:
+            lem = t.get('lemma') or ''
+            if lem:
+                bag.add(lem)
+                all_forms.add(lem)
+    for p in dem['formMatched']:
+        lem = p['demotic']['lemma']
+        by_sec.setdefault(p['section'], set()).add(lem)
+        all_forms.add(lem)
+    return by_sec, all_forms
+
+
+def check_hiero(path, html, by_sec, all_forms, dem_sec, dem_all, errors):
+    sec = section_of(path)
+    allowed = by_sec.get(sec, set()) if sec else all_forms
+    dem_ok = dem_sec.get(sec, set()) if sec else dem_all
+    if sec:
+        for m in re.finditer(r'<p><b>([^<]*)</b>', html):
+            shown = unescape(m.group(1)).strip()
+            if shown and shown != '…' and not in_forms(shown, allowed):
+                fail(errors, path.name, f'word head {shown!r} is not a transliteration of {sec}')
+    for tok in egy_tokens(body_prose(html)):
+        if in_forms(tok, allowed):
+            continue
+        if in_forms(tok, dem_ok):
+            continue
+        fail(errors, path.name, f'transliteration {tok!r} is in neither the hieroglyphic nor the Demotic data')
+
+
+def check_pairs_and_scripts(path, html, dem, grk, errors):
+    sec = section_of(path)
+    if not sec:
+        return
+    forms = {(p['hieroglyphic']['lemma'], p['demotic']['lemma'])
+             for p in dem['formMatched'] if p['section'] == sec}
+    names = {(p['greek'], p['hieroglyphic']['lemma'])
+             for p in grk['nameMatched'] if p['section'] == sec}
+    clause = next((s.get('text') or '') for s in grk['sections'] if s['section'] == sec)
+    clause_l = greek_letters(clause)
+    for m in re.finditer(r'<li>(.*?)</li>', html, re.S):
+        item = unescape(re.sub(r'<[^>]+>', '', m.group(1)))
+        parts = [p.strip() for p in item.split('·')]
+        if 'form-matched' in item and len(parts) >= 3:
+            pair = (parts[-2], parts[-1])
+            if pair not in forms:
+                fail(errors, path.name, f'form-matched pair {pair} is not in demotic-map.json')
+        if 'name-matched' in item and len(parts) >= 3:
+            pair = (parts[-2], parts[-1])
+            if pair not in names:
+                fail(errors, path.name, f'name-matched pair {pair} is not in greek-map.json')
+            if greek_letters(pair[0]) not in clause_l:
+                fail(errors, path.name, f'name-matched Greek {pair[0]!r} is not in the OGIS clause')
+    # Full script paragraphs.
+    monos = [unescape(re.sub(r'<[^>]+>', '', m)).strip()
+             for m in re.findall(r'<p class="mono">(.*?)</p>', html, re.S)]
+    greek_mono = [m for m in monos if re.search(r'[\u0370-\u03FF\u1F00-\u1FFF]', m)]
+    dem_mono = [m for m in monos if m not in greek_mono and any(ch in EGY_MARK or '=' in m for ch in m)]
+    if clause:
+        if len(greek_mono) != 1 or greek_mono[0] != clause:
+            fail(errors, path.name, 'Greek mono paragraph is not the OGIS clause')
+    elif greek_mono:
+        fail(errors, path.name, 'page prints a Greek clause but greek-map.json has none')
+    sents = [s for s in dem['sentences'] if s['locatedBesideSection'] == sec]
+    sent_text = {s['transliteration'] for s in sents}
+    if sents and not dem_mono:
+        fail(errors, path.name, 'Demotic sentence is in the data but not on the page')
+    for shown in dem_mono:
+        if shown not in sent_text:
+            fail(errors, path.name, 'Demotic mono paragraph is not a sentence in demotic-map.json')
+    # Lemma line: the meta paragraph of space-separated lemmas, if present.
+    for s in sents:
+        lemmas = ' '.join(t.get('lemma') or '' for t in s.get('lemmatization') or [])
+        if lemmas and lemmas not in html and lemmas not in unescape(html):
+            fail(errors, path.name, 'Demotic lemma line is missing for a sentence on this section')
+
+
+def check_greek_quotes(path, html, grk, corpus, errors):
+    sec = section_of(path)
+    by = {s['section']: s for s in grk['sections']}
+    # A quotation may point at another section. It still has to be OGIS 90.
+    hay = greek_letters(corpus)
+    prose = re.sub(r'<p class="mono">.*?</p>', ' ', html, flags=re.S)
+    for tok in greek_tokens(visible(prose)):
+        nfc = unicodedata.normalize('NFC', tok)
+        if nfc in LEXICON:
+            continue
+        if greek_letters(nfc) in hay:
+            continue
+        fail(errors, path.name, f'Greek word {tok!r} is not in the OGIS 90 text')
+    if sec and by.get(sec):
+        src = by[sec]
+        ja, en = ja_en(html)
+        for text, side in ((ja, 'JA'), (en, 'EN')):
+            m = re.search(r'(\d+)\s*[–-]\s*(\d+)', text)
+            if src.get('text') and m:
+                a, b = int(m.group(1)), int(m.group(2))
+                if a != src.get('lineFrom') or b != src.get('lineTo'):
+                    fail(errors, path.name, f'{side} line span {a}–{b} is not {src.get("lineFrom")}–{src.get("lineTo")}')
+
+
+def verb_first(align, dem, grk):
+    """Recompute the narrow and wide verb-first sets from the recorded glosses."""
+    units = {u['rsoSection']: u for u in align['units']}
+    greek = {s['section']: s for s in grk['sections']}
+    first_dem = {}
+    for s in dem['sentences']:
+        first_dem.setdefault(s['locatedBesideSection'], s['transliteration'].split()[0])
+
+    def h_kind(gloss, translit):
+        g = gloss or ''
+        if g == 'COORD' or translit == 'mtw':
+            return 'mtw'
+        if g == 'TOPZ' or translit in ('jr', 'j.jr', 'jrf'):
+            return 'jr'
+        if g in NOT_VERB_GLOSS or g.startswith('since') or '[SG]' in g or '[PL]' in g or g.startswith('['):
+            return 'other'
+        if re.fullmatch(r'[a-zA-Z]+', g) and g not in NOT_VERB_GLOSS:
+            return 'verb'
+        return 'other'
+
+    def d_kind(tok):
+        folded = tok.replace('\ua7bd', 'j').replace('ï', 'j')
+        if folded == 'mtw':
+            return 'mtw'
+        # j.jr is the auxiliary. A bare jr is the verb "do".
+        if folded == 'j.jr' or folded.startswith('j.jr'):
+            return 'jr'
+        if folded == 'jr':
+            return 'verb'
+        if folded.startswith('(n-)') or folded.startswith('n-'):
+            return 'other'
+        if folded in ('nꜣ', 'pꜣ', 'tꜣ', 'n', 'r', 'm') or folded.startswith('nꜣ'):
+            return 'other'
+        return 'verb'
+
+    def g_kind(text):
+        raw = strip_editorial(text or '')
+        words = re.findall(r"[\u0370-\u03FF\u1F00-\u1FFF’']+", raw)
+        if words and words[0] in ('καὶ', 'καί'):
+            words = words[1:]
+        if len(words) >= 2 and words[1] in ('δὲ', 'δέ'):
+            words = [words[0]] + words[2:]
+        if not words:
+            return 'other'
+        bare = ''.join(ch for ch in unicodedata.normalize('NFD', words[0])
+                       if unicodedata.category(ch) != 'Mn')
+        if bare.endswith(('ειν', 'σαι', 'σθαι', 'ναι')):
+            return 'verb'
+        return 'other'
+
+    narrow = {'H': set(), 'D': set(), 'G': set()}
+    wide = {'H': set(), 'D': set(), 'G': set()}
+    dem_n = 0
+    for sec in sorted(LY.READABLE):
+        word = units[sec]['hieroglyphic']['words'][0]
+        kind = h_kind(word.get('gloss') or '', word.get('translit') or '')
+        if kind == 'verb':
+            narrow['H'].add(sec)
+            wide['H'].add(sec)
+        elif kind in ('mtw', 'jr'):
+            wide['H'].add(sec)
+        if sec in first_dem:
+            dem_n += 1
+            dk = d_kind(first_dem[sec])
+            if dk == 'verb':
+                narrow['D'].add(sec)
+                wide['D'].add(sec)
+            elif dk in ('mtw', 'jr'):
+                wide['D'].add(sec)
+        gk = g_kind((greek.get(sec) or {}).get('text') or '')
+        if gk == 'verb':
+            narrow['G'].add(sec)
+            wide['G'].add(sec)
+    return narrow, wide, dem_n
+
+
+def sec_set(text):
+    found = set()
+    for m in re.finditer(r'§\s*(\d+)(?:\s*[–-]\s*(\d+))?', text):
+        a = int(m.group(1))
+        b = int(m.group(2) or a)
+        if a == 28 and b == 30:
+            found.add('sections-28-30')
+        elif a == b and a >= 25:
+            found.add(f'section-{a}')
+    return found
+
+
+def check_counts(html, align, dem, grk, errors):
+    narrow, wide, dem_n = verb_first(align, dem, grk)
+    morph = (SITE / 'morphosyntax.html').read_text(encoding='utf8')
+    rows = re.findall(r'<td class="num">(\d+)</td>', morph)
+    # The verb-first table is the first three rows of three cells: narrow, wide, sections.
+    if rows[:9] != [
+        str(len(narrow['H'])), str(len(wide['H'])), '19',
+        str(len(narrow['D'])), str(len(wide['D'])), str(dem_n),
+        str(len(narrow['G'])), str(len(wide['G'])), '19',
+    ]:
+        fail(errors, 'morphosyntax.html',
+             f'verb-first table {rows[:9]} != recomputed '
+             f'{len(narrow["H"])}/{len(wide["H"])}/19 '
+             f'{len(narrow["D"])}/{len(wide["D"])}/{dem_n} '
+             f'{len(narrow["G"])}/{len(wide["G"])}/19')
+    ja, _en = ja_en(morph)
+    # The results paragraph uses the ideographic full stop: 狭い数え方。 / 広い数え方。
+    bits = re.findall(r'(狭い数え方。|広い数え方。)(.*?)(?=狭い数え方。|広い数え方。|$)', ja)
+    said = {}
+    for label, chunk in bits:
+        said[label] = sec_set(chunk)
+    narrow_said = said.get('狭い数え方。', set())
+    # "the same three, plus …" does not repeat the narrow Demotic sections.
+    # Greek is "unchanged" from the narrow count, and Demotic says "the same three, plus".
+    wide_said = said.get('広い数え方。', set()) | narrow['D'] | narrow['G']
+    if narrow_said != (narrow['H'] | narrow['D'] | narrow['G']):
+        fail(errors, 'morphosyntax.html',
+             f'narrow sections said {sorted(narrow_said)} != {sorted(narrow["H"] | narrow["D"] | narrow["G"])}')
+    if wide_said != (wide['H'] | wide['D'] | wide['G']):
+        fail(errors, 'morphosyntax.html',
+             f'wide sections said {sorted(wide_said)} != {sorted(wide["H"] | wide["D"] | wide["G"])}')
+
+    layers = LY.compute()
+    page = (SITE / 'layers.html').read_text(encoding='utf8')
+    nums = re.findall(r'<td class="num">(\d+)</td>', page)
+    expect = [
+        layers['one'], layers['part'], layers['two'],
+        layers['baseC']['suf'], layers['splitC']['suf'], layers['shareC']['suf'],
+        layers['baseC']['pl'], layers['splitC']['pl'], layers['shareC']['pl'],
+        layers['baseC']['cl'], layers['splitC']['cl'], layers['shareC']['cl'],
+    ]
+    if [int(n) for n in nums] != expect:
+        fail(errors, 'layers.html', f'block table {nums} != recomputed {expect}')
+    total = layers['one'] + layers['part'] + layers['two']
+    plain = visible(page)
+    for n in (total, layers['two'], layers['sufQ'], layers['baseN'], layers['splitN'], layers['shareN']):
+        if str(n) not in plain:
+            fail(errors, 'layers.html', f'prose does not state recomputed count {n}')
+
+
+def check_licence(errors):
+    html = (SITE / 'licences.html').read_text(encoding='utf8')
+    if '監査' not in html or 'Audit' not in html:
+        fail(errors, 'licences.html', 'audit note is missing')
+    if '2026-12-02' not in html and '2026年12月2日' not in html:
+        fail(errors, 'licences.html', 'audit note has no date')
+    if '不一致はなかった' not in html and 'no mismatch' not in html:
+        fail(errors, 'licences.html', 'audit note does not state the result')
+
+
+def main():
+    align, pilot, dem, grk = load()
+    by_sec, all_forms, _ids = egy_index(align, pilot, dem, grk)
+    dem_sec, dem_all = demotic_index(dem)
+    corpus = ' '.join((s.get('text') or '') for s in grk['sections'])
+    corpus += ' ' + ' '.join(ln['text'] for ln in grk['lines'])
+    errors = []
+    for path in page_list():
+        html = path.read_text(encoding='utf8')
+        where = path.name
+        check_numbers(path, html, errors)
+        check_labels(path, html, errors)
+        check_hiero(path, html, by_sec, all_forms, dem_sec, dem_all, errors)
+        check_pairs_and_scripts(path, html, dem, grk, errors)
+        check_greek_quotes(path, html, grk, corpus, errors)
+    check_counts('', align, dem, grk, errors)
+    check_licence(errors)
+    if errors:
+        print(f'{len(errors)} mismatch(es):')
+        for e in errors:
+            print(' -', e)
+        return 1
+    print(f'audit passed: {len(page_list())} pages, no mismatch (2026-12-02)')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
