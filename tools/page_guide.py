@@ -184,6 +184,7 @@ def pages(bi):
 <li><a href="#sdmf">{bi("エジプト語の形", "Egyptian forms")}</a></li>
 <li><a href="#greek-inf">{bi("ギリシア語の形", "Greek forms")}</a></li>
 <li><a href="#quadrat">{bi("方形、層 A、層 B", "Quadrat, layer A, layer B")}</a></li>
+<li><a href="#frames">{bi("述語の枠", "Predicate frames")}</a></li>
 <li><a href="#hypothesis">{bi("ラベル", "Labels")}</a></li>
 </ul>
 
@@ -327,6 +328,14 @@ enter 3SG.F</pre>
 <p>{bi(
  "層 B は、同じ記号のはたらきの木である。音、補音、限定符、複数の印などを葉に書く。限定符を主要部にする。すべての木は HYPOTHESIS である。方形の中の記号の順から読んだものではない。",
  "Layer B is a tree of what the same signs do. A leaf is marked as a phonogram, a complement, a determinative, a plural mark, and so on. The determinative is the head. Every tree is HYPOTHESIS. It is not read from the order of signs inside a quadrat.")}</p>
+
+<h2 id="frames">{bi("述語の枠", "Predicate frames")}</h2>
+<p>{bi(
+ "述語の枠は、布告に繰り返す動詞の書き方である。決める、敬う、立てる、与える、王と神への人、の五つを<a href=\"/frames\">述語の枠</a>にまとめる。各例は、格、前置詞、接尾、順、平たい種類だけを書く。",
+ "A predicate frame is a way a verb is written again in the decree. Resolving, honouring, setting up, giving, and the person for the king and the gods are gathered on <a href=\"/frames\">Predicate frames</a>. Each instance writes only case, preposition, suffix, order, and a plain kind.")}</p>
+<p>{bi(
+ "例。§36 は、ギリシア語の与格 αὐτῶι と、ヒエログリフとデモティックの前置詞 n と接尾 =f を並べる。",
+ "Example. §36 sets the Greek dative αὐτῶι beside the hieroglyphic and Demotic preposition n and the suffix =f.")}</p>
 
 <h2 id="hypothesis">{bi("HYPOTHESIS", "HYPOTHESIS")}</h2>
 <p>{bi(
