@@ -18,7 +18,7 @@ def main():
             bad += 1
     D = json.load(open(ROOT / 'data/running-text.json', encoding='utf8'))
     rows = {r['i']: r for r in D['rows']}
-    check('open count', D['signRoles']['OPEN'] == 193, str(D['signRoles']['OPEN']))
+    check('open count', D['signRoles']['OPEN'] == 158, str(D['signRoles']['OPEN']))
     qb, hn, sx = rows[82], rows[159], rows[212]
     check('qb det', qb['roles'] == ['PHON', 'PHON', 'DET'] and qb['status'] == 'decided' and qb['hieroAllen'][2] == 'W15')
     check('hnms det', hn['roles'][-1] == 'DET' and hn['status'] == 'decided' and hn['hieroAllen'][-1] == 'A21')
@@ -27,12 +27,19 @@ def main():
     check('nn stays open', nn['roles'] == ['OPEN', 'OPEN'] and nn['hieroAllen'][0] == 'D35')
     check('bare n stays open', n1['roles'] == ['OPEN'] and n1['hieroAllen'][0] == 'D35')
     us = [r for r in D['rows'] if r.get('codes') and 'US248Y1VARB' in r['codes'].split('-')]
-    check('Y1 variant not decided', all('US248Y1VARB' not in ''.join(r.get('hieroAllen') or []) and
-          r['roles'][r['codes'].split('-').index('US248Y1VARB')] == 'OPEN' for r in us), str(len(us)))
+    det = open_ = 0
+    for r in us:
+        for c, ro in zip(r['codes'].split('-'), r['roles']):
+            if c != 'US248Y1VARB': continue
+            det += ro == 'DET'; open_ += ro == 'OPEN'
+    check('Y1B counts', (det, open_) == (34, 3), f'{det} {open_}')
+    check('E145 det', rows[6]['roles'][2] == 'DET' and rows[6]['roles'][0] == 'OPEN')
+    check('mdd logo', rows[249]['roles'] == ['LOGO', 'DET'] and rows[249]['status'] == 'decided')
+    check('I9A open', rows[147]['roles'][0] == 'OPEN')
+    check('U91 open', rows[239]['roles'][2] == 'OPEN')
     check('sn unchanged', rows[0]['B'] == '[CLOSE [CMPL2 T22:PHON2 N35:COMPL] D19:DET]')
-    still = {x['code'] for x in [{'code': c} for c in D['signNotInAllen']]}
-    # the codes that remain without an Allen entry
-    check('still listed', {'US248Y1VARB', 'Ff4', 'Y2', 'Z5A', '2', 'U91', 'M8E', 'P7'} <= set(D['signNotInAllen']))
+    check('still listed', {'Ff4', 'Y2', 'Z5A', '2', 'M8E', 'P7'} <= set(D['signNotInAllen']))
+    check('Y1 variant not missing-list', 'US248Y1VARB' not in D['signNotInAllen'])
     print('ok' if not bad else f'{bad} failed')
     print('OPEN', D['signRoles']['OPEN'])
     print('still', ' '.join(f'{c}:{n}' for c, n in D['signNotInAllen'].items()))

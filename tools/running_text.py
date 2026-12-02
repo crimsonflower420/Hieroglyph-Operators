@@ -166,6 +166,41 @@ def gardiner_from_char(ch):
     cat = 'Aa' if cat == 'AA' else (cat[0] + cat[1:].lower() if len(cat) > 1 else cat)
     return f'{cat}{int(m.group(2))}{m.group(3)}'
 
+def apply_extended_a(S):
+    """Add records for Extended-A signs (U+13460–U+143FF) from Unicode Unikemet.txt
+    (kEH_UniK, kEH_Desc, kEH_Func, kEH_FVal, kEH_JSesh; read 2 Dec 2026).
+    A class use takes Allen's classes for the same object. A logogram or a
+    word-specific classifier takes only the value Unikemet records. The TLA code
+    stays the name of the leaf. Nothing is added for a value that is not in that file."""
+    S = dict(S)
+    y = S['Y1']
+    # U+143CF Y001B, JSesh US248Y1VARB: papyrus roll, classifier of abstract words.
+    # Allen Y1 (same object) gives the classes; its ideogram words are not this sign's recorded function.
+    S['US248Y1VARB'] = {
+        'phon': [], 'phonR': [], 'logo': [], 'det': True,
+        'detClass': list(y['detClass']), 'detR': ['gr'], 'alias': [], 'page': y['page'],
+    }
+    # U+13A91 E145C: jackal on a standard, classifier of wp-wꜣ.wt. Not Allen's E15 (jnpw).
+    S['E145A'] = {
+        'phon': [], 'phonR': [], 'logo': [], 'det': True, 'detClass': [],
+        'detR': ['wp-wꜣ.wt'], 'alias': [], 'page': None,
+    }
+    # U+13D54 I009D, JSesh I9A: a snake, classifier of ꜥḥꜥ. The lemmas here are not that word.
+    S['I9A'] = {
+        'phon': [], 'phonR': [], 'logo': [], 'det': True, 'detClass': [],
+        'detR': ['ꜥḥꜥ'], 'alias': [], 'page': None,
+    }
+    # U+142E4 U091, JSesh U91: a balance, classifier of mḫꜣ.t. The lemma here is not that word.
+    S['U91'] = {
+        'phon': [], 'phonR': [], 'logo': [], 'det': True, 'detClass': [],
+        'detR': ['mḫꜣ.t'], 'alias': [], 'page': None,
+    }
+    # U+1430F AA023M, JSesh Aa23M: logogram mḏd. Allen lists Aa23 only as a variant of Aa24, a determinative of mḏd.
+    aa = dict(S['Aa24'])
+    aa['logo'] = list(aa.get('logo') or []) + (['mḏd'] if 'mḏd' not in (aa.get('logo') or []) else [])
+    S['Aa23'] = aa
+    return S
+
 def hiero_allen_map(toks, by_tok, S):
     """TLA code -> Allen code, per sign, from the HieroJax character at that place.
     Only when the code is not itself in Allen, the other signs of the word match one to one,
@@ -442,7 +477,7 @@ def measure(tree, qof):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--rebuild-signs', action='store_true'); a = ap.parse_args()
     if a.rebuild_signs: rebuild_signs()
-    S = json.load(open(ROOT / 'data/running-text-signs.json', encoding='utf8'))['signs']
+    S = apply_extended_a(json.load(open(ROOT / 'data/running-text-signs.json', encoding='utf8'))['signs'])
     import determinatives as DT
     import depth_compare as DC
     toks, groups = DT.tokens_and_groups()
