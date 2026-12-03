@@ -23,13 +23,15 @@ PREP_H = {
 }
 PATTERNS = (
     'V', 'VS', 'SV', 'VO', 'OV', 'VSO', 'SVO', 'VOS', 'OVS', 'SOV', 'OSV', 'none',
-    'fp', 'pseudo', 'stat', 'jw',
+    'fp', 'pseudo', 'stat', 'jw', 'cnj',
 )
+# A clause with no finite verb. The conjunctive verb is an infinitive.
+NONFINITE = ('none', 'fp', 'pseudo', 'stat', 'jw', 'cnj')
 # The counts published before noun subjects were picked up. The page shows the move.
 BEFORE = {
-    'H': {'V': 7, 'VS': 11, 'SV': 0, 'VO': 9, 'OV': 0, 'VSO': 8, 'SVO': 0, 'VOS': 0, 'OVS': 0, 'SOV': 0, 'OSV': 0, 'none': 8, 'fp': 0, 'pseudo': 0, 'stat': 0, 'jw': 0},
-    'D': {'V': 21, 'VS': 13, 'SV': 0, 'VO': 10, 'OV': 0, 'VSO': 4, 'SVO': 0, 'VOS': 0, 'OVS': 0, 'SOV': 0, 'OSV': 0, 'none': 1, 'fp': 0, 'pseudo': 0, 'stat': 0, 'jw': 0},
-    'G': {'V': 15, 'VS': 1, 'SV': 3, 'VO': 2, 'OV': 4, 'VSO': 1, 'SVO': 0, 'VOS': 0, 'OVS': 1, 'SOV': 0, 'OSV': 0, 'none': 12, 'fp': 0, 'pseudo': 0, 'stat': 0, 'jw': 0},
+    'H': {'V': 7, 'VS': 11, 'SV': 0, 'VO': 9, 'OV': 0, 'VSO': 8, 'SVO': 0, 'VOS': 0, 'OVS': 0, 'SOV': 0, 'OSV': 0, 'none': 8, 'fp': 0, 'pseudo': 0, 'stat': 0, 'jw': 0, 'cnj': 0},
+    'D': {'V': 21, 'VS': 13, 'SV': 0, 'VO': 10, 'OV': 0, 'VSO': 4, 'SVO': 0, 'VOS': 0, 'OVS': 0, 'SOV': 0, 'OSV': 0, 'none': 1, 'fp': 0, 'pseudo': 0, 'stat': 0, 'jw': 0, 'cnj': 0},
+    'G': {'V': 15, 'VS': 1, 'SV': 3, 'VO': 2, 'OV': 4, 'VSO': 1, 'SVO': 0, 'VOS': 0, 'OVS': 1, 'SOV': 0, 'OSV': 0, 'none': 12, 'fp': 0, 'pseudo': 0, 'stat': 0, 'jw': 0, 'cnj': 0},
 }
 NAMES_GLOSS = {'Ptolemy', 'Memphis', 'Apis', 'Mnevis', 'Ptah'}
 
@@ -187,9 +189,16 @@ def _noun_after(tokens, start, stop, script):
     return None
 
 
+def _conjunctive(tok):
+    """Simpson's conjunctive mtw. Possessive mtw, as in nty mtw, is not this."""
+    if tok['gloss'] == 'POSS' or tok['gloss'].startswith('POSS'):
+        return False
+    return tok['gloss'] in ('CNJ', 'COORD') or tok['form'] == 'mtw'
+
+
 def _after_mtw(tokens, verb, script):
     for j in range(verb - 1, -1, -1):
-        if tokens[j]['form'] != 'mtw' and tokens[j]['gloss'] not in ('CNJ', 'COORD'):
+        if not _conjunctive(tokens[j]):
             continue
         return _noun_after(tokens, j + 1, verb, script)
     return None
@@ -268,6 +277,9 @@ def _special(tokens, verb, subj, script):
     """
     if subj is None:
         return None
+    # mtw + noun + verb is the conjunctive. The verb is an infinitive, not a finite sdm.
+    if script == 'D' and verb is not None and subj < verb and _after_mtw(tokens, verb, script) == subj:
+        return 'cnj'
     if verb is not None and subj < verb and 'INF' in tokens[verb]['gloss'] and script == 'D':
         if not any(tokens[j]['gloss'] == 'do\\PTCP' for j in range(subj)):
             return 'fp'
@@ -422,10 +434,21 @@ def compute():
         if row['rest']:
             rest[row['script']][row['pattern']] += 1
         ex = extra[row['script']]
-        if row['pattern'] != 'none':
+        if row['pattern'] not in NONFINITE:
             ex['clauses'] += 1
         if row['pattern'] == 'V':
             ex['verb_only'] += 1
         for key in ('dat_after', 'dat_before', 'adv_after', 'adv_before'):
             ex[key] += row[key]
-    return {'rows': rows, 'counts': counts, 'rest': rest, 'extra': extra, 'frames': frames()}
+    return {'rows': rows, 'counts': counts, 'rest': rest, 'extra': extra, 'frames': frames(), 'recon': reconcile(counts, rows)}
+
+
+def reconcile(counts, rows):
+    """Finite clauses plus non-finite clauses, which must equal the clause total."""
+    out = {}
+    for script in ('H', 'D', 'G'):
+        finite = sum(number for name, number in counts[script].items() if name not in NONFINITE)
+        nonfinite = sum(counts[script][name] for name in NONFINITE)
+        total = sum(1 for row in rows if row['script'] == script)
+        out[script] = {'fin': finite, 'nonfin': nonfinite, 'all': total}
+    return out

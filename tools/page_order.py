@@ -6,7 +6,7 @@ import html
 import order_counts as OC
 
 SCRIPTS = (('H', 'ヒエログリフ', 'hieroglyphic'), ('D', 'デモティック', 'Demotic'), ('G', 'ギリシア語', 'Greek'))
-SHOW = ('V', 'VS', 'SV', 'VO', 'OV', 'VSO', 'SVO', 'VOS', 'OVS', 'SOV', 'OSV', 'none', 'fp', 'pseudo', 'stat', 'jw')
+SHOW = ('V', 'VS', 'SV', 'VO', 'OV', 'VSO', 'SVO', 'VOS', 'OVS', 'SOV', 'OSV', 'none', 'fp', 'pseudo', 'stat', 'jw', 'cnj')
 NAMES = {
     'V': ('動詞だけ', 'verb only'),
     'VS': ('動詞の次の主語', 'verb then subject'),
@@ -24,6 +24,7 @@ NAMES = {
     'pseudo': ('名詞＋前置詞＋不定詞', 'noun, preposition, infinitive'),
     'stat': ('名詞＋状態形', 'noun + stative'),
     'jw': ('jw＋名詞＋状態形', 'jw + noun + stative'),
+    'cnj': ('接続法', 'conjunctive'),
 }
 
 
@@ -51,8 +52,8 @@ def pages(bi):
             'The counts are taken from the interlinear of the twenty-eight sections. One clause is one finite verb and the words up to the next finite verb. Word level is the gloss, phrase level is the prepositional group, and clause level is the order of the three words.')
         + '</p>'
         + '<p>' + bi(
-            'ギリシア語の主語は、主格の名詞・名・代名詞である。目的語は、前置詞のうしろにない対格の名詞である。ヒエログリフとデモティックでは、定動詞の直後の接尾か、冠詞を飛ばして直後にある名詞または名前が主語である。前置詞が先に来たら、名詞の主語にはしない。接続の mtw のあとの名詞も主語である。目的語は、主語のあと、前置詞より前の名詞である。',
-            'In Greek the subject is a nominative noun, name, or pronoun. The object is an accusative noun that does not stand after a preposition. In hieroglyphic and Demotic the subject is the suffix straight after the finite verb, or the noun or name straight after it once an article is passed. A preposition before that noun keeps it from being the subject. The noun after the conjunctive mtw is a subject too. The object is the noun after the subject and before a preposition.')
+            'ギリシア語の主語は、主格の名詞・名・代名詞である。目的語は、前置詞のうしろにない対格の名詞である。ヒエログリフとデモティックでは、定動詞の直後の接尾か、冠詞を飛ばして直後にある名詞または名前が主語である。前置詞が先に来たら、名詞の主語にはしない。所有の mtw のうしろの名詞は主語にしない。接続の mtw のうしろの名詞は接続法の主語であり、定動詞の主語には数えない。目的語は、主語のあと、前置詞より前の名詞である。',
+            'In Greek the subject is a nominative noun, name, or pronoun. The object is an accusative noun that does not stand after a preposition. In hieroglyphic and Demotic the subject is the suffix straight after the finite verb, or the noun or name straight after it once an article is passed. A preposition before that noun keeps it from being the subject. A noun after possessive mtw is not a subject. A noun after the conjunctive mtw is the subject of the conjunctive, and it is not counted as the subject of a finite verb. The object is the noun after the subject and before a preposition.')
         + '</p>'
         + '<p>' + bi(
             '主語が述語より前でも、動詞・主語の順ではないものがある。デモティックで、名詞の直後が不定詞であるものは、Simpson の第一現在である。名詞のあとが前置詞と不定詞であるものも、それに続ける。ヒエログリフで、名詞の直後が状態形であるもの、および jw のあとに名詞と状態形があるものは、Allen の疑似動詞の形である。この書をこのヒエログリフに当てることは HYPOTHESIS である。Simpson の名をデモティックに当てることは、HYPOTHESIS とは書かない。',
@@ -70,6 +71,7 @@ def pages(bi):
         rows += '<tr><td>' + bi(ja, en) + '</td>' + cells + '</tr>'
     body += '<h2>' + bi('順', 'Order') + '</h2>'
     body += '<div class="table-scroll"><table><tr><th>' + bi('順', 'order') + '</th>' + head + '</tr>' + rows + '</table></div>'
+    body += _reconcile(bi, data['recon'])
     body += _moved(bi, data['rows'])
     body += '<p>' + bi(
         '補いの列は、定動詞か、数えた主語か、数えた目的語が、版の角括弧か隅付き括弧の中にある clause の数である。',
@@ -122,8 +124,14 @@ def _moved(bi, rows):
             changed.append(row)
     body = '<h2>' + bi('名詞の主語を入れる前とあと', 'Before and after the noun subject') + '</h2>'
     body += '<p>' + bi(
-        '左の数は、主語を接尾だけにしたときである。右の数は、直後の名詞と、mtw のあとの名詞も主語にしたときである。ギリシア語は同じ規則のままである。',
-        'The left-hand number counts a subject only when it is a suffix. The right-hand number also counts the noun straight after the verb, and the noun after mtw. The Greek rule is unchanged.') + '</p>'
+        '左の数は、主語を接尾だけにしたときである。右の数は、直後の名詞も主語にしたときである。ギリシア語は同じ規則のままである。',
+        'The left-hand number counts a subject only when it is a suffix. The right-hand number also counts the noun straight after the verb. The Greek rule is unchanged.') + '</p>'
+    body += '<p>' + bi(
+        '前の列は、前に出した表と同じ切れ目ではない。ヒエログリフの §46 の nt.ï と §56 の ntï は、グロスが REL であるために定動詞として切られていたので、clause の境界が動いた。デモティックの §26 の jr は、同じ境界のまま、(n-)rn を目的語から前置詞へ読み直したので、動詞・主語・目的語から動詞の次の主語へ移った。',
+        'The before column is not cut where the earlier table was cut. The hieroglyphic nt.ï in §46 and ntï in §56 were cut as finite verbs because the gloss is REL, so those clause boundaries moved. The Demotic jr in §26 kept the same boundary and was reclassified, because (n-)rn is a preposition and not an object, from verb, subject, object to verb then subject.') + '</p>'
+    body += '<p>' + bi(
+        '主語の次に動詞へ移したデモティックは三つあった。§37 の ḫpr と nṯr.w-mnḫ.w、および §37 の ḫpr と nṯr.w-sn.w は、nty と所有の mtw の関係節の名詞であり、分詞 j.jr と不定詞 dy.t のあとの ḫpr の主語ではない。読み違えなので、主語から外した。§45 の ḫpr と sḫnt は、Simpson の接続法である。mtw のあとに名詞の主語があり、そのあとに動詞がある。第一現在でも、名詞と前置詞と不定詞でもない。',
+        'Three Demotic clauses had moved to subject then verb. §37 ḫpr with nṯr.w-mnḫ.w, and §37 ḫpr with nṯr.w-sn.w, are the noun of a relative with nty and possessive mtw, not the subject of the ḫpr that follows the participle j.jr and the infinitive dy.t. That was a mis-parse, and the noun is no longer the subject. In §45, ḫpr with sḫnt is Simpson’s conjunctive: mtw, a noun subject, and the verb. It is not the First Present, and it is not a noun with a preposition and an infinitive.') + '</p>'
     body += '<div class="table-scroll"><table><tr><th>' + bi('順', 'order') + '</th>'
     for _s, ja, en in SCRIPTS:
         body += '<th class="num">' + bi(ja + '・前', en + ', before') + '</th><th class="num">' + bi(ja + '・後', en + ', after') + '</th>'
@@ -147,6 +155,24 @@ def _moved(bi, rows):
         body += bi(NAMES[row.get('old') or 'none'][0], NAMES[row.get('old') or 'none'][1]) + ' → '
         body += bi(NAMES[row['pattern']][0], NAMES[row['pattern']][1]) + '</li>'
     body += '</ul>'
+    return body
+
+
+def _reconcile(bi, recon):
+    body = '<h2>' + bi('照合', 'Reconciliation') + '</h2>'
+    body += '<p>' + bi(
+        '定動詞のある clause と、定動詞のない clause を足すと、clause の総数になる。定動詞のないものには、定動詞がないもの、第一現在、名詞と前置詞と不定詞、名詞と状態形、jw と状態形、接続法を入れる。',
+        'Finite clauses plus non-finite clauses equal the clause total. The non-finite clauses are those with no finite verb, the First Present, a noun with a preposition and an infinitive, a noun with a stative, jw with a stative, and the conjunctive.') + '</p>'
+    body += '<div class="table-scroll"><table><tr><th>' + bi('clause', 'clause') + '</th>'
+    body += ''.join('<th class="num">' + bi(ja, en) + '</th>' for _s, ja, en in SCRIPTS) + '</tr>'
+    for key, ja, en in (
+        ('fin', '定動詞のある clause', 'finite clauses'),
+        ('nonfin', '定動詞のない clause', 'non-finite clauses'),
+        ('all', 'clause の総数', 'clause total'),
+    ):
+        cells = ''.join('<td class="num">' + _n(f'{key}-{script}', recon[script][key]) + '</td>' for script, _a, _b in SCRIPTS)
+        body += '<tr><td>' + bi(ja, en) + '</td>' + cells + '</tr>'
+    body += '</table></div>'
     return body
 
 
