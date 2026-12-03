@@ -127,15 +127,13 @@ def expected():
     out['g-zero'] = sum(give[(script, name)] for script in ('H', 'D', 'G') for name in ('TR', 'R'))
     import calque as CQ
     calque = CQ.compute()
-    for key in ('word_same_D', 'word_depart_D', 'word_same_G', 'word_depart_G', 'sec_word_both', 'sec_word_demotic', 'sec_word_own'):
-        out[f'cal-{key}'] = calque['totals'][key]
-    out['cal-depart-26'] = 26
-    out['cal-depart-47'] = 47
-    out['cal-depart-58'] = 58
-    depart_secs = {row['section'] for row in calque['departures']}
-    phrase_own = {row['section'] for row in calque['sections'] if row['phrase_kind'] == 'own'}
-    if depart_secs != {'section-26', 'section-47'} or phrase_own != {'section-47', 'section-58'}:
-        raise RuntimeError('the hieroglyphic departures are not §26, §47, and §58')
+    for tier in ('raw', 'narrow', 'wide'):
+        got = calque[tier]['totals']
+        for key in ('word_same_D', 'word_depart_D', 'word_same_G'):
+            out[f'cal-{tier}-{key}'] = got[key]
+    if calque['narrow']['departures'] or {row['section'] for row in calque['wide']['departures']} != {'section-53'}:
+        raise RuntimeError('the suffix check did not clear §26 and §47, or the wide departure is not §53')
+    out['cal-wide-53'] = 53
     after = [row for row in OC.pronoun_places() if row['place'] == 'after']
     if len(after) != 1 or after[0]['section'] != 'section-26' or after[0]['role'] != 'dat':
         raise RuntimeError('the pronoun that follows a noun is not the §26 dative')
@@ -319,20 +317,22 @@ def pages(bi):
     )
     body += block(
         'ヒエログリフの順は、どの文字に沿うか', 'Whose order the hieroglyphic text follows', '/calque',
-        '結ばれた隣り合う語は、デモティックと同じ順が %s、違う順が %s である。ギリシア語と同じ順は %s、違う順は %s である。節では、両方と同じが %s、デモティックと同じが %s、ヒエログリフだけの順が %s である。デモティックと語の順が違うのは §%s と §%s、句の順が違うのは §%s と §%s である。' % (
-            n('cal-word_same_D', e['cal-word_same_D']), n('cal-word_depart_D', e['cal-word_depart_D']),
-            n('cal-word_same_G', e['cal-word_same_G']), n('cal-word_depart_G', e['cal-word_depart_G']),
-            n('cal-sec_word_both', e['cal-sec_word_both']), n('cal-sec_word_demotic', e['cal-sec_word_demotic']),
-            n('cal-sec_word_own', e['cal-sec_word_own']),
-            n('cal-depart-26', e['cal-depart-26']), n('cal-depart-47', e['cal-depart-47']),
-            n('cal-depart-47', e['cal-depart-47']), n('cal-depart-58', e['cal-depart-58'])),
-        'Of the linked neighbouring words, %s have the same order as the Demotic and %s have a different order. %s have the same order as the Greek and %s have a different order. By section, %s are the same as both, %s are the same as the Demotic, and %s have an order of their own. The word order departs from the Demotic in §%s and §%s, and the phrase order departs in §%s and §%s.' % (
-            n('cal-word_same_D', e['cal-word_same_D']), n('cal-word_depart_D', e['cal-word_depart_D']),
-            n('cal-word_same_G', e['cal-word_same_G']), n('cal-word_depart_G', e['cal-word_depart_G']),
-            n('cal-sec_word_both', e['cal-sec_word_both']), n('cal-sec_word_demotic', e['cal-sec_word_demotic']),
-            n('cal-sec_word_own', e['cal-sec_word_own']),
-            n('cal-depart-26', e['cal-depart-26']), n('cal-depart-47', e['cal-depart-47']),
-            n('cal-depart-47', e['cal-depart-47']), n('cal-depart-58', e['cal-depart-58'])),
+        '接尾の役割が違う結びを外す前の狭い数え方は、デモティックと同じ順 %s、違う順 %s、ギリシア語と同じ順 %s である。外したあとは、デモティックと同じ順 %s、違う順 %s、ギリシア語と同じ順 %s である。語彙の対応を足した広い数え方は、デモティックと同じ順 %s、違う順 %s、ギリシア語と同じ順 %s である。広い数え方でデモティックと違うのは §%s である。' % (
+            n('cal-raw-word_same_D', e['cal-raw-word_same_D']), n('cal-raw-word_depart_D', e['cal-raw-word_depart_D']),
+            n('cal-raw-word_same_G', e['cal-raw-word_same_G']),
+            n('cal-narrow-word_same_D', e['cal-narrow-word_same_D']), n('cal-narrow-word_depart_D', e['cal-narrow-word_depart_D']),
+            n('cal-narrow-word_same_G', e['cal-narrow-word_same_G']),
+            n('cal-wide-word_same_D', e['cal-wide-word_same_D']), n('cal-wide-word_depart_D', e['cal-wide-word_depart_D']),
+            n('cal-wide-word_same_G', e['cal-wide-word_same_G']),
+            n('cal-wide-53', e['cal-wide-53'])),
+        'Before unlike suffix links are dropped, the narrow count has %s pairs in the same order as the Demotic, %s in a different order, and %s in the same order as the Greek. After they are dropped, %s pairs keep the Demotic order, %s differ, and %s keep the Greek order. With lexical equivalents added, %s pairs keep the Demotic order, %s differ, and %s keep the Greek order. In the wide count the Demotic order differs in §%s.' % (
+            n('cal-raw-word_same_D', e['cal-raw-word_same_D']), n('cal-raw-word_depart_D', e['cal-raw-word_depart_D']),
+            n('cal-raw-word_same_G', e['cal-raw-word_same_G']),
+            n('cal-narrow-word_same_D', e['cal-narrow-word_same_D']), n('cal-narrow-word_depart_D', e['cal-narrow-word_depart_D']),
+            n('cal-narrow-word_same_G', e['cal-narrow-word_same_G']),
+            n('cal-wide-word_same_D', e['cal-wide-word_same_D']), n('cal-wide-word_depart_D', e['cal-wide-word_depart_D']),
+            n('cal-wide-word_same_G', e['cal-wide-word_same_G']),
+            n('cal-wide-53', e['cal-wide-53'])),
     )
     body += block(
         '代名詞は名詞より前か', 'Pronouns before nouns?', '/order',

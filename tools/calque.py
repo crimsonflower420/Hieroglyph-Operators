@@ -53,6 +53,74 @@ def _role(tokens, index, script):
     return None
 
 
+def _host_role(tokens, index, script):
+    """The role of a suffix, read off the word it is written on."""
+    if index <= 0:
+        return 'loose'
+    host = tokens[index - 1]
+    gloss = host['gloss']
+    if OC._dative_marker(host):
+        return 'dative'
+    if host['form'] == 'mtw' or gloss in ('CNJ', 'COORD'):
+        return 'conjunctive'
+    if 'INF' in gloss:
+        return 'infinitive'
+    if OC.finite(host, script) or any(mark in gloss for mark in ('PTCP', 'SBJV', 'IPFV', 'PFV', 'IMP')):
+        return 'verb'
+    if gloss.startswith('POSS'):
+        return 'possessive'
+    if OC._prep(host, script) or gloss in ('under', 'ALL', 'to', 'PREP') or gloss.startswith(('in=', 'to=', 'on=')):
+        return 'preposition'
+    return 'noun'
+
+
+def _suffix_same_role(tokens, ends):
+    """A form-matched suffix counts only when both hosts give it the same role."""
+    h = tokens['H'][ends['H']]
+    if not (OC._personal_suffix(h, 'H') or h['form'].startswith('=')):
+        return True
+    if 'D' not in ends:
+        return True
+    return _host_role(tokens['H'], ends['H'], 'H') == _host_role(tokens['D'], ends['D'], 'D')
+
+
+# Predicates /lexical sets side by side as one event. Rows that page calls
+# "not one predicate" or "not the same event" are left out.
+LEXICAL = (
+    ('sections-28-30', {'H': 'rd.t.n', 'D': 'jr', 'G': 'ἐδωρήσατο'}),
+    ('section-36', {'H': 'rd', 'D': 'dy', 'G': 'δεδώκασιν'}),
+    ('section-38', {'H': 's:ꜥḥꜥ', 'D': 'dy.t-ꜥḥꜥ', 'G': 'στῆσαι'}),
+    ('section-39', {'H': 'šms', 'G': 'θεραπεύειν'}),
+    ('section-40', {'H': 'rd', 'G': 'παρατιθέναι'}),
+    ('section-41', {'H': 'ms(.t)', 'G': 'ἱδρύσασθαι'}),
+    ('section-43', {'H': 'ḫp(r)', 'D': 'ḫpr', 'G': 'γίνονται'}),
+    ('section-53', {'H': 'kꜣ.tw', 'D': 'ḏd', 'G': 'προσαγορε[ύεσθαι'}),
+)
+
+
+def _locate_form(tokens, form):
+    want = IL.stem(form)
+    for index, tok in enumerate(tokens):
+        if IL.stem(tok['form']) == want:
+            return index
+    return None
+
+
+def _lexical_links(section, tokens):
+    out = []
+    for sec, forms in LEXICAL:
+        if sec != section:
+            continue
+        ends = {'id': 'lexical', 'kind': 'lexical'}
+        for script, form in forms.items():
+            index = _locate_form(tokens[script], form)
+            if index is not None:
+                ends[script] = index
+        if 'H' in ends and ('D' in ends or 'G' in ends):
+            out.append(ends)
+    return out
+
+
 def _alignments(block):
     """One link per hieroglyphic word. A form match wins over a name, and a name over a frame."""
     rank = {'form': 0, 'name': 1, 'frame': 2}
@@ -105,15 +173,30 @@ def _verdict(same, other):
     return None
 
 
-def compute():
-    IL.build.cache_clear()
-    data = IL.build()
+def _run(data, keep, lexical):
+    """keep(section, tokens, item) decides whether a narrow link stays."""
     sections = []
     pairs = []
     departures = []
+    dropped = []
+    links = {kind: 0 for kind in ('form', 'name', 'frame', 'lexical')}
     for section, block in data.items():
         tokens = {script: _flat(block, script) for script in 'HDG'}
-        items = _alignments(block)
+        items = []
+        for item in _alignments(block):
+            if keep(section, tokens, item):
+                items.append(item)
+                links[item['kind']] += 1
+            elif item['kind'] == 'form':
+                dropped.append({'section': section, 'id': item['id'], 'form': tokens['H'][item['H']]['form']})
+        if lexical:
+            for extra in _lexical_links(section, tokens):
+                # A lexical link is new when that hieroglyphic word is not already aligned.
+                if any(item['H'] == extra['H'] for item in items):
+                    continue
+                items.append(extra)
+                links['lexical'] += 1
+        items.sort(key=lambda item: item['H'])
         word = {script: {'same': 0, 'depart': 0} for script in 'DG'}
         for left, right in zip(items, items[1:]):
             if left['H'] >= right['H']:
@@ -135,6 +218,7 @@ def compute():
                 continue
             pair = {
                 'section': section, 'kind': kind,
+                'link': left['kind'] if left['kind'] == right['kind'] else 'mixed',
                 'left': left['id'], 'right': right['id'],
                 'h': (tokens['H'][left['H']]['form'], tokens['H'][right['H']]['form']),
                 'd': (tokens['D'][left['D']]['form'], tokens['D'][right['D']]['form']) if has_d else None,
@@ -171,4 +255,34 @@ def compute():
         totals[f'pair_{kind}'] = sum(1 for pair in pairs if pair['kind'] == kind)
         totals[f'sec_word_{kind}'] = sum(1 for row in sections if row['word_kind'] == kind)
         totals[f'sec_phrase_{kind}'] = sum(1 for row in sections if row['phrase_kind'] == kind)
-    return {'sections': sections, 'pairs': pairs, 'departures': departures, 'totals': totals}
+    by_kind = {}
+    for kind in ('form', 'name', 'frame', 'lexical', 'mixed'):
+        mine = [pair for pair in pairs if pair.get('link') == kind]
+        by_kind[kind] = {
+            'pairs': len(mine),
+            'same_D': sum(1 for pair in mine if pair['d'] and pair['kind'] in ('both', 'demotic')),
+            'depart_D': sum(1 for pair in mine if pair['d'] and pair['kind'] in ('own', 'greek')),
+            'same_G': sum(1 for pair in mine if pair['g'] is True),
+            'depart_G': sum(1 for pair in mine if pair['g'] is False),
+        }
+    totals['by_kind'] = by_kind
+    totals['links'] = links
+    return {'sections': sections, 'pairs': pairs, 'departures': departures, 'totals': totals, 'dropped': dropped}
+
+
+def compute():
+    IL.build.cache_clear()
+    data = IL.build()
+
+    def raw_keep(_section, _tokens, _item):
+        return True
+
+    def narrow_keep(_section, tokens, item):
+        if item['kind'] != 'form' or 'D' not in item:
+            return True
+        return _suffix_same_role(tokens, item)
+
+    raw = _run(data, raw_keep, lexical=False)
+    narrow = _run(data, narrow_keep, lexical=False)
+    wide = _run(data, narrow_keep, lexical=True)
+    return {'raw': raw, 'narrow': narrow, 'wide': wide}
