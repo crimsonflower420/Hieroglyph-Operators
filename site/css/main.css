@@ -285,6 +285,23 @@ svg.dtree .leafbg.r-norole { fill: transparent; stroke: var(--muted); stroke-das
 svg.dtree.rtree .op { font-size: 15px; }
 .role-legend { display: flex; flex-wrap: wrap; gap: .35rem 1rem; list-style: none; padding: 0; margin: .4rem 0 1rem; font-family: var(--font-sans); font-size: .85rem; }
 .role-legend .sw { width: .85rem; height: .85rem; border-radius: 50%; display: inline-block; background: hsl(var(--rf) / .55); border: 2px solid hsl(var(--rs)); margin-right: .3rem; vertical-align: -2px; }
+/* Word-by-word interlinear. The line is drawn by site.js between paired words. */
+.il { position: relative; }
+.il-script { margin: .8rem 0 1.1rem; }
+.il-lab { margin: 0 0 .25rem; font-family: var(--font-sans); font-size: .78rem; color: var(--muted); }
+.il-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .15rem .05rem; }
+.il-w { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 2.6rem; max-width: 9rem; padding: .1rem .2rem .2rem; border-bottom: 1px solid var(--border); }
+.il-w.il-dmg { border-bottom-color: var(--accent-2); }
+.il-g { font-size: 1.15rem; line-height: 1; min-height: 1.2rem; text-align: center; }
+.il-gap { color: var(--muted); font-family: var(--font-sans); font-size: .75rem; }
+pre.il-pre { margin: 0; padding: 0; background: none; border: 0; font-family: var(--font-mono); font-size: .72rem; line-height: 1.25; text-align: center; white-space: pre; color: var(--text); }
+.il-rest { color: var(--accent-2); }
+.il-add { color: var(--malachite); }
+.il-omit { color: var(--muted); text-decoration: line-through; }
+.il-para { max-width: var(--measure); }
+.il-key { font-family: var(--font-sans); font-size: .82rem; }
+svg.il-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+svg.il-svg line { stroke: var(--accent); stroke-width: 1; opacity: .85; }
 table.words tr:target { background: color-mix(in srgb, var(--accent) 16%, transparent); }
 table.words td.mono { white-space: nowrap; }
 table.words .layers { grid-template-columns: max-content max-content; align-items: start; }
