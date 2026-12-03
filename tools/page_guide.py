@@ -391,8 +391,8 @@ enter 3SG.F</pre>
  "HYPOTHESIS marks a reading that is not settled. Layer B, joining two scripts into one predicate, and applying a Demotic grammar to the hieroglyphs are marked this way.")}</p>
 <h3 id="form-matched">{bi("form-matched", "form-matched")}</h3>
 <p>{bi(
- "form-matched は、一つの節の中で、見出しの転写を揃えた形が同じであり、その形がヒエログリフ側に一つ、デモティック側に一つだけある組である。状態は HYPOTHESIS である。語順の主張ではない。",
- "A form-matched pair is, inside one section, a hieroglyphic lemma and a Demotic lemma whose normalised citation forms are the same, and that form is unique on each side. The status is HYPOTHESIS. It is not a claim about word order.")}</p>
+ "form-matched は、一つの節の中で、見出しの転写を揃えた形が同じであり、その形がヒエログリフ側に一つ、デモティック側に一つだけある組である。状態は HYPOTHESIS である。語順の主張ではない。接尾の組は、付く語の役割が両側で同じときだけ、線と一覧に残す。",
+ "A form-matched pair is, inside one section, a hieroglyphic lemma and a Demotic lemma whose normalised citation forms are the same, and that form is unique on each side. The status is HYPOTHESIS. It is not a claim about word order. A suffix pair stays on a line and in a list only when the host gives it the same role on both sides.")}</p>
 <h3 id="name-matched">{bi("name-matched", "name-matched")}</h3>
 <p>{bi(
  "name-matched は、閉じた名前の表にある名前が、その節のギリシア語と、その節のヒエログリフの見出しの両方にある組である。名前はプトレマイオス、アルシノエ、アピス、ムネウィス、プタハ、メンフィスである。状態は HYPOTHESIS である。",

@@ -170,9 +170,12 @@ def pages(bi):
 
     covered = '、'.join(sec_label(s) for s in dc['sectionsCoveredList'])
     covered_en = ', '.join(sec_label(s) for s in dc['sectionsCoveredList'])
+    import suffix_role as SR
+    kept = SR.report()
     pair_rows = ''
     for sec, n in dc['formMatchedPerSection'].items():
-        pair_rows += f'<tr><td>{html.escape(sec_label(sec))}</td><td class="num">{n}</td></tr>'
+        after = kept['per'].get(sec, {}).get('after', n)
+        pair_rows += f'<tr data-sec="{html.escape(sec)}"><td>{html.escape(sec_label(sec))}</td><td class="num">{after}</td></tr>'
     pair_table = ('<div class="table-scroll"><table><tr><th>' + bi('節', 'section')
                   + '</th><th class="num">' + bi('組', 'pairs') + '</th></tr>'
                   + pair_rows + '</table></div>')
@@ -307,6 +310,9 @@ def pages(bi):
 <p>{bi(
  "橋は一つで、すべての節に同じに当てる。節の中で、見出しの転写を揃えた形が同じであり、その形がヒエログリフ側に一つ、デモティック側に一つだけあるとき、その二つを組にする。揃え方は、語尾を示す点と括弧を外し、j と y とエジプト学の yod を j に畳む。yod の古い書きは、TLA の見出し検索が U+A7BD に畳むのと同じである。弱い i は i のままである。組は form-matched であり、状態は HYPOTHESIS である。語順の主張ではない。組は" + str(dc['formMatchedPairs']) + "である。",
  "One bridge, applied the same way in every section. Inside a section, a hieroglyphic TLA lemma is paired with a Demotic TLA lemma when the normalised citation forms are the same and that form is unique on each side. Normalisation strips the dots and parentheses that mark endings, and folds j, y, and the Egyptological yod to j. The older spellings of the yod are folded the way TLA lemma search folds them onto U+A7BD. A weak i stays i. Each pair is form-matched and HYPOTHESIS. This is not a claim about word order. There are " + str(dc['formMatchedPairs']) + " pairs.")}</p>
+<p>{bi(
+ "接尾の役割が違う組を外す前は <span data-k=\"form-before\">" + str(kept['before']) + "</span>、外したあとは <span data-k=\"form-after\">" + str(kept['after']) + "</span> である。表の数は、外したあとの数である。",
+ "There are <span data-k=\"form-before\">" + str(kept['before']) + "</span> form-matched pairs before unlike suffix roles are left out, and <span data-k=\"form-after\">" + str(kept['after']) + "</span> after. The table gives the count after.")}</p>
 {pair_table}
 <p>{bi(
  "例。" + sec_label(ex_nd['section']) + " の " + ex_nd['hieroglyphic']['lemma'] + "（見出し " + ex_nd['hieroglyphic']['id'] + "）と " + ex_nd['demotic']['lemma'] + "（見出し " + ex_nd['demotic']['id'] + "）。form-matched。HYPOTHESIS。",

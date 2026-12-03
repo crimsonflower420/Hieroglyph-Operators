@@ -16,7 +16,9 @@ def pages(bi):
     grk = json.load(open(ROOT / 'data/rosetta/greek-map.json', encoding='utf8'))
     dem_on = set(dem['counts']['sectionsCoveredList'])
     grk_on = set(grk['counts']['sectionsCoveredList'])
-    form_n = dem['counts']['formMatchedPerSection']
+    import suffix_role as SR
+    kept = SR.report()
+    form_n = {sec: cell['after'] for sec, cell in kept['per'].items()}
     name_n = {}
     for p in grk['nameMatched']:
         name_n[p['section']] = name_n.get(p['section'], 0) + 1
@@ -95,8 +97,8 @@ def pages(bi):
 
 <h2>{bi("節の一覧", "The sections")}</h2>
 <p>{bi(
- "表は RSO の28節である。「あり」はその文字の節がデータにあることである。form-matched はデモティックとヒエログリフの見出しの形の対応、name-matched はギリシア語の名前とヒエログリフの見出しの対応で、どちらも HYPOTHESIS である。",
- "The table is the 28 RSO sections. “Yes” means that script’s clause is in the data. form-matched pairs a Demotic lemma with a hieroglyphic lemma by citation form. name-matched pairs a Greek name with a hieroglyphic lemma. Both are HYPOTHESIS.")}</p>
+ "表は RSO の28節である。「あり」はその文字の節がデータにあることである。form-matched はデモティックとヒエログリフの見出しの形の対応、name-matched はギリシア語の名前とヒエログリフの見出しの対応で、どちらも HYPOTHESIS である。接尾の役割が違う組を外す前の form-matched は <span data-k=\"form-before\">" + str(kept['before']) + "</span>、外したあとは <span data-k=\"form-after\">" + str(kept['after']) + "</span> である。表の数は、外したあとの数である。",
+ "The table is the 28 RSO sections. “Yes” means that script’s clause is in the data. form-matched pairs a Demotic lemma with a hieroglyphic lemma by citation form. name-matched pairs a Greek name with a hieroglyphic lemma. Both are HYPOTHESIS. Before unlike suffix roles are left out, form-matched pairs are <span data-k=\"form-before\">" + str(kept['before']) + "</span>, and after, <span data-k=\"form-after\">" + str(kept['after']) + "</span>. The table gives the count after.")}</p>
 <div class="table-scroll wide"><table>
 <tr><th>{bi("節", "section")}</th><th>{bi("ヒエログリフ", "hieroglyphic")}</th><th>{bi("デモティック", "Demotic")}</th><th>{bi("ギリシア語", "Greek")}</th><th>{bi("対応", "pairs")}</th></tr>
 {rows}
