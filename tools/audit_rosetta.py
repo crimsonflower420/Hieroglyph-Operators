@@ -879,6 +879,56 @@ def check_interlinear(errors):
                 fail(errors, sec, 'German translation is copied onto the page')
 
 
+def _pattern_rows(table):
+    """Finite and non-finite pattern cells in one table, ignoring the restored column."""
+    rows = []
+    for key, value in re.findall(r'data-k="([^"]+)">(\d+)<', table):
+        match = re.fullmatch(r'(ord|was)-([HDG])-([A-Za-z]+)', key)
+        if match:
+            rows.append((match.group(1), match.group(2), match.group(3), int(value)))
+    return rows
+
+
+def _sum_rows(found, prefix, script, names):
+    total = 0
+    for name in names:
+        got = found.get(f'{prefix}-{script}-{name}')
+        if got is None or len(got) != 1:
+            return None
+        total += next(iter(got))
+    return total
+
+
+def _check_order_tables(errors, page, data):
+    """The order table's rows are the finite clauses, and the before/after table is split the same way."""
+    import order_counts as OC
+    tables = []
+    for raw in re.findall(r'<table>(.*?)</table>', page, re.S):
+        grouped = {}
+        for kind, script, name, value in _pattern_rows(raw):
+            grouped.setdefault((kind, script), {})[name] = value
+        if grouped:
+            tables.append(grouped)
+    finite = set(OC.FINITE)
+    nonfinite = set(OC.NONFINITE)
+    for script in ('H', 'D', 'G'):
+        fin = data['recon'][script]['fin']
+        non = data['recon'][script]['nonfin']
+        before = data['recon_before'][script]
+        order = [item[('ord', script)] for item in tables if ('ord', script) in item and ('was', script) not in item and set(item[('ord', script)]) == finite]
+        bare = [item[('ord', script)] for item in tables if ('ord', script) in item and ('was', script) not in item and set(item[('ord', script)]) == nonfinite]
+        was_fin = [item for item in tables if ('was', script) in item and set(item[('was', script)]) == finite and set(item.get(('ord', script), {})) == finite]
+        was_non = [item for item in tables if ('was', script) in item and set(item[('was', script)]) == nonfinite and set(item.get(('ord', script), {})) == nonfinite]
+        if len(order) != 1 or sum(order[0].values()) != fin:
+            fail(errors, 'order.html', f'{script} order rows sum to {sum(order[0].values()) if len(order) == 1 else None}, finite count is {fin}')
+        if len(bare) != 1 or sum(bare[0].values()) != non:
+            fail(errors, 'order.html', f'{script} non-finite rows are not a table of their own')
+        if len(was_fin) != 1 or sum(was_fin[0][('was', script)].values()) != before['fin'] or sum(was_fin[0][('ord', script)].values()) != fin:
+            fail(errors, 'order.html', f'{script} before/after finite rows do not sum to the finite count')
+        if len(was_non) != 1 or sum(was_non[0][('was', script)].values()) != before['nonfin'] or sum(was_non[0][('ord', script)].values()) != non:
+            fail(errors, 'order.html', f'{script} before/after non-finite rows do not sum to the non-finite count')
+
+
 def check_order(errors):
     """Every order count on /order matches a fresh count of the interlinear."""
     import order_counts as OC
@@ -895,14 +945,8 @@ def check_order(errors):
             expect[f'ord-{script}-{name}-rest'] = data['rest'][script][name]
         for key in ('dat_after', 'dat_before', 'adv_after', 'adv_before'):
             expect[f'{key}-{script}'] = data['extra'][script][key]
-    old = {script: {name: 0 for name in OC.PATTERNS} for script in ('H', 'D', 'G')}
-    for row in data['rows']:
-        before = row.get('old') or 'none'
-        if before not in old[row['script']]:
-            before = 'none'
-        old[row['script']][before] += 1
     for script in ('H', 'D', 'G'):
-        for name, number in old[script].items():
+        for name, number in data['before'][script].items():
             expect[f'was-{script}-{name}'] = number
     bag = {}
     for row in data['rows']:
@@ -938,6 +982,24 @@ def check_order(errors):
         numbers = [next(iter(item)) for item in shown]
         if numbers[0] + numbers[1] != numbers[2]:
             fail(errors, 'order.html', f'{script} reconciliation on the page does not sum')
+        order_sum = _sum_rows(found, 'ord', script, OC.FINITE)
+        non_sum = _sum_rows(found, 'ord', script, OC.NONFINITE)
+        if order_sum != cell['fin']:
+            fail(errors, 'order.html', f'{script} order rows sum to {order_sum}, finite count is {cell["fin"]}')
+        if non_sum != cell['nonfin']:
+            fail(errors, 'order.html', f'{script} non-finite rows sum to {non_sum}, non-finite count is {cell["nonfin"]}')
+        if order_sum + non_sum != cell['all']:
+            fail(errors, 'order.html', f'{script} clause is in more than one row')
+        before = data['recon_before'][script]
+        was_sum = _sum_rows(found, 'was', script, OC.FINITE)
+        was_non = _sum_rows(found, 'was', script, OC.NONFINITE)
+        if was_sum != before['fin']:
+            fail(errors, 'order.html', f'{script} before rows sum to {was_sum}, finite count is {before["fin"]}')
+        if was_non != before['nonfin']:
+            fail(errors, 'order.html', f'{script} before non-finite rows sum to {was_non}, non-finite count is {before["nonfin"]}')
+        if was_sum + was_non != before['all']:
+            fail(errors, 'order.html', f'{script} before column counts a clause in more than one row')
+    _check_order_tables(errors, page, data)
     demotic_sv = [row for row in data['rows'] if row['script'] == 'D' and row['pattern'] == 'SV']
     if demotic_sv:
         fail(errors, 'order.html', 'a Demotic subject-then-verb clause remains')

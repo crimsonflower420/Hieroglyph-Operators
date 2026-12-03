@@ -6,7 +6,6 @@ import html
 import order_counts as OC
 
 SCRIPTS = (('H', 'ヒエログリフ', 'hieroglyphic'), ('D', 'デモティック', 'Demotic'), ('G', 'ギリシア語', 'Greek'))
-SHOW = ('V', 'VS', 'SV', 'VO', 'OV', 'VSO', 'SVO', 'VOS', 'OVS', 'SOV', 'OSV', 'none', 'fp', 'pseudo', 'stat', 'jw', 'cnj')
 NAMES = {
     'V': ('動詞だけ', 'verb only'),
     'VS': ('動詞の次の主語', 'verb then subject'),
@@ -60,19 +59,18 @@ def pages(bi):
             'Some clauses have the subject before the predicate and are not a verb–subject order. In Demotic, a noun with an infinitive straight after it is Simpson’s First Present. A noun followed by a preposition and an infinitive is counted with it. In hieroglyphic, a noun with a stative straight after it, and jw followed by a noun and a stative, are Allen’s pseudoverbal construction. Applying that book to these hieroglyphs is HYPOTHESIS. Simpson’s name on the Demotic is not marked HYPOTHESIS.')
         + '</p>'
     )
-    head = ''.join('<th class="num">' + bi(ja, en) + '</th><th class="num">' + bi('補い', 'restored') + '</th>' for _s, ja, en in SCRIPTS)
-    rows = ''
-    for name in SHOW:
-        ja, en = NAMES[name]
-        cells = ''
-        for script, _ja, _en in SCRIPTS:
-            cells += '<td class="num">' + _n(f'ord-{script}-{name}', counts[script][name]) + '</td>'
-            cells += '<td class="num">' + _n(f'ord-{script}-{name}-rest', rest[script][name]) + '</td>'
-        rows += '<tr><td>' + bi(ja, en) + '</td>' + cells + '</tr>'
-    body += '<h2>' + bi('順', 'Order') + '</h2>'
-    body += '<div class="table-scroll"><table><tr><th>' + bi('順', 'order') + '</th>' + head + '</tr>' + rows + '</table></div>'
+    body += _order_table(
+        bi, counts, rest, OC.FINITE,
+        '順', 'Order',
+        'この表は、定動詞のある clause だけである。行を足すと、定動詞のある clause の数になる。一つの clause は、この表か次の表の、一行にだけ入る。',
+        'This table is only the clauses with a finite verb. Its rows add up to the finite count. One clause stands in one row, in this table or in the next.')
+    body += _order_table(
+        bi, counts, rest, OC.NONFINITE,
+        '定動詞がない', 'No finite verb',
+        'この表は、定動詞のない clause だけである。行を足すと、定動詞のない clause の数になる。§52 の rnp.t は名詞と状態形の行だけに入る。§45 の ḫpr と sḫnt は接続法の行だけに入る。順の表には入らない。',
+        'This table is only the clauses with no finite verb. Its rows add up to the non-finite count. §52 rnp.t stands only in the noun + stative row. §45 ḫpr with sḫnt stands only in the conjunctive row. Neither stands in the order table.')
     body += _reconcile(bi, data['recon'])
-    body += _moved(bi, data['rows'])
+    body += _moved(bi, data['rows'], data['before'], counts)
     body += '<p>' + bi(
         '補いの列は、定動詞か、数えた主語か、数えた目的語が、版の角括弧か隅付き括弧の中にある clause の数である。',
         'The restored column is the number of clauses whose finite verb, or the subject or object that was counted, stands inside the edition’s square brackets or damaged brackets.') + '</p>'
@@ -109,41 +107,41 @@ def pages(bi):
     return body
 
 
-def _moved(bi, rows):
-    old = {script: {name: 0 for name in SHOW} for script, _a, _b in SCRIPTS}
-    new = {script: {name: 0 for name in SHOW} for script, _a, _b in SCRIPTS}
+def _order_table(bi, counts, rest, names, title_ja, title_en, note_ja, note_en):
+    head = ''.join('<th class="num">' + bi(ja, en) + '</th><th class="num">' + bi('補い', 'restored') + '</th>' for _s, ja, en in SCRIPTS)
+    rows = ''
+    for name in names:
+        ja, en = NAMES[name]
+        cells = ''
+        for script, _ja, _en in SCRIPTS:
+            cells += '<td class="num">' + _n(f'ord-{script}-{name}', counts[script][name]) + '</td>'
+            cells += '<td class="num">' + _n(f'ord-{script}-{name}-rest', rest[script][name]) + '</td>'
+        rows += '<tr><td>' + bi(ja, en) + '</td>' + cells + '</tr>'
+    return (
+        '<h2>' + bi(title_ja, title_en) + '</h2>'
+        + '<p>' + bi(note_ja, note_en) + '</p>'
+        + '<div class="table-scroll"><table><tr><th>' + bi('順', 'order') + '</th>' + head + '</tr>' + rows + '</table></div>'
+    )
+
+
+def _moved(bi, rows, before, counts):
     changed = []
     for row in rows:
-        script = row['script']
-        before = row.get('old') or 'none'
-        if before not in old[script]:
-            before = 'none'
-        old[script][before] += 1
-        new[script][row['pattern']] += 1
-        if before != row['pattern']:
+        old = row.get('old') or 'none'
+        if old != row['pattern']:
             changed.append(row)
     body = '<h2>' + bi('名詞の主語を入れる前とあと', 'Before and after the noun subject') + '</h2>'
     body += '<p>' + bi(
-        '左の数は、主語を接尾だけにしたときである。右の数は、直後の名詞も主語にしたときである。ギリシア語は同じ規則のままである。',
-        'The left-hand number counts a subject only when it is a suffix. The right-hand number also counts the noun straight after the verb. The Greek rule is unchanged.') + '</p>'
+        '左の数は、主語を接尾だけにしたときである。右の数は、直後の名詞も主語にしたときである。ギリシア語は同じ規則のままである。定動詞の行と、定動詞のない行は、上と同じく別の表である。それぞれの行を足すと、その列の定動詞の数、または定動詞のない数になる。',
+        'The left-hand number counts a subject only when it is a suffix. The right-hand number also counts the noun straight after the verb. The Greek rule is unchanged. The finite rows and the non-finite rows are separate tables, as above. Each set of rows adds up to that column’s finite count, or to its non-finite count.') + '</p>'
     body += '<p>' + bi(
         '前の列は、前に出した表と同じ切れ目ではない。ヒエログリフの §46 の nt.ï と §56 の ntï は、グロスが REL であるために定動詞として切られていたので、clause の境界が動いた。デモティックの §26 の jr は、同じ境界のまま、(n-)rn を目的語から前置詞へ読み直したので、動詞・主語・目的語から動詞の次の主語へ移った。',
         'The before column is not cut where the earlier table was cut. The hieroglyphic nt.ï in §46 and ntï in §56 were cut as finite verbs because the gloss is REL, so those clause boundaries moved. The Demotic jr in §26 kept the same boundary and was reclassified, because (n-)rn is a preposition and not an object, from verb, subject, object to verb then subject.') + '</p>'
     body += '<p>' + bi(
         '主語の次に動詞へ移したデモティックは三つあった。§37 の ḫpr と nṯr.w-mnḫ.w、および §37 の ḫpr と nṯr.w-sn.w は、nty と所有の mtw の関係節の名詞であり、分詞 j.jr と不定詞 dy.t のあとの ḫpr の主語ではない。読み違えなので、主語から外した。§45 の ḫpr と sḫnt は、Simpson の接続法である。mtw のあとに名詞の主語があり、そのあとに動詞がある。第一現在でも、名詞と前置詞と不定詞でもない。',
         'Three Demotic clauses had moved to subject then verb. §37 ḫpr with nṯr.w-mnḫ.w, and §37 ḫpr with nṯr.w-sn.w, are the noun of a relative with nty and possessive mtw, not the subject of the ḫpr that follows the participle j.jr and the infinitive dy.t. That was a mis-parse, and the noun is no longer the subject. In §45, ḫpr with sḫnt is Simpson’s conjunctive: mtw, a noun subject, and the verb. It is not the First Present, and it is not a noun with a preposition and an infinitive.') + '</p>'
-    body += '<div class="table-scroll"><table><tr><th>' + bi('順', 'order') + '</th>'
-    for _s, ja, en in SCRIPTS:
-        body += '<th class="num">' + bi(ja + '・前', en + ', before') + '</th><th class="num">' + bi(ja + '・後', en + ', after') + '</th>'
-    body += '</tr>'
-    for name in SHOW:
-        ja, en = NAMES[name]
-        cells = ''
-        for script, _a, _b in SCRIPTS:
-            cells += '<td class="num">' + _n(f'was-{script}-{name}', old[script][name]) + '</td>'
-            cells += '<td class="num">' + _n(f'ord-{script}-{name}', new[script][name]) + '</td>'
-        body += '<tr><td>' + bi(ja, en) + '</td>' + cells + '</tr>'
-    body += '</table></div>'
+    body += _shift_table(bi, before, counts, OC.FINITE, '定動詞', 'Finite verb')
+    body += _shift_table(bi, before, counts, OC.NONFINITE, '定動詞がない', 'No finite verb')
     body += '<h3>' + bi('移した clause', 'Clauses that moved') + '</h3>'
     if not changed:
         body += '<p>' + bi('移した clause はない。', 'No clause moved.') + '</p>'
@@ -155,6 +153,23 @@ def _moved(bi, rows):
         body += bi(NAMES[row.get('old') or 'none'][0], NAMES[row.get('old') or 'none'][1]) + ' → '
         body += bi(NAMES[row['pattern']][0], NAMES[row['pattern']][1]) + '</li>'
     body += '</ul>'
+    return body
+
+
+def _shift_table(bi, before, counts, names, title_ja, title_en):
+    body = '<h3>' + bi(title_ja, title_en) + '</h3>'
+    body += '<div class="table-scroll"><table><tr><th>' + bi('順', 'order') + '</th>'
+    for _s, ja, en in SCRIPTS:
+        body += '<th class="num">' + bi(ja + '・前', en + ', before') + '</th><th class="num">' + bi(ja + '・後', en + ', after') + '</th>'
+    body += '</tr>'
+    for name in names:
+        ja, en = NAMES[name]
+        cells = ''
+        for script, _a, _b in SCRIPTS:
+            cells += '<td class="num">' + _n(f'was-{script}-{name}', before[script][name]) + '</td>'
+            cells += '<td class="num">' + _n(f'ord-{script}-{name}', counts[script][name]) + '</td>'
+        body += '<tr><td>' + bi(ja, en) + '</td>' + cells + '</tr>'
+    body += '</table></div>'
     return body
 
 
