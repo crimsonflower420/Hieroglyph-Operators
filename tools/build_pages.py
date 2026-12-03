@@ -514,6 +514,7 @@ ROSETTA = [
     ('/guide', '手引き', 'Guide', 'guide'),
     ('/findings', '所見', 'Findings', 'findings'),
     ('/order', '順', 'Order', 'order'),
+    ('/calque', 'なぞり', 'Calque', 'calque'),
     ('/#path', '読み方', 'How to read', 'path'),
     ('/read/section-37', '節', 'A section', 'read'),
     ('/layers', '方形と語', 'Blocks and words', 'layers'),
@@ -582,6 +583,10 @@ import page_voice as PVOICE
 import page_order as PORDER
 (site / 'order.html').write_text(
     page('order', '順', 'Order', PG.link_terms(PORDER.pages(bi)), ROSETTA),
+    encoding='utf8')
+import page_calque as PCALQUE
+(site / 'calque.html').write_text(
+    page('calque', 'なぞり', 'Calque', PG.link_terms(PCALQUE.pages(bi)), ROSETTA),
     encoding='utf8')
 import page_findings as PFIND
 (site / 'findings.html').write_text(

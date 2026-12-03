@@ -103,6 +103,9 @@ def pages(bi):
     body += _pronouns(bi, OC.pronoun_places())
     body += _giving(bi, OC.give_clauses(), OC.pronoun_places())
 
+    body += '<p>' + bi(
+        '三つの文字で結ばれた語の順は、<a href="/calque">なぞり</a>にある。',
+        'The order of the words linked across the three scripts is on <a href="/calque">Calque</a>.') + '</p>'
     body += '<h2>' + bi('三つの文字を並べる', 'The three scripts side by side') + '</h2>'
     body += '<p>' + bi(
         '動詞だけの clause、与える、立てる、を節ごとに並べる。節の名は、その節の逐語へ行く。与えると立てるの形は、<a href="/frames">述語の枠</a>にすでに書いた形で、逐語に現れる順である。',

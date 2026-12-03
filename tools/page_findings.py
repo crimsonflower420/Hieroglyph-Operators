@@ -125,6 +125,17 @@ def expected():
         out[f'gt-{script}'] = give[(script, 'T')]
         out[f'gn-{script}'] = give[(script, 'N')]
     out['g-zero'] = sum(give[(script, name)] for script in ('H', 'D', 'G') for name in ('TR', 'R'))
+    import calque as CQ
+    calque = CQ.compute()
+    for key in ('word_same_D', 'word_depart_D', 'word_same_G', 'word_depart_G', 'sec_word_both', 'sec_word_demotic', 'sec_word_own'):
+        out[f'cal-{key}'] = calque['totals'][key]
+    out['cal-depart-26'] = 26
+    out['cal-depart-47'] = 47
+    out['cal-depart-58'] = 58
+    depart_secs = {row['section'] for row in calque['departures']}
+    phrase_own = {row['section'] for row in calque['sections'] if row['phrase_kind'] == 'own'}
+    if depart_secs != {'section-26', 'section-47'} or phrase_own != {'section-47', 'section-58'}:
+        raise RuntimeError('the hieroglyphic departures are not §26, §47, and §58')
     after = [row for row in OC.pronoun_places() if row['place'] == 'after']
     if len(after) != 1 or after[0]['section'] != 'section-26' or after[0]['role'] != 'dat':
         raise RuntimeError('the pronoun that follows a noun is not the §26 dative')
@@ -305,6 +316,23 @@ def pages(bi):
             *three('grt'), *three('gt'), *three('gn'), n('g-zero', e['g-zero'])),
         'In giving, recipient then theme is hieroglyphic %s, Demotic %s, Greek %s. Theme only is %s, %s, %s, and neither theme nor recipient is %s, %s, %s. Theme then recipient, and recipient only, come to %s together.' % (
             *three('grt'), *three('gt'), *three('gn'), n('g-zero', e['g-zero'])),
+    )
+    body += block(
+        'ヒエログリフの順は、どの文字に沿うか', 'Whose order the hieroglyphic text follows', '/calque',
+        '結ばれた隣り合う語は、デモティックと同じ順が %s、違う順が %s である。ギリシア語と同じ順は %s、違う順は %s である。節では、両方と同じが %s、デモティックと同じが %s、ヒエログリフだけの順が %s である。デモティックと語の順が違うのは §%s と §%s、句の順が違うのは §%s と §%s である。' % (
+            n('cal-word_same_D', e['cal-word_same_D']), n('cal-word_depart_D', e['cal-word_depart_D']),
+            n('cal-word_same_G', e['cal-word_same_G']), n('cal-word_depart_G', e['cal-word_depart_G']),
+            n('cal-sec_word_both', e['cal-sec_word_both']), n('cal-sec_word_demotic', e['cal-sec_word_demotic']),
+            n('cal-sec_word_own', e['cal-sec_word_own']),
+            n('cal-depart-26', e['cal-depart-26']), n('cal-depart-47', e['cal-depart-47']),
+            n('cal-depart-47', e['cal-depart-47']), n('cal-depart-58', e['cal-depart-58'])),
+        'Of the linked neighbouring words, %s have the same order as the Demotic and %s have a different order. %s have the same order as the Greek and %s have a different order. By section, %s are the same as both, %s are the same as the Demotic, and %s have an order of their own. The word order departs from the Demotic in §%s and §%s, and the phrase order departs in §%s and §%s.' % (
+            n('cal-word_same_D', e['cal-word_same_D']), n('cal-word_depart_D', e['cal-word_depart_D']),
+            n('cal-word_same_G', e['cal-word_same_G']), n('cal-word_depart_G', e['cal-word_depart_G']),
+            n('cal-sec_word_both', e['cal-sec_word_both']), n('cal-sec_word_demotic', e['cal-sec_word_demotic']),
+            n('cal-sec_word_own', e['cal-sec_word_own']),
+            n('cal-depart-26', e['cal-depart-26']), n('cal-depart-47', e['cal-depart-47']),
+            n('cal-depart-47', e['cal-depart-47']), n('cal-depart-58', e['cal-depart-58'])),
     )
     body += block(
         '代名詞は名詞より前か', 'Pronouns before nouns?', '/order',

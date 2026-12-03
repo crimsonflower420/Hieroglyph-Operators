@@ -145,7 +145,7 @@ def egy_index(align, pilot, dem, grk):
 
 def page_list():
     found = sorted((SITE / 'read').glob('*.html'))
-    for name in ('morphosyntax.html', 'lexical.html', 'frames.html', 'causatives.html', 'voice.html', 'layers.html', 'guide.html', 'findings.html', 'order.html'):
+    for name in ('morphosyntax.html', 'lexical.html', 'frames.html', 'causatives.html', 'voice.html', 'layers.html', 'guide.html', 'findings.html', 'order.html', 'calque.html'):
         found.append(SITE / name)
     return found
 
@@ -1059,6 +1059,53 @@ def check_order(errors):
         fail(errors, 'order.html', 'contains "sentence level"')
 
 
+def check_calque(errors):
+    """The calque counts match a fresh reading of the alignments, and the sums add up."""
+    import calque as CQ
+    path = SITE / 'calque.html'
+    if not path.exists():
+        fail(errors, 'calque.html', 'page is missing')
+        return
+    page = path.read_text(encoding='utf8')
+    data = CQ.compute()
+    expect = {}
+    for key, value in data['totals'].items():
+        expect[f'cal-{key}'] = value
+    for row in data['sections']:
+        if row['word_kind'] is None and row['phrase_kind'] is None:
+            continue
+        sec = row['section']
+        expect[f'cal-{sec}-ds'] = row['word']['D']['same']
+        expect[f'cal-{sec}-dd'] = row['word']['D']['depart']
+        expect[f'cal-{sec}-gs'] = row['word']['G']['same']
+        expect[f'cal-{sec}-gd'] = row['word']['G']['depart']
+    found = {}
+    for key, value in re.findall(r'data-k="([^"]+)">(\d+)<', page):
+        found.setdefault(key, set()).add(int(value))
+    for key, value in expect.items():
+        if found.get(key) != {value}:
+            fail(errors, 'calque.html', f'{key} is {found.get(key)}, count is {value}')
+    for key in found:
+        if key not in expect:
+            fail(errors, 'calque.html', f'extra count {key}')
+    totals = data['totals']
+    if totals['word_same_D'] + totals['word_depart_D'] != sum(1 for pair in data['pairs'] if pair['d']):
+        fail(errors, 'calque.html', 'word pairs do not sum to the Demotic comparisons')
+    greek_pairs = [pair for pair in data['pairs'] if pair['g'] is not None]
+    if totals['word_same_G'] != sum(1 for pair in greek_pairs if pair['g']) or totals['word_depart_G'] != sum(1 for pair in greek_pairs if pair['g'] is False):
+        fail(errors, 'calque.html', 'Greek word pairs do not sum')
+    if sum(totals[f'sec_word_{kind}'] for kind in CQ.KINDS) != sum(1 for row in data['sections'] if row['word_kind']):
+        fail(errors, 'calque.html', 'section word verdicts do not sum')
+    if sum(totals[f'sec_phrase_{kind}'] for kind in CQ.KINDS) != sum(1 for row in data['sections'] if row['phrase_kind']):
+        fail(errors, 'calque.html', 'section phrase verdicts do not sum')
+    if {row['section'] for row in data['departures']} != {'section-26', 'section-47'}:
+        fail(errors, 'calque.html', 'Demotic word departures are not §26 and §47')
+    if 'HYPOTHESIS' not in page:
+        fail(errors, 'calque.html', 'composition order is not marked HYPOTHESIS')
+    if 'sentence level' in page.lower():
+        fail(errors, 'calque.html', 'contains "sentence level"')
+
+
 def check_licence(errors):
     html = (SITE / 'licences.html').read_text(encoding='utf8')
     if '監査' not in html or 'Audit' not in html:
@@ -1124,6 +1171,7 @@ def main():
     check_findings(errors)
     check_interlinear(errors)
     check_order(errors)
+    check_calque(errors)
     check_licence(errors)
     check_links(errors)
     if errors:
