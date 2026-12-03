@@ -59,8 +59,8 @@ def pages(bi):
  "<strong>次に、ここまでの数を見る。</strong>三つの文字で分かったことは、<a href=\"/findings\">所見</a>に、話題ごとの数と、未決の問いとしてまとめてある。",
  "<strong>Then the counts so far.</strong> What the three scripts have established is on <a href=\"/findings\">Findings</a>, one count per topic, with the open questions.")}</li>
 <li>{bi(
- "<strong>次に、定動詞の順を見る。</strong>逐語から数えた順は、<a href=\"/order\">順</a>にある。",
- "<strong>Then the order of the finite verb.</strong> The order counted from the interlinear is on <a href=\"/order\">Order</a>.")}</li>
+ "<strong>次に、定動詞の順を見る。</strong>逐語から数えた順は、<a href=\"/order\">順</a>にある。時制と相は<a href=\"/tense\">時制</a>にある。",
+ "<strong>Then the order of the finite verb.</strong> The order counted from the interlinear is on <a href=\"/order\">Order</a>. Tense and aspect are on <a href=\"/tense\">Tense</a>.")}</li>
 <li>{bi(
  "<strong>次にこのページ。</strong>石が何か、三つの文字、層の分け方を読む。",
  "<strong>Then this page.</strong> What the stone is, the three scripts, and how the layers are kept apart.")}</li>

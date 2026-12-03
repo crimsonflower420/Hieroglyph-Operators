@@ -36,7 +36,9 @@ TERMS = [
     ('hopos', 'ὅπως と接続法', 'ja', 'ὅπως とアオリストの接続法', 'ὅπως with the aorist subjunctive'),
     ('hopos', 'アオリスト受動接続法', 'ja', 'ὅπως とアオリストの接続法', 'ὅπως with the aorist subjunctive'),
     ('hopos', 'アオリスト・受動・接続法', 'ja', 'ὅπως とアオリストの接続法', 'ὅπως with the aorist subjunctive'),
+    ('h-ptcp', '分詞の綴り', 'ja', '分詞の綴り', 'A participle spelling'),
     ('participle', '分詞', 'ja', 'ギリシア語の分詞', 'The Greek participle'),
+    ('tense', '時制', 'ja', '時制と相', 'Tense and aspect'),
     ('transliteration', '転写', 'ja', '転写', 'Transliteration'),
     ('scripts', 'デモティック', 'ja', '三つの文字', 'The three scripts'),
     ('scripts', 'ギリシア語', 'ja', '三つの文字', 'The three scripts'),
@@ -73,7 +75,9 @@ TERMS = [
     ('greek-inf', 'aorist infinitive', 'en', 'ギリシア語の不定詞', 'The Greek infinitive'),
     ('greek-inf', 'present infinitive', 'en', 'ギリシア語の不定詞', 'The Greek infinitive'),
     ('infinitive', 'infinitive shape', 'en', 'エジプト語の不定詞', 'The Egyptian infinitive'),
+    ('h-ptcp', 'participle spelling', 'en', '分詞の綴り', 'A participle spelling'),
     ('participle', 'participle', 'en', 'ギリシア語の分詞', 'The Greek participle'),
+    ('tense', 'tense', 'en', '時制と相', 'Tense and aspect'),
     ('participle', 'Participle', 'en', 'ギリシア語の分詞', 'The Greek participle'),
     ('transliteration', 'transliteration', 'en', '転写', 'Transliteration'),
     ('transliteration', 'Transliteration', 'en', '転写', 'Transliteration'),
@@ -195,6 +199,7 @@ def pages(bi):
 <li><a href="#recipient">{bi("受け手と題目", "Recipient and theme")}</a></li>
 <li><a href="#enclitic">{bi("後倚", "Enclitic")}</a></li>
 <li><a href="#sdmf">{bi("エジプト語の形", "Egyptian forms")}</a></li>
+<li><a href="#tense">{bi("時制と相", "Tense and aspect")}</a></li>
 <li><a href="#greek-inf">{bi("ギリシア語の形", "Greek forms")}</a></li>
 <li><a href="#quadrat">{bi("方形、層 A、層 B", "Quadrat, layer A, layer B")}</a></li>
 <li><a href="#frames">{bi("述語の枠", "Predicate frames")}</a></li>
@@ -296,6 +301,13 @@ enter 3SG.F</pre>
 <p>{bi(
  "例。§36 の転写は ḏd.ṱ である。語尾は状態形の形である。名詞と状態形の clause は、§52 の rnp.t と šꜣꜥ である。",
  "Example. The transliteration in §36 is ḏd.ṱ. The ending has the shape of the stative. The noun + stative clause is rnp.t and šꜣꜥ in §52.")}</p>
+<h3 id="tense">{bi("時制と相", "Tense and aspect")}</h3>
+<p id="h-ptcp">{bi(
+ "時制と相のページは、一つの節の動詞の形を三つの文字で並べる。ヒエログリフは sḏm.f、sḏm.n.f、sḏm.w、sḏm.tw、状態形、不定詞、分詞の綴りである。デモティックは完了、接続法、不定詞、第一現在で、j.jr は分詞の綴りに数える。ギリシア語は現在、アオリスト、完了、未来の語幹と、法である。数は<a href=\"/tense\">時制</a>にある。",
+ "The tense page sets the verb forms of one section side by side in the three scripts. Hieroglyphic forms are the sḏm.f, the sḏm.n.f, the sḏm.w, the sḏm.tw, the stative, the infinitive, and the participle spelling. Demotic forms are the perfect, the conjunctive, the infinitive, and the First Present, and j.jr is counted as a participle spelling. Greek is the present, aorist, perfect, or future stem, and the mood. The counts are on <a href=\"/tense\">Tense</a>.")}</p>
+<p>{bi(
+ "例。§39 の šms は不定詞、θεραπεύειν は現在の不定詞である。Allen をこのプトレマイオスのヒエログリフに当てることは HYPOTHESIS である。",
+ "Example. In §39, šms is an infinitive and θεραπεύειν is a present infinitive. Applying Allen to these Ptolemaic hieroglyphs is HYPOTHESIS.")}</p>
 <h3 id="infinitive">{bi("不定詞", "The infinitive")}</h3>
 <p>{bi(
  "エジプト語の不定詞は、語尾 .t のことが多い。前置詞 r のあと、または mtw のあとに出る。ギリシア語の不定詞とは別である。",
