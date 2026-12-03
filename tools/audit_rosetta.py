@@ -895,6 +895,15 @@ def check_order(errors):
             expect[f'ord-{script}-{name}-rest'] = data['rest'][script][name]
         for key in ('dat_after', 'dat_before', 'adv_after', 'adv_before'):
             expect[f'{key}-{script}'] = data['extra'][script][key]
+    old = {script: {name: 0 for name in OC.PATTERNS} for script in ('H', 'D', 'G')}
+    for row in data['rows']:
+        before = row.get('old') or 'none'
+        if before not in old[row['script']]:
+            before = 'none'
+        old[row['script']][before] += 1
+    for script in ('H', 'D', 'G'):
+        for name, number in old[script].items():
+            expect[f'was-{script}-{name}'] = number
     bag = {}
     for row in data['rows']:
         if row['pattern'] != 'V':

@@ -6,10 +6,10 @@ import html
 import order_counts as OC
 
 SCRIPTS = (('H', 'ヒエログリフ', 'hieroglyphic'), ('D', 'デモティック', 'Demotic'), ('G', 'ギリシア語', 'Greek'))
-SHOW = ('V', 'VS', 'SV', 'VO', 'OV', 'VSO', 'SVO', 'VOS', 'OVS', 'SOV', 'OSV', 'none')
+SHOW = ('V', 'VS', 'SV', 'VO', 'OV', 'VSO', 'SVO', 'VOS', 'OVS', 'SOV', 'OSV', 'none', 'fp', 'pseudo', 'stat', 'jw')
 NAMES = {
     'V': ('動詞だけ', 'verb only'),
-    'VS': ('動詞・接尾または主格', 'verb then subject'),
+    'VS': ('動詞の次の主語', 'verb then subject'),
     'SV': ('主格・動詞', 'subject then verb'),
     'VO': ('動詞・目的の名詞', 'verb then object'),
     'OV': ('目的の名詞・動詞', 'object then verb'),
@@ -20,6 +20,10 @@ NAMES = {
     'SOV': ('主語・目的語・動詞', 'subject, object, verb'),
     'OSV': ('目的語・主語・動詞', 'object, subject, verb'),
     'none': ('定動詞がない', 'no finite verb'),
+    'fp': ('第一現在', 'First Present'),
+    'pseudo': ('名詞＋前置詞＋不定詞', 'noun, preposition, infinitive'),
+    'stat': ('名詞＋状態形', 'noun + stative'),
+    'jw': ('jw＋名詞＋状態形', 'jw + noun + stative'),
 }
 
 
@@ -47,8 +51,12 @@ def pages(bi):
             'The counts are taken from the interlinear of the twenty-eight sections. One clause is one finite verb and the words up to the next finite verb. Word level is the gloss, phrase level is the prepositional group, and clause level is the order of the three words.')
         + '</p>'
         + '<p>' + bi(
-            'ギリシア語の主語は、主格の名詞・名・代名詞である。目的語は、前置詞のうしろにない対格の名詞である。ヒエログリフとデモティックの主語は、定動詞の直後に、自分の語として書いてある接尾である。目的語は、そのあとに前置詞より前で書いてある名詞である。接尾も名詞もなければ、動詞だけ、である。',
-            'In Greek the subject is a nominative noun, name, or pronoun. The object is an accusative noun that does not stand after a preposition. In hieroglyphic and Demotic the subject is the suffix written as its own word straight after the finite verb. The object is the noun written after that and before a preposition. Where neither is written, the clause is verb only.')
+            'ギリシア語の主語は、主格の名詞・名・代名詞である。目的語は、前置詞のうしろにない対格の名詞である。ヒエログリフとデモティックでは、定動詞の直後の接尾か、冠詞を飛ばして直後にある名詞または名前が主語である。前置詞が先に来たら、名詞の主語にはしない。接続の mtw のあとの名詞も主語である。目的語は、主語のあと、前置詞より前の名詞である。',
+            'In Greek the subject is a nominative noun, name, or pronoun. The object is an accusative noun that does not stand after a preposition. In hieroglyphic and Demotic the subject is the suffix straight after the finite verb, or the noun or name straight after it once an article is passed. A preposition before that noun keeps it from being the subject. The noun after the conjunctive mtw is a subject too. The object is the noun after the subject and before a preposition.')
+        + '</p>'
+        + '<p>' + bi(
+            '主語が述語より前でも、動詞・主語の順ではないものがある。デモティックで、名詞の直後が不定詞であるものは、Simpson の第一現在である。名詞のあとが前置詞と不定詞であるものも、それに続ける。ヒエログリフで、名詞の直後が状態形であるもの、および jw のあとに名詞と状態形があるものは、Allen の疑似動詞の形である。この書をこのヒエログリフに当てることは HYPOTHESIS である。Simpson の名をデモティックに当てることは、HYPOTHESIS とは書かない。',
+            'Some clauses have the subject before the predicate and are not a verb–subject order. In Demotic, a noun with an infinitive straight after it is Simpson’s First Present. A noun followed by a preposition and an infinitive is counted with it. In hieroglyphic, a noun with a stative straight after it, and jw followed by a noun and a stative, are Allen’s pseudoverbal construction. Applying that book to these hieroglyphs is HYPOTHESIS. Simpson’s name on the Demotic is not marked HYPOTHESIS.')
         + '</p>'
     )
     head = ''.join('<th class="num">' + bi(ja, en) + '</th><th class="num">' + bi('補い', 'restored') + '</th>' for _s, ja, en in SCRIPTS)
@@ -62,6 +70,7 @@ def pages(bi):
         rows += '<tr><td>' + bi(ja, en) + '</td>' + cells + '</tr>'
     body += '<h2>' + bi('順', 'Order') + '</h2>'
     body += '<div class="table-scroll"><table><tr><th>' + bi('順', 'order') + '</th>' + head + '</tr>' + rows + '</table></div>'
+    body += _moved(bi, data['rows'])
     body += '<p>' + bi(
         '補いの列は、定動詞か、数えた主語か、数えた目的語が、版の角括弧か隅付き括弧の中にある clause の数である。',
         'The restored column is the number of clauses whose finite verb, or the subject or object that was counted, stands inside the edition’s square brackets or damaged brackets.') + '</p>'
@@ -95,6 +104,49 @@ def pages(bi):
             'The counts above are the order of the written words. A Larson shell, θ-roles, and a split into CAUSE stand outside this count. They are not part of the definition of the layers until approved.')
         + '</p></div>'
     )
+    return body
+
+
+def _moved(bi, rows):
+    old = {script: {name: 0 for name in SHOW} for script, _a, _b in SCRIPTS}
+    new = {script: {name: 0 for name in SHOW} for script, _a, _b in SCRIPTS}
+    changed = []
+    for row in rows:
+        script = row['script']
+        before = row.get('old') or 'none'
+        if before not in old[script]:
+            before = 'none'
+        old[script][before] += 1
+        new[script][row['pattern']] += 1
+        if before != row['pattern']:
+            changed.append(row)
+    body = '<h2>' + bi('名詞の主語を入れる前とあと', 'Before and after the noun subject') + '</h2>'
+    body += '<p>' + bi(
+        '左の数は、主語を接尾だけにしたときである。右の数は、直後の名詞と、mtw のあとの名詞も主語にしたときである。ギリシア語は同じ規則のままである。',
+        'The left-hand number counts a subject only when it is a suffix. The right-hand number also counts the noun straight after the verb, and the noun after mtw. The Greek rule is unchanged.') + '</p>'
+    body += '<div class="table-scroll"><table><tr><th>' + bi('順', 'order') + '</th>'
+    for _s, ja, en in SCRIPTS:
+        body += '<th class="num">' + bi(ja + '・前', en + ', before') + '</th><th class="num">' + bi(ja + '・後', en + ', after') + '</th>'
+    body += '</tr>'
+    for name in SHOW:
+        ja, en = NAMES[name]
+        cells = ''
+        for script, _a, _b in SCRIPTS:
+            cells += '<td class="num">' + _n(f'was-{script}-{name}', old[script][name]) + '</td>'
+            cells += '<td class="num">' + _n(f'ord-{script}-{name}', new[script][name]) + '</td>'
+        body += '<tr><td>' + bi(ja, en) + '</td>' + cells + '</tr>'
+    body += '</table></div>'
+    body += '<h3>' + bi('移した clause', 'Clauses that moved') + '</h3>'
+    if not changed:
+        body += '<p>' + bi('移した clause はない。', 'No clause moved.') + '</p>'
+        return body
+    body += '<ul>'
+    for row in changed:
+        script = {'H': bi('ヒエログリフ', 'hieroglyphic'), 'D': bi('デモティック', 'Demotic'), 'G': bi('ギリシア語', 'Greek')}[row['script']]
+        body += '<li>' + _link(row['section']) + ' ' + script + ' <span class="mono">' + html.escape(row['verb']) + ' ' + html.escape(row['subj']) + '</span> '
+        body += bi(NAMES[row.get('old') or 'none'][0], NAMES[row.get('old') or 'none'][1]) + ' → '
+        body += bi(NAMES[row['pattern']][0], NAMES[row['pattern']][1]) + '</li>'
+    body += '</ul>'
     return body
 
 

@@ -110,7 +110,7 @@ def expected():
     order = OC.compute()
     for script in ('H', 'D', 'G'):
         out[f'clauses-{script}'] = order['extra'][script]['clauses']
-        for name in ('V', 'VS', 'SV', 'VO', 'OV', 'VSO', 'SVO'):
+        for name in ('V', 'VS', 'SV', 'VO', 'OV', 'VSO', 'SVO', 'fp', 'pseudo', 'stat', 'jw'):
             out[f'ord-{script}-{name}'] = order['counts'][script][name]
         out[f'dat_after-{script}'] = order['extra'][script]['dat_after']
     import interlinear as IL
@@ -264,9 +264,9 @@ def pages(bi):
             keys = [f'{prefix}-{script}' for script in ('H', 'D', 'G')]
         return tuple(n(key, e[key]) for key in keys)
 
-    nums = three('clauses') + three('V', True) + three('VS', True) + three('SV', True) + three('VO', True) + three('OV', True) + three('VSO', True) + three('SVO', True) + three('dat_after')
-    ja_order = '数の順は、ヒエログリフ、デモティック、ギリシア語である。定動詞のある clause は %s、%s、%s である。動詞だけは %s、%s、%s。動詞の次に主語は %s、%s、%s。主語の次に動詞は %s、%s、%s。動詞の次に目的語は %s、%s、%s。目的語の次に動詞は %s、%s、%s。動詞・主語・目的語は %s、%s、%s。主語・動詞・目的語は %s、%s、%s。動詞のうしろの与格は %s、%s、%s である。'
-    en_order = 'The numbers run hieroglyphic, Demotic, Greek. Clauses with a finite verb: %s, %s, %s. Verb only: %s, %s, %s. Verb then subject: %s, %s, %s. Subject then verb: %s, %s, %s. Verb then object: %s, %s, %s. Object then verb: %s, %s, %s. Verb, subject, object: %s, %s, %s. Subject, verb, object: %s, %s, %s. Datives after the verb: %s, %s, %s.'
+    nums = three('clauses') + three('V', True) + three('VS', True) + three('SV', True) + three('VO', True) + three('OV', True) + three('VSO', True) + three('SVO', True) + three('dat_after') + three('stat', True) + three('jw', True) + three('fp', True) + three('pseudo', True)
+    ja_order = '数の順は、ヒエログリフ、デモティック、ギリシア語である。定動詞のある clause は %s、%s、%s である。動詞だけは %s、%s、%s。動詞の次に主語は %s、%s、%s。主語の次に動詞は %s、%s、%s。動詞の次に目的語は %s、%s、%s。目的語の次に動詞は %s、%s、%s。動詞・主語・目的語は %s、%s、%s。主語・動詞・目的語は %s、%s、%s。動詞のうしろの与格は %s、%s、%s である。別に数えた名詞と状態形は %s、%s、%s、jw と状態形は %s、%s、%s、第一現在は %s、%s、%s、名詞と前置詞と不定詞は %s、%s、%s である。'
+    en_order = 'The numbers run hieroglyphic, Demotic, Greek. Clauses with a finite verb: %s, %s, %s. Verb only: %s, %s, %s. Verb then subject: %s, %s, %s. Subject then verb: %s, %s, %s. Verb then object: %s, %s, %s. Object then verb: %s, %s, %s. Verb, subject, object: %s, %s, %s. Subject, verb, object: %s, %s, %s. Datives after the verb: %s, %s, %s. Counted apart, noun + stative: %s, %s, %s. jw + stative: %s, %s, %s. First Present: %s, %s, %s. Noun, preposition, infinitive: %s, %s, %s.'
     body += block('定動詞の順', 'Order of the finite verb', '/order', ja_order % nums, en_order % nums)
     questions = [
         ('/morphosyntax', '冠詞と接続法を、三つの文字で一つの構文として読むこと。',
