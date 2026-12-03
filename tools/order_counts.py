@@ -21,7 +21,17 @@ PREP_H = {
     'in=', 'to=', 'of', 'on', 'PREP', 'together_with', 'after', 'when', 'RCPT',
     'BEN', 'DAT', 'in', 'with',
 }
-PATTERNS = ('V', 'VS', 'SV', 'VO', 'OV', 'VSO', 'SVO', 'VOS', 'OVS', 'SOV', 'OSV', 'none')
+PATTERNS = (
+    'V', 'VS', 'SV', 'VO', 'OV', 'VSO', 'SVO', 'VOS', 'OVS', 'SOV', 'OSV', 'none',
+    'fp', 'pseudo', 'stat', 'jw',
+)
+# The counts published before noun subjects were picked up. The page shows the move.
+BEFORE = {
+    'H': {'V': 7, 'VS': 11, 'SV': 0, 'VO': 9, 'OV': 0, 'VSO': 8, 'SVO': 0, 'VOS': 0, 'OVS': 0, 'SOV': 0, 'OSV': 0, 'none': 8, 'fp': 0, 'pseudo': 0, 'stat': 0, 'jw': 0},
+    'D': {'V': 21, 'VS': 13, 'SV': 0, 'VO': 10, 'OV': 0, 'VSO': 4, 'SVO': 0, 'VOS': 0, 'OVS': 0, 'SOV': 0, 'OSV': 0, 'none': 1, 'fp': 0, 'pseudo': 0, 'stat': 0, 'jw': 0},
+    'G': {'V': 15, 'VS': 1, 'SV': 3, 'VO': 2, 'OV': 4, 'VSO': 1, 'SVO': 0, 'VOS': 0, 'OVS': 1, 'SOV': 0, 'OSV': 0, 'none': 12, 'fp': 0, 'pseudo': 0, 'stat': 0, 'jw': 0},
+}
+NAMES_GLOSS = {'Ptolemy', 'Memphis', 'Apis', 'Mnevis', 'Ptah'}
 
 
 def finite(tok, script):
@@ -38,7 +48,7 @@ def finite(tok, script):
             return True
         if 'PASS' in g and not g.startswith('-'):
             return True
-        return g.endswith(':REL') or g.endswith('REL')
+        return g.endswith(':REL') or 'REL.' in g
     head = g.split('\\')[0].split('=')[0]
     return head in D_VERBS
 
@@ -59,7 +69,7 @@ def _suffix(tok, script):
 
 
 def _noun_h(gloss):
-    if any(x in gloss for x in ('INF', 'PTCP', 'IPFV', 'PFV', 'SBJV', 'ANT', 'RES', 'PASS', 'REL')):
+    if any(x in gloss for x in ('INF', 'PTCP', 'IPFV', 'PFV', 'SBJV', 'ANT', 'RES', 'PASS', ':REL')):
         return False
     return any(x in gloss for x in ('[SG]', '[PL]', '[DU]', '(M)', '(F)', 'COLL'))
 
@@ -78,7 +88,7 @@ def _prep(tok, script):
     g = tok['gloss']
     if script == 'G':
         return g == 'PREP' or g == 'ADV'
-    if g in PREP_H or g.startswith('PREP'):
+    if g in PREP_H or g.startswith(('PREP', 'in=', 'to=', 'on=')):
         return True
     return False
 
@@ -140,19 +150,67 @@ def _nearest_head(tokens, index, script):
     return best
 
 
+def _article(tok):
+    return tok['gloss'].startswith(('DEF', 'INDF', 'ART'))
+
+
+def _name(tok):
+    g = tok['gloss']
+    return g in NAMES_GLOSS or g.startswith('Ptolemy') or g.startswith('Ptah(')
+
+
+def _nominal(tok, script):
+    if _name(tok):
+        return True
+    if script == 'H':
+        return _noun_h(tok['gloss'])
+    return _noun_d(tok['gloss'])
+
+
+def _suffix_subject(tokens, verb, script):
+    """The old rule: a personal suffix written as the next word."""
+    nxt = verb + 1
+    if nxt < len(tokens) and tokens[nxt]['gloss'] == '-IMPRS' and script == 'H':
+        nxt += 1
+    if nxt < len(tokens) and _suffix(tokens[nxt], script) and tokens[nxt]['gloss'] != '-IMPRS':
+        return nxt
+    return None
+
+
+def _noun_after(tokens, start, stop, script):
+    """A noun or name in [start, stop), skipping articles, stopping at a preposition."""
+    i = start
+    while i < stop and _article(tokens[i]):
+        i += 1
+    if i < stop and not _prep(tokens[i], script) and _nominal(tokens[i], script):
+        return i
+    return None
+
+
+def _after_mtw(tokens, verb, script):
+    for j in range(verb - 1, -1, -1):
+        if tokens[j]['form'] != 'mtw' and tokens[j]['gloss'] not in ('CNJ', 'COORD'):
+            continue
+        return _noun_after(tokens, j + 1, verb, script)
+    return None
+
+
 def _subject(tokens, verb, script):
     if script == 'G':
         for i in range(len(tokens)):
             if _nom(tokens[i]['gloss']) and _nearest_head(tokens, i, script) == verb:
                 return i
         return None
-    # The suffix written as the next word, or the word after =tw.
+    suf = _suffix_subject(tokens, verb, script)
+    if suf is not None:
+        return suf
     nxt = verb + 1
-    if nxt < len(tokens) and tokens[nxt]['gloss'] in ('-IMPRS',) and script == 'H':
-        nxt += 1
-    if nxt < len(tokens) and _suffix(tokens[nxt], script):
-        return nxt
-    return None
+    if nxt < len(tokens) and tokens[nxt]['gloss'] == '-IMPRS':
+        return None
+    noun = _noun_after(tokens, verb + 1, len(tokens), script)
+    if noun is not None:
+        return noun
+    return _after_mtw(tokens, verb, script)
 
 
 def _object(tokens, verb, subj, script):
@@ -190,15 +248,84 @@ def clause_rows(tokens, script, section):
     return rows
 
 
+def _adj_stat(tok):
+    g = tok['gloss']
+    return any(g.startswith(stem) for stem in ('great', 'holy', 'perfect', 'beloved', 'good'))
+
+
+def _jw_before(tokens, index):
+    for j in range(max(0, index - 3), index):
+        if 'jw' in tokens[j]['form']:
+            return True
+    return False
+
+
+def _special(tokens, verb, subj, script):
+    """Subject-first shapes that are not a verb-then-subject order.
+
+    Demotic names are Simpson's. Hieroglyphic names are Allen's, and applying
+    Allen here is recorded as HYPOTHESIS on the page, not in the pattern code.
+    """
+    if subj is None:
+        return None
+    if verb is not None and subj < verb and 'INF' in tokens[verb]['gloss'] and script == 'D':
+        if not any(tokens[j]['gloss'] == 'do\\PTCP' for j in range(subj)):
+            return 'fp'
+    if verb is not None and 'RES' in tokens[verb]['gloss'] and not _adj_stat(tokens[verb]):
+        if _jw_before(tokens, subj):
+            return 'jw'
+        return 'stat'
+    if verb is not None and subj < verb:
+        for k in range(subj + 1, verb):
+            if _prep(tokens[k], script) and k + 1 < len(tokens) and 'INF' in tokens[k + 1]['gloss']:
+                return 'pseudo'
+    return None
+
+
+def _span_special(tokens, script):
+    """A stretch with no finite verb may still be noun + infinitive, or noun + stative."""
+    for i, tok in enumerate(tokens):
+        verbal = 'INF' in tok['gloss'] or ('RES' in tok['gloss'] and not _adj_stat(tok))
+        if not verbal:
+            continue
+        subj = _noun_after(tokens, 0, i, script) if False else None
+        # The noun immediately before the predicate, skipping one suffix.
+        j = i - 1
+        if j >= 0 and _suffix(tokens[j], script):
+            j -= 1
+        while j >= 0 and _article(tokens[j]):
+            j -= 1
+        if j < 0 or not _nominal(tokens[j], script):
+            continue
+        if tok['gloss'].startswith('be_alive') and (_name(tokens[j]) or 'King' in tokens[j]['gloss'] or 'king' in tokens[j]['gloss']):
+            continue
+        if 'RES' in tok['gloss']:
+            return 'jw' if _jw_before(tokens, j) else 'stat', j
+        if script == 'D' and 'INF' in tok['gloss']:
+            if any(tokens[k]['gloss'] == 'do\\PTCP' for k in range(j)):
+                continue
+            for k in range(j + 1, i):
+                if _prep(tokens[k], script):
+                    return 'pseudo', j
+            if i == j + 1 or (i == j + 2 and _article(tokens[j + 1])):
+                return 'fp', j
+    return None, None
+
+
 def _row(tokens, verb, script, section):
     if verb is None:
+        kind, subj = _span_special(tokens, script)
         return {
-            'section': section, 'script': script, 'pattern': 'none',
-            'verb': '', 'subj': '', 'obj': '', 'rest': False,
+            'section': section, 'script': script, 'pattern': kind or 'none',
+            'old': 'none',
+            'verb': '', 'subj': tokens[subj]['form'] if subj is not None else '',
+            'obj': '', 'rest': bool(subj is not None and restored(tokens[subj])),
             'dat_after': 0, 'dat_before': 0, 'adv_after': 0, 'adv_before': 0,
         }
     subj = _subject(tokens, verb, script)
+    old_subj = _suffix_subject(tokens, verb, script) if script != 'G' else subj
     obj = _object(tokens, verb, subj, script)
+    old_obj = _object(tokens, verb, old_subj, script)
     used = {verb, subj, obj}
     rest = restored(tokens[verb]) or any(restored(tokens[i]) for i in (subj, obj) if i is not None)
     dat_after = dat_before = adv_after = adv_before = 0
@@ -222,9 +349,11 @@ def _row(tokens, verb, script, section):
                 adv_after += 1
             elif i < verb:
                 adv_before += 1
+    pattern = _special(tokens, verb, subj, script) or _pattern(verb, subj, obj)
+    old = _pattern(verb, old_subj, old_obj)
     return {
         'section': section, 'script': script,
-        'pattern': _pattern(verb, subj, obj),
+        'pattern': pattern, 'old': old,
         'verb': tokens[verb]['form'],
         'subj': tokens[subj]['form'] if subj is not None else '',
         'obj': tokens[obj]['form'] if obj is not None else '',
