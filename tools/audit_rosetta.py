@@ -1069,6 +1069,36 @@ def check_licence(errors):
         fail(errors, 'licences.html', 'audit note does not state the result')
 
 
+def check_links(errors):
+    """Every internal href points at a page that exists, and at an id when it has a fragment."""
+    pages = list(SITE.rglob('*.html'))
+    ids = {}
+    for path in pages:
+        text = path.read_text(encoding='utf8')
+        ids[path.resolve()] = set(re.findall(r'\sid="([^"]+)"', text))
+    for path in pages:
+        text = path.read_text(encoding='utf8')
+        for href in re.findall(r'href="([^"]*)"', text):
+            if not href or href.startswith(('http://', 'https://', 'mailto:')):
+                continue
+            url, _, frag = href.partition('#')
+            if not url:
+                target = path.resolve()
+            else:
+                base = SITE if url.startswith('/') else path.parent
+                rel = url[1:] if url.startswith('/') else url
+                if rel == '' or rel.endswith('/'):
+                    target = (base / rel / 'index.html').resolve()
+                else:
+                    candidate = (base / rel).resolve()
+                    target = candidate if candidate.suffix else Path(str(candidate) + '.html')
+            if not target.is_file():
+                fail(errors, path.name, f'link {href} does not resolve')
+                continue
+            if frag and frag not in ids.get(target, ()):
+                fail(errors, path.name, f'link {href} has no id {frag}')
+
+
 def main():
     align, pilot, dem, grk = load()
     by_sec, all_forms, _ids = egy_index(align, pilot, dem, grk)
@@ -1095,6 +1125,7 @@ def main():
     check_interlinear(errors)
     check_order(errors)
     check_licence(errors)
+    check_links(errors)
     if errors:
         print(f'{len(errors)} mismatch(es):')
         for e in errors:
