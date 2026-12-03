@@ -143,8 +143,8 @@ def expected():
     got = TN.counts()
     for key in (
         'h-sdmf', 'h-sdmnf', 'h-sdmw', 'h-sdmtw', 'h-stative', 'h-inf', 'h-ptcp', 'h-imp',
-        'd-perfect', 'd-unmarked', 'd-conjunctive', 'd-inf', 'd-ptcp', 'd-fp',
-        'd-was', 'peri', 'd-noun',
+        'd-perfect', 'd-sdmf', 'd-unmarked', 'd-conjunctive', 'd-inf', 'd-infprep', 'd-ptcp', 'd-fp',
+        'd-rel', 'd-circ', 'd-was', 'd-bare', 'peri', 'd-noun',
         'g-prs', 'g-aor', 'g-pf', 'g-fut', 'g-nostem', 'g-impf',
         'vp', 'vp-h', 'vp-d', 'vp-sdmnf-aor', 'vp-h-inf-prs',
         'second', 'unsure',
@@ -347,24 +347,28 @@ def pages(bi):
     )
     body += block(
         '時制と相', 'Tense and aspect', '/tense',
-        'すでに結んである動詞どうしの組は %s である。ヒエログリフ側は %s、デモティック側は %s である。sḏm.n.f とアオリスト直説法は %s、ヒエログリフの不定詞と現在の不定詞は %s で、どちらも対応が成り立つと言うには少ない。ヒエログリフの形は、sḏm.f が %s、sḏm.n.f が %s、sḏm.w が %s、sḏm.tw が %s、状態形が %s、不定詞が %s、分詞の綴りが %s、命令が %s である。デモティックで前に完了とした %s は、dy か jr に接尾と動詞が続くものが %s、そのうしろの動詞が %s、グロスに時制がないものが %s、名詞なので外したものが %s である。接続法は %s、不定詞は %s、分詞の綴りは %s、第一現在は %s である。ギリシア語は現在 %s、アオリスト %s、完了 %s、未来 %s、語幹なし %s、未完了 %s である。第二時制には数えず、注に置いたものは %s である。グロスが決めていないものは %s である。' % (
+        'すでに結んである動詞どうしの組は %s である。ヒエログリフ側は %s、デモティック側は %s である。sḏm.n.f とアオリスト直説法は %s、ヒエログリフの不定詞と現在の不定詞は %s で、どちらも対応が成り立つと言うには少ない。ヒエログリフの形は、sḏm.f が %s、sḏm.n.f が %s、sḏm.w が %s、sḏm.tw が %s、状態形が %s、不定詞が %s、分詞の綴りが %s、命令が %s である。デモティックで前に完了とした %s は、dy か jr に接尾と動詞が続くものが %s、そのうしろの動詞が %s、接尾の完了が %s、前置詞の不定詞が %s、関係が %s、状況が %s、時制なしが %s、名詞なので外したものが %s である。時制なしは、確かめる前は %s、確かめたあとは %s である。接続法は %s、不定詞は %s、分詞の綴りは %s、第一現在は %s である。ギリシア語は現在 %s、アオリスト %s、完了 %s、未来 %s、語幹なし %s、未完了 %s である。第二時制には数えず、注に置いたものは %s である。グロスが決めていないものは %s である。' % (
             n('vp', e['vp']), n('vp-h', e['vp-h']), n('vp-d', e['vp-d']),
             n('vp-sdmnf-aor', e['vp-sdmnf-aor']), n('vp-h-inf-prs', e['vp-h-inf-prs']),
             n('h-sdmf', e['h-sdmf']), n('h-sdmnf', e['h-sdmnf']), n('h-sdmw', e['h-sdmw']), n('h-sdmtw', e['h-sdmtw']),
             n('h-stative', e['h-stative']), n('h-inf', e['h-inf']), n('h-ptcp', e['h-ptcp']), n('h-imp', e['h-imp']),
             n('d-was', e['d-was']), n('d-perfect', e['d-perfect']), n('peri', e['peri']),
+            n('d-sdmf', e['d-sdmf']), n('d-infprep', e['d-infprep']), n('d-rel', e['d-rel']), n('d-circ', e['d-circ']),
             n('d-unmarked', e['d-unmarked']), n('d-noun', e['d-noun']),
+            n('d-bare', e['d-bare']), n('d-unmarked', e['d-unmarked']),
             n('d-conjunctive', e['d-conjunctive']), n('d-inf', e['d-inf']), n('d-ptcp', e['d-ptcp']), n('d-fp', e['d-fp']),
             n('g-prs', e['g-prs']), n('g-aor', e['g-aor']), n('g-pf', e['g-pf']), n('g-fut', e['g-fut']),
             n('g-nostem', e['g-nostem']), n('g-impf', e['g-impf']),
             n('second', e['second']), n('unsure', e['unsure'])),
-        'Pairs of verbs that are already linked are %s. The hieroglyphic side is %s, and the Demotic side is %s. sḏm.n.f with the aorist indicative is %s, and the hieroglyphic infinitive with the present infinitive is %s. Neither is large enough to say that the forms correspond. Hieroglyphic forms: sḏm.f %s, sḏm.n.f %s, sḏm.w %s, sḏm.tw %s, stative %s, infinitive %s, participle spelling %s, imperative %s. Of the %s formerly called a Demotic perfect, dy or jr with a suffix and a verb after it is %s, the verb after them is %s, a gloss with no tense is %s, and %s is removed because it is a noun. The conjunctive is %s, the infinitive is %s, the participle spelling is %s, and the First Present is %s. Greek: present %s, aorist %s, perfect %s, future %s, no stem %s, imperfect %s. What is not counted as a second tense, and is footnoted, is %s. Forms the gloss does not decide are %s.' % (
+        'Pairs of verbs that are already linked are %s. The hieroglyphic side is %s, and the Demotic side is %s. sḏm.n.f with the aorist indicative is %s, and the hieroglyphic infinitive with the present infinitive is %s. Neither is large enough to say that the forms correspond. Hieroglyphic forms: sḏm.f %s, sḏm.n.f %s, sḏm.w %s, sḏm.tw %s, stative %s, infinitive %s, participle spelling %s, imperative %s. Of the %s formerly called a Demotic perfect, dy or jr with a suffix and a verb after it is %s, the verb after them is %s, the suffix perfect is %s, an infinitive after a preposition is %s, a relative is %s, a circumstantial is %s, no tense in the gloss is %s, and %s is removed because it is a noun. Before the spelling was checked, verbs with no tense in the gloss were %s, and after, %s. The conjunctive is %s, the infinitive is %s, the participle spelling is %s, and the First Present is %s. Greek: present %s, aorist %s, perfect %s, future %s, no stem %s, imperfect %s. What is not counted as a second tense, and is footnoted, is %s. Forms the gloss does not decide are %s.' % (
             n('vp', e['vp']), n('vp-h', e['vp-h']), n('vp-d', e['vp-d']),
             n('vp-sdmnf-aor', e['vp-sdmnf-aor']), n('vp-h-inf-prs', e['vp-h-inf-prs']),
             n('h-sdmf', e['h-sdmf']), n('h-sdmnf', e['h-sdmnf']), n('h-sdmw', e['h-sdmw']), n('h-sdmtw', e['h-sdmtw']),
             n('h-stative', e['h-stative']), n('h-inf', e['h-inf']), n('h-ptcp', e['h-ptcp']), n('h-imp', e['h-imp']),
             n('d-was', e['d-was']), n('d-perfect', e['d-perfect']), n('peri', e['peri']),
+            n('d-sdmf', e['d-sdmf']), n('d-infprep', e['d-infprep']), n('d-rel', e['d-rel']), n('d-circ', e['d-circ']),
             n('d-unmarked', e['d-unmarked']), n('d-noun', e['d-noun']),
+            n('d-bare', e['d-bare']), n('d-unmarked', e['d-unmarked']),
             n('d-conjunctive', e['d-conjunctive']), n('d-inf', e['d-inf']), n('d-ptcp', e['d-ptcp']), n('d-fp', e['d-fp']),
             n('g-prs', e['g-prs']), n('g-aor', e['g-aor']), n('g-pf', e['g-pf']), n('g-fut', e['g-fut']),
             n('g-nostem', e['g-nostem']), n('g-impf', e['g-impf']),
