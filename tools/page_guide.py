@@ -303,8 +303,8 @@ enter 3SG.F</pre>
  "Example. The transliteration in §36 is ḏd.ṱ. The ending has the shape of the stative. The noun + stative clause is rnp.t and šꜣꜥ in §52.")}</p>
 <h3 id="tense">{bi("時制と相", "Tense and aspect")}</h3>
 <p id="h-ptcp">{bi(
- "時制と相のページは、一つの節の動詞の形を三つの文字で並べる。ヒエログリフは sḏm.f、sḏm.n.f、sḏm.w、sḏm.tw、状態形、不定詞、分詞の綴りである。デモティックは完了、接続法、不定詞、第一現在で、j.jr は分詞の綴りに数える。ギリシア語は現在、アオリスト、完了、未来の語幹と、法である。数は<a href=\"/tense\">時制</a>にある。",
- "The tense page sets the verb forms of one section side by side in the three scripts. Hieroglyphic forms are the sḏm.f, the sḏm.n.f, the sḏm.w, the sḏm.tw, the stative, the infinitive, and the participle spelling. Demotic forms are the perfect, the conjunctive, the infinitive, and the First Present, and j.jr is counted as a participle spelling. Greek is the present, aorist, perfect, or future stem, and the mood. The counts are on <a href=\"/tense\">Tense</a>.")}</p>
+ "時制と相のページは、すでに結んである動詞を、ヒエログリフかデモティックの形と、ギリシア語の語幹と法で組にする。節の中に両方ある、という共起は、その下に置く。ヒエログリフは sḏm.f、sḏm.n.f、sḏm.w、sḏm.tw、状態形、不定詞、分詞の綴りである。デモティックの完了は、dy か jr のうしろに接尾と動詞がある綴りだけである。グロスが時制を書いていない動詞は、完了にしない。j.jr は分詞の綴りに数える。ギリシア語は現在、アオリスト、完了、未来の語幹と、法である。数は<a href=\"/tense\">時制</a>にある。",
+ "The tense page pairs verbs that are already linked, a hieroglyphic or Demotic form with a Greek stem and mood. Co-occurrence, that both occur in a section, is placed below that. Hieroglyphic forms are the sḏm.f, the sḏm.n.f, the sḏm.w, the sḏm.tw, the stative, the infinitive, and the participle spelling. The Demotic perfect is only dy or jr, a suffix, and a verb after them. A verb whose gloss names no tense is not called a perfect. j.jr is counted as a participle spelling. Greek is the present, aorist, perfect, or future stem, and the mood. The counts are on <a href=\"/tense\">Tense</a>.")}</p>
 <p>{bi(
  "例。§39 の šms は不定詞、θεραπεύειν は現在の不定詞である。Allen をこのプトレマイオスのヒエログリフに当てることは HYPOTHESIS である。",
  "Example. In §39, šms is an infinitive and θεραπεύειν is a present infinitive. Applying Allen to these Ptolemaic hieroglyphs is HYPOTHESIS.")}</p>

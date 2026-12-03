@@ -1197,8 +1197,21 @@ def check_tense(errors):
         fail(errors, 'tense.html', 'Greek stems do not sum to the verbs that have a stem')
     if exp['one-h-inf-prs'] + exp['one-h-sdmf-aor'] != exp['one-h']:
         fail(errors, 'tense.html', 'the one-form hieroglyphic sections are not the stated pairs')
-    if exp['one-d-pf-aor'] + exp['one-d-cnj-prs'] + exp['one-d-cnj-aor'] != exp['one-d']:
+    if exp['one-d-pf-aor'] + exp['one-d-cnj-prs'] + exp['one-d-cnj-aor'] + exp['one-d-un-aor'] != exp['one-d']:
         fail(errors, 'tense.html', 'the one-form Demotic sections are not the stated pairs')
+    if exp['d-perfect'] + exp['d-unmarked'] + exp['peri'] + exp['d-noun'] != exp['d-was']:
+        fail(errors, 'tense.html', 'the old Demotic perfect does not split into the new forms')
+    if exp['vp-h'] + exp['vp-d'] != exp['vp']:
+        fail(errors, 'tense.html', 'verb pairs do not sum')
+    vp_n = sum(value for key, value in exp.items() if key.startswith(('vh-', 'vd-')))
+    if vp_n != exp['vp']:
+        fail(errors, 'tense.html', 'verb-level cells do not sum to the pairs')
+    if '共起' not in page or 'co-occurrence' not in page:
+        fail(errors, 'tense.html', 'the section crosstab is not labelled as co-occurrence')
+    verb_at = page.find('動詞と動詞')
+    co_at = page.find('共起')
+    if verb_at < 0 or co_at < 0 or verb_at > co_at:
+        fail(errors, 'tense.html', 'the verb-level table is not above the co-occurrence crosstab')
     for label in TN.H_FORMS:
         for stem in TN.G_STEMS:
             for sec in data['cross']['H'][label][stem]:

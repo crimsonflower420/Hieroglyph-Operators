@@ -12,7 +12,9 @@ import interlinear as IL
 # Hieroglyphic form names, in table order.
 H_FORMS = ('sdmf', 'sdmnf', 'sdmw', 'sdmtw', 'stative', 'inf', 'ptcp', 'imp')
 # Demotic form names. A second tense is not separated: j.jr is glossed as a participle.
-D_FORMS = ('perfect', 'conjunctive', 'inf', 'fp', 'ptcp')
+# perfect is only Simpson's ḏy=f sḏm / jr=f sḏm. A bare verb whose gloss names no
+# tense is unmarked, not that perfect.
+D_FORMS = ('perfect', 'unmarked', 'conjunctive', 'inf', 'fp', 'ptcp')
 # Greek tense-aspect stems.
 G_STEMS = ('prs', 'aor', 'pf', 'fut')
 G_MOODS = ('IND', 'SBJV', 'OPT', 'IMP', 'INF', 'PTCP')
@@ -29,6 +31,7 @@ H_LABEL = {
 }
 D_LABEL = {
     'perfect': ('完了', 'perfect'),
+    'unmarked': ('時制なし', 'no tense in the gloss'),
     'conjunctive': ('接続法', 'conjunctive'),
     'inf': ('不定詞', 'infinitive'),
     'fp': ('第一現在', 'First Present'),
@@ -173,17 +176,54 @@ def _fp_indexes(tokens):
     return found
 
 
+def _suffix_pronoun(tok):
+    return tok['form'].startswith('=') and tok['gloss'] in ('3SG.M', '3SG.F', '3PL', '1SG', '2SG.M', '2SG.F')
+
+
+def _lexical_after_aux(tok):
+    """The sḏm of ḏy=f sḏm: a verb, not a noun."""
+    gloss = tok['gloss']
+    if gloss.startswith(('PREP', 'DEF', 'INDF', 'POSS', 'CNJ', 'REL', 'CIRC', 'ADJ')):
+        return False
+    if '(' in gloss and 'INF' not in gloss and _head(gloss) not in _D_HEAD:
+        return False
+    return _head(gloss) in _D_HEAD or 'INF' in gloss
+
+
+def _periphrastic(tokens):
+    """Simpson's perfect is ḏy=f sḏm or jr=f sḏm, not every verb whose gloss names no tense."""
+    aux = {}
+    lex = {}
+    for i, tok in enumerate(tokens):
+        if 'INF' in tok['gloss'] or 'PTCP' in tok['gloss']:
+            continue
+        if _head(tok['gloss']) not in ('give', 'do'):
+            continue
+        if i + 2 >= len(tokens) or not _suffix_pronoun(tokens[i + 1]):
+            continue
+        nxt = tokens[i + 2]
+        if not _lexical_after_aux(nxt):
+            continue
+        aux[i] = i + 2
+        lex[i + 2] = i
+    return aux, lex
+
+
 def _d_verbs(tokens):
     conj = _conjunctive_indexes(tokens)
     fp = _fp_indexes(tokens)
+    aux, lex = _periphrastic(tokens)
     out = []
+    nouns = []
     for i, tok in enumerate(tokens):
         gloss = tok['gloss']
         if gloss == 'PST' or tok['form'].startswith('wn-n'):
             continue
         label = None
         notes = []
-        if i in conj:
+        if i in aux:
+            label = 'perfect'
+        elif i in conj:
             label = 'conjunctive'
             if _head(gloss) not in _D_HEAD and 'INF' not in gloss and 'PTCP' not in gloss:
                 notes.append('gloss-unsure')
@@ -196,11 +236,17 @@ def _d_verbs(tokens):
                     break
         elif i in fp:
             label = 'fp'
-        elif 'INF' in gloss:
+        elif 'INF' in gloss or i in lex:
             label = 'inf'
+            if i in lex:
+                notes.append('periphrastic')
+        elif _head(gloss) in _D_HEAD and '\\PL' in gloss and 'INF' not in gloss and 'PTCP' not in gloss:
+            # place\PL is a plural noun. The head "place" is also a verb gloss.
+            nouns.append(tok['form'])
+            continue
         elif _head(gloss) in _D_HEAD and 'PTCP' not in gloss and '=' not in gloss.split('\\')[0]:
-            # A gloss like place=Apis is a compound noun, not the verb place.
-            label = 'perfect'
+            # The gloss names no tense. That is not Simpson's ḏy=f sḏm / jr=f sḏm.
+            label = 'unmarked'
             if _head(gloss) not in _D_SURE:
                 notes.append('gloss-unsure')
             if i > 0 and 'INF' in tokens[i - 1]['gloss']:
@@ -208,7 +254,7 @@ def _d_verbs(tokens):
         if label is None:
             continue
         out.append({'form': tok['form'], 'label': label, 'notes': tuple(notes), 'index': i})
-    return out
+    return out, nouns
 
 
 def _g_one(tok):
@@ -274,19 +320,125 @@ def _flat(block, script):
     return block[script]
 
 
+def _verb_at(verbs, index):
+    if index is None:
+        return None
+    for verb in verbs:
+        if verb['index'] == index:
+            return verb
+    return None
+
+
+def _frame_verbs(form_lists, verbs):
+    found = []
+    seen = set()
+    for forms in form_lists:
+        for form in forms:
+            want = IL.stem(form)
+            if len(want) < 2:
+                continue
+            for verb in verbs:
+                if verb['index'] in seen:
+                    continue
+                if IL.stem(verb['form']) == want:
+                    found.append(verb)
+                    seen.add(verb['index'])
+                    break
+    return found
+
+
+def verb_pairs(sections, blocks):
+    """An Egyptian verb paired with one Greek verb only by a link that names both."""
+    import calque as CQ
+    import page_frames as PF
+
+    by = {row['section']: row for row in sections}
+    pairs = []
+    seen = set()
+
+    def add(section, side, egy, greek, src):
+        if egy is None or greek is None or not greek.get('stem'):
+            return
+        key = (section, side, egy['index'], greek['index'])
+        if key in seen:
+            return
+        seen.add(key)
+        pairs.append({'section': section, 'side': side, 'src': src, 'egy': egy, 'greek': greek})
+
+    for section, forms in CQ.LEXICAL:
+        if 'G' not in forms or section not in by:
+            continue
+        row = by[section]
+        tokens = {script: _flat(blocks[section], script) for script in 'HDG'}
+        greek = _verb_at(row['G'], CQ._locate_form(tokens['G'], forms['G']))
+        for side in 'HD':
+            if side not in forms:
+                continue
+            egy = _verb_at(row[side], CQ._locate_form(tokens[side], forms[side]))
+            add(section, side, egy, greek, 'lexical')
+
+    for _key, _ja, _en, rows in PF.FRAMES:
+        for section in {row[1] for row in rows}:
+            if section not in by:
+                continue
+            got = by[section]
+            hv = _frame_verbs([row[2] for row in rows if row[0] == 'H' and row[1] == section], got['H'])
+            dv = _frame_verbs([row[2] for row in rows if row[0] == 'D' and row[1] == section], got['D'])
+            gv = _frame_verbs([row[2] for row in rows if row[0] == 'G' and row[1] == section], got['G'])
+            # Two Greek verbs in one frame do not say which Egyptian verb is which.
+            if len(gv) != 1:
+                continue
+            if len(hv) == 1:
+                add(section, 'H', hv[0], gv[0], 'frame')
+            if len(dv) == 1:
+                add(section, 'D', dv[0], gv[0], 'frame')
+
+    for section, block in blocks.items():
+        row = by[section]
+        for pair in block['pairs']:
+            if pair['kind'] not in ('form', 'name') or not pair.get('same_role', True):
+                continue
+            ends = {script: index for script, index in pair['ends']}
+            if 'G' not in ends:
+                continue
+            greek = _verb_at(row['G'], ends['G'])
+            for side in 'HD':
+                if side not in ends:
+                    continue
+                add(section, side, _verb_at(row[side], ends[side]), greek, pair['kind'])
+    return pairs
+
+
+def _vp_cross(pairs):
+    grids = {'H': {}, 'D': {}}
+    for pair in pairs:
+        cell = grids[pair['side']].setdefault(pair['egy']['label'], {}).setdefault(pair['greek']['stem'], {})
+        cell.setdefault(pair['greek']['mood'], []).append(pair)
+    return grids
+
+
 def compute():
     IL.build.cache_clear()
     data = IL.build()
     sections = []
     for section, block in data.items():
+        demotic, nouns = _d_verbs(_flat(block, 'D'))
         row = {
             'section': section,
             'H': _h_verbs(_flat(block, 'H')),
-            'D': _d_verbs(_flat(block, 'D')),
+            'D': demotic,
+            'D_noun': nouns,
             'G': _g_verbs(_flat(block, 'G')),
         }
         sections.append(row)
-    return {'sections': sections, 'cross': _cross(sections), 'notes': _notes(sections)}
+    pairs = verb_pairs(sections, data)
+    return {
+        'sections': sections,
+        'cross': _cross(sections),
+        'notes': _notes(sections),
+        'pairs': pairs,
+        'vp': _vp_cross(pairs),
+    }
 
 
 def _cross(sections):
@@ -325,7 +477,7 @@ def _notes(sections):
 
 
 def expect(data=None):
-    """Every data-k on /tense. Cell counts are sections, not tokens."""
+    """Every data-k on /tense. Co-occurrence cells are sections. Verb cells are pairs."""
     data = data or compute()
     out = counts(data)
     for label in H_FORMS:
@@ -334,6 +486,12 @@ def expect(data=None):
     for label in D_FORMS:
         for stem in G_STEMS:
             out[f'xd-{label}-{stem}'] = len(data['cross']['D'][label][stem])
+    for side, prefix in (('H', 'vh'), ('D', 'vd')):
+        grid = data['vp'][side]
+        for label, stems in grid.items():
+            for stem, moods in stems.items():
+                for mood, items in moods.items():
+                    out[f'{prefix}-{label}-{stem}-{mood}'] = len(items)
     return out
 
 
@@ -351,6 +509,19 @@ def counts(data=None):
     out['g-impf'] = sum(1 for row in data['sections'] for verb in row['G'] if 'imperfect' in verb['notes'])
     out['second'] = sum(1 for _s, _sc, _f, _l, note in data['notes'] if note == 'second-possible')
     out['unsure'] = sum(1 for _s, _sc, _f, _l, note in data['notes'] if note == 'gloss-unsure')
+    out['peri'] = sum(1 for _s, _sc, _f, _l, note in data['notes'] if note == 'periphrastic')
+    out['d-noun'] = sum(len(row.get('D_noun') or []) for row in data['sections'])
+    out['d-was'] = 43
+    out['vp'] = len(data['pairs'])
+    out['vp-h'] = sum(1 for pair in data['pairs'] if pair['side'] == 'H')
+    out['vp-d'] = sum(1 for pair in data['pairs'] if pair['side'] == 'D')
+    out['vp-sdmnf-aor'] = sum(
+        1 for pair in data['pairs']
+        if pair['side'] == 'H' and pair['egy']['label'] == 'sdmnf' and pair['greek']['stem'] == 'aor')
+    out['vp-h-inf-prs'] = sum(
+        1 for pair in data['pairs']
+        if pair['side'] == 'H' and pair['egy']['label'] == 'inf'
+        and pair['greek']['stem'] == 'prs' and pair['greek']['mood'] == 'INF')
     # One-to-one sections: a single hieroglyphic form and a single Greek stem.
     one_h = [row for row in data['cross']['one'] if row['side'] == 'H']
     one_d = [row for row in data['cross']['one'] if row['side'] == 'D']
@@ -361,6 +532,7 @@ def counts(data=None):
     out['one-d-pf-aor'] = sum(1 for row in one_d if row['D'] == 'perfect' and row['G'] == 'aor')
     out['one-d-cnj-prs'] = sum(1 for row in one_d if row['D'] == 'conjunctive' and row['G'] == 'prs')
     out['one-d-cnj-aor'] = sum(1 for row in one_d if row['D'] == 'conjunctive' and row['G'] == 'aor')
+    out['one-d-un-aor'] = sum(1 for row in one_d if row.get('D') == 'unmarked' and row['G'] == 'aor')
     out['aligned'] = sum(1 for row in data['sections'] if row['H'] and row['G'])
     out['aligned-d'] = sum(1 for row in data['sections'] if row['D'] and row['G'])
     return out
