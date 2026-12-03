@@ -968,6 +968,16 @@ def check_order(errors):
     for script in ('H', 'D', 'G'):
         for order in OC.GIVE_ORDERS:
             expect[f'gv-{script}-{order}'] = give_counts[script][order]
+    prons = OC.pronoun_places()
+    pron_counts = {script: {role: {place: 0 for place in OC.PRON_PLACES} for role in OC.PRON_ROLES} for script in ('H', 'D', 'G')}
+    for row in prons:
+        pron_counts[row['script']][row['role']][row['place']] += 1
+    for script in ('H', 'D', 'G'):
+        for role in OC.PRON_ROLES:
+            for place in OC.PRON_PLACES:
+                expect[f'prn-{script}-{role}-{place}'] = pron_counts[script][role][place]
+    dat_after = [row for row in prons if row['role'] == 'dat' and row['place'] == 'after']
+    expect['gv-dat-after'] = len(dat_after)
     import page_frames as PF
     give_kind = Counter(row[3] for row in PF.give_uses())
     for key in ('transfer', 'cause', 'open'):
@@ -1018,6 +1028,27 @@ def check_order(errors):
         total = sum(give_counts[script].values())
         if order_sum != total:
             fail(errors, 'order.html', f'{script} theme and recipient rows sum to {order_sum}, give clauses are {total}')
+        for role in OC.PRON_ROLES:
+            got = 0
+            for place in OC.PRON_PLACES:
+                cell = found.get(f'prn-{script}-{role}-{place}')
+                if cell is None or len(cell) != 1:
+                    fail(errors, 'order.html', f'{script} {role} {place} pronoun count is missing')
+                    got = None
+                    break
+                got += next(iter(cell))
+            if got is not None and got != sum(pron_counts[script][role].values()):
+                fail(errors, 'order.html', f'{script} {role} pronoun rows sum to {got}')
+    rt = [row for row in give if row['order'] == 'RT']
+    rt_key = {(row['section'], row['script'], row['verb']) for row in rt}
+    if not rt or any((row['section'], row['script'], row['verb']) in rt_key for row in dat_after):
+        fail(errors, 'order.html', 'a recipient-then-theme clause is a dative pronoun after a noun')
+    if any((row['recip'] not in ('n',) and 'αὐτ' not in row['recip'] and 'αὑτ' not in row['recip']) or not row['theme'] for row in rt):
+        fail(errors, 'order.html', 'a recipient-then-theme clause is not a pronoun before a noun')
+    if '代名詞の位置と揃う' not in page or 'follows the place of the pronoun' not in page:
+        fail(errors, 'order.html', 'the giving section does not say the recipient-first order follows pronoun placement')
+    if 'HYPOTHESIS' not in page:
+        fail(errors, 'order.html', 'pronoun placement is not marked HYPOTHESIS')
     demotic_sv = [row for row in data['rows'] if row['script'] == 'D' and row['pattern'] == 'SV']
     if demotic_sv:
         fail(errors, 'order.html', 'a Demotic subject-then-verb clause remains')

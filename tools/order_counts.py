@@ -605,6 +605,138 @@ def compute():
     }
 
 
+PRON_ROLES = ('subj', 'obj', 'dat')
+PRON_PLACES = ('before', 'after', 'alone')
+
+
+def _verb_token(tok, script):
+    """A verb form that can take a post-verbal pronoun. An adjective stative does not."""
+    if _adj_stat(tok):
+        return False
+    gloss = tok['gloss']
+    if finite(tok, script):
+        return True
+    if any(mark in gloss for mark in ('INF', 'PTCP', 'IMP')):
+        return True
+    return 'RES' in gloss
+
+
+def _personal_suffix(tok, script):
+    return _suffix(tok, script) and tok['gloss'] not in ('-IMPRS',)
+
+
+def _dependent(tok, script):
+    """The dependent pronoun, not a noun that is spelled like one."""
+    if script == 'D' and tok['gloss'] == 'OBJ' and tok['form'] in ('st', 'sw', 'sj', 'sy'):
+        return True
+    if script == 'H' and (tok['gloss'] in ('DEP', 'OBJ') or tok['gloss'].startswith('DEP')):
+        return True
+    return False
+
+
+def _dative_marker(tok):
+    gloss = tok['gloss']
+    return gloss in ('RCPT', 'DAT', 'BEN', 'RCPT=', 'BEN=') or gloss.startswith(('BEN', 'RCPT', 'DAT'))
+
+
+def _full_noun(tok, script):
+    if _personal_suffix(tok, script) or _dependent(tok, script):
+        return False
+    if script == 'G':
+        return tok['gloss'].split('.')[0] in ('N', 'NAME')
+    return _nominal(tok, script)
+
+
+def _prep_phrase(tok, script):
+    if script == 'G':
+        return tok['gloss'] == 'PREP'
+    return _prep(tok, script)
+
+
+def _greek_argument(tok):
+    """An unstressed or αὐτ- pronoun in nominative, accusative, or dative, not after a preposition."""
+    gloss = tok['gloss']
+    if not gloss.startswith('PRON'):
+        return None
+    form = tok['form']
+    bare = ''.join(ch for ch in unicodedata.normalize('NFD', form) if not unicodedata.combining(ch))
+    enclitic = bare in {'με', 'μου', 'μοι', 'σε', 'σου', 'σοι', 'μιν', 'ἑ', 'οἱ', 'νιν', 'σφε', 'σφι'}
+    autos = 'αὐτ' in form or 'αὑτ' in form or bare.startswith(('αυτ', 'αὑτ'))
+    if not enclitic and not autos:
+        return None
+    parts = set(gloss.split('.'))
+    if 'DAT' in parts:
+        return 'dat'
+    if 'ACC' in parts and 'NOM' not in parts:
+        return 'obj'
+    if 'NOM' in parts and 'ACC' not in parts:
+        return 'subj'
+    return None
+
+
+def _pronoun_place(indices, pronoun):
+    if not indices:
+        return 'alone'
+    if all(index > pronoun for index in indices):
+        return 'before'
+    return 'after'
+
+
+def pronoun_places():
+    """Post-verbal subject, object, and dative pronouns against later nouns and phrases.
+
+    A suffix on the finite verb is the subject. A suffix on the infinitive is the
+    object. A dependent pronoun is the object. n, or a word glossed as dative or
+    recipient, plus a suffix is the dative. Greek role is the case of an αὐτ- form
+    or an enclitic personal pronoun that does not stand after a preposition.
+    """
+    IL.build.cache_clear()
+    data = IL.build()
+    found = []
+    groups = []
+    for section, block in data.items():
+        groups.append(('H', section, [block['H']]))
+        groups.append(('D', section, block['D']))
+        groups.append(('G', section, [block['G']] if block['G'] else []))
+    for script, section, sentences in groups:
+        for tokens in sentences:
+            if not tokens:
+                continue
+            verbs = [i for i, tok in enumerate(tokens) if _verb_token(tok, script)]
+            for n, verb in enumerate(verbs):
+                stop = verbs[n + 1] if n + 1 < len(verbs) else len(tokens)
+                for index in range(verb + 1, stop):
+                    tok = tokens[index]
+                    role = None
+                    own_prep = None
+                    if script == 'G':
+                        if _governed(tokens, index, script):
+                            continue
+                        role = _greek_argument(tok)
+                    elif _personal_suffix(tok, script) and index > 0 and _dative_marker(tokens[index - 1]):
+                        role = 'dat'
+                        own_prep = index - 1
+                    elif _personal_suffix(tok, script) and index > 0 and _verb_token(tokens[index - 1], script):
+                        role = 'obj' if 'INF' in tokens[index - 1]['gloss'] else 'subj'
+                    elif _dependent(tok, script):
+                        role = 'obj'
+                    if role is None:
+                        continue
+                    anchors = [
+                        other for other in range(verb + 1, stop)
+                        if other != own_prep and (_full_noun(tokens[other], script) or _prep_phrase(tokens[other], script))
+                    ]
+                    found.append({
+                        'section': section,
+                        'script': script,
+                        'verb': tokens[verb]['form'],
+                        'pron': tok['form'],
+                        'role': role,
+                        'place': _pronoun_place(anchors, index),
+                    })
+    return found
+
+
 def reconcile(counts, rows):
     """Finite clauses plus non-finite clauses, which must equal the clause total."""
     out = {}

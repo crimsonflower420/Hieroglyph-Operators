@@ -100,7 +100,8 @@ def pages(bi):
         cells = ''.join('<td class="num">' + _n(f'{key}-{script}', extra[script][key]) + '</td>' for script, _a, _b in SCRIPTS)
         drows += '<tr><td>' + bi(ja, en) + '</td>' + cells + '</tr>'
     body += '<div class="table-scroll"><table><tr><th>' + bi('句', 'phrase') + '</th>' + dhead + '</tr>' + drows + '</table></div>'
-    body += _giving(bi, OC.give_clauses())
+    body += _pronouns(bi, OC.pronoun_places())
+    body += _giving(bi, OC.give_clauses(), OC.pronoun_places())
 
     body += '<h2>' + bi('三つの文字を並べる', 'The three scripts side by side') + '</h2>'
     body += '<p>' + bi(
@@ -203,7 +204,50 @@ def _reconcile(bi, recon):
     return body
 
 
-def _giving(bi, clauses):
+def _pronouns(bi, rows):
+    from collections import Counter
+    body = '<h2>' + bi('代名詞は名詞より前か', 'Pronouns before nouns?') + '</h2>'
+    body += '<p>' + bi(
+        '数は、動詞のうしろの代名詞である。役割は主語、目的語、与格の三つである。ヒエログリフとデモティックでは、定動詞の直後の接尾を主語とし、不定詞の直後の接尾を目的語とし、依存代名詞を目的語とする。与格は、n または受け手とグロスされた語の直後の接尾である。名詞についた接尾と、与格以外の前置詞のうしろの接尾は、この三つに入れない。ギリシア語では、前置詞のうしろにない αὐτ- の形を、格で主語、目的語、与格に分ける。後倚の人称代名詞は、この本文にはない。τε は後倚の小辞であり、代名詞には数えない。',
+        'The count is the pronouns written after a verb. The roles are subject, object, and dative. In hieroglyphic and Demotic the suffix straight after a finite verb is the subject, the suffix straight after an infinitive is the object, and a dependent pronoun is the object. The dative is the suffix straight after n, or after a word glossed as the recipient. A suffix on a noun, and a suffix after a preposition other than that dative, are not in these three roles. In Greek an αὐτ- form that does not stand after a preposition is subject, object, or dative by its case. No enclitic personal pronoun is written in this text. τε is an enclitic particle and is not counted as a pronoun.') + '</p>'
+    body += '<p>' + bi(
+        '各代名詞を、同じ動詞のうしろにある名詞と前置詞句と比べる。それらがすべて代名詞よりうしろなら前、一つでも前にあればうしろ、名詞も句もなければ比べる相手がない。Allen では、語尾活用の接尾は動詞に付き主語となり、依存代名詞は動詞のうしろの目的語となり、与格は n と接尾である。Loprieno も、接尾と依存代名詞を、より長い名詞の前に置く。このプトレマイオスのヒエログリフとデモティックへの適用は HYPOTHESIS である。ギリシア語では、Wackernagel の法則は無強勢の語を節の二番目に置く。短い語が長い名詞より前に立つ、という読みもある。この本文の αὐτ- への適用は HYPOTHESIS である。',
+        'Each pronoun is set against the nouns and prepositional phrases after the same verb. It counts as before when those all stand after it, as after when even one stands before it, and as having nothing to compare when there is no noun and no phrase. In Allen the suffix of the suffix conjugation stands on the verb and is the subject, a dependent pronoun is the object after the verb, and the dative is n plus a suffix. Loprieno also places the suffix and the dependent pronoun before a fuller noun. Applying that to these Ptolemaic hieroglyphs and to this Demotic is HYPOTHESIS. In Greek, Wackernagel’s law puts an unstressed word in second position in the clause. Another reading puts the short word before the longer noun. Applying either to the αὐτ- forms in this text is HYPOTHESIS.') + '</p>'
+    counts = {script: Counter() for script, _a, _b in SCRIPTS}
+    for row in rows:
+        counts[row['script']][(row['role'], row['place'])] += 1
+    roles = (
+        ('subj', '主語', 'subject'),
+        ('obj', '目的語', 'object'),
+        ('dat', '与格', 'dative'),
+    )
+    places = (
+        ('before', '名詞と句より前', 'before the noun and the phrase'),
+        ('after', '名詞か句のうしろ', 'after a noun or a phrase'),
+        ('alone', '比べる名詞も句もない', 'no noun or phrase to compare'),
+    )
+    body += '<div class="table-scroll"><table><tr><th>' + bi('役割', 'role') + '</th><th>' + bi('位置', 'place') + '</th>'
+    body += ''.join('<th class="num">' + bi(ja, en) + '</th>' for _s, ja, en in SCRIPTS) + '</tr>'
+    for role, role_ja, role_en in roles:
+        for place, place_ja, place_en in places:
+            cells = ''.join(
+                '<td class="num">' + _n(f'prn-{script}-{role}-{place}', counts[script][(role, place)]) + '</td>'
+                for script, _a, _b in SCRIPTS)
+            body += '<tr><td>' + bi(role_ja, role_en) + '</td><td>' + bi(place_ja, place_en) + '</td>' + cells + '</tr>'
+    body += '</table></div>'
+    body += '<ul>'
+    labels = {key: (ja, en) for key, ja, en in roles}
+    places_l = {key: (ja, en) for key, ja, en in places}
+    for row in rows:
+        script = {'H': bi('ヒエログリフ', 'hieroglyphic'), 'D': bi('デモティック', 'Demotic'), 'G': bi('ギリシア語', 'Greek')}[row['script']]
+        body += '<li>' + _link(row['section']) + ' ' + script + ' <span class="mono">' + html.escape(row['verb']) + ' ' + html.escape(row['pron']) + '</span> '
+        body += bi(labels[row['role']][0], labels[row['role']][1]) + ' '
+        body += bi(places_l[row['place']][0], places_l[row['place']][1]) + '</li>'
+    body += '</ul>'
+    return body
+
+
+def _giving(bi, clauses, prons):
     from collections import Counter
     body = '<h2>' + bi('与える、と題目と受け手', 'Giving, and the theme and the recipient') + '</h2>'
     body += '<p>' + bi(
@@ -221,6 +265,15 @@ def _giving(bi, clauses):
             for script, _a, _b in SCRIPTS)
         body += '<tr><td>' + bi(ja, en) + '</td>' + cells + '</tr>'
     body += '</table></div>'
+    after = [row for row in prons if row['role'] == 'dat' and row['place'] == 'after']
+    rt = [row for row in clauses if row['order'] == 'RT']
+    rt_key = {(row['section'], row['script'], row['verb']) for row in rt}
+    outside = [row for row in after if (row['section'], row['script'], row['verb']) not in rt_key]
+    if len(rt) and len(outside) == len(after) and all(row['recip'] in ('n',) or 'αὐτ' in row['recip'] or 'αὑτ' in row['recip'] for row in rt) and all(row['theme'] for row in rt):
+        body += '<p>' + bi(
+            '受け手が先の clause では、受け手は代名詞であり、題目は名詞である。与格の代名詞が名詞か前置詞句のうしろに立つのは %s であり、その clause は受け手が先の clause には入らない。受け手が先の順は、代名詞の位置と揃う。' % _n('gv-dat-after', len(after)),
+            'In the recipient-then-theme clauses the recipient is a pronoun and the theme is a noun. The dative pronouns that stand after a noun or a prepositional phrase are %s, and that clause is not one of the recipient-then-theme clauses. The recipient-first order follows the place of the pronoun.' % _n('gv-dat-after', len(after)),
+        ) + '</p>'
     body += '<ul>'
     for row in clauses:
         script = {'H': bi('ヒエログリフ', 'hieroglyphic'), 'D': bi('デモティック', 'Demotic'), 'G': bi('ギリシア語', 'Greek')}[row['script']]
