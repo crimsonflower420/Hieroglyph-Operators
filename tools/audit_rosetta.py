@@ -913,6 +913,10 @@ def check_order(errors):
     for sec, cell in bag.items():
         for script, number in cell.items():
             expect[f'only-{sec}-{script}'] = number
+    for script, cell in data['recon'].items():
+        expect[f'fin-{script}'] = cell['fin']
+        expect[f'nonfin-{script}'] = cell['nonfin']
+        expect[f'all-{script}'] = cell['all']
     found = {}
     for key, value in re.findall(r'data-k="([^"]+)">(\d+)<', page):
         found.setdefault(key, set()).add(int(value))
@@ -922,6 +926,24 @@ def check_order(errors):
     for key in found:
         if key not in expect:
             fail(errors, 'order.html', f'extra count {key}')
+    recon = data['recon']
+    for script in ('H', 'D', 'G'):
+        cell = recon[script]
+        if cell['fin'] + cell['nonfin'] != cell['all']:
+            fail(errors, 'order.html', f'{script} finite {cell["fin"]} plus non-finite {cell["nonfin"]} is not the clause total {cell["all"]}')
+        shown = [found.get(f'{key}-{script}') for key in ('fin', 'nonfin', 'all')]
+        if any(item is None or len(item) != 1 for item in shown):
+            fail(errors, 'order.html', f'{script} reconciliation is missing')
+            continue
+        numbers = [next(iter(item)) for item in shown]
+        if numbers[0] + numbers[1] != numbers[2]:
+            fail(errors, 'order.html', f'{script} reconciliation on the page does not sum')
+    demotic_sv = [row for row in data['rows'] if row['script'] == 'D' and row['pattern'] == 'SV']
+    if demotic_sv:
+        fail(errors, 'order.html', 'a Demotic subject-then-verb clause remains')
+    conjunctive = [row for row in data['rows'] if row['pattern'] == 'cnj']
+    if len(conjunctive) != 1 or conjunctive[0]['section'] != 'section-45' or conjunctive[0]['verb'] != 'ḫpr' or conjunctive[0]['subj'] != 'sḫnt':
+        fail(errors, 'order.html', 'the Demotic conjunctive is not §45 ḫpr sḫnt')
     if 'sentence level' in page.lower():
         fail(errors, 'order.html', 'contains "sentence level"')
 
