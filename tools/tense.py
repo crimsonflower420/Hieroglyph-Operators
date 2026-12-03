@@ -14,7 +14,7 @@ H_FORMS = ('sdmf', 'sdmnf', 'sdmw', 'sdmtw', 'stative', 'inf', 'ptcp', 'imp')
 # Demotic form names. A second tense is not separated: j.jr is glossed as a participle.
 # perfect is only Simpson's ḏy=f sḏm / jr=f sḏm. A bare verb whose gloss names no
 # tense is unmarked, not that perfect.
-D_FORMS = ('perfect', 'unmarked', 'conjunctive', 'inf', 'fp', 'ptcp')
+D_FORMS = ('perfect', 'sdmf', 'unmarked', 'conjunctive', 'inf', 'infprep', 'fp', 'ptcp', 'rel', 'circ')
 # Greek tense-aspect stems.
 G_STEMS = ('prs', 'aor', 'pf', 'fut')
 G_MOODS = ('IND', 'SBJV', 'OPT', 'IMP', 'INF', 'PTCP')
@@ -31,11 +31,15 @@ H_LABEL = {
 }
 D_LABEL = {
     'perfect': ('完了', 'perfect'),
+    'sdmf': ('接尾の完了', 'suffix perfect'),
     'unmarked': ('時制なし', 'no tense in the gloss'),
     'conjunctive': ('接続法', 'conjunctive'),
     'inf': ('不定詞', 'infinitive'),
+    'infprep': ('前置詞の不定詞', 'infinitive after a preposition'),
     'fp': ('第一現在', 'First Present'),
     'ptcp': ('分詞の綴り', 'participle'),
+    'rel': ('関係', 'relative'),
+    'circ': ('状況', 'circumstantial'),
 }
 G_LABEL = {
     'prs': ('現在', 'present'),
@@ -209,6 +213,55 @@ def _periphrastic(tokens):
     return aux, lex
 
 
+def _prep(tok):
+    return tok['gloss'] == 'PREP' or tok['gloss'].startswith('PREP')
+
+
+def _rel_gloss(tok):
+    return tok['gloss'] == 'REL' or tok['gloss'].startswith('REL')
+
+
+def _circ_gloss(tok):
+    return tok['gloss'] == 'CIRC'
+
+
+def _certain_form(tokens, i):
+    """Simpson's form read off the spelling around a verb whose gloss names no tense.
+
+    Returns (label, notes). label is None when the spelling does not decide.
+    """
+    tok = tokens[i]
+    prev = tokens[i - 1] if i else None
+    prev2 = tokens[i - 2] if i >= 2 else None
+    nxt = tokens[i + 1] if i + 1 < len(tokens) else None
+    if prev is not None and _prep(prev):
+        return 'infprep', ()
+    if prev is not None and _rel_gloss(prev) and 'CIRC' not in prev['gloss']:
+        return 'rel', ()
+    if prev is not None and _suffix_pronoun(prev) and prev2 is not None and _rel_gloss(prev2):
+        return 'rel', ()
+    if prev is not None and _suffix_pronoun(prev) and prev2 is not None and _circ_gloss(prev2):
+        return 'circ', ()
+    if nxt is not None and _suffix_pronoun(nxt):
+        blocked = prev is not None and (
+            _prep(prev) or _rel_gloss(prev) or _circ_gloss(prev) or prev['gloss'] in ('CNJ', 'INF')
+            or 'PTCP' in prev['gloss'] or 'INF' in prev['gloss'])
+        # A relative converter a few words back leaves the suffix conjugation ambiguous.
+        if any(_rel_gloss(earlier) for earlier in tokens[max(0, i - 4):i]):
+            blocked = True
+        if not blocked:
+            return 'sdmf', ('sdmf',)
+    # Looked at, and the spelling does not decide.
+    why = []
+    if prev is not None and prev['gloss'] == 'do\\PTCP':
+        why.append('after-jjr')
+    elif i > 0 and 'INF' in tokens[i - 1]['gloss']:
+        why.append('after-inf')
+    else:
+        why.append('form-open')
+    return None, tuple(why)
+
+
 def _d_verbs(tokens):
     conj = _conjunctive_indexes(tokens)
     fp = _fp_indexes(tokens)
@@ -245,12 +298,13 @@ def _d_verbs(tokens):
             nouns.append(tok['form'])
             continue
         elif _head(gloss) in _D_HEAD and 'PTCP' not in gloss and '=' not in gloss.split('\\')[0]:
-            # The gloss names no tense. That is not Simpson's ḏy=f sḏm / jr=f sḏm.
-            label = 'unmarked'
-            if _head(gloss) not in _D_SURE:
-                notes.append('gloss-unsure')
-            if i > 0 and 'INF' in tokens[i - 1]['gloss']:
-                notes.append('after-inf')
+            # The gloss names no tense. A certain spelling is taken out of that residue.
+            label, extra = _certain_form(tokens, i)
+            notes.extend(extra)
+            if label is None:
+                label = 'unmarked'
+                if _head(gloss) not in _D_SURE:
+                    notes.append('gloss-unsure')
         if label is None:
             continue
         out.append({'form': tok['form'], 'label': label, 'notes': tuple(notes), 'index': i})
@@ -512,6 +566,7 @@ def counts(data=None):
     out['peri'] = sum(1 for _s, _sc, _f, _l, note in data['notes'] if note == 'periphrastic')
     out['d-noun'] = sum(len(row.get('D_noun') or []) for row in data['sections'])
     out['d-was'] = 43
+    out['d-bare'] = 36
     out['vp'] = len(data['pairs'])
     out['vp-h'] = sum(1 for pair in data['pairs'] if pair['side'] == 'H')
     out['vp-d'] = sum(1 for pair in data['pairs'] if pair['side'] == 'D')
@@ -533,6 +588,7 @@ def counts(data=None):
     out['one-d-cnj-prs'] = sum(1 for row in one_d if row['D'] == 'conjunctive' and row['G'] == 'prs')
     out['one-d-cnj-aor'] = sum(1 for row in one_d if row['D'] == 'conjunctive' and row['G'] == 'aor')
     out['one-d-un-aor'] = sum(1 for row in one_d if row.get('D') == 'unmarked' and row['G'] == 'aor')
+    out['one-d-sdmf-aor'] = sum(1 for row in one_d if row.get('D') == 'sdmf' and row['G'] == 'aor')
     out['aligned'] = sum(1 for row in data['sections'] if row['H'] and row['G'])
     out['aligned-d'] = sum(1 for row in data['sections'] if row['D'] and row['G'])
     return out

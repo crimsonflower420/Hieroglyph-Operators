@@ -1197,9 +1197,12 @@ def check_tense(errors):
         fail(errors, 'tense.html', 'Greek stems do not sum to the verbs that have a stem')
     if exp['one-h-inf-prs'] + exp['one-h-sdmf-aor'] != exp['one-h']:
         fail(errors, 'tense.html', 'the one-form hieroglyphic sections are not the stated pairs')
-    if exp['one-d-pf-aor'] + exp['one-d-cnj-prs'] + exp['one-d-cnj-aor'] + exp['one-d-un-aor'] != exp['one-d']:
+    if exp['one-d-pf-aor'] + exp['one-d-cnj-prs'] + exp['one-d-cnj-aor'] + exp['one-d-un-aor'] + exp['one-d-sdmf-aor'] != exp['one-d']:
         fail(errors, 'tense.html', 'the one-form Demotic sections are not the stated pairs')
-    if exp['d-perfect'] + exp['d-unmarked'] + exp['peri'] + exp['d-noun'] != exp['d-was']:
+    identified = exp['d-sdmf'] + exp['d-infprep'] + exp['d-rel'] + exp['d-circ']
+    if exp['d-unmarked'] + identified != exp['d-bare']:
+        fail(errors, 'tense.html', 'the verbs with no tense in the gloss were not all kept or identified')
+    if exp['d-perfect'] + identified + exp['d-unmarked'] + exp['peri'] + exp['d-noun'] != exp['d-was']:
         fail(errors, 'tense.html', 'the old Demotic perfect does not split into the new forms')
     if exp['vp-h'] + exp['vp-d'] != exp['vp']:
         fail(errors, 'tense.html', 'verb pairs do not sum')
