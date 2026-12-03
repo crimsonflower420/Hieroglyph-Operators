@@ -513,6 +513,7 @@ ROSETTA = [
     ('/', 'ロゼッタ', 'Rosetta', 'home'),
     ('/guide', '手引き', 'Guide', 'guide'),
     ('/findings', '所見', 'Findings', 'findings'),
+    ('/order', '順', 'Order', 'order'),
     ('/#path', '読み方', 'How to read', 'path'),
     ('/read/section-37', '節', 'A section', 'read'),
     ('/layers', '方形と語', 'Blocks and words', 'layers'),
@@ -577,6 +578,10 @@ import page_voice as PVOICE
 (site / 'voice.html').write_text(
     page('voice', '受動と中動', 'Passive and middle',
          PG.link_terms(PVOICE.pages(bi)), ROSETTA),
+    encoding='utf8')
+import page_order as PORDER
+(site / 'order.html').write_text(
+    page('order', '順', 'Order', PG.link_terms(PORDER.pages(bi)), ROSETTA),
     encoding='utf8')
 import page_findings as PFIND
 (site / 'findings.html').write_text(

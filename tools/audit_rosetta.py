@@ -145,7 +145,7 @@ def egy_index(align, pilot, dem, grk):
 
 def page_list():
     found = sorted((SITE / 'read').glob('*.html'))
-    for name in ('morphosyntax.html', 'lexical.html', 'frames.html', 'causatives.html', 'voice.html', 'layers.html', 'guide.html', 'findings.html'):
+    for name in ('morphosyntax.html', 'lexical.html', 'frames.html', 'causatives.html', 'voice.html', 'layers.html', 'guide.html', 'findings.html', 'order.html'):
         found.append(SITE / name)
     return found
 
@@ -879,6 +879,44 @@ def check_interlinear(errors):
                 fail(errors, sec, 'German translation is copied onto the page')
 
 
+def check_order(errors):
+    """Every order count on /order matches a fresh count of the interlinear."""
+    import order_counts as OC
+    path = SITE / 'order.html'
+    if not path.exists():
+        fail(errors, 'order.html', 'page is missing')
+        return
+    page = path.read_text(encoding='utf8')
+    data = OC.compute()
+    expect = {}
+    for script in ('H', 'D', 'G'):
+        for name, number in data['counts'][script].items():
+            expect[f'ord-{script}-{name}'] = number
+            expect[f'ord-{script}-{name}-rest'] = data['rest'][script][name]
+        for key in ('dat_after', 'dat_before', 'adv_after', 'adv_before'):
+            expect[f'{key}-{script}'] = data['extra'][script][key]
+    bag = {}
+    for row in data['rows']:
+        if row['pattern'] != 'V':
+            continue
+        bag.setdefault(row['section'], {'H': 0, 'D': 0, 'G': 0})
+        bag[row['section']][row['script']] += 1
+    for sec, cell in bag.items():
+        for script, number in cell.items():
+            expect[f'only-{sec}-{script}'] = number
+    found = {}
+    for key, value in re.findall(r'data-k="([^"]+)">(\d+)<', page):
+        found.setdefault(key, set()).add(int(value))
+    for key, value in expect.items():
+        if found.get(key) != {value}:
+            fail(errors, 'order.html', f'{key} is {found.get(key)}, count is {value}')
+    for key in found:
+        if key not in expect:
+            fail(errors, 'order.html', f'extra count {key}')
+    if 'sentence level' in page.lower():
+        fail(errors, 'order.html', 'contains "sentence level"')
+
+
 def check_licence(errors):
     html = (SITE / 'licences.html').read_text(encoding='utf8')
     if '監査' not in html or 'Audit' not in html:
@@ -913,6 +951,7 @@ def main():
     check_voice(align, dem, grk, errors)
     check_findings(errors)
     check_interlinear(errors)
+    check_order(errors)
     check_licence(errors)
     if errors:
         print(f'{len(errors)} mismatch(es):')
