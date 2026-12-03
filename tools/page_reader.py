@@ -193,13 +193,22 @@ def _body(bi, sec, prev, nxt, words, layouts, dem_sents, greek, forms, names):
         g_html += GL.section_html(bi, sec)
     else:
         g_html = '<p>' + bi('この節には、分かれたギリシア語の節がない。', 'This section has no Greek clause of its own.') + '</p>'
+    import suffix_role as SR
+    unlike = {(row['section'], row['form']) for row in SR.report()['unlike']}
+    cell = SR.report()['per'].get(sec, {'before': len(forms), 'after': len(forms)})
+    kept = [p for p in forms if (sec, p['form']) not in unlike]
     pairs = ''
-    for p in forms:
+    for p in kept:
         pairs += '<li>form-matched · HYPOTHESIS · ' + html.escape(p['hieroglyphic']['lemma']) + ' · ' + html.escape(p['demotic']['lemma']) + '</li>'
     for p in names:
         pairs += '<li>name-matched · HYPOTHESIS · ' + html.escape(p['greek']) + ' · ' + html.escape(p['hieroglyphic']['lemma']) + '</li>'
     if not pairs:
         pairs = '<li>' + bi('この節の form-matched と name-matched はない。', 'This section has no form-matched or name-matched pair.') + '</li>'
+    pair_note = ''
+    if cell['before'] != cell['after']:
+        pair_note = '<p>' + bi(
+            'この節の form-matched は、接尾の役割が違う組を外す前は <span data-k="form-sec-before">' + str(cell['before']) + '</span>、外したあとは <span data-k="form-sec-after">' + str(cell['after']) + '</span> である。線も一覧も、外したあとの組だけを使う。',
+            'On this section there are <span data-k="form-sec-before">' + str(cell['before']) + '</span> form-matched pairs before unlike suffix roles are left out, and <span data-k="form-sec-after">' + str(cell['after']) + '</span> after. The lines and the list use only the pairs that remain.') + '</p>'
     import page_study as PS
     block = PS.reader_block(bi, sec)
     if block:
@@ -251,5 +260,5 @@ def _body(bi, sec, prev, nxt, words, layouts, dem_sents, greek, forms, names):
 <h2>{bi("ギリシア語", "Greek")}</h2>
 {g_html}
 <h2>{bi("見出しの対応", "Lemma pairs")}</h2>
-<ul>{pairs}</ul>
+{pair_note}<ul>{pairs}</ul>
 '''

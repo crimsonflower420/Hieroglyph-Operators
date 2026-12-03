@@ -862,9 +862,13 @@ def check_interlinear(errors):
                 used.add(pid)
                 if pid not in pair_ids:
                     fail(errors, sec, f'link {pid} is not a form-matched, name-matched, or frame pair')
-        for pid in pair_ids:
-            if pid not in used:
-                fail(errors, sec, f'pair {pid} is not drawn')
+        for pair in got['pairs']:
+            pid = pair['id']
+            if pair.get('same_role', True):
+                if pid not in used:
+                    fail(errors, sec, f'pair {pid} is not drawn')
+            elif pid in used:
+                fail(errors, sec, f'unlike suffix {pid} is still drawn')
         # A published translation is not copied into the paraphrase.
         align, _pilot, dem, _grk, _ogis = IL._load()
         unit = next(u for u in align['units'] if u['rsoSection'] == sec)
@@ -1163,6 +1167,75 @@ def check_links(errors):
                 fail(errors, path.name, f'link {href} has no id {frag}')
 
 
+def check_suffix_hosts(dem, errors):
+    """A form-matched suffix is drawn or listed only when both hosts give it the same role."""
+    import suffix_role as SR
+    rep = SR.report()
+    if rep['before'] != dem['counts']['formMatchedPairs']:
+        fail(errors, 'suffix', 'the citation-form total is not formMatchedPairs')
+    if rep['after'] != rep['before'] - rep['dropped'] or rep['dropped'] != len(rep['unlike']):
+        fail(errors, 'suffix', 'kept pairs are not the citation-form total minus unlike suffixes')
+    if any(row['hieroglyphic'] == row['demotic'] for row in rep['unlike']):
+        fail(errors, 'suffix', 'a kept-role suffix is listed as unlike')
+    unlike = {(row['section'], row['form']) for row in rep['unlike']}
+    listed = set()
+    for path in (SITE / 'read').glob('*.html'):
+        sec = section_of(path)
+        if not sec:
+            continue
+        html = path.read_text(encoding='utf8')
+        cell = rep['per'].get(sec, {'before': 0, 'after': 0})
+        if cell['before'] != cell['after']:
+            if html.count(f'data-k="form-sec-before">{cell["before"]}<') < 2:
+                fail(errors, path.name, 'the before count of form-matched pairs is missing')
+            if html.count(f'data-k="form-sec-after">{cell["after"]}<') < 2:
+                fail(errors, path.name, 'the after count of form-matched pairs is missing')
+        elif 'form-sec-before' in html:
+            fail(errors, path.name, 'a before/after note is on a section whose count did not change')
+        for m in re.finditer(r'<li>(.*?)</li>', html, re.S):
+            item = unescape(re.sub(r'<[^>]+>', '', m.group(1)))
+            parts = [p.strip() for p in item.split('·')]
+            if 'form-matched' not in item or len(parts) < 3:
+                continue
+            pair = (parts[-2], parts[-1])
+            listed.add((sec, pair))
+            hit = next((p for p in dem['formMatched']
+                        if p['section'] == sec and p['hieroglyphic']['lemma'] == pair[0]
+                        and p['demotic']['lemma'] == pair[1]), None)
+            if hit and (sec, hit['form']) in unlike:
+                fail(errors, path.name, f'unlike suffix {hit["form"]} is still listed')
+    for row in rep['unlike']:
+        hit = next((p for p in dem['formMatched'] if p['section'] == row['section'] and p['form'] == row['form']), None)
+        if hit and (row['section'], (hit['hieroglyphic']['lemma'], hit['demotic']['lemma'])) in listed:
+            fail(errors, row['section'], 'an unlike suffix is still in the lemma list')
+    for name in ('index.html', 'hieroglyphs/rosetta.html'):
+        page = (SITE / name).read_text(encoding='utf8')
+        if page.count(f'data-k="form-before">{rep["before"]}<') < 2:
+            fail(errors, name, 'the form-matched before count is missing')
+        if page.count(f'data-k="form-after">{rep["after"]}<') < 2:
+            fail(errors, name, 'the form-matched after count is missing')
+    home = (SITE / 'index.html').read_text(encoding='utf8')
+    for tr in re.findall(r'<tr>(.*?)</tr>', home, re.S):
+        sec_m = re.search(r'href="/read/([^"]+)"', tr)
+        num = re.search(r'form-matched (\d+)', tr)
+        if not sec_m or not num:
+            continue
+        after = rep['per'].get(sec_m.group(1), {}).get('after', 0)
+        if int(num.group(1)) != after:
+            fail(errors, 'index.html', f'{sec_m.group(1)} form-matched {num.group(1)} is not {after}')
+    ros = (SITE / 'hieroglyphs/rosetta.html').read_text(encoding='utf8')
+    shown = {}
+    for sec, body in re.findall(r'<tr data-sec="([^"]+)">(.*?)</tr>', ros, re.S):
+        num = re.search(r'class="num">(\d+)', body)
+        if num:
+            shown[sec] = int(num.group(1))
+    for sec, cell in rep['per'].items():
+        if shown.get(sec) != cell['after']:
+            fail(errors, 'rosetta.html', f'{sec} table is {shown.get(sec)}, kept pairs are {cell["after"]}')
+    if sum(cell['after'] for cell in rep['per'].values()) != rep['after']:
+        fail(errors, 'rosetta.html', 'the section counts do not sum to the kept total')
+
+
 def main():
     align, pilot, dem, grk = load()
     by_sec, all_forms, _ids = egy_index(align, pilot, dem, grk)
@@ -1189,6 +1262,7 @@ def main():
     check_interlinear(errors)
     check_order(errors)
     check_calque(errors)
+    check_suffix_hosts(dem, errors)
     check_licence(errors)
     check_links(errors)
     if errors:

@@ -760,6 +760,8 @@ def _pair_list(sec, hiero, dem_toks, greek, dem, grk):
         di = next((i for i, w in enumerate(dem_toks)
                    if stem(w['form']) == dwant or stem(w['form']).startswith(dwant)), None)
         take('form', f'form-{n}', hi, di, None)
+        if pairs and pairs[-1]['id'] == f'form-{n}':
+            pairs[-1]['form'] = p['form']
     for n, p in enumerate(p for p in grk['nameMatched'] if p['section'] == sec):
         pid = str(p['hieroglyphic']['id'])
         gwant = letters(p['greek'])
@@ -785,6 +787,11 @@ def _pair_list(sec, hiero, dem_toks, greek, dem, grk):
         ends = [(s, i) for s, i in located.items() if i is not None]
         if len({s for s, _i in ends}) >= 2:
             pairs.append({'id': f'frame-{key}', 'kind': 'frame', 'ends': ends})
+    import suffix_role as SR
+    tokens = {'H': hiero, 'D': dem_toks}
+    for pair in pairs:
+        ends = {script: index for script, index in pair['ends']}
+        pair['same_role'] = True if pair['kind'] != 'form' else SR.same_role(tokens, ends)
     return pairs
 
 
@@ -909,8 +916,9 @@ def html_for(bi, sec):
     if sec not in ACTIVE:
         return ''
     data = build()[sec]
+    drawn = [pair for pair in data['pairs'] if pair.get('same_role', True)]
     pair_of = {}
-    for pair in data['pairs']:
+    for pair in drawn:
         for script, index in pair['ends']:
             if script == 'D':
                 tok = [t for row in data['D'] for t in row][index]
@@ -925,8 +933,8 @@ def html_for(bi, sec):
         '<div class="wide il" id="interlinear">'
         + '<h2>' + bi('逐語', 'Word by word') + '</h2>'
         + '<p>' + bi(
-            f'この節の clause を、ある文字について、語の順にすべて書く。欠落は省かず、その場に置く。ヒエログリフは {counts[0]} 語、デモティックは {counts[1]} 語、ギリシア語は {counts[2]} 語である。ヒエログリフの上の記号は、その語の RSO の符号である。赤い字は版の角括弧の中、山括弧は版が足した字、波括弧は版が読まない字である。細い線は、form-matched か name-matched か、枠の行の最初の形だけを結ぶ。言い換えは、ここでの言い方であり、出版された訳ではない。',
-            f'Every word of this section’s clause, in each script that has one, in order. A lacuna is kept where it stands. Hieroglyphic {counts[0]} words, Demotic {counts[1]} words, Greek {counts[2]} words. The signs above a hieroglyphic word are its RSO codes. Red letters stand inside the edition’s square brackets, angle brackets are letters the edition adds, and curly brackets are letters the edition does not read. A thin line joins only a form-matched pair, a name-matched pair, or the first form of a frame row. The paraphrase is the wording written here, and not a published translation.')
+            f'この節の clause を、ある文字について、語の順にすべて書く。欠落は省かず、その場に置く。ヒエログリフは {counts[0]} 語、デモティックは {counts[1]} 語、ギリシア語は {counts[2]} 語である。ヒエログリフの上の記号は、その語の RSO の符号である。赤い字は版の角括弧の中、山括弧は版が足した字、波括弧は版が読まない字である。細い線は、form-matched と name-matched と、枠の行の最初の形を結ぶ。form-matched の接尾は、付く語の役割が両側で同じときだけ結ぶ。言い換えは、ここでの言い方であり、出版された訳ではない。',
+            f'Every word of this section’s clause, in each script that has one, in order. A lacuna is kept where it stands. Hieroglyphic {counts[0]} words, Demotic {counts[1]} words, Greek {counts[2]} words. The signs above a hieroglyphic word are its RSO codes. Red letters stand inside the edition’s square brackets, angle brackets are letters the edition adds, and curly brackets are letters the edition does not read. A thin line joins a form-matched pair, a name-matched pair, or the first form of a frame row. A form-matched suffix is joined only when both hosts give it the same role. The paraphrase is the wording written here, and not a published translation.')
         + '</p>'
     )
     if lines:
@@ -948,9 +956,9 @@ def html_for(bi, sec):
         flat.extend(row)
     if data['G']:
         body += _row('ギリシア語', 'Greek', bi, data['G'], pair_of)
-    if data['pairs']:
+    if drawn:
         items = []
-        for pair in data['pairs']:
+        for pair in drawn:
             bits = []
             for script, index in pair['ends']:
                 tok = (data['H'] if script == 'H' else flat if script == 'D' else data['G'])[index]

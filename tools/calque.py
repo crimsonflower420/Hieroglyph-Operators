@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import interlinear as IL
 import order_counts as OC
+import suffix_role as SR
 
 KINDS = ('both', 'demotic', 'greek', 'own')
 
@@ -51,37 +52,6 @@ def _role(tokens, index, script):
     if script == 'G' and OC._acc_noun(tok['gloss']) and not OC._governed(tokens, index, script):
         return 'O'
     return None
-
-
-def _host_role(tokens, index, script):
-    """The role of a suffix, read off the word it is written on."""
-    if index <= 0:
-        return 'loose'
-    host = tokens[index - 1]
-    gloss = host['gloss']
-    if OC._dative_marker(host):
-        return 'dative'
-    if host['form'] == 'mtw' or gloss in ('CNJ', 'COORD'):
-        return 'conjunctive'
-    if 'INF' in gloss:
-        return 'infinitive'
-    if OC.finite(host, script) or any(mark in gloss for mark in ('PTCP', 'SBJV', 'IPFV', 'PFV', 'IMP')):
-        return 'verb'
-    if gloss.startswith('POSS'):
-        return 'possessive'
-    if OC._prep(host, script) or gloss in ('under', 'ALL', 'to', 'PREP') or gloss.startswith(('in=', 'to=', 'on=')):
-        return 'preposition'
-    return 'noun'
-
-
-def _suffix_same_role(tokens, ends):
-    """A form-matched suffix counts only when both hosts give it the same role."""
-    h = tokens['H'][ends['H']]
-    if not (OC._personal_suffix(h, 'H') or h['form'].startswith('=')):
-        return True
-    if 'D' not in ends:
-        return True
-    return _host_role(tokens['H'], ends['H'], 'H') == _host_role(tokens['D'], ends['D'], 'D')
 
 
 # Predicates /lexical sets side by side as one event. Rows that page calls
@@ -280,7 +250,7 @@ def compute():
     def narrow_keep(_section, tokens, item):
         if item['kind'] != 'form' or 'D' not in item:
             return True
-        return _suffix_same_role(tokens, item)
+        return SR.same_role(tokens, item)
 
     raw = _run(data, raw_keep, lexical=False)
     narrow = _run(data, narrow_keep, lexical=False)
