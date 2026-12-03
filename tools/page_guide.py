@@ -244,8 +244,8 @@ enter 3SG.F</pre>
  "The phrase level is a noun phrase, a prepositional phrase, or a genitive group. In §37, m jb is a prepositional phrase. n(j) wꜥb.w is an indirect genitive.")}</p>
 <h3 id="clause">{bi("clause の層", "Clause level")}</h3>
 <p>{bi(
- "clause の層は、clause の種類と、そこに書かれている順である。§37 では語幹、接尾、前置詞の順である。二十八節の順は<a href=\"/order\">順</a>に数えてある。逐語は各節のページにあり、<a href=\"/read/section-37#interlinear\">§37 の逐語</a>から入る。記号の並びは clause の順ではない。このサイトに sentence という層はない。",
- "The clause level is the kind of clause, and the order written in it. In §37 the order is stem, suffix, preposition. The order across the twenty-eight sections is counted on <a href=\"/order\">Order</a>. The interlinear is on each section page, and the way in is the <a href=\"/read/section-37#interlinear\">§37 interlinear</a>. The order of the signs is not the order of a clause. This site has no layer called a sentence.")}</p>
+ "clause の層は、clause の種類と、そこに書かれている順である。§37 では語幹、接尾、前置詞の順である。二十八節の順は<a href=\"/order\">順</a>に数えてある。三つの文字で結ばれた語の順は<a href=\"/calque\">なぞり</a>にある。逐語は各節のページにあり、<a href=\"/read/section-37#interlinear\">§37 の逐語</a>から入る。記号の並びは clause の順ではない。このサイトに sentence という層はない。",
+ "The clause level is the kind of clause, and the order written in it. In §37 the order is stem, suffix, preposition. The order across the twenty-eight sections is counted on <a href=\"/order\">Order</a>. The order of the words linked across the three scripts is on <a href=\"/calque\">Calque</a>. The interlinear is on each section page, and the way in is the <a href=\"/read/section-37#interlinear\">§37 interlinear</a>. The order of the signs is not the order of a clause. This site has no layer called a sentence.")}</p>
 <h3 id="verb-initial">{bi("動詞が先の clause", "A verb-initial clause")}</h3>
 <p>{bi(
  "動詞が先の clause は、定動詞が主語と目的語より前に書いてある clause である。ヒエログリフとデモティックの定動詞のある clause は、この順である。数は<a href=\"/order\">順</a>にある。",
