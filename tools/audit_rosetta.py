@@ -961,6 +961,17 @@ def check_order(errors):
         expect[f'fin-{script}'] = cell['fin']
         expect[f'nonfin-{script}'] = cell['nonfin']
         expect[f'all-{script}'] = cell['all']
+    give = OC.give_clauses()
+    give_counts = {script: Counter() for script in ('H', 'D', 'G')}
+    for row in give:
+        give_counts[row['script']][row['order']] += 1
+    for script in ('H', 'D', 'G'):
+        for order in OC.GIVE_ORDERS:
+            expect[f'gv-{script}-{order}'] = give_counts[script][order]
+    import page_frames as PF
+    give_kind = Counter(row[3] for row in PF.give_uses())
+    for key in ('transfer', 'cause', 'open'):
+        expect[f'gkind-{key}'] = give_kind[key]
     found = {}
     for key, value in re.findall(r'data-k="([^"]+)">(\d+)<', page):
         found.setdefault(key, set()).add(int(value))
@@ -1000,6 +1011,13 @@ def check_order(errors):
         if was_sum + was_non != before['all']:
             fail(errors, 'order.html', f'{script} before column counts a clause in more than one row')
     _check_order_tables(errors, page, data)
+    if give_kind['transfer'] != 12 or give_kind['cause'] != 18:
+        fail(errors, 'order.html', f"frame giving is transfer {give_kind['transfer']}, causation {give_kind['cause']}")
+    for script in ('H', 'D', 'G'):
+        order_sum = _sum_rows(found, 'gv', script, OC.GIVE_ORDERS)
+        total = sum(give_counts[script].values())
+        if order_sum != total:
+            fail(errors, 'order.html', f'{script} theme and recipient rows sum to {order_sum}, give clauses are {total}')
     demotic_sv = [row for row in data['rows'] if row['script'] == 'D' and row['pattern'] == 'SV']
     if demotic_sv:
         fail(errors, 'order.html', 'a Demotic subject-then-verb clause remains')

@@ -206,6 +206,25 @@ def rows_of(key):
     return []
 
 
+def _give_weight(row):
+    script, section, forms = row[0], row[1], row[2]
+    if section == 'section-37' and 'dy.t' in forms:
+        return 6
+    if section == 'section-43' and 'dy.t' in forms:
+        return 2
+    if section == 'section-56' and script == 'D':
+        return 2
+    return 1
+
+
+def give_uses():
+    """One entry per giving use on /frames. §37 is six, §43 and §56 are two."""
+    out = []
+    for row in GIVE:
+        out.extend([row] * _give_weight(row))
+    return out
+
+
 def counts():
     out = {}
     for key, _ja, _en, rows in FRAMES:
@@ -222,19 +241,7 @@ def counts():
             'D': c['D'] + extra['D'],
         }
         out[key]['all'] = out[key]['G'] + out[key]['H'] + out[key]['D']
-    give_rows = rows_of('give')
-    # token weights
-    weight = {id(r): 1 for r in give_rows}
-    for r in give_rows:
-        if r[1] == 'section-37' and 'dy.t' in r[2]:
-            weight[id(r)] = 6
-        if r[1] == 'section-43' and 'dy.t' in r[2]:
-            weight[id(r)] = 2
-        if r[1] == 'section-56' and r[0] == 'D':
-            weight[id(r)] = 2
-    kind = Counter()
-    for r in give_rows:
-        kind[r[3]] += weight[id(r)]
+    kind = Counter(row[3] for row in give_uses())
     out['give_kind'] = dict(kind)
     return out
 

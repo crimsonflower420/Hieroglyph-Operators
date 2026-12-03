@@ -9,6 +9,7 @@ next preposition for Egyptian. A count that uses a restored word is marked.
 from __future__ import annotations
 
 import re
+import unicodedata
 
 import interlinear as IL
 import page_frames as PF
@@ -383,6 +384,160 @@ def _benef(tokens, index, script):
     if form == 'n' and index + 1 < len(tokens) and _suffix(tokens[index + 1], script):
         return True
     return False
+
+
+GIVE_ORDERS = ('RT', 'TR', 'T', 'R', 'N')
+
+
+def _give_verb(tok, script):
+    """Hieroglyphic rdj/dj, Demotic dj, and Greek δίδωμι. Birth and δωρέομαι are not these."""
+    gloss = tok['gloss']
+    if gloss.startswith('give') and not gloss.startswith('give_birth'):
+        return True
+    if script != 'G':
+        return False
+    bare = ''.join(ch for ch in unicodedata.normalize('NFD', tok['form']) if not unicodedata.combining(ch))
+    return bare.startswith(('διδ', 'δεδωκ', 'δωκ', 'δοθ', 'δουν', 'δωσ', 'διδω'))
+
+
+def _inner_verb(tok, script):
+    """A verb written after give, other than give itself.
+
+    A Greek participle can be the theme, so it does not end the stretch.
+    """
+    if _give_verb(tok, script):
+        return False
+    if script == 'G':
+        return finite(tok, script)
+    gloss = tok['gloss']
+    if any(mark in gloss for mark in ('INF', 'PTCP', 'SBJV', 'IMP', 'IPFV', 'PFV', 'ANT')):
+        return True
+    if finite(tok, script):
+        return True
+    head = gloss.split('\\')[0].split('=')[0].split(':')[0]
+    return head in D_VERBS or head in ('appear', 'complete', 'great', 'stand', 'recognize', 'be', 'slay', 'do', 'happen')
+
+
+def _dative_at(tokens, index, script):
+    """The dative n, or a Greek dative that is not an article and not after a preposition."""
+    tok = tokens[index]
+    gloss = tok['gloss']
+    if script == 'G':
+        parts = gloss.split('.')
+        if parts[0] in ('N', 'NAME', 'PRON', 'ADJ') and 'DAT' in parts and not _governed(tokens, index, script):
+            return True
+        return False
+    if gloss in ('RCPT', 'DAT', 'BEN') or gloss.startswith('BEN'):
+        return True
+    form = re.sub(r'[()⌈⌉\[\]]', '', tok['form'])
+    return form == 'n' and index + 1 < len(tokens) and _suffix(tokens[index + 1], script)
+
+
+def _theme_at(tokens, index, script):
+    """A bare noun, or a Greek accusative noun. An accusative participle counts when no noun does."""
+    tok = tokens[index]
+    gloss = tok['gloss']
+    if script == 'G':
+        if _governed(tokens, index, script):
+            return False
+        parts = gloss.split('.')
+        if 'ACC' not in parts or 'DAT' in parts:
+            return False
+        return parts[0] in ('N', 'NAME') or 'PTCP' in gloss
+    if _name(tok):
+        return True
+    if script == 'H':
+        return _noun_h(gloss)
+    if gloss.startswith(('DEF', 'PREP', 'REL', 'CNJ', 'POSS', 'CIRC', 'INDF', 'ORD', '3')):
+        return False
+    if any(mark in gloss for mark in ('INF', 'PTCP', 'SBJV')):
+        return False
+    if gloss in ('OBJ', 'PREP', 'DAT', 'RCPT', 'CIRC') or gloss.startswith('BEN'):
+        return False
+    head = gloss.split('\\')[0].split('=')[0].split(':')[0]
+    if head in D_VERBS or head in ('appear', 'complete', 'great', 'stand', 'happen', 'slay', 'do', 'be'):
+        return False
+    if _noun_d(gloss):
+        return True
+    return bool(re.fullmatch(r'[A-Za-z].*', gloss))
+
+
+def _skip_phrase(tokens, index, stop, script):
+    while index < stop and _article(tokens[index]):
+        index += 1
+    if index < stop and (_suffix(tokens[index], script) or _theme_at(tokens, index, script) or _name(tokens[index])):
+        index += 1
+    return index
+
+
+def _give_pair(tokens, verb, stop, script):
+    """Theme and recipient written after the verb, before another verb."""
+    index = verb + 1
+    if index < stop and _suffix(tokens[index], script) and tokens[index]['gloss'] != '-IMPRS':
+        index += 1
+    theme = recip = None
+    while index < stop:
+        if _inner_verb(tokens[index], script):
+            break
+        if _dative_at(tokens, index, script):
+            start = index
+            if script == 'G':
+                while start > verb and tokens[start - 1]['gloss'].startswith('ART'):
+                    start -= 1
+            if recip is None:
+                recip = start
+            index += 1
+            if script != 'G' and index < stop and _suffix(tokens[index], script):
+                index += 1
+            continue
+        if _prep(tokens[index], script) and not _dative_at(tokens, index, script):
+            break
+        if theme is None and _theme_at(tokens, index, script):
+            theme = index
+        index += 1
+    return theme, recip
+
+
+def _give_order(theme, recip):
+    if theme is None and recip is None:
+        return 'N'
+    if theme is None:
+        return 'R'
+    if recip is None:
+        return 'T'
+    if theme < recip:
+        return 'TR'
+    return 'RT'
+
+
+def give_clauses():
+    """Every rdj/dj, Demotic dj, and δίδωμι, and the order of theme and recipient after the verb."""
+    IL.build.cache_clear()
+    data = IL.build()
+    found = []
+    for section, block in data.items():
+        groups = (
+            ('H', [block['H']]),
+            ('D', block['D']),
+            ('G', [block['G']] if block['G'] else []),
+        )
+        for script, sentences in groups:
+            for tokens in sentences:
+                if not tokens:
+                    continue
+                verbs = [i for i, tok in enumerate(tokens) if _give_verb(tok, script)]
+                for n, verb in enumerate(verbs):
+                    stop = verbs[n + 1] if n + 1 < len(verbs) else len(tokens)
+                    theme, recip = _give_pair(tokens, verb, stop, script)
+                    found.append({
+                        'section': section,
+                        'script': script,
+                        'verb': tokens[verb]['form'],
+                        'order': _give_order(theme, recip),
+                        'theme': tokens[theme]['form'] if theme is not None else '',
+                        'recip': tokens[recip]['form'] if recip is not None else '',
+                    })
+    return found
 
 
 def frames():

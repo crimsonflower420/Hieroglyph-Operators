@@ -4,6 +4,7 @@ from __future__ import annotations
 import html
 
 import order_counts as OC
+import page_frames as PF
 
 SCRIPTS = (('H', 'ヒエログリフ', 'hieroglyphic'), ('D', 'デモティック', 'Demotic'), ('G', 'ギリシア語', 'Greek'))
 NAMES = {
@@ -18,12 +19,19 @@ NAMES = {
     'OVS': ('目的語・動詞・主語', 'object, verb, subject'),
     'SOV': ('主語・目的語・動詞', 'subject, object, verb'),
     'OSV': ('目的語・主語・動詞', 'object, subject, verb'),
-    'none': ('定動詞がない', 'no finite verb'),
+    'none': ('動詞がない', 'no verb'),
     'fp': ('第一現在', 'First Present'),
     'pseudo': ('名詞＋前置詞＋不定詞', 'noun, preposition, infinitive'),
     'stat': ('名詞＋状態形', 'noun + stative'),
     'jw': ('jw＋名詞＋状態形', 'jw + noun + stative'),
     'cnj': ('接続法', 'conjunctive'),
+}
+GIVE_ORDER = {
+    'RT': ('受け手が先、題目があと', 'recipient, then theme'),
+    'TR': ('題目が先、受け手があと', 'theme, then recipient'),
+    'T': ('題目だけ', 'theme only'),
+    'R': ('受け手だけ', 'recipient only'),
+    'N': ('題目も受け手もない', 'neither'),
 }
 
 
@@ -61,14 +69,17 @@ def pages(bi):
     )
     body += _order_table(
         bi, counts, rest, OC.FINITE,
-        '順', 'Order',
-        'この表は、定動詞のある clause だけである。行を足すと、定動詞のある clause の数になる。一つの clause は、この表か次の表の、一行にだけ入る。',
-        'This table is only the clauses with a finite verb. Its rows add up to the finite count. One clause stands in one row, in this table or in the next.')
+        '動詞が先の clause', 'Verb-initial clauses',
+        'この表は、動詞が先の clause だけである。行を足すと、その数になる。一つの clause は、この表か次の表の、一行にだけ入る。',
+        'This table is only the verb-initial clauses. Its rows add up to that count. One clause stands in one row, in this table or in the next.')
     body += _order_table(
         bi, counts, rest, OC.NONFINITE,
-        '定動詞がない', 'No finite verb',
-        'この表は、定動詞のない clause だけである。行を足すと、定動詞のない clause の数になる。§52 の rnp.t は名詞と状態形の行だけに入る。§45 の ḫpr と sḫnt は接続法の行だけに入る。順の表には入らない。',
-        'This table is only the clauses with no finite verb. Its rows add up to the non-finite count. §52 rnp.t stands only in the noun + stative row. §45 ḫpr with sḫnt stands only in the conjunctive row. Neither stands in the order table.')
+        'ほかの clause', 'Other clauses',
+        'この表は、ほかの clause である。動詞がないもの、接続法、名詞と状態形が入り、第一現在と、名詞と前置詞と不定詞と、jw と状態形の行もある。名詞と状態形は、状態形を述語とする clause である。行を足すと、ほかの clause の数になる。§52 の rnp.t は名詞と状態形の行だけに入る。§45 の ḫpr と sḫnt は接続法の行だけに入る。',
+        'This table is the other clauses. It holds a clause with no verb, the conjunctive, and noun + stative, and it also has the rows for the First Present, a noun with a preposition and an infinitive, and jw with a stative. Noun + stative is a clause with a stative predicate. Its rows add up to the count of the other clauses. §52 rnp.t stands only in the noun + stative row. §45 ḫpr with sḫnt stands only in the conjunctive row.')
+    body += '<p>' + bi(
+        '接続法は Simpson では完全な clause の形であり、順が mtw、主語、不定詞なので、動詞が先の clause には足さず、ほかの clause に数える。',
+        'The conjunctive is a full clause form in Simpson, with the order mtw, then the subject, then the infinitive, and it is counted with the other clauses.') + '</p>'
     body += _reconcile(bi, data['recon'])
     body += _moved(bi, data['rows'], data['before'], counts)
     body += '<p>' + bi(
@@ -89,6 +100,7 @@ def pages(bi):
         cells = ''.join('<td class="num">' + _n(f'{key}-{script}', extra[script][key]) + '</td>' for script, _a, _b in SCRIPTS)
         drows += '<tr><td>' + bi(ja, en) + '</td>' + cells + '</tr>'
     body += '<div class="table-scroll"><table><tr><th>' + bi('句', 'phrase') + '</th>' + dhead + '</tr>' + drows + '</table></div>'
+    body += _giving(bi, OC.give_clauses())
 
     body += '<h2>' + bi('三つの文字を並べる', 'The three scripts side by side') + '</h2>'
     body += '<p>' + bi(
@@ -132,16 +144,16 @@ def _moved(bi, rows, before, counts):
             changed.append(row)
     body = '<h2>' + bi('名詞の主語を入れる前とあと', 'Before and after the noun subject') + '</h2>'
     body += '<p>' + bi(
-        '左の数は、主語を接尾だけにしたときである。右の数は、直後の名詞も主語にしたときである。ギリシア語は同じ規則のままである。定動詞の行と、定動詞のない行は、上と同じく別の表である。それぞれの行を足すと、その列の定動詞の数、または定動詞のない数になる。',
-        'The left-hand number counts a subject only when it is a suffix. The right-hand number also counts the noun straight after the verb. The Greek rule is unchanged. The finite rows and the non-finite rows are separate tables, as above. Each set of rows adds up to that column’s finite count, or to its non-finite count.') + '</p>'
+        '左の数は、主語を接尾だけにしたときである。右の数は、直後の名詞も主語にしたときである。ギリシア語は同じ規則のままである。動詞が先の行と、ほかの行は、上と同じく別の表である。それぞれの行を足すと、その列の、動詞が先の数、またはほかの clause の数になる。',
+        'The left-hand number counts a subject only when it is a suffix. The right-hand number also counts the noun straight after the verb. The Greek rule is unchanged. The verb-initial rows and the other rows are separate tables, as above. Each set of rows adds up to that column’s verb-initial count, or to its count of other clauses.') + '</p>'
     body += '<p>' + bi(
         '前の列は、前に出した表と同じ切れ目ではない。ヒエログリフの §46 の nt.ï と §56 の ntï は、グロスが REL であるために定動詞として切られていたので、clause の境界が動いた。デモティックの §26 の jr は、同じ境界のまま、(n-)rn を目的語から前置詞へ読み直したので、動詞・主語・目的語から動詞の次の主語へ移った。',
         'The before column is not cut where the earlier table was cut. The hieroglyphic nt.ï in §46 and ntï in §56 were cut as finite verbs because the gloss is REL, so those clause boundaries moved. The Demotic jr in §26 kept the same boundary and was reclassified, because (n-)rn is a preposition and not an object, from verb, subject, object to verb then subject.') + '</p>'
     body += '<p>' + bi(
         '主語の次に動詞へ移したデモティックは三つあった。§37 の ḫpr と nṯr.w-mnḫ.w、および §37 の ḫpr と nṯr.w-sn.w は、nty と所有の mtw の関係節の名詞であり、分詞 j.jr と不定詞 dy.t のあとの ḫpr の主語ではない。読み違えなので、主語から外した。§45 の ḫpr と sḫnt は、Simpson の接続法である。mtw のあとに名詞の主語があり、そのあとに動詞がある。第一現在でも、名詞と前置詞と不定詞でもない。',
         'Three Demotic clauses had moved to subject then verb. §37 ḫpr with nṯr.w-mnḫ.w, and §37 ḫpr with nṯr.w-sn.w, are the noun of a relative with nty and possessive mtw, not the subject of the ḫpr that follows the participle j.jr and the infinitive dy.t. That was a mis-parse, and the noun is no longer the subject. In §45, ḫpr with sḫnt is Simpson’s conjunctive: mtw, a noun subject, and the verb. It is not the First Present, and it is not a noun with a preposition and an infinitive.') + '</p>'
-    body += _shift_table(bi, before, counts, OC.FINITE, '定動詞', 'Finite verb')
-    body += _shift_table(bi, before, counts, OC.NONFINITE, '定動詞がない', 'No finite verb')
+    body += _shift_table(bi, before, counts, OC.FINITE, '動詞が先', 'Verb-initial')
+    body += _shift_table(bi, before, counts, OC.NONFINITE, 'ほかの clause', 'Other clauses')
     body += '<h3>' + bi('移した clause', 'Clauses that moved') + '</h3>'
     if not changed:
         body += '<p>' + bi('移した clause はない。', 'No clause moved.') + '</p>'
@@ -176,18 +188,82 @@ def _shift_table(bi, before, counts, names, title_ja, title_en):
 def _reconcile(bi, recon):
     body = '<h2>' + bi('照合', 'Reconciliation') + '</h2>'
     body += '<p>' + bi(
-        '定動詞のある clause と、定動詞のない clause を足すと、clause の総数になる。定動詞のないものには、定動詞がないもの、第一現在、名詞と前置詞と不定詞、名詞と状態形、jw と状態形、接続法を入れる。',
-        'Finite clauses plus non-finite clauses equal the clause total. The non-finite clauses are those with no finite verb, the First Present, a noun with a preposition and an infinitive, a noun with a stative, jw with a stative, and the conjunctive.') + '</p>'
+        '動詞が先の clause と、ほかの clause を足すと、clause の総数になる。ほかの clause には、動詞がないもの、第一現在、名詞と前置詞と不定詞、名詞と状態形、jw と状態形、接続法を入れる。',
+        'Verb-initial clauses plus the other clauses equal the clause total. The other clauses are those with no verb, the First Present, a noun with a preposition and an infinitive, a noun with a stative, jw with a stative, and the conjunctive.') + '</p>'
     body += '<div class="table-scroll"><table><tr><th>' + bi('clause', 'clause') + '</th>'
     body += ''.join('<th class="num">' + bi(ja, en) + '</th>' for _s, ja, en in SCRIPTS) + '</tr>'
     for key, ja, en in (
-        ('fin', '定動詞のある clause', 'finite clauses'),
-        ('nonfin', '定動詞のない clause', 'non-finite clauses'),
+        ('fin', '動詞が先の clause', 'verb-initial clauses'),
+        ('nonfin', 'ほかの clause', 'other clauses'),
         ('all', 'clause の総数', 'clause total'),
     ):
         cells = ''.join('<td class="num">' + _n(f'{key}-{script}', recon[script][key]) + '</td>' for script, _a, _b in SCRIPTS)
         body += '<tr><td>' + bi(ja, en) + '</td>' + cells + '</tr>'
     body += '</table></div>'
+    return body
+
+
+def _giving(bi, clauses):
+    from collections import Counter
+    body = '<h2>' + bi('与える、と題目と受け手', 'Giving, and the theme and the recipient') + '</h2>'
+    body += '<p>' + bi(
+        '与えるは、ヒエログリフの rd、rd.t、my、デモティックの dy、dy.t、ギリシア語では διδοὺς と δεδώκασιν である。受け手は、ヒエログリフとデモティックでは与格の n、ギリシア語では与格である。冠詞 τῶι は、その与格の前に書く。題目は、動詞のうしろで、前置詞より前にある最初の名詞である。ギリシア語では対格の名詞、または対格の分詞である。動詞の直後に別の動詞が書いてあるときは、題目も受け手も取らない。順は、動詞よりうしろに書いた語の順である。',
+        'Giving here is hieroglyphic rd, rd.t and my, Demotic dy and dy.t, and, in Greek, διδοὺς and δεδώκασιν. The recipient is the dative n in hieroglyphic and Demotic, and a dative in Greek. The article τῶι is written before that dative. The theme is the first noun after the verb and before a preposition. In Greek it is an accusative noun, or an accusative participle. When another verb is written next, neither a theme nor a recipient is taken. The order is the order of the words written after the verb.') + '</p>'
+    counts = {script: Counter() for script, _a, _b in SCRIPTS}
+    for row in clauses:
+        counts[row['script']][row['order']] += 1
+    body += '<div class="table-scroll"><table><tr><th>' + bi('動詞のうしろ', 'after the verb') + '</th>'
+    body += ''.join('<th class="num">' + bi(ja, en) + '</th>' for _s, ja, en in SCRIPTS) + '</tr>'
+    for order in OC.GIVE_ORDERS:
+        ja, en = GIVE_ORDER[order]
+        cells = ''.join(
+            '<td class="num">' + _n(f'gv-{script}-{order}', counts[script][order]) + '</td>'
+            for script, _a, _b in SCRIPTS)
+        body += '<tr><td>' + bi(ja, en) + '</td>' + cells + '</tr>'
+    body += '</table></div>'
+    body += '<ul>'
+    for row in clauses:
+        script = {'H': bi('ヒエログリフ', 'hieroglyphic'), 'D': bi('デモティック', 'Demotic'), 'G': bi('ギリシア語', 'Greek')}[row['script']]
+        body += '<li>' + _link(row['section']) + ' ' + script + ' <span class="mono">' + html.escape(row['verb']) + '</span> '
+        body += bi(GIVE_ORDER[row['order']][0], GIVE_ORDER[row['order']][1])
+        if row['recip'] or row['theme']:
+            body += ' <span class="mono">' + html.escape(row['recip']) + ' ' + html.escape(row['theme']) + '</span>'
+        body += '</li>'
+    body += '</ul>'
+    body += '<h3>' + bi('枠の移動と使役', 'Transfer and causation on the frames page') + '</h3>'
+    body += '<p>' + bi(
+        '次の数は、<a href="/frames">述語の枠</a>にすでに書いた与えるの用法である。題目と受け手の順とは別の表である。',
+        'The next counts are the giving uses already written on <a href="/frames">Predicate frames</a>. They are a separate table from the order of the theme and the recipient.') + '</p>'
+    uses = PF.give_uses()
+    kind_count = Counter(row[3] for row in uses)
+    body += '<div class="table-scroll"><table><tr><th>' + bi('種類', 'kind') + '</th><th class="num">' + bi('数', 'count') + '</th></tr>'
+    for key, ja, en in (
+        ('transfer', '移動', 'transfer'),
+        ('cause', '使役', 'causation'),
+        ('open', '種類を決めない', 'kind not decided'),
+    ):
+        body += '<tr><td>' + bi(ja, en) + '</td><td class="num">' + _n(f'gkind-{key}', kind_count[key]) + '</td></tr>'
+    body += '</table></div>'
+    for key, ja, en in (
+        ('transfer', '移動', 'Transfer'),
+        ('cause', '使役', 'Causation'),
+        ('open', '種類を決めない', 'Kind not decided'),
+    ):
+        body += '<h3>' + bi(ja, en) + '</h3><ul>'
+        for row in uses:
+            if row[3] != key:
+                continue
+            script = {'H': bi('ヒエログリフ', 'hieroglyphic'), 'D': bi('デモティック', 'Demotic'), 'G': bi('ギリシア語', 'Greek')}[row[0]]
+            forms = ' '.join(html.escape(form) for form in row[2])
+            body += '<li>' + _link(row[1]) + ' ' + script + ' <span class="mono">' + forms + '</span></li>'
+        body += '</ul>'
+    body += (
+        '<div class="flag spec"><h3>' + bi('並行（グラントの承認待ち）', 'Parallel (for Grant to approve)') + '</h3><p>'
+        + bi(
+            '題目と受け手を二重目的語として読むこと、与格をラーソンの殻の指定部に置くことは、上の順の外である。承認されるまで、この表の定義には入れない。',
+            'A double-object reading of the theme and the recipient, and a Larson shell with the dative in its specifier, stand outside the order above. They are not part of the definition of this table until approved.')
+        + '</p></div>'
+    )
     return body
 
 
