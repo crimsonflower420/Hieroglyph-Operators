@@ -9,6 +9,7 @@ translation and not the alignment paraphrase.
 """
 from __future__ import annotations
 
+import functools
 import html
 import json
 import re
@@ -18,9 +19,12 @@ from pathlib import Path
 import demotic_count as DC
 import page_frames as PF
 import quadrat_word_align as QW
+import rosetta_layers as LY
 
 ROOT = Path(__file__).resolve().parent.parent
 CORE = ('section-37', 'section-38', 'section-43', 'section-45', 'section-47')
+# The five hand-glossed sections, plus the other readable sections.
+ACTIVE = tuple(sorted(LY.READABLE, key=lambda s: s.replace('sections-', 'section-')))
 Y = '\ua7bd'
 _PUNCT = '.,;:··'
 
@@ -234,7 +238,34 @@ D_GLOSS = {
     'sḫnt': 'crown(F).DU', 'mtre.t': 'middle(F)', 'sḥn.w': 'crown(M)\\PL',
     'ḫꜣꜥ': 'place', 'wꜥ.t': 'INDF.F', 'ꜥrꜥy': 'uraeus(M)', '(wn)': 'be',
     'nbw': 'basket(M)', 'ẖr.r': 'under', 'ḥr': 'on', 'wt': 'papyrus(M)',
-    'smḥ': 'left', 'sḥḏ': 'illuminate', 'šmꜥ': 'Upper_Egypt', 'mḥw': 'Lower_Egypt',
+    'smḥ': 'left', 'sḥḏ': 'illuminate',     'šmꜥ': 'Upper_Egypt', 'mḥw': 'Lower_Egypt',
+    'dy': 'give', 'smꜣ': 'slay', 'st': 'OBJ', 'ḫt': 'property', 'twt': 'gather',
+    'ḥ.t-nṯr': 'temple', 'mn-nfr': 'Memphis', '(nꜣ)': 'DEF.PL',
+    Y + ':' + Y + 'r': 'do', 'pꜣy=s-smt': 'like', 'swn': 'price',
+    'šs-(n-)nsw.w': 'linen=of=king\\PL', '(r-)ꜥ.wy': 'to', Y + 'r': 'do',
+    '(r)': 'PREP', 'pr-pr-ꜥꜣ': 'house=king', 'sṯꜣ.ṱ': 'income(F)', 'mn': 'remain',
+    'nꜣ.w': 'DEF.PL', 'r-hn(-r)': 'as_far_as', 'ṱꜣ': 'land', '(n-)rn': 'in=name',
+    'nb': 'gold', 'ḥḏ': 'silver', 'pr.t': 'grain', 'ꜥšꜣy': 'many',
+    'k.t-ẖ.t': 'other=thing', 'nkt': 'thing', 'wbꜣ': 'opposite', 's.t-ḥp': 'place=Apis',
+    'mnq': 'complete', 'wpe(.t)': 'work(F)', '(n)-mꜣy': 'anew', '(n-)mꜣy': 'anew',
+    '(' + Y + 'w)': 'CIRC', 'nꜣ-ꜥn': 'beautiful', 'm-šs': 'very', 'qnḥy': 'chapel(F)',
+    'h̭w': 'increase', 'šb.t': 'exchange(F)', 'ḏrꜣ': 'strength', 'nꜥš': 'might',
+    'wḏꜣ': 'prosperity', 'snby': 'health', 'ky.w': 'other\\PL', 'md.t-nfr.w': 'thing(F)=good\\PL',
+    'tꜣy': 'POSS.F', Y + 'ꜣw.t-(n-)pr-ꜥꜣ': 'office=of=king', 'smn': 'establish',
+    'ẖrd.w': 'child\\PL', 'šꜥ': 'until', 'ḏ.t': 'eternity',
+    '(n-)ḏr.t-ḫpr=f': 'since=3SG.M', Y + 'bd-4': 'month=four', 'šmw': 'harvest',
+    'sw': 'day', 'ꜥrqy': 'last_day', 'hrw-ms': 'day=birth', 'ḥb': 'feast',
+    'tꜣ-ḥꜣ.t': 'before', 'km(y)': 'Egypt', 'n-wꜣḥ-(r)': 'besides', 'rn': 'name(M)',
+    'wꜥb': 'priest(M)', 'ꜥ.wy-(n-)ḏr.t': 'hand', 'rmṯ.w-mšꜥ': 'person\\PL=army',
+    'ꜥn': 'again', 'wḫꜣ': 'wish', 'smt': 'manner(F)', 'gꜣ.t': 'chapel(F)',
+    'nty-ḥry': 'REL=above', 'mꜣꜥ.w': 'place\\PL', 'ḫꜥ.w': 'appearance\\PL',
+    'sẖ': 'write', 'ḥry': 'above', 'ẖr-rnp.t': 'under=year', 'pḥ(ṱ)': 'reach',
+    '(r-)ẖ': 'according_to', 'hp': 'law(M)', 'mḥ-1': 'ORD=one', 'mḥ-2': 'ORD=two',
+    'mḥ-3': 'ORD=three', Y + '.' + Y + 'r-ḏr.t': 'do=hand',
+    'md(.t)-nfr.t': 'thing(F)=good(F)', 'ḥp': 'Apis', 'mr-wr': 'Mnevis',
+    'ꜥꜥe.w': 'animal\\PL', 'h̭wy': 'be', '(n-)ḥw-(r)': 'more_than',
+    'wn-nꜣ.w': 'PST', 'ḥ(ꜣ)': 'more', Y + 'ꜣw.t': 'office(F)',
+    'glṱ.w': 'ring\\PL', 'šf': 'respect', 'ḥr-ꜣt': 'before',
 }
 
 # One paraphrase per script. Written here, not copied from a published translation.
@@ -309,6 +340,170 @@ PARA = {
             'That it is of the king who made the upper land and the lower land manifest. The start of the word is what the edition restores.',
         ),
     },
+    'sections-28-30': {
+        'H': (
+            '神の群れのすべてを守り、余るものにおいて、彼らの心があらゆる時に入る。彼が与えたすべての物を彼らは求め、体を清める。彼が取ったものは神殿へ、と欠落が続く、である。',
+            'All the divine herds are protected, and in what is over, their heart enters at every time. They seek everything he gave, and the bodies are purified. What he took goes to the temples, and a gap follows.',
+        ),
+        'D': (
+            '彼はエジプトで多くのよい事柄をなし、アピスとムネウィスと、そこにいる他の生き物に、以前の者たちより多く、である。',
+            'He does many good things in Egypt, for Apis and Mnevis and the other living things that are there, more than those who were before.',
+        ),
+        'G': (
+            'アピスとムネウィスと、エジプトにいる他の聖なる生き物に多くを与え、前の王たちより勝って、埋葬と神殿とにかかることを与える。地の名誉と法も保つ、である。角括弧の中は版が補っている。',
+            'He gave much to Apis and Mnevis and the other sacred animals in Egypt, more than the kings before him, and he gives what is due for their burial and for the temples. He also keeps the honours of the land and the laws. Letters inside square brackets are what the edition restores.',
+        ),
+    },
+    'section-36': {
+        'H': (
+            'これに応じて神々が彼に力と勝利と生命と栄えと健康と、すべてのよい物を与え、彼の大きな職と、彼と彼の子どもたちとが永遠に続く、である。',
+            'In return the gods give him strength, victory, life, prosperity, health, and every good thing, and his great office, and he and his children, endure forever.',
+        ),
+        'D': (
+            '交換と力と栄えと健康と他のよい事柄を、彼の王の職が彼の下に据えられ、彼の子どもたちが永遠まで、である。',
+            'Exchange, strength, prosperity, health, and the other good things, his royal office established under him, and his children until eternity.',
+        ),
+        'G': (
+            'これに応じて神々が彼に健康と勝利と力と、そのほかのよい物のすべてを与え、王の職が彼と子どもたちとに全き時まで残る、である。角括弧の中は版が補っている。',
+            'In return the gods have given him health, victory, power, and all the other good things, the kingship remaining for him and for the children for the whole of time. Letters inside square brackets are what the edition restores.',
+        ),
+    },
+    'section-39': {
+        'H': (
+            'すべての神殿で、彼の名において、この像に毎日三度仕える、である。',
+            'In every temple, in his name, the statue is served three times in the course of the day.',
+        ),
+        'G': (
+            'そして神官たちが像に、一日に三度、仕える、である。',
+            'And the priests are to care for the images three times in the day.',
+        ),
+    },
+    'section-40': {
+        'H': (
+            '彼らの前に必要なものを出し、神々になされるように、祭りと、彼の名の日とにおいて行う、である。',
+            'What is required is placed before them, and it is done as it is done for the gods, at the festivals and on the day of his name.',
+        ),
+        'G': (
+            'そして彼らに聖なる飾りとそのほか慣らわれたことを、他の神々に対するように、その地の祭りにおいて行う、である。角括弧の中は版が補っている。',
+            'And to set sacred ornament before them and to complete the other customary things, as for the other gods, at the festivals throughout the land. Letters inside square brackets are what the edition restores.',
+        ),
+    },
+    'section-41': {
+        'H': (
+            'そして、上下エジプトの王プトレマイオスの貴い像を、金とあらゆる本当の貴石で、すべての神殿で、彼の名において、産ませる。途中は欠ける、である。',
+            'And an image of the king of Upper and Lower Egypt, Ptolemy, is brought forth, noble, in electrum inlaid with every real precious stone, in every temple, in his name. A gap stands in the middle.',
+        ),
+        'G': (
+            'そして、プトレマイオスとアルシノエから出た、現れ恵みある神である王プトレマイオスのために、像と金の厨子をそれぞれの神殿に置く、である。角括弧と山括弧は版のものである。',
+            'And to set up, for King Ptolemy, the manifest and gracious god, the son of King Ptolemy and Queen Arsinoe, the father-loving gods, an image and a golden shrine in each temple. Square brackets and angle brackets belong to the edition.',
+        ),
+    },
+    'section-42': {
+        'H': (
+            '聖なる部屋に、ノモスの神々の厨子とともに、休む、である。',
+            'It rests in the sacred room, together with the shrines of the gods of the nomes.',
+        ),
+        'G': (
+            'そして他の厨子とともに、奥の部屋に据える、である。',
+            'And to set it in the inner rooms together with the other shrines.',
+        ),
+    },
+    'section-44': {
+        'H': (
+            'この厨子が今日から後まで知られるようにする。冠は他の厨子の上にある大きな二つのものと同じで、王の輝きが真ん中にある、である。欠落がある。',
+            'The shrine is to be recognised from this day onward. The crowns are the same as the two great ones on the other shrines, and the king’s radiance is in the middle. There is a gap.',
+        ),
+        'G': (
+            '今も後の時も目立つように、王の十の金の冠を厨子の上に置き、その真ん中にプスケントと呼ばれる冠がある、である。角括弧の中は版が補っている。',
+            'So that it be plain now and in later time, the ten gold crowns of the king are placed on the shrine, and in their middle is the crown called pskhent. Letters inside square brackets are what the edition restores.',
+        ),
+    },
+    'section-46': {
+        'H': (
+            'そして、この冠の外側の上の側に、正しい向きで与える。末尾は欠ける、である。',
+            'And it is given on the upper side, on the outside of this crown, in the right direction. The end is missing.',
+        ),
+        'G': (
+            'そして、先に言った冠の周りの四角の上に、金の守りを二つ置き、そこに書く、である。角括弧の中は版が補っている。',
+            'And to place two gold phylacteries on the square around the crown already named, and to write on them. Letters inside square brackets are what the edition restores.',
+        ),
+    },
+    'section-48': {
+        'H': (
+            'シェムウの第四の月の末日が、永遠に生きるよい神の誕生日であるから、である。',
+            'Because the last day of the fourth month of shemu is the birthday of the perfect god who lives forever.',
+        ),
+        'D': (
+            'それが起きてから、シェムウの第四の月の末日、王の誕生日を、祭りとして神殿の前に据える、である。',
+            'Since it happened, the last day of the fourth month of the harvest, the king’s birthday, is established as a festival in front of the temples.',
+        ),
+        'G': (
+            'そしてメソレの三十日、すなわち王の誕生日が行われる日であるから、である。山括弧と波括弧は版のものである。',
+            'And since the thirtieth of Mesore, the day on which the king’s birthday is kept. Angle brackets and curly brackets belong to the edition.',
+        ),
+    },
+    'section-50': {
+        'H': (
+            'そして、祭りにおいてなすべきすべてのことを、毎月、香と供物とともに置く、である。',
+            'And everything that is to be done at the festivals is laid down each month, together with incense and an offering.',
+        ),
+        'G': (
+            'そしてその中で犠牲と灌奠とそのほか慣らわれたことを、他の祭りにおけるように行う、である。',
+            'And to complete in them sacrifices and libations and the other customary things, as at the other festivals.',
+        ),
+    },
+    'section-51': {
+        'H': (
+            'これらの祭りでなされるすべてのことを、神殿で時を行うすべての人に導く、である。',
+            'Everything that is done at these festivals is conducted to every person who performs his hour in the temple.',
+        ),
+        'G': (
+            '神殿で供えられるもの、すなわち置かれるもの、である。角括弧の中は版が補い、途中は版が線で欠けると示している。',
+            'And the offerings that are made for those who are provided for in the temples. Letters inside square brackets are restored, and the edition marks a gap with dashes.',
+        ),
+    },
+    'section-53': {
+        'H': (
+            'すべての神殿の聖所の神官を、出て来る神、よきことの主の僕とも呼び、彼らの職に加えて、である。',
+            'In every temple, the priests who belong to its sanctuaries are called, besides their own offices, servants of the god who comes forth and who is lord of goodness.',
+        ),
+        'D': (
+            'エジプトの神殿の神官を、出て来る神のほかの名に加えて呼ぶ、である。',
+            'The priests of the temples of Egypt are called by the other names of the god who comes forth, in addition.',
+        ),
+        'G': (
+            '他の神々の神官が、現れ恵みある神の神官とも、彼らが祭司を務める神々の他の名に加えて、呼ばれる、である。角括弧の中は版が補っている。',
+            'And the priests of the other gods are also to be called priests of the manifest and gracious god, in addition to the other names of the gods whose priesthood they hold. Letters inside square brackets are what the edition restores.',
+        ),
+    },
+    'section-56': {
+        'H': (
+            '望む者の手の中に、同じ厨子を立たせ、彼らの家に置き、毎月と毎年の祭りを行わせることがある、である。',
+            'It may be in the hands of those who wish, to set up the like shrine and to place it in their house, and to keep the festivals of each month and of each year.',
+        ),
+        'D': (
+            '軍の人の手の中にあり、彼らが上に書いた仕方で厨子を立たせることを望む、である。',
+            'It is in the hand of the army’s people, and they wish to set up the chapel in the manner written above.',
+        ),
+        'G': (
+            '他の私人も祭りを行い、先に言った厨子を置き、月ごとと年ごとの祭りで慣らわれたことを行うことが許される、である。角括弧の中は版が補っている。',
+            'And it is permitted to the other private persons to keep the festival, to set up the shrine already named, and to complete what is customary at the monthly and the yearly festivals. Letters inside square brackets are what the edition restores.',
+        ),
+    },
+    'section-57': {
+        'H': (
+            '黒い地にいる者たちが崇めることが知られるようにする。末尾は欠ける、である。',
+            'It is to be recognised that those who are in the black land honour him. The end is missing.',
+        ),
+        'D': (
+            '毎年書かれた現れが、法に従って、出て来る神に達する、である。',
+            'The appearances written for each year reach, according to the law, the god who comes forth.',
+        ),
+        'G': (
+            'エジプトにいる者たちが、現れ恵みある神である王を大きくし敬うことが知られるように、である。角括弧の中は版が補っている。',
+            'So that it be known that those in Egypt magnify and honour the king, the manifest and gracious god, as is customary for them. Letters inside square brackets are what the edition restores.',
+        ),
+    },
 }
 
 
@@ -343,6 +538,21 @@ def _greek_morph(form):
     return morph
 
 
+def _hiero_gloss(form, gloss):
+    gloss = (gloss or '').strip()
+    if gloss:
+        return gloss
+    bare = re.sub(r'[\[\]…⌈⌉{}()<>.:=x+\d]', '', form)
+    if not bare:
+        return 'LACUNA'
+    if form in ('(ḥr)',):
+        return 'PREP'
+    if form in ('{1}',):
+        return 'NUM'
+    return 'LACUNA'
+
+
+@functools.lru_cache(maxsize=1)
 def build():
     """Tokens, glosses, and the pairs that may be linked."""
     align, pilot, dem, grk, ogis = _load()
@@ -351,12 +561,14 @@ def build():
     for w in pilot['wordsOut']:
         codes[(w['section'], w['id'])] = list(w.get('rsoCodes') or [])
     out = {}
-    for sec in CORE:
+    for sec in ACTIVE:
         unit = units[sec]
         hiero = []
         for w in unit['hieroglyphic']['words']:
-            form = w.get('translit') or ''
-            gloss = (w.get('gloss') or '').strip() or 'LACUNA'
+            form = (w.get('translit') or '').strip()
+            if not form:
+                continue
+            gloss = _hiero_gloss(form, w.get('gloss'))
             hiero.append({
                 'form': form, 'morph': form, 'gloss': gloss, 'script': 'H',
                 'codes': codes.get((sec, w['id']), []),
@@ -376,16 +588,24 @@ def build():
                 })
             dem_rows.append(row)
         greek = []
-        for tok in greek_tokens(sec, grk, ogis):
-            greek.append({
-                'form': tok['form'], 'morph': _greek_morph(tok['form']),
-                'gloss': None, 'script': 'G', 'mark': tok['mark'],
-            })
-        glosses = G_GLOSS[sec]
-        if len(glosses) != len(greek):
-            raise RuntimeError(f'{sec} Greek glosses {len(glosses)} != tokens {len(greek)}')
-        for tok, gloss in zip(greek, glosses):
-            tok['gloss'] = gloss
+        if any(s['section'] == sec and s.get('text') for s in grk['sections']):
+            raw = greek_tokens(sec, grk, ogis)
+            if sec in G_GLOSS:
+                glosses = G_GLOSS[sec]
+                morphs = [_greek_morph(tok['form']) for tok in raw]
+            else:
+                import interlinear_auto as AUTO
+                glosses = AUTO.glosses_for(sec, raw, unit['greek']['words'])
+                morphs = [AUTO.segment(tok['form'], gloss) for tok, gloss in zip(raw, glosses)]
+            if len(glosses) != len(raw) or any(not g for g in glosses):
+                raise RuntimeError(f'{sec} Greek glosses do not cover the clause')
+            for tok, gloss, morph in zip(raw, glosses, morphs):
+                if letters(morph) != letters(tok['form']):
+                    raise RuntimeError(f'{sec} morphemes of {tok["form"]} change its letters')
+                greek.append({
+                    'form': tok['form'], 'morph': morph, 'gloss': gloss,
+                    'script': 'G', 'mark': tok['mark'],
+                })
         out[sec] = {'H': hiero, 'D': dem_rows, 'G': greek, 'pairs': _pairs(sec, hiero, dem_rows, greek, dem, grk)}
     return out
 
@@ -568,7 +788,7 @@ def _row(label_ja, label_en, bi, tokens, pair_of):
 
 
 def html_for(bi, sec):
-    if sec not in CORE:
+    if sec not in ACTIVE:
         return ''
     data = build()[sec]
     pair_of = {}
@@ -580,32 +800,36 @@ def html_for(bi, sec):
                 tok = data[script][index]
             pair_of.setdefault(id(tok), []).append(pair['id'])
     counts = (len(data['H']), sum(len(r) for r in data['D']), len(data['G']))
-    lines = next(
+    lines = next((
         s for s in json.loads((ROOT / 'data/rosetta/greek-map.json').read_text(encoding='utf8'))['sections']
-        if s['section'] == sec)
+        if s['section'] == sec and s.get('text')), None)
     body = (
         '<div class="wide il" id="interlinear">'
         + '<h2>' + bi('逐語', 'Word by word') + '</h2>'
         + '<p>' + bi(
-            f'この節の clause を、三つの文字で、語の順にすべて書く。ヒエログリフは {counts[0]} 語、デモティックは {counts[1]} 語、ギリシア語は {counts[2]} 語である。ヒエログリフの上の記号は、その語の RSO の符号である。赤い字は版の角括弧の中、山括弧は版が足した字、波括弧は版が読まない字である。細い線は、form-matched か name-matched か、枠の行の最初の形だけを結ぶ。言い換えは、ここでの言い方であり、出版された訳ではない。',
-            f'Every word of this section’s clause, in order, in the three scripts. Hieroglyphic {counts[0]} words, Demotic {counts[1]} words, Greek {counts[2]} words. The signs above a hieroglyphic word are its RSO codes. Red letters stand inside the edition’s square brackets, angle brackets are letters the edition adds, and curly brackets are letters the edition does not read. A thin line joins only a form-matched pair, a name-matched pair, or the first form of a frame row. The paraphrase is the wording written here, and not a published translation.')
-        + '</p>'
-        + '<p class="meta">' + bi(
-            f'ギリシア語は OGIS 90 の {lines["lineFrom"]}–{lines["lineTo"]} 行である。行末のハイフンで分かれた語は、一語に戻してある。',
-            f'The Greek is OGIS 90, lines {lines["lineFrom"]}–{lines["lineTo"]}. A word split by a hyphen at the end of a line is put back together.')
+            f'この節の clause を、ある文字について、語の順にすべて書く。欠落は省かず、その場に置く。ヒエログリフは {counts[0]} 語、デモティックは {counts[1]} 語、ギリシア語は {counts[2]} 語である。ヒエログリフの上の記号は、その語の RSO の符号である。赤い字は版の角括弧の中、山括弧は版が足した字、波括弧は版が読まない字である。細い線は、form-matched か name-matched か、枠の行の最初の形だけを結ぶ。言い換えは、ここでの言い方であり、出版された訳ではない。',
+            f'Every word of this section’s clause, in each script that has one, in order. A lacuna is kept where it stands. Hieroglyphic {counts[0]} words, Demotic {counts[1]} words, Greek {counts[2]} words. The signs above a hieroglyphic word are its RSO codes. Red letters stand inside the edition’s square brackets, angle brackets are letters the edition adds, and curly brackets are letters the edition does not read. A thin line joins only a form-matched pair, a name-matched pair, or the first form of a frame row. The paraphrase is the wording written here, and not a published translation.')
         + '</p>'
     )
+    if lines:
+        body += '<p class="meta">' + bi(
+            f'ギリシア語は OGIS 90 の {lines["lineFrom"]}–{lines["lineTo"]} 行である。行末のハイフンで分かれた語は、一語に戻してある。',
+            f'The Greek is OGIS 90, lines {lines["lineFrom"]}–{lines["lineTo"]}. A word split by a hyphen at the end of a line is put back together.') + '</p>'
     for script, title in (('H', ('ヒエログリフ', 'Hieroglyphic')), ('D', ('デモティック', 'Demotic')), ('G', ('ギリシア語', 'Greek'))):
+        if script not in PARA[sec]:
+            continue
         ja, en = PARA[sec][script]
         body += '<p class="il-para"><b>' + bi(*title) + '</b> ' + bi(ja, en) + '</p>'
-    body += _row('ヒエログリフ', 'Hieroglyphic', bi, data['H'], pair_of)
+    if data['H']:
+        body += _row('ヒエログリフ', 'Hieroglyphic', bi, data['H'], pair_of)
     flat = []
     for n, row in enumerate(data['D']):
         if n:
             body += '<p class="meta">' + bi('次の文。', 'The next sentence.') + '</p>'
         body += _row('デモティック', 'Demotic', bi, row, pair_of)
         flat.extend(row)
-    body += _row('ギリシア語', 'Greek', bi, data['G'], pair_of)
+    if data['G']:
+        body += _row('ギリシア語', 'Greek', bi, data['G'], pair_of)
     if data['pairs']:
         items = []
         for pair in data['pairs']:
