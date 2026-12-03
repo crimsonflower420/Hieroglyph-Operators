@@ -272,7 +272,7 @@ def _giving(bi, clauses, prons):
     if len(rt) and len(outside) == len(after) and all(row['recip'] in ('n',) or 'αὐτ' in row['recip'] or 'αὑτ' in row['recip'] for row in rt) and all(row['theme'] for row in rt):
         body += '<p>' + bi(
             '受け手が先の clause では、受け手は代名詞であり、題目は名詞である。与格の代名詞が名詞か前置詞句のうしろに立つのは %s であり、その clause は受け手が先の clause には入らない。受け手が先の順は、代名詞の位置と揃う。' % _n('gv-dat-after', len(after)),
-            'In the recipient-then-theme clauses the recipient is a pronoun and the theme is a noun. The dative pronouns that stand after a noun or a prepositional phrase are %s, and that clause is not one of the recipient-then-theme clauses. The recipient-first order follows the place of the pronoun.' % _n('gv-dat-after', len(after)),
+            'In the clauses with the recipient written first, the recipient is a pronoun and the theme is a noun. The dative pronouns that stand after a noun or a prepositional phrase are %s, and that clause is outside those clauses. The order with the recipient written first follows the place of the pronoun.' % _n('gv-dat-after', len(after)),
         ) + '</p>'
     body += '<ul>'
     for row in clauses:

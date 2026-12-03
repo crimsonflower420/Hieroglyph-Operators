@@ -107,12 +107,29 @@ def expected():
     out['il_d'] = il_d
     out['il_g'] = il_g
     import order_counts as OC
+    from collections import Counter
     order = OC.compute()
+    # A verb-initial clause is one whose finite verb is written before its subject and object.
+    initial = ('V', 'VS', 'VO', 'VSO', 'VOS')
     for script in ('H', 'D', 'G'):
         out[f'clauses-{script}'] = order['extra'][script]['clauses']
-        for name in ('V', 'VS', 'SV', 'VO', 'OV', 'VSO', 'SVO', 'fp', 'pseudo', 'stat', 'jw'):
-            out[f'ord-{script}-{name}'] = order['counts'][script][name]
-        out[f'dat_after-{script}'] = order['extra'][script]['dat_after']
+        out[f'vi-{script}'] = sum(order['counts'][script][name] for name in initial)
+        out[f'none-{script}'] = order['counts'][script]['none']
+    out['stat-H'] = order['counts']['H']['stat']
+    out['cnj-D'] = order['counts']['D']['cnj']
+    out['gv-free'] = out['clauses-G'] - out['vi-G']
+    out['oth-zero'] = sum(order['counts'][script][name] for script in ('H', 'D', 'G') for name in ('fp', 'pseudo', 'jw'))
+    give = Counter((row['script'], row['order']) for row in OC.give_clauses())
+    for script in ('H', 'D', 'G'):
+        out[f'grt-{script}'] = give[(script, 'RT')]
+        out[f'gt-{script}'] = give[(script, 'T')]
+        out[f'gn-{script}'] = give[(script, 'N')]
+    out['g-zero'] = sum(give[(script, name)] for script in ('H', 'D', 'G') for name in ('TR', 'R'))
+    after = [row for row in OC.pronoun_places() if row['place'] == 'after']
+    if len(after) != 1 or after[0]['section'] != 'section-26' or after[0]['role'] != 'dat':
+        raise RuntimeError('the pronoun that follows a noun is not the §26 dative')
+    out['prn-after'] = len(after)
+    out['prn-26'] = 26
     import interlinear as IL
     IL.build.cache_clear()
     built = IL.build()
@@ -150,7 +167,7 @@ def pages(bi):
         )
 
     body = (
-        '<p class="tag">' + bi('ここまでの数・2026年12月2日', 'Counts so far · 2 Dec 2026') + '</p>'
+        '<p class="tag">' + bi('ここまでの数・2026年12月3日', 'Counts so far · 3 Dec 2026') + '</p>'
         + '<h1>' + bi('三つの文字で、ここまで分かったこと', 'What the three scripts have established') + '</h1>'
         + '<p class="lede">' + bi(
             '各節は、すでに公開したページの数だけを書く。数は規則ではない。役割と、CAUSE や BECOME への分解は、末尾の未決の問いにリンクだけを置く。',
@@ -243,31 +260,59 @@ def pages(bi):
             n('lay_suf', e['lay_suf']), n('lay_suf_split', e['lay_suf_split']), n('lay_suf_share', e['lay_suf_share'])),
     )
     body += block(
-        'どの節が、どの文字で読めるか', 'Which sections are readable in which script', '/',
-        'ヒエログリフは %s 節残る。そのうち句と clause を読んだのは %s 節である。デモティックは %s 文を %s 節に置いた。ギリシア語は %s 行で、節は %s である。§%s には分かれたギリシア語の節がない。ヒエログリフが欠けている冒頭は %s–%s 行である。逐語に置いた語は、ヒエログリフ %s、デモティック %s、ギリシア語 %s である。' % (
+        '逐語', 'The interlinear', '/read/section-37#interlinear',
+        '各節のページに逐語がある。ヒエログリフは %s 節残る。そのうち句と clause を読んだのは %s 節である。デモティックは %s 文を %s 節に置き、ギリシア語は %s 行、節は %s である。§%s に分かれたギリシア語の節はない。ヒエログリフが欠けている冒頭は %s–%s 行である。逐語の語は、ヒエログリフ %s、デモティック %s、ギリシア語 %s である。' % (
             n('sec_h', e['sec_h']), n('sec_read', e['sec_read']),
             n('sent_d', e['sent_d']), n('sec_d', e['sec_d']),
             n('lines', e['lines']), n('sec_g', e['sec_g']), n('no_greek', e['no_greek']),
             n('open_from', e['open_from']), n('open_to', e['open_to']),
             n('il_h', e['il_h']), n('il_d', e['il_d']), n('il_g', e['il_g'])),
-        '%s hieroglyphic sections remain. Phrase and clause were read in %s of them. Demotic places %s sentences on %s sections. The Greek text is %s lines, and the clauses are %s. §%s has no Greek clause of its own. The opening, where the hieroglyphs are lost, is lines %s–%s. The interlinear places %s hieroglyphic words, %s Demotic words, and %s Greek words.' % (
+        'Every section page has an interlinear. %s hieroglyphic sections remain, and phrase and clause were read in %s of them. Demotic places %s sentences on %s sections. The Greek text is %s lines, and the clauses are %s. §%s has no Greek clause of its own. The opening, where the hieroglyphs are lost, is lines %s–%s. The interlinear places %s hieroglyphic words, %s Demotic words, and %s Greek words.' % (
             n('sec_h', e['sec_h']), n('sec_read', e['sec_read']),
             n('sent_d', e['sent_d']), n('sec_d', e['sec_d']),
             n('lines', e['lines']), n('sec_g', e['sec_g']), n('no_greek', e['no_greek']),
             n('open_from', e['open_from']), n('open_to', e['open_to']),
             n('il_h', e['il_h']), n('il_d', e['il_d']), n('il_g', e['il_g'])),
     )
-    def three(prefix, order=False):
-        if order:
-            keys = [f'ord-{script}-{prefix}' for script in ('H', 'D', 'G')]
-        else:
-            keys = [f'{prefix}-{script}' for script in ('H', 'D', 'G')]
-        return tuple(n(key, e[key]) for key in keys)
+    def three(prefix):
+        return tuple(n(f'{prefix}-{script}', e[f'{prefix}-{script}']) for script in ('H', 'D', 'G'))
 
-    nums = three('clauses') + three('V', True) + three('VS', True) + three('SV', True) + three('VO', True) + three('OV', True) + three('VSO', True) + three('SVO', True) + three('dat_after') + three('stat', True) + three('jw', True) + three('fp', True) + three('pseudo', True)
-    ja_order = '数の順は、ヒエログリフ、デモティック、ギリシア語である。定動詞のある clause は %s、%s、%s である。動詞だけは %s、%s、%s。動詞の次に主語は %s、%s、%s。主語の次に動詞は %s、%s、%s。動詞の次に目的語は %s、%s、%s。目的語の次に動詞は %s、%s、%s。動詞・主語・目的語は %s、%s、%s。主語・動詞・目的語は %s、%s、%s。動詞のうしろの与格は %s、%s、%s である。別に数えた名詞と状態形は %s、%s、%s、jw と状態形は %s、%s、%s、第一現在は %s、%s、%s、名詞と前置詞と不定詞は %s、%s、%s である。'
-    en_order = 'The numbers run hieroglyphic, Demotic, Greek. Clauses with a finite verb: %s, %s, %s. Verb only: %s, %s, %s. Verb then subject: %s, %s, %s. Subject then verb: %s, %s, %s. Verb then object: %s, %s, %s. Object then verb: %s, %s, %s. Verb, subject, object: %s, %s, %s. Subject, verb, object: %s, %s, %s. Datives after the verb: %s, %s, %s. Counted apart, noun + stative: %s, %s, %s. jw + stative: %s, %s, %s. First Present: %s, %s, %s. Noun, preposition, infinitive: %s, %s, %s.'
-    body += block('定動詞の順', 'Order of the finite verb', '/order', ja_order % nums, en_order % nums)
+    body += block(
+        '動詞が先の clause', 'Verb-initial clauses', '/order',
+        'ヒエログリフの定動詞のある clause %s は、すべて動詞が先である（%s）。デモティックの定動詞のある clause %s も、すべて動詞が先である（%s）。ほかの clause は、ヒエログリフでは動詞がないもの %s と名詞と状態形 %s、デモティックでは動詞がないもの %s と接続法 %s、ギリシア語では動詞がないもの %s である。第一現在と、名詞と前置詞と不定詞と、jw と状態形は、合わせて %s である。' % (
+            n('clauses-H', e['clauses-H']), n('vi-H', e['vi-H']),
+            n('clauses-D', e['clauses-D']), n('vi-D', e['vi-D']),
+            n('none-H', e['none-H']), n('stat-H', e['stat-H']),
+            n('none-D', e['none-D']), n('cnj-D', e['cnj-D']),
+            n('none-G', e['none-G']), n('oth-zero', e['oth-zero'])),
+        'All %s hieroglyphic clauses with a finite verb are verb-initial (%s). All %s Demotic clauses with a finite verb are verb-initial (%s). The other clauses are, in hieroglyphic, %s with no verb and %s noun + stative, in Demotic %s with no verb and %s conjunctive, and in Greek %s with no verb. The First Present, noun with a preposition and an infinitive, and jw with a stative come to %s together.' % (
+            n('clauses-H', e['clauses-H']), n('vi-H', e['vi-H']),
+            n('clauses-D', e['clauses-D']), n('vi-D', e['vi-D']),
+            n('none-H', e['none-H']), n('stat-H', e['stat-H']),
+            n('none-D', e['none-D']), n('cnj-D', e['cnj-D']),
+            n('none-G', e['none-G']), n('oth-zero', e['oth-zero'])),
+    )
+    body += block(
+        'ギリシア語の順', 'The Greek order', '/order',
+        'ギリシア語の順は、エジプト語の二つの文字より自由である。定動詞のある clause %s のうち、動詞が先は %s、それ以外は %s である。' % (
+            n('clauses-G', e['clauses-G']), n('vi-G', e['vi-G']), n('gv-free', e['gv-free'])),
+        'The Greek order is freer than the order of the two Egyptian scripts. Of %s clauses with a finite verb, %s are verb-initial and the other orders are %s.' % (
+            n('clauses-G', e['clauses-G']), n('vi-G', e['vi-G']), n('gv-free', e['gv-free'])),
+    )
+    body += block(
+        '与える', 'Giving', '/order',
+        '与えるでは、受け手が先で題目があとは、ヒエログリフ %s、デモティック %s、ギリシア語 %s である。題目だけは %s、%s、%s、題目も受け手もないのは %s、%s、%s である。題目が先で受け手があとのものと、受け手だけのものは、合わせて %s である。' % (
+            *three('grt'), *three('gt'), *three('gn'), n('g-zero', e['g-zero'])),
+        'In giving, recipient then theme is hieroglyphic %s, Demotic %s, Greek %s. Theme only is %s, %s, %s, and neither theme nor recipient is %s, %s, %s. Theme then recipient, and recipient only, come to %s together.' % (
+            *three('grt'), *three('gt'), *three('gn'), n('g-zero', e['g-zero'])),
+    )
+    body += block(
+        '代名詞は名詞より前か', 'Pronouns before nouns?', '/order',
+        '動詞のうしろの代名詞は、名詞と前置詞句より前に立つ。うしろに立つのは %s で、§%s の与格である。' % (
+            n('prn-after', e['prn-after']), n('prn-26', e['prn-26'])),
+        'A pronoun after the verb stands before the nouns and the prepositional phrases. The one that stands after them is %s, the dative in §%s.' % (
+            n('prn-after', e['prn-after']), n('prn-26', e['prn-26'])),
+    )
     questions = [
         ('/morphosyntax', '冠詞と接続法を、三つの文字で一つの構文として読むこと。',
          'Reading the articles and the conjunctive as one construction across the three scripts.'),
@@ -279,6 +324,10 @@ def pages(bi):
          'Splitting a causative into CAUSE and BECOME, and placing it in a Larson shell.'),
         ('/voice', '受動と非人称を、項の構造と Voice の主要部として読むこと。',
          'Reading the passive and the impersonal as argument structure and a Voice head.'),
+        ('/order', '語順の数を、ラーソンの殻、θ 役割、CAUSE として読むこと。',
+         'Reading the order counts as a Larson shell, as θ-roles, and as CAUSE.'),
+        ('/order', '題目と受け手を二重目的語と読み、与格をラーソンの殻に置くこと。',
+         'Reading the theme and the recipient as a double object, and placing the dative in a Larson shell.'),
         ('/layers', '同じ方形の接尾を、一つの句の構成素として読むこと。',
          'Reading a suffix in the same block as one phrase constituent.'),
         ('/read/opening', '属格独立と、欠けたヒエログリフの称号を、一つの clause として読むこと。',

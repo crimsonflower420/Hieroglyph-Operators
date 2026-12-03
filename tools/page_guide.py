@@ -18,7 +18,13 @@ TERMS = [
     ('quadrat', '方形', 'ja', '方形。記号を収めるまとまり', 'A quadrat, the group that holds signs'),
     ('suffix', '接尾代名詞', 'ja', '接尾代名詞', 'A suffix pronoun'),
     ('suffix', '接尾', 'ja', '接尾代名詞', 'A suffix pronoun'),
+    ('verb-initial', '動詞が先の clause', 'ja', '動詞が先の clause', 'A verb-initial clause'),
+    ('verb-initial', '動詞が先', 'ja', '動詞が先の clause', 'A verb-initial clause'),
+    ('recipient', '受け手', 'ja', '受け手。与格', 'The recipient, the dative'),
+    ('theme', '題目', 'ja', '題目。与えられる名詞', 'The theme, the noun given'),
+    ('enclitic', '後倚', 'ja', '後倚の語', 'An enclitic'),
     ('mtw', '接続法の mtw', 'ja', '接続法 mtw', 'The conjunctive mtw'),
+    ('mtw', '接続法', 'ja', '接続法 mtw', 'The conjunctive mtw'),
     ('mtw', '接続の標識', 'ja', '接続法 mtw', 'The conjunctive mtw'),
     ('jr', '助動詞の jr', 'ja', '助動詞 jr', 'The auxiliary jr'),
     ('jr', '助動詞', 'ja', '助動詞 jr', 'The auxiliary jr'),
@@ -56,6 +62,10 @@ TERMS = [
     ('quadrat', 'block', 'en', '方形', 'A quadrat'),
     ('suffix', 'suffix pronoun', 'en', '接尾代名詞', 'A suffix pronoun'),
     ('suffix', 'Suffix pronoun', 'en', '接尾代名詞', 'A suffix pronoun'),
+    ('verb-initial', 'verb-initial', 'en', '動詞が先の clause', 'A verb-initial clause'),
+    ('recipient', 'recipient', 'en', '受け手。与格', 'The recipient, the dative'),
+    ('theme', 'theme', 'en', '題目。与えられる名詞', 'The theme, the noun given'),
+    ('enclitic', 'enclitic', 'en', '後倚の語', 'An enclitic'),
     ('mtw', 'conjunctive', 'en', '接続法 mtw', 'The conjunctive mtw'),
     ('jr', 'auxiliary jr', 'en', '助動詞 jr', 'The auxiliary jr'),
     ('jr', 'auxiliary', 'en', '助動詞 jr', 'The auxiliary jr'),
@@ -181,6 +191,9 @@ def pages(bi):
 <li><a href="#transliteration">{bi("転写と MdC", "Transliteration and MdC")}</a></li>
 <li><a href="#leipzig">{bi("ライプツィヒのグロス", "A Leipzig gloss")}</a></li>
 <li><a href="#word">{bi("語・句・clause", "Word, phrase, clause")}</a></li>
+<li><a href="#verb-initial">{bi("動詞が先、接続法、状態形", "Verb-initial, conjunctive, stative")}</a></li>
+<li><a href="#recipient">{bi("受け手と題目", "Recipient and theme")}</a></li>
+<li><a href="#enclitic">{bi("後倚", "Enclitic")}</a></li>
 <li><a href="#sdmf">{bi("エジプト語の形", "Egyptian forms")}</a></li>
 <li><a href="#greek-inf">{bi("ギリシア語の形", "Greek forms")}</a></li>
 <li><a href="#quadrat">{bi("方形、層 A、層 B", "Quadrat, layer A, layer B")}</a></li>
@@ -231,8 +244,15 @@ enter 3SG.F</pre>
  "The phrase level is a noun phrase, a prepositional phrase, or a genitive group. In §37, m jb is a prepositional phrase. n(j) wꜥb.w is an indirect genitive.")}</p>
 <h3 id="clause">{bi("clause の層", "Clause level")}</h3>
 <p>{bi(
- "clause の層は、clause の種類と、そこに書かれている順である。§37 では語幹、接尾、前置詞の順である。二十八節の定動詞と、書かれた主語と目的語の順は<a href=\"/order\">順</a>に数えてある。記号の並びは clause の順ではない。このサイトに sentence という層はない。",
- "The clause level is the kind of clause, and the order written in it. In §37 the order is stem, suffix, preposition. The order of the finite verb and the written subject and object across the twenty-eight sections is counted on <a href=\"/order\">Order</a>. The order of the signs is not the order of a clause. This site has no layer called a sentence.")}</p>
+ "clause の層は、clause の種類と、そこに書かれている順である。§37 では語幹、接尾、前置詞の順である。二十八節の順は<a href=\"/order\">順</a>に数えてある。逐語は各節のページにあり、<a href=\"/read/section-37#interlinear\">§37 の逐語</a>から入る。記号の並びは clause の順ではない。このサイトに sentence という層はない。",
+ "The clause level is the kind of clause, and the order written in it. In §37 the order is stem, suffix, preposition. The order across the twenty-eight sections is counted on <a href=\"/order\">Order</a>. The interlinear is on each section page, and the way in is the <a href=\"/read/section-37#interlinear\">§37 interlinear</a>. The order of the signs is not the order of a clause. This site has no layer called a sentence.")}</p>
+<h3 id="verb-initial">{bi("動詞が先の clause", "A verb-initial clause")}</h3>
+<p>{bi(
+ "動詞が先の clause は、定動詞が主語と目的語より前に書いてある clause である。ヒエログリフとデモティックの定動詞のある clause は、この順である。数は<a href=\"/order\">順</a>にある。",
+ "A verb-initial clause is a clause whose finite verb is written before the subject and the object. The hieroglyphic and Demotic clauses that have a finite verb have this order. The counts are on <a href=\"/order\">Order</a>.")}</p>
+<p>{bi(
+ "例。§37 の ꜥq =s。動詞が先にあり、接尾が次にある。",
+ "Example. ꜥq =s in §37. The verb is written first, and the suffix next.")}</p>
 
 <h2 id="sdmf">{bi("sḏm.f", "The sḏm.f")}</h2>
 <p>{bi(
@@ -250,11 +270,11 @@ enter 3SG.F</pre>
  "Example. šsp.n =f in §45.")}</p>
 <h3 id="mtw">{bi("接続法 mtw", "The conjunctive mtw")}</h3>
 <p>{bi(
- "mtw のあとに接尾、そのあとに動詞の語幹が続く。" + SIMPSON + " はデモティックの文法であり、接続法を動詞の形として扱う。ヒエログリフにその呼び方を当てることは HYPOTHESIS である。",
- "A suffix follows mtw, and a verb stem follows the suffix. " + SIMPSON + " is a grammar of Demotic, and it treats the conjunctive as a verb form. Applying that name to the hieroglyphs is HYPOTHESIS.")}</p>
+ "mtw のあとに主語、そのあとに動詞が続く。" + SIMPSON + " はデモティックの文法であり、接続法を完全な clause の形として扱う。主語は接尾でも名詞でもよい。順のページでは、動詞が先の数には足さず、ほかの clause に数える。ヒエログリフにその呼び方を当てることは HYPOTHESIS である。",
+ "The subject follows mtw, and the verb follows the subject. " + SIMPSON + " is a grammar of Demotic, and it treats the conjunctive as a full clause form. The subject may be a suffix or a noun. On the order page it is not added to the verb-initial count, and it is counted with the other clauses. Applying that name to the hieroglyphs is HYPOTHESIS.")}</p>
 <p>{bi(
- "例。§38 の mtw =tw s:ꜥḥꜥ。",
- "Example. mtw =tw s:ꜥḥꜥ in §38.")}</p>
+ "例。§38 の mtw =tw s:ꜥḥꜥ。デモティックの名詞の主語は、§45 の mtw pꜣ sḫnt ḫpr である。",
+ "Example. mtw =tw s:ꜥḥꜥ in §38. A Demotic noun subject is mtw pꜣ sḫnt ḫpr in §45.")}</p>
 <h3 id="jr">{bi("助動詞 jr", "The auxiliary jr")}</h3>
 <p>{bi(
  "jr が別の動詞の前に書かれることがある。広い数え方では、この jr を動詞の最初の語として数える。狭い数え方では数えない。",
@@ -271,11 +291,11 @@ enter 3SG.F</pre>
  "Example. In §37, =s is the last sign of the same block as ꜥq, O34.")}</p>
 <h3 id="stative">{bi("状態形", "The stative")}</h3>
 <p>{bi(
- "状態形は、語尾 .tj などの綴りにつける Allen の名前である。ここではその名前を綴りに対して使う。clause の中の働きは決めない。",
- "The stative is Allen’s name for a spelling with an ending such as .tj. The name is used here for the spelling. Its role inside the clause is not decided.")}</p>
+ "状態形は、語尾 .tj などの綴りにつける Allen の名前である。名詞のうしろに状態形があるときは、状態形を述語とする clause として<a href=\"/order\">順</a>でほかの clause に数える。このプトレマイオスのヒエログリフに Allen を当てることは HYPOTHESIS である。",
+ "The stative is Allen’s name for a spelling with an ending such as .tj. When a stative is written after a noun, the order page counts it with the other clauses, as a clause with a stative predicate. Applying Allen to these Ptolemaic hieroglyphs is HYPOTHESIS.")}</p>
 <p>{bi(
- "例。§36 の転写は ḏd.ṱ である。語尾は状態形の形である。",
- "Example. The transliteration in §36 is ḏd.ṱ. The ending has the shape of the stative.")}</p>
+ "例。§36 の転写は ḏd.ṱ である。語尾は状態形の形である。名詞と状態形の clause は、§52 の rnp.t と šꜣꜥ である。",
+ "Example. The transliteration in §36 is ḏd.ṱ. The ending has the shape of the stative. The noun + stative clause is rnp.t and šꜣꜥ in §52.")}</p>
 <h3 id="infinitive">{bi("不定詞", "The infinitive")}</h3>
 <p>{bi(
  "エジプト語の不定詞は、語尾 .t のことが多い。前置詞 r のあと、または mtw のあとに出る。ギリシア語の不定詞とは別である。",
@@ -312,7 +332,18 @@ enter 3SG.F</pre>
 <p>{bi(
  "例。§45 の συντελεσθῆι。アオリスト受動の接続法である。",
  "Example. συντελεσθῆι in §45. It is the aorist passive subjunctive.")}</p>
+<h3 id="enclitic">{bi("後倚", "An enclitic")}</h3>
+<p>{bi(
+ "後倚の語は、自分では強勢を持たず、前の語に寄りかかる語である。Wackernagel の法則は、無強勢の語を節の二番目に置く。この本文に後倚の人称代名詞はない。τε は後倚の小辞である。αὐτ- の形にその法則を当てることは HYPOTHESIS である。",
+ "An enclitic has no accent of its own and leans on the preceding word. Wackernagel’s law puts an unstressed word in second position in the clause. This text has no enclitic personal pronoun. τε is an enclitic particle. Applying that law to the αὐτ- forms is HYPOTHESIS.")}</p>
+<p>{bi(
+ "例。§26 の τε。",
+ "Example. τε in §26.")}</p>
 
+<h2 id="writing">{bi("書く層", "The writing layer")}</h2>
+<p>{bi(
+ "書く層は、記号を描いたままの層である。方形の配置、層 A、層 B がここに入る。節のページに置き、clause の順とは混ぜない。",
+ "The writing layer is the signs as drawn. Quadrat layout, layer A and layer B belong here. It is placed on the section page, and it is kept apart from the order of a clause.")}</p>
 <h2 id="quadrat">{bi("方形", "The quadrat")}</h2>
 <p>{bi(
  "方形は、記号を収める見えない四角である。一つの方形が一つの語とは限らない。一つの語が二つの方形にまたがることもある。境目は書く事実であり、句の境目ではない。",
@@ -336,6 +367,20 @@ enter 3SG.F</pre>
 <p>{bi(
  "例。§36 は、ギリシア語の与格 αὐτῶι と、ヒエログリフとデモティックの前置詞 n と接尾 =f を並べる。",
  "Example. §36 sets the Greek dative αὐτῶι beside the hieroglyphic and Demotic preposition n and the suffix =f.")}</p>
+<h3 id="recipient">{bi("受け手", "The recipient")}</h3>
+<p>{bi(
+ "受け手は、与えるの与格である。ヒエログリフとデモティックでは n と接尾、ギリシア語では与格である。順は<a href=\"/order\">順</a>に、題目との前後として数えてある。",
+ "The recipient is the dative of giving. In hieroglyphic and Demotic it is n plus a suffix, and in Greek it is a dative. Its order against the theme is counted on <a href=\"/order\">Order</a>.")}</p>
+<p>{bi(
+ "例。§36 の n =f と αὐτῶι。",
+ "Example. n =f and αὐτῶι in §36.")}</p>
+<h3 id="theme">{bi("題目", "The theme")}</h3>
+<p>{bi(
+ "題目は、動詞のうしろで、前置詞より前にある最初の名詞である。与えるでは、与えられるものを指す。二重目的語としての読みは、順のページの並行の枠にだけ置く。",
+ "The theme is the first noun after the verb and before a preposition. In giving, it names the thing given. A reading of it as one of two objects is kept only in the Parallel box on the order page.")}</p>
+<p>{bi(
+ "例。§38 の διδοὺς αὐτῶι ὅπλον では、ὅπλον が題目である。",
+ "Example. In διδοὺς αὐτῶι ὅπλον in §38, ὅπλον is the theme.")}</p>
 <p>{bi(
  "与える＋動詞と、s の接頭辞と、ギリシア語の他動詞は、<a href=\"/causatives\">使役</a>に分けてある。受動と中動は<a href=\"/voice\">受動と中動</a>にある。",
  "Give plus a verb, the s- prefix, and the Greek transitive stems are divided on <a href=\"/causatives\">Causatives</a>. Passive and middle are on <a href=\"/voice\">Passive and middle</a>.")}</p>
