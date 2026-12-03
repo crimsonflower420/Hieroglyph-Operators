@@ -21,12 +21,11 @@ PREP_H = {
     'in=', 'to=', 'of', 'on', 'PREP', 'together_with', 'after', 'when', 'RCPT',
     'BEN', 'DAT', 'in', 'with',
 }
-PATTERNS = (
-    'V', 'VS', 'SV', 'VO', 'OV', 'VSO', 'SVO', 'VOS', 'OVS', 'SOV', 'OSV', 'none',
-    'fp', 'pseudo', 'stat', 'jw', 'cnj',
-)
+# Finite-verb order. These rows, and only these, are the order table.
+FINITE = ('V', 'VS', 'SV', 'VO', 'OV', 'VSO', 'SVO', 'VOS', 'OVS', 'SOV', 'OSV')
 # A clause with no finite verb. The conjunctive verb is an infinitive.
 NONFINITE = ('none', 'fp', 'pseudo', 'stat', 'jw', 'cnj')
+PATTERNS = FINITE + NONFINITE
 # The counts published before noun subjects were picked up. The page shows the move.
 BEFORE = {
     'H': {'V': 7, 'VS': 11, 'SV': 0, 'VO': 9, 'OV': 0, 'VSO': 8, 'SVO': 0, 'VOS': 0, 'OVS': 0, 'SOV': 0, 'OSV': 0, 'none': 8, 'fp': 0, 'pseudo': 0, 'stat': 0, 'jw': 0, 'cnj': 0},
@@ -427,10 +426,15 @@ def compute():
         if block['G']:
             rows.extend(clause_rows(block['G'], 'G', section))
     counts = {script: {name: 0 for name in PATTERNS} for script in ('H', 'D', 'G')}
+    before = {script: {name: 0 for name in PATTERNS} for script in ('H', 'D', 'G')}
     rest = {script: {name: 0 for name in PATTERNS} for script in ('H', 'D', 'G')}
     extra = {script: {'dat_after': 0, 'dat_before': 0, 'adv_after': 0, 'adv_before': 0, 'clauses': 0, 'verb_only': 0} for script in ('H', 'D', 'G')}
     for row in rows:
         counts[row['script']][row['pattern']] += 1
+        old = row.get('old') or 'none'
+        if old not in before[row['script']]:
+            old = 'none'
+        before[row['script']][old] += 1
         if row['rest']:
             rest[row['script']][row['pattern']] += 1
         ex = extra[row['script']]
@@ -440,7 +444,10 @@ def compute():
             ex['verb_only'] += 1
         for key in ('dat_after', 'dat_before', 'adv_after', 'adv_before'):
             ex[key] += row[key]
-    return {'rows': rows, 'counts': counts, 'rest': rest, 'extra': extra, 'frames': frames(), 'recon': reconcile(counts, rows)}
+    return {
+        'rows': rows, 'counts': counts, 'before': before, 'rest': rest, 'extra': extra,
+        'frames': frames(), 'recon': reconcile(counts, rows), 'recon_before': reconcile(before, rows),
+    }
 
 
 def reconcile(counts, rows):
