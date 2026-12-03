@@ -139,6 +139,17 @@ def expected():
         raise RuntimeError('the pronoun that follows a noun is not the §26 dative')
     out['prn-after'] = len(after)
     out['prn-26'] = 26
+    import tense as TN
+    got = TN.counts()
+    for key in (
+        'h-sdmf', 'h-sdmnf', 'h-sdmw', 'h-sdmtw', 'h-stative', 'h-inf', 'h-ptcp', 'h-imp',
+        'd-perfect', 'd-conjunctive', 'd-inf', 'd-ptcp', 'd-fp',
+        'g-prs', 'g-aor', 'g-pf', 'g-fut', 'g-nostem', 'g-impf',
+        'aligned', 'aligned-d', 'one-h', 'one-d',
+        'one-h-inf-prs', 'one-h-sdmf-aor', 'one-d-pf-aor', 'one-d-cnj-prs', 'one-d-cnj-aor',
+        'second', 'unsure',
+    ):
+        out[key] = got[key]
     import interlinear as IL
     IL.build.cache_clear()
     built = IL.build()
@@ -335,6 +346,35 @@ def pages(bi):
             n('cal-wide-53', e['cal-wide-53'])),
     )
     body += block(
+        '時制と相', 'Tense and aspect', '/tense',
+        'ヒエログリフは sḏm.f が %s、sḏm.n.f が %s、sḏm.w が %s、sḏm.tw が %s、状態形が %s、不定詞が %s、分詞の綴りが %s、命令が %s である。デモティックは完了 %s、接続法 %s、不定詞 %s、分詞の綴り %s、第一現在 %s である。ギリシア語は現在 %s、アオリスト %s、完了 %s、未来 %s、語幹なし %s、未完了 %s である。両方ある節は、ヒエログリフとギリシア語 %s、デモティックとギリシア語 %s である。形と語幹が一つずつの節は、ヒエログリフ %s、デモティック %s である。そのうち不定詞と現在は %s、sḏm.f とアオリストは %s、完了とアオリストは %s、接続法と現在は %s、接続法とアオリストは %s である。第二時制には数えず、注に置いたものは %s である。グロスが決めていないものは %s である。' % (
+            n('h-sdmf', e['h-sdmf']), n('h-sdmnf', e['h-sdmnf']), n('h-sdmw', e['h-sdmw']), n('h-sdmtw', e['h-sdmtw']),
+            n('h-stative', e['h-stative']), n('h-inf', e['h-inf']), n('h-ptcp', e['h-ptcp']), n('h-imp', e['h-imp']),
+            n('d-perfect', e['d-perfect']), n('d-conjunctive', e['d-conjunctive']), n('d-inf', e['d-inf']),
+            n('d-ptcp', e['d-ptcp']), n('d-fp', e['d-fp']),
+            n('g-prs', e['g-prs']), n('g-aor', e['g-aor']), n('g-pf', e['g-pf']), n('g-fut', e['g-fut']),
+            n('g-nostem', e['g-nostem']), n('g-impf', e['g-impf']),
+            n('aligned', e['aligned']), n('aligned-d', e['aligned-d']),
+            n('one-h', e['one-h']), n('one-d', e['one-d']),
+            n('one-h-inf-prs', e['one-h-inf-prs']), n('one-h-sdmf-aor', e['one-h-sdmf-aor']),
+            n('one-d-pf-aor', e['one-d-pf-aor']), n('one-d-cnj-prs', e['one-d-cnj-prs']),
+            n('one-d-cnj-aor', e['one-d-cnj-aor']),
+            n('second', e['second']), n('unsure', e['unsure'])),
+        'Hieroglyphic: sḏm.f %s, sḏm.n.f %s, sḏm.w %s, sḏm.tw %s, stative %s, infinitive %s, participle spelling %s, imperative %s. Demotic: perfect %s, conjunctive %s, infinitive %s, participle spelling %s, First Present %s. Greek: present %s, aorist %s, perfect %s, future %s, no stem %s, imperfect %s. Sections with both are hieroglyphic and Greek %s, Demotic and Greek %s. Sections with one form and one stem are hieroglyphic %s, Demotic %s. Of those, infinitive with present is %s, sḏm.f with aorist is %s, perfect with aorist is %s, conjunctive with present is %s, and conjunctive with aorist is %s. What is not counted as a second tense, and is footnoted, is %s. Forms the gloss does not decide are %s.' % (
+            n('h-sdmf', e['h-sdmf']), n('h-sdmnf', e['h-sdmnf']), n('h-sdmw', e['h-sdmw']), n('h-sdmtw', e['h-sdmtw']),
+            n('h-stative', e['h-stative']), n('h-inf', e['h-inf']), n('h-ptcp', e['h-ptcp']), n('h-imp', e['h-imp']),
+            n('d-perfect', e['d-perfect']), n('d-conjunctive', e['d-conjunctive']), n('d-inf', e['d-inf']),
+            n('d-ptcp', e['d-ptcp']), n('d-fp', e['d-fp']),
+            n('g-prs', e['g-prs']), n('g-aor', e['g-aor']), n('g-pf', e['g-pf']), n('g-fut', e['g-fut']),
+            n('g-nostem', e['g-nostem']), n('g-impf', e['g-impf']),
+            n('aligned', e['aligned']), n('aligned-d', e['aligned-d']),
+            n('one-h', e['one-h']), n('one-d', e['one-d']),
+            n('one-h-inf-prs', e['one-h-inf-prs']), n('one-h-sdmf-aor', e['one-h-sdmf-aor']),
+            n('one-d-pf-aor', e['one-d-pf-aor']), n('one-d-cnj-prs', e['one-d-cnj-prs']),
+            n('one-d-cnj-aor', e['one-d-cnj-aor']),
+            n('second', e['second']), n('unsure', e['unsure'])),
+    )
+    body += block(
         '代名詞は名詞より前か', 'Pronouns before nouns?', '/order',
         '動詞のうしろの代名詞は、名詞と前置詞句より前に立つ。うしろに立つのは %s で、§%s の与格である。' % (
             n('prn-after', e['prn-after']), n('prn-26', e['prn-26'])),
@@ -356,6 +396,8 @@ def pages(bi):
          'Reading the order counts as a Larson shell, as θ-roles, and as CAUSE.'),
         ('/order', '題目と受け手を二重目的語と読み、与格をラーソンの殻に置くこと。',
          'Reading the theme and the recipient as a double object, and placing the dative in a Larson shell.'),
+        ('/tense', '時制の形を、ヴェンドラーの類や事象構造として読むこと。',
+         'Reading the tense forms as Vendler classes or as event structure.'),
         ('/layers', '同じ方形の接尾を、一つの句の構成素として読むこと。',
          'Reading a suffix in the same block as one phrase constituent.'),
         ('/read/opening', '属格独立と、欠けたヒエログリフの称号を、一つの clause として読むこと。',

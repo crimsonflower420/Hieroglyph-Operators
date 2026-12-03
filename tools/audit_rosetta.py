@@ -145,7 +145,7 @@ def egy_index(align, pilot, dem, grk):
 
 def page_list():
     found = sorted((SITE / 'read').glob('*.html'))
-    for name in ('morphosyntax.html', 'lexical.html', 'frames.html', 'causatives.html', 'voice.html', 'layers.html', 'guide.html', 'findings.html', 'order.html', 'calque.html'):
+    for name in ('morphosyntax.html', 'lexical.html', 'frames.html', 'causatives.html', 'voice.html', 'layers.html', 'guide.html', 'findings.html', 'order.html', 'calque.html', 'tense.html'):
         found.append(SITE / name)
     return found
 
@@ -1167,6 +1167,57 @@ def check_links(errors):
                 fail(errors, path.name, f'link {href} has no id {frag}')
 
 
+def check_tense(errors):
+    """The tense counts match a fresh reading, and a semantic reading stays in the Parallel box."""
+    import tense as TN
+    path = SITE / 'tense.html'
+    if not path.exists():
+        fail(errors, 'tense.html', 'page is missing')
+        return
+    page = path.read_text(encoding='utf8')
+    data = TN.compute()
+    exp = TN.expect(data)
+    found = {}
+    for key, value in re.findall(r'data-k="([^"]+)">(\d+)<', page):
+        found.setdefault(key, set()).add(int(value))
+    for key, value in exp.items():
+        if found.get(key) != {value}:
+            fail(errors, 'tense.html', f'{key} is {found.get(key)}, count is {value}')
+    for key in found:
+        if key not in exp:
+            fail(errors, 'tense.html', f'extra count {key}')
+    h_tokens = sum(len(row['H']) for row in data['sections'])
+    d_tokens = sum(len(row['D']) for row in data['sections'])
+    g_tokens = sum(1 for row in data['sections'] for verb in row['G'] if verb['stem'])
+    if sum(exp[f'h-{label}'] for label in TN.H_FORMS) != h_tokens:
+        fail(errors, 'tense.html', 'hieroglyphic forms do not sum to the verbs')
+    if sum(exp[f'd-{label}'] for label in TN.D_FORMS) != d_tokens:
+        fail(errors, 'tense.html', 'Demotic forms do not sum to the verbs')
+    if sum(exp[f'g-{stem}'] for stem in TN.G_STEMS) != g_tokens:
+        fail(errors, 'tense.html', 'Greek stems do not sum to the verbs that have a stem')
+    if exp['one-h-inf-prs'] + exp['one-h-sdmf-aor'] != exp['one-h']:
+        fail(errors, 'tense.html', 'the one-form hieroglyphic sections are not the stated pairs')
+    if exp['one-d-pf-aor'] + exp['one-d-cnj-prs'] + exp['one-d-cnj-aor'] != exp['one-d']:
+        fail(errors, 'tense.html', 'the one-form Demotic sections are not the stated pairs')
+    for label in TN.H_FORMS:
+        for stem in TN.G_STEMS:
+            for sec in data['cross']['H'][label][stem]:
+                if f'href="/read/{sec}#interlinear"' not in page:
+                    fail(errors, 'tense.html', f'{sec} is in a cell but not linked')
+    outside = re.sub(r'<div class="flag spec">.*?</div>', ' ', page, flags=re.S)
+    for word in ('Vendler', 'ヴェンドラー', '事象構造', 'event structure', 'aspectual'):
+        if word.lower() in outside.lower():
+            fail(errors, 'tense.html', f'{word} is outside the Parallel box')
+    if 'HYPOTHESIS' not in page:
+        fail(errors, 'tense.html', 'Allen on the Ptolemaic text is not marked HYPOTHESIS')
+    if '並行（グラントの承認待ち）' not in page or 'Parallel (for Grant to approve)' not in page:
+        fail(errors, 'tense.html', 'the Parallel box is missing')
+    if 'sentence level' in page.lower():
+        fail(errors, 'tense.html', 'contains "sentence level"')
+    if exp['d-fp'] != 0 or exp['second'] != 1 or exp['one-h-sdmf-aor'] != 0:
+        fail(errors, 'tense.html', 'the First Present, the second tense, or the sḏm.f/aorist pair moved')
+
+
 def check_suffix_hosts(dem, errors):
     """A form-matched suffix is drawn or listed only when both hosts give it the same role."""
     import suffix_role as SR
@@ -1262,6 +1313,7 @@ def main():
     check_interlinear(errors)
     check_order(errors)
     check_calque(errors)
+    check_tense(errors)
     check_suffix_hosts(dem, errors)
     check_licence(errors)
     check_links(errors)

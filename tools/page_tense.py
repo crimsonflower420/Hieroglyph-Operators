@@ -1,0 +1,178 @@
+"""Tense and aspect across the three scripts of one RSO section.
+
+Allen’s names on these Ptolemaic hieroglyphs are HYPOTHESIS. Simpson’s names
+on the Demotic are not. A Vendler class or an event-structure reading stays
+in the Parallel box.
+"""
+from __future__ import annotations
+
+import html
+
+import page_reader as PR
+import tense as T
+
+SIMPSON = PR.SIMPSON
+
+_NOTE = {
+    'gloss-unsure': ('グロスが形を決めていない。', 'The gloss does not decide the form.'),
+    'pfv-no-n': ('グロスは PFV で、綴りに n がない。sḏm.n.f には数えない。', 'The gloss says PFV, and the spelling has no n. It is not counted as sḏm.n.f.'),
+    'relative': ('関係の綴りである。sḏm.f に数える。', 'It is a relative spelling. It is counted as sḏm.f.'),
+    'stem-lost': ('語幹が欠けている。', 'The stem is lost.'),
+    'pass-gloss': ('グロスは受動で、綴りに tw がない。sḏm.w に数える。', 'The gloss is passive, and the spelling has no tw. It is counted as sḏm.w.'),
+    'after-inf': ('直前が不定詞である。', 'An infinitive is written immediately before it.'),
+    'second-possible': ('j.jr と不定詞のあいだに名詞がある。第二時制には数えない。', 'A noun stands between j.jr and an infinitive. It is not counted as a second tense.'),
+    'no-stem': ('グロスに語幹がない。', 'The gloss names no stem.'),
+    'stem-from-voice': ('グロスに語幹がない。態のページがアオリストと書いている。', 'The gloss names no stem. The voice page calls it an aorist.'),
+    'imperfect': ('未完了で、語幹は現在である。', 'It is imperfect, and the stem is present.'),
+}
+
+
+def _label(sec):
+    body = sec.removeprefix('sections-').removeprefix('section-').replace('-', '–')
+    return '§' + body
+
+
+def _link(sec):
+    return f'<a href="/read/{sec}#interlinear">{_label(sec)}</a>'
+
+
+def _n(key, value):
+    return f'<span data-k="{key}">{value}</span>'
+
+
+def _forms(verbs):
+    bits = []
+    for verb in verbs:
+        mark = ''.join('<sup>' + html.escape(n) + '</sup>' for n in verb['notes'])
+        bits.append('<span class="mono">' + html.escape(verb['form']) + '</span>' + mark)
+    return ' '.join(bits)
+
+
+def _side(bi, verbs, order, labels, key):
+    if not verbs:
+        return '—'
+    chunks = []
+    for label in order:
+        mine = [verb for verb in verbs if verb.get(key) == label]
+        if not mine:
+            continue
+        chunks.append(bi(*labels[label]) + ' ' + _forms(mine))
+    loose = [verb for verb in verbs if verb.get(key) not in order]
+    if loose:
+        chunks.append(bi('語幹なし', 'no stem') + ' ' + _forms(loose))
+    return '<br>'.join(chunks)
+
+
+def _rows(bi, sections):
+    rows = ''
+    for row in sections:
+        rows += (
+            '<tr><td>' + _link(row['section']) + '</td>'
+            + '<td>' + _side(bi, row['H'], T.H_FORMS, T.H_LABEL, 'label') + '</td>'
+            + '<td>' + _side(bi, row['D'], T.D_FORMS, T.D_LABEL, 'label') + '</td>'
+            + '<td>' + _greek(bi, row['G']) + '</td></tr>'
+        )
+    return rows
+
+
+def _greek(bi, verbs):
+    if not verbs:
+        return '—'
+    chunks = []
+    for stem in T.G_STEMS:
+        mine = [verb for verb in verbs if verb['stem'] == stem]
+        if not mine:
+            continue
+        by_mood = []
+        for mood in T.G_MOODS:
+            group = [verb for verb in mine if verb['mood'] == mood]
+            if group:
+                by_mood.append(bi(*T.MOOD_LABEL[mood]) + ' ' + _forms(group))
+        chunks.append(bi(*T.G_LABEL[stem]) + ' ' + '、'.join(by_mood))
+    loose = [verb for verb in verbs if not verb['stem']]
+    if loose:
+        chunks.append(bi('語幹なし', 'no stem') + ' ' + _forms(loose))
+    return '<br>'.join(chunks)
+
+
+def _cross(bi, forms, labels, grid, prefix):
+    head = ''.join('<th>' + bi(*T.G_LABEL[stem]) + '</th>' for stem in T.G_STEMS)
+    rows = ''
+    for label in forms:
+        cells = ''
+        for stem in T.G_STEMS:
+            secs = grid[label][stem]
+            links = ' '.join(_link(sec) for sec in secs)
+            cells += '<td>' + _n(f'{prefix}-{label}-{stem}', len(secs)) + ' ' + links + '</td>'
+        rows += '<tr><td>' + bi(*labels[label]) + '</td>' + cells + '</tr>'
+    return (
+        '<div class="table-scroll"><table><tr><th>' + bi('形', 'form') + '</th>' + head + '</tr>'
+        + rows + '</table></div>'
+    )
+
+
+def _footnotes(bi, notes):
+    seen = []
+    for _sec, _script, _form, _label, note in notes:
+        if note not in seen:
+            seen.append(note)
+    items = ''
+    for note in seen:
+        ja, en = _NOTE[note]
+        items += '<li><span class="mono">' + html.escape(note) + '</span> ' + bi(ja, en) + '</li>'
+    return '<ul>' + items + '</ul>'
+
+
+def pages(bi):
+    data = T.compute()
+    c = T.counts(data)
+    n = _n
+    body = (
+        '<p class="tag">' + bi('時制・2026年12月3日', 'Tense · 3 Dec 2026') + '</p>'
+        + '<h1>' + bi('三つの文字の時制と相', 'Tense and aspect across the three scripts') + '</h1>'
+        + '<p class="lede">' + bi(
+            '一つの節は、RSO が切った一つの clause である。その節の動詞の形を、三つの文字で並べる。ヒエログリフの名前は綴りにつける Allen の名前で、このプトレマイオスの文に当てることは HYPOTHESIS である。デモティックの名前は ' + SIMPSON + ' の呼び方で、この書はデモティックの文法である。書物の頁は開いて確かめていない。ギリシア語は、逐語のグロスにある語幹と法である。',
+            'One section is one clause as RSO cuts it. The verb forms of that section are set side by side in the three scripts. The hieroglyphic names are Allen’s names for the spelling, and applying them to this Ptolemaic text is HYPOTHESIS. The Demotic names are those of ' + SIMPSON + ', and the book is a grammar of Demotic. Pages inside the book were not checked. The Greek is the stem and the mood in the interlinear gloss.') + '</p>'
+    )
+    body += '<h2>' + bi('節ごとの形', 'Forms by section') + '</h2>'
+    body += '<p>' + bi(
+        'ヒエログリフは、sḏm.f が ' + n('h-sdmf', c['h-sdmf']) + '、sḏm.n.f が ' + n('h-sdmnf', c['h-sdmnf']) + '、受動の sḏm.w が ' + n('h-sdmw', c['h-sdmw']) + '、sḏm.tw が ' + n('h-sdmtw', c['h-sdmtw']) + '、状態形が ' + n('h-stative', c['h-stative']) + '、不定詞が ' + n('h-inf', c['h-inf']) + '、分詞の綴りが ' + n('h-ptcp', c['h-ptcp']) + '、命令が ' + n('h-imp', c['h-imp']) + ' である。sḏm.tw は綴りに tw があるので、sḏm.w とは分けて数える。形容詞の状態形 wr.ṱ と ḏsr.ṱ は入れない。',
+        'Hieroglyphic: sḏm.f ' + n('h-sdmf', c['h-sdmf']) + ', sḏm.n.f ' + n('h-sdmnf', c['h-sdmnf']) + ', passive sḏm.w ' + n('h-sdmw', c['h-sdmw']) + ', sḏm.tw ' + n('h-sdmtw', c['h-sdmtw']) + ', stative ' + n('h-stative', c['h-stative']) + ', infinitive ' + n('h-inf', c['h-inf']) + ', participle spelling ' + n('h-ptcp', c['h-ptcp']) + ', imperative ' + n('h-imp', c['h-imp']) + '. sḏm.tw is counted apart from sḏm.w because the spelling writes tw. The adjective statives wr.ṱ and ḏsr.ṱ are left out.') + '</p>'
+    body += '<p>' + bi(
+        'デモティックは、完了が ' + n('d-perfect', c['d-perfect']) + '、接続法が ' + n('d-conjunctive', c['d-conjunctive']) + '、不定詞が ' + n('d-inf', c['d-inf']) + '、分詞の綴りが ' + n('d-ptcp', c['d-ptcp']) + '、第一現在が ' + n('d-fp', c['d-fp']) + ' である。完了は、グロスに時制がなく、接続法でも不定詞でも分詞の綴りでもない動詞である。j.jr はグロスが PTCP なので、第二時制には数えない。名詞が j.jr と不定詞のあいだにあるものは ' + n('second', c['second']) + ' で、注に置く。',
+        'Demotic: perfect ' + n('d-perfect', c['d-perfect']) + ', conjunctive ' + n('d-conjunctive', c['d-conjunctive']) + ', infinitive ' + n('d-inf', c['d-inf']) + ', participle spelling ' + n('d-ptcp', c['d-ptcp']) + ', First Present ' + n('d-fp', c['d-fp']) + '. The perfect is a verb whose gloss names no tense and which is not a conjunctive, an infinitive, or a participle. j.jr is glossed PTCP, so it is not counted as a second tense. A noun stands between j.jr and an infinitive in ' + n('second', c['second']) + ' spelling, and that spelling is footnoted.') + '</p>'
+    body += '<p>' + bi(
+        'ギリシア語の語幹は、現在 ' + n('g-prs', c['g-prs']) + '、アオリスト ' + n('g-aor', c['g-aor']) + '、完了 ' + n('g-pf', c['g-pf']) + '、未来 ' + n('g-fut', c['g-fut']) + ' である。現在のうち未完了は ' + n('g-impf', c['g-impf']) + ' である。グロスに語幹がないものは ' + n('g-nostem', c['g-nostem']) + ' である。法は、直説法、SBJV、命令、不定詞、分詞の綴りで、グロスの通りである。',
+        'Greek stems: present ' + n('g-prs', c['g-prs']) + ', aorist ' + n('g-aor', c['g-aor']) + ', perfect ' + n('g-pf', c['g-pf']) + ', future ' + n('g-fut', c['g-fut']) + '. Of the present stem, the imperfect is ' + n('g-impf', c['g-impf']) + '. Glosses with no stem are ' + n('g-nostem', c['g-nostem']) + '. The mood is indicative, subjunctive, imperative, infinitive, or participle spelling, as the gloss writes it.') + '</p>'
+    body += (
+        '<div class="table-scroll wide"><table><tr><th>' + bi('節', 'section') + '</th><th>'
+        + bi('ヒエログリフ', 'hieroglyphic') + '</th><th>' + bi('デモティック', 'Demotic') + '</th><th>'
+        + bi('ギリシア語', 'Greek') + '</th></tr>' + _rows(bi, data['sections']) + '</table></div>'
+    )
+    body += '<h2>' + bi('ヒエログリフの形とギリシア語の語幹', 'Hieroglyphic form by Greek stem') + '</h2>'
+    body += '<p>' + bi(
+        'マスの数は、その形とその語幹が同じ節にある節の数である。一つの節が二つの形を持てば、二つのマスに入る。マスを足しても、節の数にはならない。ヒエログリフとギリシア語が両方ある節は ' + n('aligned', c['aligned']) + ' である。節の名は、その節の逐語へ行く。',
+        'A cell counts the sections in which that form and that stem both occur. A section with two forms is in two cells. The cells do not add up to the number of sections. Sections with both hieroglyphic and Greek are ' + n('aligned', c['aligned']) + '. The section name goes to that section’s interlinear.') + '</p>'
+    body += _cross(bi, T.H_FORMS, T.H_LABEL, data['cross']['H'], 'xh')
+    body += '<h2>' + bi('デモティックの形とギリシア語の語幹', 'Demotic form by Greek stem') + '</h2>'
+    body += '<p>' + bi(
+        '数え方は上と同じである。デモティックとギリシア語が両方ある節は ' + n('aligned-d', c['aligned-d']) + ' である。',
+        'The count is the same as above. Sections with both Demotic and Greek are ' + n('aligned-d', c['aligned-d']) + '.') + '</p>'
+    body += _cross(bi, T.D_FORMS, T.D_LABEL, data['cross']['D'], 'xd')
+    body += '<h2>' + bi('一つずつしかない節', 'Sections with one form and one stem') + '</h2>'
+    body += '<p>' + bi(
+        '形が一つ、ギリシア語の語幹が一つだけの節だけが、そのまま対応として読める。ヒエログリフ側は ' + n('one-h', c['one-h']) + ' で、不定詞と現在語幹が ' + n('one-h-inf-prs', c['one-h-inf-prs']) + '、§39 である。sḏm.f とアオリスト語幹だけの節は ' + n('one-h-sdmf-aor', c['one-h-sdmf-aor']) + ' である。デモティック側は ' + n('one-d', c['one-d']) + ' で、完了とアオリスト語幹が ' + n('one-d-pf-aor', c['one-d-pf-aor']) + '、§32、接続法と現在語幹が ' + n('one-d-cnj-prs', c['one-d-cnj-prs']) + '、§53、接続法とアオリスト語幹が ' + n('one-d-cnj-aor', c['one-d-cnj-aor']) + '、§58 である。§32 と §58 のギリシア語は、語幹は一つで、動詞は二つある。',
+        'Only a section with one form and one Greek stem can be read as a correspondence on its own. On the hieroglyphic side there is ' + n('one-h', c['one-h']) + ', an infinitive with the present stem, ' + n('one-h-inf-prs', c['one-h-inf-prs']) + ', §39. A section with only sḏm.f and only the aorist stem is ' + n('one-h-sdmf-aor', c['one-h-sdmf-aor']) + '. On the Demotic side there are ' + n('one-d', c['one-d']) + ': the perfect with the aorist stem ' + n('one-d-pf-aor', c['one-d-pf-aor']) + ', §32, the conjunctive with the present stem ' + n('one-d-cnj-prs', c['one-d-cnj-prs']) + ', §53, and the conjunctive with the aorist stem ' + n('one-d-cnj-aor', c['one-d-cnj-aor']) + ', §58. In §32 and §58 the Greek stem is one, and the Greek verbs are two.') + '</p>'
+    body += '<h2>' + bi('注', 'Notes') + '</h2>'
+    body += '<p>' + bi(
+        'グロスが形を決めていない動詞は ' + n('unsure', c['unsure']) + ' である。注の名は、上の表の形のうしろに付く。',
+        'Verbs whose gloss does not decide the form are ' + n('unsure', c['unsure']) + '. The note name is written after the form in the table above.') + '</p>'
+    body += _footnotes(bi, data['notes'])
+    body += (
+        '<div class="flag spec"><h3>' + bi('並行（グラントの承認待ち）', 'Parallel (for Grant to approve)') + '</h3><p>'
+        + bi(
+            '上の数は、グロスと綴りから読んだ形である。ヴェンドラーの類や、事象構造や、相の意味論への読みは、この数の外である。sḏm.n.f を完了的な成就とし、アオリストを同じ事象の類と読むことは、承認されるまで層の定義に入れない。HYPOTHESIS である。',
+            'The counts above are forms read from the gloss and the spelling. A Vendler class, event structure, and aspectual semantics stand outside this count. Reading the sḏm.n.f as a perfective accomplishment, and the aorist as the same event class, is not part of the definition of the layers until approved. It is HYPOTHESIS.')
+        + '</p></div>'
+    )
+    return body
