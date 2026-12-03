@@ -95,6 +95,22 @@ def expected():
         'open_from': 1, 'open_to': 26,
         'no_greek': 33,
     }
+    il_h = il_d = il_g = 0
+    for path in (SITE / 'read').glob('*.html'):
+        text = path.read_text(encoding='utf8')
+        if 'id="interlinear"' not in text:
+            continue
+        il_h += text.count('data-script="H"')
+        il_d += text.count('data-script="D"')
+        il_g += text.count('data-script="G"')
+    out['il_h'] = il_h
+    out['il_d'] = il_d
+    out['il_g'] = il_g
+    import interlinear as IL
+    IL.build.cache_clear()
+    built = IL.build()
+    if il_h != sum(len(x['H']) for x in built.values()) or il_d != sum(len(r) for x in built.values() for r in x['D']) or il_g != sum(len(x['G']) for x in built.values()):
+        raise RuntimeError('interlinear token counts on the section pages do not match the builder')
     # The home page is the coverage source for the script totals.
     if f"{out['sec_h']}" not in home or f"{out['sec_d']}" not in home or f"{out['sec_g']}" not in home:
         raise RuntimeError('home page does not state the coverage counts')
@@ -221,16 +237,18 @@ def pages(bi):
     )
     body += block(
         'どの節が、どの文字で読めるか', 'Which sections are readable in which script', '/',
-        'ヒエログリフは %s 節残る。そのうち句と clause を読んだのは %s 節である。デモティックは %s 文を %s 節に置いた。ギリシア語は %s 行で、節は %s である。§%s には分かれたギリシア語の節がない。ヒエログリフが欠けている冒頭は %s–%s 行である。' % (
+        'ヒエログリフは %s 節残る。そのうち句と clause を読んだのは %s 節である。デモティックは %s 文を %s 節に置いた。ギリシア語は %s 行で、節は %s である。§%s には分かれたギリシア語の節がない。ヒエログリフが欠けている冒頭は %s–%s 行である。逐語に置いた語は、ヒエログリフ %s、デモティック %s、ギリシア語 %s である。' % (
             n('sec_h', e['sec_h']), n('sec_read', e['sec_read']),
             n('sent_d', e['sent_d']), n('sec_d', e['sec_d']),
             n('lines', e['lines']), n('sec_g', e['sec_g']), n('no_greek', e['no_greek']),
-            n('open_from', e['open_from']), n('open_to', e['open_to'])),
-        '%s hieroglyphic sections remain. Phrase and clause were read in %s of them. Demotic places %s sentences on %s sections. The Greek text is %s lines, and the clauses are %s. §%s has no Greek clause of its own. The opening, where the hieroglyphs are lost, is lines %s–%s.' % (
+            n('open_from', e['open_from']), n('open_to', e['open_to']),
+            n('il_h', e['il_h']), n('il_d', e['il_d']), n('il_g', e['il_g'])),
+        '%s hieroglyphic sections remain. Phrase and clause were read in %s of them. Demotic places %s sentences on %s sections. The Greek text is %s lines, and the clauses are %s. §%s has no Greek clause of its own. The opening, where the hieroglyphs are lost, is lines %s–%s. The interlinear places %s hieroglyphic words, %s Demotic words, and %s Greek words.' % (
             n('sec_h', e['sec_h']), n('sec_read', e['sec_read']),
             n('sent_d', e['sent_d']), n('sec_d', e['sec_d']),
             n('lines', e['lines']), n('sec_g', e['sec_g']), n('no_greek', e['no_greek']),
-            n('open_from', e['open_from']), n('open_to', e['open_to'])),
+            n('open_from', e['open_from']), n('open_to', e['open_to']),
+            n('il_h', e['il_h']), n('il_d', e['il_d']), n('il_g', e['il_g'])),
     )
     questions = [
         ('/morphosyntax', '冠詞と接続法を、三つの文字で一つの構文として読むこと。',
