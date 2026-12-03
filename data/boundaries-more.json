@@ -1,0 +1,3421 @@
+{
+ "method": "Quadrat boundaries against word boundaries on more stelae (backlog #10): BM EA 614, 567, 562, 101, 574 (574 has no stated orientation: whole-text rate only).\n\nInputs\n  data/second-text-lines.json   HieroJax line strings with the orientation (row / col) the HieroJax page\n                                or the British Museum record states (tools/second_text.py).\n  data/<key>-tla-words.json     TLA word division from AES (S. D. Schweitzer, CC BY-SA 4.0), made by `--fetch`\n                                from the AES file at the commit pinned in tools/quadrat_word_align.py.\nOutput\n  data/boundaries-more.json     counts, line map, per-quadrat table (page `boundaries-more`).\n\nDifferences from tools/quadrat_word_align.py (which needs one TLA line label per HieroJax line)\n  * The TLA line labels of these texts do not map one to one to HieroJax lines (a TLA label can be\n    split in two, EA 101 uses register labels such as [A.1]). The map is computed, not assumed:\n    a monotone dynamic programme over (TLA labels, HieroJax lines) that lets one HieroJax line take\n    1-3 consecutive TLA labels, and lets either side be skipped. Cost = sign edit distance\n    (quadrat_word_align.align). A skip costs the number of signs skipped. The result is reported\n    line by line with exact-match counts; lines whose alignment is poor are excluded, not repaired.\n  * Cartouches (enclosures) are groups of their own: the enclosure is not a quadrat, and the\n    quadrats inside it are classified on their own. A cartouche holding signs of 2+ tokens is\n    counted separately (a name is written as one unit).\nCounting follows quadrat_word_align: INSIDE / ACROSS / OPEN; the unit is the TLA token, or the word\n(token + following suffix pronoun). A quadrat = a group with an operator node outside enclosures,\nor an operator node inside a cartouche.\nOrientation test (rows vs columns): exact permutation of the row/column labels over the lines of\neach text with a stated orientation (lines are the units), statistic = ACROSS share in columns\nminus in rows; pooled test = sum over texts, 200,000 permutations within texts. EA 581 and EA 162\nare re-read from data/quadrat-word.json for the comparison. A count is not a rule.\n",
+ "aes": {
+  "commit": "35276d2527cca1a055e31ed5f6683e777717170f"
+ },
+ "texts": [
+  {
+   "key": "ea614",
+   "label": "BM EA 614 (Tjetji)",
+   "tla": "GLCG5C5XVNA3PMRCGRE5WK2Y5Y",
+   "tlaTokens": 717,
+   "tlaTokensWithSigns": 674,
+   "tlaLabels": 29,
+   "hierojaxLines": 29,
+   "lineMapCost": 188.5,
+   "lines": [
+    {
+     "n": 1,
+     "label": "1",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[1]"
+     ],
+     "nederhofSigns": 80,
+     "tlaSigns": 81,
+     "exact": 70,
+     "cost": 10.0,
+     "used": true
+    },
+    {
+     "n": 2,
+     "label": "2",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[2]"
+     ],
+     "nederhofSigns": 77,
+     "tlaSigns": 76,
+     "exact": 70,
+     "cost": 6.0,
+     "used": true
+    },
+    {
+     "n": 3,
+     "label": "3",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[3]"
+     ],
+     "nederhofSigns": 79,
+     "tlaSigns": 79,
+     "exact": 76,
+     "cost": 2.0,
+     "used": true
+    },
+    {
+     "n": 4,
+     "label": "4",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[4]"
+     ],
+     "nederhofSigns": 79,
+     "tlaSigns": 79,
+     "exact": 75,
+     "cost": 3.0,
+     "used": true
+    },
+    {
+     "n": 5,
+     "label": "5",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[5]"
+     ],
+     "nederhofSigns": 89,
+     "tlaSigns": 89,
+     "exact": 82,
+     "cost": 6.0,
+     "used": true
+    },
+    {
+     "n": 6,
+     "label": "6",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[6]"
+     ],
+     "nederhofSigns": 79,
+     "tlaSigns": 79,
+     "exact": 74,
+     "cost": 4.5,
+     "used": true
+    },
+    {
+     "n": 7,
+     "label": "7",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[7]"
+     ],
+     "nederhofSigns": 73,
+     "tlaSigns": 74,
+     "exact": 68,
+     "cost": 6.0,
+     "used": true
+    },
+    {
+     "n": 8,
+     "label": "8",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[8]"
+     ],
+     "nederhofSigns": 81,
+     "tlaSigns": 79,
+     "exact": 75,
+     "cost": 5.0,
+     "used": true
+    },
+    {
+     "n": 9,
+     "label": "9",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[9]"
+     ],
+     "nederhofSigns": 76,
+     "tlaSigns": 78,
+     "exact": 72,
+     "cost": 4.5,
+     "used": true
+    },
+    {
+     "n": 10,
+     "label": "10",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[10]"
+     ],
+     "nederhofSigns": 94,
+     "tlaSigns": 95,
+     "exact": 89,
+     "cost": 5.0,
+     "used": true
+    },
+    {
+     "n": 11,
+     "label": "11",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[11]"
+     ],
+     "nederhofSigns": 78,
+     "tlaSigns": 78,
+     "exact": 73,
+     "cost": 4.5,
+     "used": true
+    },
+    {
+     "n": 12,
+     "label": "12",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[12]"
+     ],
+     "nederhofSigns": 94,
+     "tlaSigns": 76,
+     "exact": 13,
+     "cost": 81,
+     "used": false
+    },
+    {
+     "n": 13,
+     "label": "13",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[13]"
+     ],
+     "nederhofSigns": 86,
+     "tlaSigns": 86,
+     "exact": 79,
+     "cost": 6.5,
+     "used": true
+    },
+    {
+     "n": 14,
+     "label": "14",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[14]"
+     ],
+     "nederhofSigns": 82,
+     "tlaSigns": 83,
+     "exact": 76,
+     "cost": 4.0,
+     "used": true
+    },
+    {
+     "n": 15,
+     "label": "1",
+     "section": "columns",
+     "orientation": "col",
+     "tlaLabels": [
+      "[15]"
+     ],
+     "nederhofSigns": 59,
+     "tlaSigns": 58,
+     "exact": 47,
+     "cost": 7.0,
+     "used": true
+    },
+    {
+     "n": 16,
+     "label": "2",
+     "section": "columns",
+     "orientation": "col",
+     "tlaLabels": [
+      "[16]"
+     ],
+     "nederhofSigns": 64,
+     "tlaSigns": 63,
+     "exact": 57,
+     "cost": 7,
+     "used": true
+    },
+    {
+     "n": 17,
+     "label": "3",
+     "section": "columns",
+     "orientation": "col",
+     "tlaLabels": [
+      "[17]"
+     ],
+     "nederhofSigns": 68,
+     "tlaSigns": 69,
+     "exact": 61,
+     "cost": 7.0,
+     "used": true
+    },
+    {
+     "n": 18,
+     "label": "4",
+     "section": "columns",
+     "orientation": "col",
+     "tlaLabels": [
+      "[18]"
+     ],
+     "nederhofSigns": 64,
+     "tlaSigns": 64,
+     "exact": 57,
+     "cost": 7.5,
+     "used": true
+    },
+    {
+     "n": 19,
+     "label": "5",
+     "section": "columns",
+     "orientation": "col",
+     "tlaLabels": [
+      "[19]"
+     ],
+     "nederhofSigns": 86,
+     "tlaSigns": 87,
+     "exact": 79,
+     "cost": 6.5,
+     "used": true
+    },
+    {
+     "n": 20,
+     "label": null,
+     "section": "next to deceased",
+     "orientation": null,
+     "tlaLabels": [
+      "[20]"
+     ],
+     "nederhofSigns": 10,
+     "tlaSigns": 10,
+     "exact": 10,
+     "cost": 0,
+     "used": true
+    },
+    {
+     "n": 21,
+     "label": null,
+     "section": "next to upper dignitary",
+     "orientation": null,
+     "tlaLabels": [
+      "[21]"
+     ],
+     "nederhofSigns": 14,
+     "tlaSigns": 14,
+     "exact": 14,
+     "cost": 0,
+     "used": true
+    },
+    {
+     "n": 22,
+     "label": null,
+     "section": "next to lower dignitary",
+     "orientation": null,
+     "tlaLabels": [
+      "[22]"
+     ],
+     "nederhofSigns": 7,
+     "tlaSigns": 7,
+     "exact": 7,
+     "cost": 0,
+     "used": true
+    },
+    {
+     "n": 23,
+     "label": "1",
+     "section": "text accompanying scene",
+     "orientation": null,
+     "tlaLabels": [
+      "[23a]"
+     ],
+     "nederhofSigns": 21,
+     "tlaSigns": 22,
+     "exact": 20,
+     "cost": 1.5,
+     "used": true
+    },
+    {
+     "n": 24,
+     "label": "2",
+     "section": "text accompanying scene",
+     "orientation": null,
+     "tlaLabels": [
+      "[23b]"
+     ],
+     "nederhofSigns": 26,
+     "tlaSigns": 26,
+     "exact": 26,
+     "cost": 0,
+     "used": true
+    },
+    {
+     "n": 25,
+     "label": "3",
+     "section": "text accompanying scene",
+     "orientation": null,
+     "tlaLabels": [
+      "[24a]"
+     ],
+     "nederhofSigns": 21,
+     "tlaSigns": 21,
+     "exact": 19,
+     "cost": 2,
+     "used": true
+    },
+    {
+     "n": 26,
+     "label": "4",
+     "section": "text accompanying scene",
+     "orientation": null,
+     "tlaLabels": [
+      "[24b]"
+     ],
+     "nederhofSigns": 14,
+     "tlaSigns": 15,
+     "exact": 13,
+     "cost": 2,
+     "used": true
+    },
+    {
+     "n": 27,
+     "label": "5",
+     "section": "text accompanying scene",
+     "orientation": null,
+     "tlaLabels": [
+      "[24c]"
+     ],
+     "nederhofSigns": 20,
+     "tlaSigns": 20,
+     "exact": 20,
+     "cost": 0,
+     "used": true
+    },
+    {
+     "n": 28,
+     "label": "6",
+     "section": "text accompanying scene",
+     "orientation": null,
+     "tlaLabels": [
+      "[25]"
+     ],
+     "nederhofSigns": 4,
+     "tlaSigns": 4,
+     "exact": 4,
+     "cost": 0,
+     "used": true
+    },
+    {
+     "n": 29,
+     "label": "7",
+     "section": "text accompanying scene",
+     "orientation": null,
+     "tlaLabels": [
+      "[26]"
+     ],
+     "nederhofSigns": 21,
+     "tlaSigns": 21,
+     "exact": 21,
+     "cost": 0,
+     "used": true
+    }
+   ],
+   "linesUsed": 28,
+   "quadratsInUsedLines": 496,
+   "token": {
+    "quadrat": {
+     "inside": 317,
+     "across": 177,
+     "open": 2
+    },
+    "enclosure": {
+     "across": 3
+    },
+    "lone": {
+     "inside": 202,
+     "open": 2
+    },
+    "byOrientation": {
+     "row": {
+      "inside": 207,
+      "across": 121,
+      "open": 1
+     },
+     "col": {
+      "inside": 72,
+      "across": 42,
+      "open": 1
+     },
+     "None": {
+      "inside": 38,
+      "across": 14
+     }
+    },
+    "byLine": {
+     "1": {
+      "inside": 13,
+      "across": 8
+     },
+     "2": {
+      "across": 6,
+      "inside": 23
+     },
+     "3": {
+      "inside": 22,
+      "across": 7
+     },
+     "4": {
+      "inside": 13,
+      "across": 11
+     },
+     "5": {
+      "inside": 12,
+      "across": 13
+     },
+     "6": {
+      "across": 9,
+      "inside": 18
+     },
+     "7": {
+      "inside": 14,
+      "across": 6,
+      "open": 1
+     },
+     "8": {
+      "inside": 17,
+      "across": 10
+     },
+     "9": {
+      "across": 8,
+      "inside": 15
+     },
+     "10": {
+      "inside": 15,
+      "across": 14
+     },
+     "11": {
+      "inside": 19,
+      "across": 7
+     },
+     "13": {
+      "inside": 16,
+      "across": 9
+     },
+     "14": {
+      "inside": 10,
+      "across": 13
+     },
+     "15": {
+      "inside": 11,
+      "across": 7,
+      "open": 1
+     },
+     "16": {
+      "inside": 19,
+      "across": 4
+     },
+     "17": {
+      "inside": 13,
+      "across": 11
+     },
+     "18": {
+      "across": 10,
+      "inside": 12
+     },
+     "19": {
+      "across": 10,
+      "inside": 17
+     },
+     "20": {
+      "inside": 3,
+      "across": 1
+     },
+     "21": {
+      "inside": 3,
+      "across": 1
+     },
+     "22": {
+      "across": 1,
+      "inside": 2
+     },
+     "23": {
+      "inside": 6,
+      "across": 1
+     },
+     "24": {
+      "inside": 8
+     },
+     "25": {
+      "across": 2,
+      "inside": 4
+     },
+     "26": {
+      "inside": 4,
+      "across": 1
+     },
+     "27": {
+      "across": 4,
+      "inside": 3
+     },
+     "28": {
+      "inside": 1
+     },
+     "29": {
+      "inside": 4,
+      "across": 3
+     }
+    }
+   },
+   "word": {
+    "quadrat": {
+     "inside": 356,
+     "across": 138,
+     "open": 2
+    },
+    "enclosure": {
+     "across": 3
+    },
+    "lone": {
+     "inside": 202,
+     "open": 2
+    },
+    "byOrientation": {
+     "row": {
+      "inside": 234,
+      "across": 94,
+      "open": 1
+     },
+     "col": {
+      "inside": 83,
+      "across": 31,
+      "open": 1
+     },
+     "None": {
+      "inside": 39,
+      "across": 13
+     }
+    },
+    "byLine": {
+     "1": {
+      "inside": 14,
+      "across": 7
+     },
+     "2": {
+      "across": 4,
+      "inside": 25
+     },
+     "3": {
+      "inside": 25,
+      "across": 4
+     },
+     "4": {
+      "inside": 18,
+      "across": 6
+     },
+     "5": {
+      "inside": 16,
+      "across": 9
+     },
+     "6": {
+      "across": 7,
+      "inside": 20
+     },
+     "7": {
+      "inside": 14,
+      "across": 6,
+      "open": 1
+     },
+     "8": {
+      "inside": 20,
+      "across": 7
+     },
+     "9": {
+      "across": 8,
+      "inside": 15
+     },
+     "10": {
+      "inside": 17,
+      "across": 12
+     },
+     "11": {
+      "inside": 19,
+      "across": 7
+     },
+     "13": {
+      "inside": 18,
+      "across": 7
+     },
+     "14": {
+      "inside": 13,
+      "across": 10
+     },
+     "15": {
+      "inside": 11,
+      "across": 7,
+      "open": 1
+     },
+     "16": {
+      "inside": 19,
+      "across": 4
+     },
+     "17": {
+      "inside": 17,
+      "across": 7
+     },
+     "18": {
+      "across": 8,
+      "inside": 14
+     },
+     "19": {
+      "across": 5,
+      "inside": 22
+     },
+     "20": {
+      "inside": 3,
+      "across": 1
+     },
+     "21": {
+      "inside": 3,
+      "across": 1
+     },
+     "22": {
+      "inside": 3
+     },
+     "23": {
+      "inside": 6,
+      "across": 1
+     },
+     "24": {
+      "inside": 8
+     },
+     "25": {
+      "across": 2,
+      "inside": 4
+     },
+     "26": {
+      "inside": 4,
+      "across": 1
+     },
+     "27": {
+      "across": 4,
+      "inside": 3
+     },
+     "28": {
+      "inside": 1
+     },
+     "29": {
+      "inside": 4,
+      "across": 3
+     }
+    }
+   }
+  },
+  {
+   "key": "ea567",
+   "label": "BM EA 567 (Amenemhat)",
+   "tla": "FSMWDOZPEZHRZKFQAD7IKXPGPU",
+   "tlaTokens": 336,
+   "tlaTokensWithSigns": 335,
+   "tlaLabels": 27,
+   "hierojaxLines": 28,
+   "lineMapCost": 120.5,
+   "lines": [
+    {
+     "n": 1,
+     "label": "1",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.1]"
+     ],
+     "nederhofSigns": 13,
+     "tlaSigns": 13,
+     "exact": 12,
+     "cost": 0.5,
+     "used": true
+    },
+    {
+     "n": 2,
+     "label": "2",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.2]"
+     ],
+     "nederhofSigns": 22,
+     "tlaSigns": 27,
+     "exact": 21,
+     "cost": 6,
+     "used": true
+    },
+    {
+     "n": 3,
+     "label": "3",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.3]"
+     ],
+     "nederhofSigns": 31,
+     "tlaSigns": 26,
+     "exact": 25,
+     "cost": 6,
+     "used": true
+    },
+    {
+     "n": 4,
+     "label": "4",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.4]"
+     ],
+     "nederhofSigns": 37,
+     "tlaSigns": 41,
+     "exact": 31,
+     "cost": 8.5,
+     "used": true
+    },
+    {
+     "n": 5,
+     "label": "5",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.5]"
+     ],
+     "nederhofSigns": 50,
+     "tlaSigns": 46,
+     "exact": 43,
+     "cost": 6.0,
+     "used": true
+    },
+    {
+     "n": 6,
+     "label": "6",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.6]"
+     ],
+     "nederhofSigns": 46,
+     "tlaSigns": 46,
+     "exact": 42,
+     "cost": 4,
+     "used": true
+    },
+    {
+     "n": 7,
+     "label": "7",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.7]"
+     ],
+     "nederhofSigns": 51,
+     "tlaSigns": 51,
+     "exact": 47,
+     "cost": 3.0,
+     "used": true
+    },
+    {
+     "n": 8,
+     "label": "8",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.8]"
+     ],
+     "nederhofSigns": 48,
+     "tlaSigns": 48,
+     "exact": 43,
+     "cost": 4.0,
+     "used": true
+    },
+    {
+     "n": 9,
+     "label": "9",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.9]"
+     ],
+     "nederhofSigns": 37,
+     "tlaSigns": 38,
+     "exact": 32,
+     "cost": 5.0,
+     "used": true
+    },
+    {
+     "n": 10,
+     "label": "10",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.10]"
+     ],
+     "nederhofSigns": 46,
+     "tlaSigns": 46,
+     "exact": 41,
+     "cost": 7.5,
+     "used": true
+    },
+    {
+     "n": 11,
+     "label": "11",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.11]"
+     ],
+     "nederhofSigns": 44,
+     "tlaSigns": 41,
+     "exact": 39,
+     "cost": 5,
+     "used": true
+    },
+    {
+     "n": 12,
+     "label": "12",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.12]"
+     ],
+     "nederhofSigns": 49,
+     "tlaSigns": 52,
+     "exact": 48,
+     "cost": 4,
+     "used": true
+    },
+    {
+     "n": 13,
+     "label": "13",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.13]"
+     ],
+     "nederhofSigns": 44,
+     "tlaSigns": 41,
+     "exact": 41,
+     "cost": 3,
+     "used": true
+    },
+    {
+     "n": 14,
+     "label": "14",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.14]"
+     ],
+     "nederhofSigns": 47,
+     "tlaSigns": 50,
+     "exact": 44,
+     "cost": 6,
+     "used": true
+    },
+    {
+     "n": 15,
+     "label": "15",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.15]"
+     ],
+     "nederhofSigns": 39,
+     "tlaSigns": 38,
+     "exact": 35,
+     "cost": 5.5,
+     "used": true
+    },
+    {
+     "n": 16,
+     "label": "16",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.16]"
+     ],
+     "nederhofSigns": 45,
+     "tlaSigns": 43,
+     "exact": 35,
+     "cost": 7.5,
+     "used": true
+    },
+    {
+     "n": 17,
+     "label": "17",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.17]"
+     ],
+     "nederhofSigns": 28,
+     "tlaSigns": 28,
+     "exact": 25,
+     "cost": 3,
+     "used": true
+    },
+    {
+     "n": 18,
+     "label": "18",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.18]"
+     ],
+     "nederhofSigns": 32,
+     "tlaSigns": 33,
+     "exact": 30,
+     "cost": 2.5,
+     "used": true
+    },
+    {
+     "n": 19,
+     "label": "19",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.19]"
+     ],
+     "nederhofSigns": 28,
+     "tlaSigns": 30,
+     "exact": 24,
+     "cost": 7,
+     "used": true
+    },
+    {
+     "n": 20,
+     "label": "20",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.20]"
+     ],
+     "nederhofSigns": 27,
+     "tlaSigns": 23,
+     "exact": 20,
+     "cost": 6.5,
+     "used": true
+    },
+    {
+     "n": 21,
+     "label": "21",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.21]"
+     ],
+     "nederhofSigns": 24,
+     "tlaSigns": 24,
+     "exact": 22,
+     "cost": 2,
+     "used": true
+    },
+    {
+     "n": 22,
+     "label": "22",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.22]"
+     ],
+     "nederhofSigns": 28,
+     "tlaSigns": 29,
+     "exact": 27,
+     "cost": 1.5,
+     "used": true
+    },
+    {
+     "n": 23,
+     "label": "23",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.23]"
+     ],
+     "nederhofSigns": 27,
+     "tlaSigns": 27,
+     "exact": 26,
+     "cost": 0.5,
+     "used": true
+    },
+    {
+     "n": 24,
+     "label": "24",
+     "section": "rows",
+     "orientation": "row",
+     "tlaLabels": [
+      "[A.24]"
+     ],
+     "nederhofSigns": 25,
+     "tlaSigns": 25,
+     "exact": 23,
+     "cost": 2,
+     "used": true
+    },
+    {
+     "n": 25,
+     "label": "1",
+     "section": "columns",
+     "orientation": "col",
+     "tlaLabels": [
+      "[B.1]"
+     ],
+     "nederhofSigns": 19,
+     "tlaSigns": 19,
+     "exact": 15,
+     "cost": 3.5,
+     "used": true
+    },
+    {
+     "n": 26,
+     "label": "2",
+     "section": "columns",
+     "orientation": "col",
+     "tlaLabels": [
+      "[B.2]"
+     ],
+     "nederhofSigns": 21,
+     "tlaSigns": 22,
+     "exact": 20,
+     "cost": 3,
+     "used": true
+    },
+    {
+     "n": 27,
+     "label": "3",
+     "section": "columns",
+     "orientation": "col",
+     "tlaLabels": [
+      "[B.3]"
+     ],
+     "nederhofSigns": 18,
+     "tlaSigns": 20,
+     "exact": 16,
+     "cost": 4.5,
+     "used": true
+    }
+   ],
+   "linesUsed": 27,
+   "quadratsInUsedLines": 240,
+   "token": {
+    "quadrat": {
+     "inside": 171,
+     "across": 63,
+     "open": 6
+    },
+    "enclosure": {
+     "inside": 1
+    },
+    "lone": {
+     "inside": 283,
+     "open": 12
+    },
+    "byOrientation": {
+     "row": {
+      "inside": 154,
+      "across": 62,
+      "open": 5
+     },
+     "col": {
+      "inside": 17,
+      "across": 1,
+      "open": 1
+     }
+    },
+    "byLine": {
+     "1": {
+      "inside": 3,
+      "across": 1
+     },
+     "2": {
+      "inside": 2,
+      "across": 2
+     },
+     "3": {
+      "open": 1,
+      "inside": 7
+     },
+     "4": {
+      "inside": 5,
+      "across": 4
+     },
+     "5": {
+      "open": 1,
+      "across": 5,
+      "inside": 9
+     },
+     "6": {
+      "inside": 11,
+      "across": 2
+     },
+     "7": {
+      "inside": 9,
+      "across": 4
+     },
+     "8": {
+      "inside": 6,
+      "across": 4
+     },
+     "9": {
+      "inside": 7,
+      "across": 4
+     },
+     "10": {
+      "inside": 5,
+      "across": 6
+     },
+     "11": {
+      "open": 1,
+      "inside": 9,
+      "across": 2
+     },
+     "12": {
+      "inside": 11,
+      "across": 2
+     },
+     "13": {
+      "open": 1,
+      "across": 4,
+      "inside": 4
+     },
+     "14": {
+      "inside": 7,
+      "across": 3
+     },
+     "15": {
+      "inside": 6,
+      "across": 3
+     },
+     "16": {
+      "across": 4,
+      "inside": 8
+     },
+     "17": {
+      "inside": 5,
+      "across": 3
+     },
+     "18": {
+      "inside": 8,
+      "across": 2
+     },
+     "19": {
+      "inside": 5,
+      "across": 2
+     },
+     "20": {
+      "open": 1,
+      "inside": 6,
+      "across": 1
+     },
+     "21": {
+      "inside": 3,
+      "across": 2
+     },
+     "22": {
+      "inside": 5,
+      "across": 1
+     },
+     "23": {
+      "across": 1,
+      "inside": 9
+     },
+     "24": {
+      "inside": 4
+     },
+     "25": {
+      "inside": 4,
+      "across": 1
+     },
+     "26": {
+      "inside": 8
+     },
+     "27": {
+      "open": 1,
+      "inside": 5
+     }
+    }
+   },
+   "word": {
+    "quadrat": {
+     "inside": 182,
+     "across": 51,
+     "open": 7
+    },
+    "enclosure": {
+     "inside": 1
+    },
+    "lone": {
+     "inside": 283,
+     "open": 12
+    },
+    "byOrientation": {
+     "row": {
+      "inside": 165,
+      "across": 50,
+      "open": 6
+     },
+     "col": {
+      "inside": 17,
+      "across": 1,
+      "open": 1
+     }
+    },
+    "byLine": {
+     "1": {
+      "inside": 3,
+      "across": 1
+     },
+     "2": {
+      "inside": 2,
+      "across": 2
+     },
+     "3": {
+      "open": 1,
+      "inside": 7
+     },
+     "4": {
+      "inside": 5,
+      "across": 4
+     },
+     "5": {
+      "open": 1,
+      "across": 5,
+      "inside": 9
+     },
+     "6": {
+      "inside": 13
+     },
+     "7": {
+      "inside": 9,
+      "across": 4
+     },
+     "8": {
+      "inside": 7,
+      "across": 3
+     },
+     "9": {
+      "inside": 7,
+      "across": 4
+     },
+     "10": {
+      "inside": 7,
+      "open": 1,
+      "across": 3
+     },
+     "11": {
+      "open": 1,
+      "inside": 9,
+      "across": 2
+     },
+     "12": {
+      "inside": 11,
+      "across": 2
+     },
+     "13": {
+      "open": 1,
+      "across": 4,
+      "inside": 4
+     },
+     "14": {
+      "inside": 8,
+      "across": 2
+     },
+     "15": {
+      "inside": 6,
+      "across": 3
+     },
+     "16": {
+      "inside": 9,
+      "across": 3
+     },
+     "17": {
+      "inside": 8
+     },
+     "18": {
+      "inside": 9,
+      "across": 1
+     },
+     "19": {
+      "inside": 5,
+      "across": 2
+     },
+     "20": {
+      "open": 1,
+      "inside": 6,
+      "across": 1
+     },
+     "21": {
+      "inside": 3,
+      "across": 2
+     },
+     "22": {
+      "inside": 5,
+      "across": 1
+     },
+     "23": {
+      "across": 1,
+      "inside": 9
+     },
+     "24": {
+      "inside": 4
+     },
+     "25": {
+      "inside": 4,
+      "across": 1
+     },
+     "26": {
+      "inside": 8
+     },
+     "27": {
+      "open": 1,
+      "inside": 5
+     }
+    }
+   }
+  },
+  {
+   "key": "ea562",
+   "label": "BM EA 562 (Intef)",
+   "tla": "TWJLZ7UEV5BX3FGMNX7VBQFNH4",
+   "tlaTokens": 204,
+   "tlaTokensWithSigns": 202,
+   "tlaLabels": 15,
+   "hierojaxLines": 16,
+   "lineMapCost": 68.5,
+   "lines": [
+    {
+     "n": 1,
+     "label": "1",
+     "section": "main text",
+     "orientation": "row",
+     "tlaLabels": [
+      "[x+1]"
+     ],
+     "nederhofSigns": 35,
+     "tlaSigns": 37,
+     "exact": 29,
+     "cost": 7.5,
+     "used": true
+    },
+    {
+     "n": 2,
+     "label": "2",
+     "section": "main text",
+     "orientation": "row",
+     "tlaLabels": [
+      "[x+2]"
+     ],
+     "nederhofSigns": 35,
+     "tlaSigns": 34,
+     "exact": 29,
+     "cost": 8,
+     "used": true
+    },
+    {
+     "n": 3,
+     "label": "3",
+     "section": "main text",
+     "orientation": "row",
+     "tlaLabels": [
+      "[x+3]"
+     ],
+     "nederhofSigns": 40,
+     "tlaSigns": 37,
+     "exact": 33,
+     "cost": 6.0,
+     "used": true
+    },
+    {
+     "n": 4,
+     "label": "4",
+     "section": "main text",
+     "orientation": "row",
+     "tlaLabels": [
+      "[x+4]"
+     ],
+     "nederhofSigns": 34,
+     "tlaSigns": 35,
+     "exact": 32,
+     "cost": 2.0,
+     "used": true
+    },
+    {
+     "n": 5,
+     "label": "5",
+     "section": "main text",
+     "orientation": "row",
+     "tlaLabels": [
+      "[x+5]"
+     ],
+     "nederhofSigns": 40,
+     "tlaSigns": 40,
+     "exact": 37,
+     "cost": 1.5,
+     "used": true
+    },
+    {
+     "n": 6,
+     "label": "6",
+     "section": "main text",
+     "orientation": "row",
+     "tlaLabels": [
+      "[x+6]"
+     ],
+     "nederhofSigns": 44,
+     "tlaSigns": 44,
+     "exact": 40,
+     "cost": 4,
+     "used": true
+    },
+    {
+     "n": 7,
+     "label": "7",
+     "section": "main text",
+     "orientation": "row",
+     "tlaLabels": [
+      "[x+7]"
+     ],
+     "nederhofSigns": 36,
+     "tlaSigns": 36,
+     "exact": 32,
+     "cost": 3.0,
+     "used": true
+    },
+    {
+     "n": 8,
+     "label": "8",
+     "section": "main text",
+     "orientation": "row",
+     "tlaLabels": [
+      "[x+8]"
+     ],
+     "nederhofSigns": 38,
+     "tlaSigns": 38,
+     "exact": 38,
+     "cost": 0,
+     "used": true
+    },
+    {
+     "n": 9,
+     "label": "9",
+     "section": "main text",
+     "orientation": "row",
+     "tlaLabels": [
+      "[x+9]"
+     ],
+     "nederhofSigns": 25,
+     "tlaSigns": 25,
+     "exact": 22,
+     "cost": 2.5,
+     "used": true
+    },
+    {
+     "n": 10,
+     "label": "10",
+     "section": "main text",
+     "orientation": "row",
+     "tlaLabels": [
+      "[x+10]"
+     ],
+     "nederhofSigns": 30,
+     "tlaSigns": 33,
+     "exact": 29,
+     "cost": 3.5,
+     "used": true
+    },
+    {
+     "n": 11,
+     "label": "11",
+     "section": "main text",
+     "orientation": "row",
+     "tlaLabels": [
+      "[x+11]"
+     ],
+     "nederhofSigns": 27,
+     "tlaSigns": 24,
+     "exact": 23,
+     "cost": 4,
+     "used": true
+    },
+    {
+     "n": 12,
+     "label": "12",
+     "section": "main text",
+     "orientation": "row",
+     "tlaLabels": [
+      "[x+12]"
+     ],
+     "nederhofSigns": 30,
+     "tlaSigns": 34,
+     "exact": 28,
+     "cost": 5.0,
+     "used": true
+    },
+    {
+     "n": 13,
+     "label": "13",
+     "section": "main text",
+     "orientation": "row",
+     "tlaLabels": [
+      "[x+13]"
+     ],
+     "nederhofSigns": 26,
+     "tlaSigns": 21,
+     "exact": 20,
+     "cost": 5.5,
+     "used": true
+    },
+    {
+     "n": 14,
+     "label": "14",
+     "section": "main text",
+     "orientation": "row",
+     "tlaLabels": [
+      "[x+14]"
+     ],
+     "nederhofSigns": 26,
+     "tlaSigns": 26,
+     "exact": 26,
+     "cost": 0,
+     "used": true
+    },
+    {
+     "n": 15,
+     "label": "15",
+     "section": "main text",
+     "orientation": "row",
+     "tlaLabels": [
+      "[x+15]"
+     ],
+     "nederhofSigns": 28,
+     "tlaSigns": 29,
+     "exact": 16,
+     "cost": 10.0,
+     "used": false
+    }
+   ],
+   "linesUsed": 14,
+   "quadratsInUsedLines": 128,
+   "token": {
+    "quadrat": {
+     "inside": 87,
+     "open": 6,
+     "across": 35
+    },
+    "enclosure": {
+     "inside": 2
+    },
+    "lone": {
+     "inside": 135,
+     "open": 5
+    },
+    "byOrientation": {
+     "row": {
+      "inside": 87,
+      "open": 6,
+      "across": 35
+     }
+    },
+    "byLine": {
+     "1": {
+      "inside": 9
+     },
+     "2": {
+      "open": 1,
+      "across": 3,
+      "inside": 5
+     },
+     "3": {
+      "open": 2,
+      "inside": 7,
+      "across": 2
+     },
+     "4": {
+      "across": 4,
+      "inside": 6
+     },
+     "5": {
+      "across": 3,
+      "inside": 9
+     },
+     "6": {
+      "across": 6,
+      "inside": 8
+     },
+     "7": {
+      "inside": 9,
+      "across": 4
+     },
+     "8": {
+      "inside": 7,
+      "across": 3
+     },
+     "9": {
+      "inside": 5,
+      "across": 2
+     },
+     "10": {
+      "inside": 3,
+      "across": 3
+     },
+     "11": {
+      "open": 1,
+      "across": 2,
+      "inside": 3
+     },
+     "12": {
+      "across": 2,
+      "inside": 7
+     },
+     "13": {
+      "open": 2,
+      "inside": 5
+     },
+     "14": {
+      "inside": 4,
+      "across": 1
+     }
+    }
+   },
+   "word": {
+    "quadrat": {
+     "inside": 96,
+     "open": 6,
+     "across": 26
+    },
+    "enclosure": {
+     "inside": 2
+    },
+    "lone": {
+     "inside": 135,
+     "open": 5
+    },
+    "byOrientation": {
+     "row": {
+      "inside": 96,
+      "open": 6,
+      "across": 26
+     }
+    },
+    "byLine": {
+     "1": {
+      "inside": 9
+     },
+     "2": {
+      "open": 1,
+      "across": 3,
+      "inside": 5
+     },
+     "3": {
+      "open": 2,
+      "inside": 8,
+      "across": 1
+     },
+     "4": {
+      "across": 2,
+      "inside": 8
+     },
+     "5": {
+      "across": 2,
+      "inside": 10
+     },
+     "6": {
+      "across": 6,
+      "inside": 8
+     },
+     "7": {
+      "inside": 12,
+      "across": 1
+     },
+     "8": {
+      "inside": 7,
+      "across": 3
+     },
+     "9": {
+      "inside": 7
+     },
+     "10": {
+      "inside": 3,
+      "across": 3
+     },
+     "11": {
+      "open": 1,
+      "across": 2,
+      "inside": 3
+     },
+     "12": {
+      "across": 2,
+      "inside": 7
+     },
+     "13": {
+      "open": 2,
+      "inside": 5
+     },
+     "14": {
+      "inside": 4,
+      "across": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "ea101",
+   "label": "BM EA 101 (Nebipusenusret)",
+   "tla": "VH26IO57S5AYZEZKTIW4F2FE4Q",
+   "tlaTokens": 313,
+   "tlaTokensWithSigns": 312,
+   "tlaLabels": 39,
+   "hierojaxLines": 38,
+   "lineMapCost": 141.5,
+   "lines": [
+    {
+     "n": 1,
+     "label": null,
+     "section": "upper register",
+     "orientation": null,
+     "tlaLabels": [
+      "[A.1]",
+      "[A.2]"
+     ],
+     "nederhofSigns": 13,
+     "tlaSigns": 26,
+     "exact": 12,
+     "cost": 14,
+     "used": true
+    },
+    {
+     "n": 2,
+     "label": "1",
+     "section": "upper register",
+     "orientation": null,
+     "tlaLabels": [
+      "[A.3]"
+     ],
+     "nederhofSigns": 14,
+     "tlaSigns": 14,
+     "exact": 12,
+     "cost": 8,
+     "used": true
+    },
+    {
+     "n": 3,
+     "label": "2",
+     "section": "upper register",
+     "orientation": null,
+     "tlaLabels": [
+      "[B.1]"
+     ],
+     "nederhofSigns": 25,
+     "tlaSigns": 27,
+     "exact": 22,
+     "cost": 5,
+     "used": true
+    },
+    {
+     "n": 4,
+     "label": "3",
+     "section": "upper register",
+     "orientation": null,
+     "tlaLabels": [
+      "[B.2]"
+     ],
+     "nederhofSigns": 23,
+     "tlaSigns": 21,
+     "exact": 19,
+     "cost": 3.5,
+     "used": true
+    },
+    {
+     "n": 5,
+     "label": "4",
+     "section": "upper register",
+     "orientation": null,
+     "tlaLabels": [
+      "[B.3]"
+     ],
+     "nederhofSigns": 22,
+     "tlaSigns": 22,
+     "exact": 22,
+     "cost": 0,
+     "used": true
+    },
+    {
+     "n": 6,
+     "label": "5",
+     "section": "upper register",
+     "orientation": null,
+     "tlaLabels": [
+      "[C.1]"
+     ],
+     "nederhofSigns": 19,
+     "tlaSigns": 19,
+     "exact": 19,
+     "cost": 0,
+     "used": true
+    },
+    {
+     "n": 7,
+     "label": "1",
+     "section": "upper register",
+     "orientation": null,
+     "tlaLabels": [
+      "[A.4]"
+     ],
+     "nederhofSigns": 14,
+     "tlaSigns": 14,
+     "exact": 14,
+     "cost": 6,
+     "used": true
+    },
+    {
+     "n": 8,
+     "label": "2",
+     "section": "upper register",
+     "orientation": null,
+     "tlaLabels": [
+      "[B.4]"
+     ],
+     "nederhofSigns": 25,
+     "tlaSigns": 26,
+     "exact": 22,
+     "cost": 4,
+     "used": true
+    },
+    {
+     "n": 9,
+     "label": "3",
+     "section": "upper register",
+     "orientation": null,
+     "tlaLabels": [
+      "[B.5]"
+     ],
+     "nederhofSigns": 23,
+     "tlaSigns": 23,
+     "exact": 20,
+     "cost": 4,
+     "used": true
+    },
+    {
+     "n": 10,
+     "label": "4",
+     "section": "upper register",
+     "orientation": null,
+     "tlaLabels": [
+      "[B.6]"
+     ],
+     "nederhofSigns": 21,
+     "tlaSigns": 21,
+     "exact": 21,
+     "cost": 0,
+     "used": true
+    },
+    {
+     "n": 11,
+     "label": "5",
+     "section": "upper register",
+     "orientation": null,
+     "tlaLabels": [
+      "[C.2]"
+     ],
+     "nederhofSigns": 23,
+     "tlaSigns": 23,
+     "exact": 23,
+     "cost": 0,
+     "used": true
+    },
+    {
+     "n": 12,
+     "label": "1",
+     "section": "central register",
+     "orientation": "col",
+     "tlaLabels": [
+      "[D.1]"
+     ],
+     "nederhofSigns": 17,
+     "tlaSigns": 21,
+     "exact": 13,
+     "cost": 8,
+     "used": true
+    },
+    {
+     "n": 13,
+     "label": "2",
+     "section": "central register",
+     "orientation": "col",
+     "tlaLabels": [
+      "[D.2]"
+     ],
+     "nederhofSigns": 20,
+     "tlaSigns": 16,
+     "exact": 14,
+     "cost": 5.5,
+     "used": true
+    },
+    {
+     "n": 14,
+     "label": "3",
+     "section": "central register",
+     "orientation": "col",
+     "tlaLabels": [
+      "[D.3]"
+     ],
+     "nederhofSigns": 14,
+     "tlaSigns": 18,
+     "exact": 14,
+     "cost": 4,
+     "used": true
+    },
+    {
+     "n": 15,
+     "label": "4",
+     "section": "central register",
+     "orientation": "col",
+     "tlaLabels": [
+      "[D.4]"
+     ],
+     "nederhofSigns": 18,
+     "tlaSigns": 14,
+     "exact": 14,
+     "cost": 4,
+     "used": true
+    },
+    {
+     "n": 16,
+     "label": "5",
+     "section": "central register",
+     "orientation": "col",
+     "tlaLabels": [
+      "[D.5]"
+     ],
+     "nederhofSigns": 15,
+     "tlaSigns": 17,
+     "exact": 15,
+     "cost": 2,
+     "used": true
+    },
+    {
+     "n": 17,
+     "label": "6",
+     "section": "central register",
+     "orientation": "col",
+     "tlaLabels": [
+      "[D.6]"
+     ],
+     "nederhofSigns": 15,
+     "tlaSigns": 16,
+     "exact": 12,
+     "cost": 6,
+     "used": true
+    },
+    {
+     "n": 18,
+     "label": "7",
+     "section": "central register",
+     "orientation": "col",
+     "tlaLabels": [
+      "[D.7]"
+     ],
+     "nederhofSigns": 19,
+     "tlaSigns": 19,
+     "exact": 17,
+     "cost": 1.5,
+     "used": true
+    },
+    {
+     "n": 19,
+     "label": "8",
+     "section": "central register",
+     "orientation": "col",
+     "tlaLabels": [
+      "[D.8]"
+     ],
+     "nederhofSigns": 20,
+     "tlaSigns": 26,
+     "exact": 19,
+     "cost": 7,
+     "used": true
+    },
+    {
+     "n": 20,
+     "label": "9",
+     "section": "central register",
+     "orientation": "col",
+     "tlaLabels": [
+      "[D.9]"
+     ],
+     "nederhofSigns": 20,
+     "tlaSigns": 14,
+     "exact": 13,
+     "cost": 7,
+     "used": true
+    },
+    {
+     "n": 21,
+     "label": "1",
+     "section": "central register",
+     "orientation": null,
+     "tlaLabels": [
+      "[E.1]"
+     ],
+     "nederhofSigns": 10,
+     "tlaSigns": 15,
+     "exact": 9,
+     "cost": 5.5,
+     "used": true
+    },
+    {
+     "n": 22,
+     "label": "2",
+     "section": "central register",
+     "orientation": null,
+     "tlaLabels": [
+      "[E.2]"
+     ],
+     "nederhofSigns": 16,
+     "tlaSigns": 11,
+     "exact": 9,
+     "cost": 6.5,
+     "used": false
+    },
+    {
+     "n": 23,
+     "label": "3",
+     "section": "central register",
+     "orientation": null,
+     "tlaLabels": [
+      "[F.1]"
+     ],
+     "nederhofSigns": 4,
+     "tlaSigns": 6,
+     "exact": 3,
+     "cost": 2.5,
+     "used": true
+    },
+    {
+     "n": 24,
+     "label": "4",
+     "section": "central register",
+     "orientation": null,
+     "tlaLabels": [
+      "[F.2]"
+     ],
+     "nederhofSigns": 6,
+     "tlaSigns": 9,
+     "exact": 6,
+     "cost": 3,
+     "used": true
+    },
+    {
+     "n": 26,
+     "label": "6",
+     "section": "central register",
+     "orientation": null,
+     "tlaLabels": [
+      "[F.3-4]"
+     ],
+     "nederhofSigns": 6,
+     "tlaSigns": 9,
+     "exact": 6,
+     "cost": 3,
+     "used": true
+    },
+    {
+     "n": 27,
+     "label": "7",
+     "section": "central register",
+     "orientation": null,
+     "tlaLabels": [
+      "[G.1]"
+     ],
+     "nederhofSigns": 2,
+     "tlaSigns": 2,
+     "exact": 1,
+     "cost": 1,
+     "used": false
+    },
+    {
+     "n": 28,
+     "label": "8",
+     "section": "central register",
+     "orientation": null,
+     "tlaLabels": [
+      "[G.2]"
+     ],
+     "nederhofSigns": 2,
+     "tlaSigns": 2,
+     "exact": 1,
+     "cost": 1,
+     "used": false
+    },
+    {
+     "n": 29,
+     "label": "9",
+     "section": "central register",
+     "orientation": null,
+     "tlaLabels": [
+      "[G.3]"
+     ],
+     "nederhofSigns": 7,
+     "tlaSigns": 7,
+     "exact": 6,
+     "cost": 1,
+     "used": true
+    },
+    {
+     "n": 30,
+     "label": "10",
+     "section": "central register",
+     "orientation": null,
+     "tlaLabels": [
+      "[G.4]",
+      "[G.5]"
+     ],
+     "nederhofSigns": 10,
+     "tlaSigns": 10,
+     "exact": 10,
+     "cost": 0,
+     "used": true
+    },
+    {
+     "n": 31,
+     "label": "11",
+     "section": "central register",
+     "orientation": null,
+     "tlaLabels": [
+      "[H]"
+     ],
+     "nederhofSigns": 11,
+     "tlaSigns": 10,
+     "exact": 8,
+     "cost": 3,
+     "used": true
+    },
+    {
+     "n": 32,
+     "label": "1",
+     "section": "lower register",
+     "orientation": null,
+     "tlaLabels": [
+      "[I.1]"
+     ],
+     "nederhofSigns": 49,
+     "tlaSigns": 52,
+     "exact": 48,
+     "cost": 4,
+     "used": true
+    },
+    {
+     "n": 33,
+     "label": "2",
+     "section": "lower register",
+     "orientation": null,
+     "tlaLabels": [
+      "[I.2]"
+     ],
+     "nederhofSigns": 46,
+     "tlaSigns": 46,
+     "exact": 44,
+     "cost": 1.5,
+     "used": true
+    },
+    {
+     "n": 34,
+     "label": "3",
+     "section": "lower register",
+     "orientation": null,
+     "tlaLabels": [
+      "[I.3]"
+     ],
+     "nederhofSigns": 46,
+     "tlaSigns": 48,
+     "exact": 43,
+     "cost": 5,
+     "used": true
+    },
+    {
+     "n": 35,
+     "label": "4",
+     "section": "lower register",
+     "orientation": null,
+     "tlaLabels": [
+      "[I.4]"
+     ],
+     "nederhofSigns": 44,
+     "tlaSigns": 42,
+     "exact": 39,
+     "cost": 4.5,
+     "used": true
+    },
+    {
+     "n": 36,
+     "label": "5",
+     "section": "lower register",
+     "orientation": null,
+     "tlaLabels": [
+      "[I.5]"
+     ],
+     "nederhofSigns": 44,
+     "tlaSigns": 44,
+     "exact": 42,
+     "cost": 1.0,
+     "used": true
+    },
+    {
+     "n": 37,
+     "label": "6",
+     "section": "lower register",
+     "orientation": null,
+     "tlaLabels": [
+      "[I.6]"
+     ],
+     "nederhofSigns": 45,
+     "tlaSigns": 45,
+     "exact": 42,
+     "cost": 3,
+     "used": true
+    },
+    {
+     "n": 38,
+     "label": "7",
+     "section": "lower register",
+     "orientation": null,
+     "tlaLabels": [
+      "[I.7]"
+     ],
+     "nederhofSigns": 35,
+     "tlaSigns": 35,
+     "exact": 34,
+     "cost": 0.5,
+     "used": true
+    }
+   ],
+   "linesUsed": 34,
+   "quadratsInUsedLines": 266,
+   "token": {
+    "quadrat": {
+     "across": 50,
+     "inside": 206,
+     "open": 10
+    },
+    "enclosure": {
+     "inside": 3
+    },
+    "lone": {
+     "inside": 107,
+     "open": 2
+    },
+    "byOrientation": {
+     "None": {
+      "across": 43,
+      "inside": 164,
+      "open": 3
+     },
+     "col": {
+      "across": 7,
+      "inside": 42,
+      "open": 7
+     }
+    },
+    "byLine": {
+     "1": {
+      "across": 1
+     },
+     "2": {
+      "inside": 4,
+      "across": 1
+     },
+     "3": {
+      "inside": 9,
+      "across": 2
+     },
+     "4": {
+      "open": 1,
+      "inside": 5,
+      "across": 1
+     },
+     "5": {
+      "across": 4,
+      "inside": 3
+     },
+     "6": {
+      "inside": 5
+     },
+     "7": {
+      "inside": 3,
+      "across": 1
+     },
+     "8": {
+      "inside": 9,
+      "across": 2
+     },
+     "9": {
+      "inside": 4,
+      "across": 3
+     },
+     "10": {
+      "across": 3,
+      "inside": 5
+     },
+     "11": {
+      "inside": 6
+     },
+     "12": {
+      "across": 1,
+      "inside": 6
+     },
+     "13": {
+      "open": 2,
+      "inside": 5,
+      "across": 1
+     },
+     "14": {
+      "across": 1,
+      "inside": 5
+     },
+     "15": {
+      "open": 1,
+      "inside": 5
+     },
+     "16": {
+      "inside": 5
+     },
+     "17": {
+      "open": 1,
+      "inside": 3,
+      "across": 1
+     },
+     "18": {
+      "across": 1,
+      "inside": 4
+     },
+     "19": {
+      "inside": 6,
+      "across": 1
+     },
+     "20": {
+      "open": 3,
+      "inside": 3,
+      "across": 1
+     },
+     "21": {
+      "inside": 3,
+      "across": 1
+     },
+     "23": {
+      "inside": 1
+     },
+     "24": {
+      "across": 1,
+      "inside": 1
+     },
+     "26": {
+      "inside": 3
+     },
+     "29": {
+      "inside": 3
+     },
+     "30": {
+      "inside": 4
+     },
+     "31": {
+      "across": 2,
+      "inside": 1,
+      "open": 1
+     },
+     "32": {
+      "inside": 15,
+      "across": 3
+     },
+     "33": {
+      "across": 3,
+      "inside": 15
+     },
+     "34": {
+      "inside": 13,
+      "across": 4
+     },
+     "35": {
+      "open": 1,
+      "inside": 17,
+      "across": 2
+     },
+     "36": {
+      "inside": 15,
+      "across": 3
+     },
+     "37": {
+      "across": 6,
+      "inside": 9
+     },
+     "38": {
+      "inside": 11
+     }
+    }
+   },
+   "word": {
+    "quadrat": {
+     "across": 38,
+     "inside": 218,
+     "open": 10
+    },
+    "enclosure": {
+     "inside": 3
+    },
+    "lone": {
+     "inside": 107,
+     "open": 2
+    },
+    "byOrientation": {
+     "None": {
+      "across": 31,
+      "inside": 176,
+      "open": 3
+     },
+     "col": {
+      "across": 7,
+      "inside": 42,
+      "open": 7
+     }
+    },
+    "byLine": {
+     "1": {
+      "across": 1
+     },
+     "2": {
+      "inside": 4,
+      "across": 1
+     },
+     "3": {
+      "inside": 9,
+      "across": 2
+     },
+     "4": {
+      "open": 1,
+      "inside": 5,
+      "across": 1
+     },
+     "5": {
+      "across": 2,
+      "inside": 5
+     },
+     "6": {
+      "inside": 5
+     },
+     "7": {
+      "inside": 3,
+      "across": 1
+     },
+     "8": {
+      "inside": 9,
+      "across": 2
+     },
+     "9": {
+      "inside": 6,
+      "across": 1
+     },
+     "10": {
+      "across": 3,
+      "inside": 5
+     },
+     "11": {
+      "inside": 6
+     },
+     "12": {
+      "across": 1,
+      "inside": 6
+     },
+     "13": {
+      "open": 2,
+      "inside": 5,
+      "across": 1
+     },
+     "14": {
+      "across": 1,
+      "inside": 5
+     },
+     "15": {
+      "open": 1,
+      "inside": 5
+     },
+     "16": {
+      "inside": 5
+     },
+     "17": {
+      "open": 1,
+      "inside": 3,
+      "across": 1
+     },
+     "18": {
+      "across": 1,
+      "inside": 4
+     },
+     "19": {
+      "inside": 6,
+      "across": 1
+     },
+     "20": {
+      "open": 3,
+      "inside": 3,
+      "across": 1
+     },
+     "21": {
+      "inside": 4
+     },
+     "23": {
+      "inside": 1
+     },
+     "24": {
+      "across": 1,
+      "inside": 1
+     },
+     "26": {
+      "inside": 3
+     },
+     "29": {
+      "inside": 3
+     },
+     "30": {
+      "inside": 4
+     },
+     "31": {
+      "inside": 3,
+      "open": 1
+     },
+     "32": {
+      "inside": 16,
+      "across": 2
+     },
+     "33": {
+      "across": 2,
+      "inside": 16
+     },
+     "34": {
+      "inside": 15,
+      "across": 2
+     },
+     "35": {
+      "open": 1,
+      "inside": 18,
+      "across": 1
+     },
+     "36": {
+      "inside": 15,
+      "across": 3
+     },
+     "37": {
+      "across": 6,
+      "inside": 9
+     },
+     "38": {
+      "inside": 11
+     }
+    }
+   }
+  },
+  {
+   "key": "ea574",
+   "label": "BM EA 574 (Mentuhotep?)",
+   "tla": "2GXUSFOY5VCF7ELOBFKJUN3US4",
+   "tlaTokens": 281,
+   "tlaTokensWithSigns": 276,
+   "tlaLabels": 26,
+   "hierojaxLines": 25,
+   "lineMapCost": 103.5,
+   "lines": [
+    {
+     "n": 1,
+     "label": null,
+     "section": "lunette",
+     "orientation": null,
+     "tlaLabels": [
+      "[A.1]"
+     ],
+     "nederhofSigns": 6,
+     "tlaSigns": 6,
+     "exact": 6,
+     "cost": 0,
+     "used": true
+    },
+    {
+     "n": 2,
+     "label": "1",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[A.2]",
+      "[1]"
+     ],
+     "nederhofSigns": 28,
+     "tlaSigns": 34,
+     "exact": 28,
+     "cost": 12,
+     "used": true
+    },
+    {
+     "n": 3,
+     "label": "2",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[2]"
+     ],
+     "nederhofSigns": 35,
+     "tlaSigns": 35,
+     "exact": 33,
+     "cost": 1.5,
+     "used": true
+    },
+    {
+     "n": 4,
+     "label": "3",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[3]"
+     ],
+     "nederhofSigns": 35,
+     "tlaSigns": 37,
+     "exact": 31,
+     "cost": 6,
+     "used": true
+    },
+    {
+     "n": 5,
+     "label": "4",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[4]"
+     ],
+     "nederhofSigns": 36,
+     "tlaSigns": 36,
+     "exact": 34,
+     "cost": 4,
+     "used": true
+    },
+    {
+     "n": 6,
+     "label": "5",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[5]"
+     ],
+     "nederhofSigns": 34,
+     "tlaSigns": 35,
+     "exact": 29,
+     "cost": 7.0,
+     "used": true
+    },
+    {
+     "n": 7,
+     "label": "6",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[6]"
+     ],
+     "nederhofSigns": 33,
+     "tlaSigns": 31,
+     "exact": 30,
+     "cost": 2.5,
+     "used": true
+    },
+    {
+     "n": 8,
+     "label": "7",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[7]"
+     ],
+     "nederhofSigns": 31,
+     "tlaSigns": 37,
+     "exact": 24,
+     "cost": 13,
+     "used": true
+    },
+    {
+     "n": 9,
+     "label": "8",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[8]"
+     ],
+     "nederhofSigns": 29,
+     "tlaSigns": 22,
+     "exact": 21,
+     "cost": 8,
+     "used": true
+    },
+    {
+     "n": 10,
+     "label": "9",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[9]"
+     ],
+     "nederhofSigns": 36,
+     "tlaSigns": 38,
+     "exact": 36,
+     "cost": 2,
+     "used": true
+    },
+    {
+     "n": 11,
+     "label": "10",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[10]"
+     ],
+     "nederhofSigns": 33,
+     "tlaSigns": 30,
+     "exact": 24,
+     "cost": 8.5,
+     "used": true
+    },
+    {
+     "n": 12,
+     "label": "11",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[11]"
+     ],
+     "nederhofSigns": 36,
+     "tlaSigns": 36,
+     "exact": 34,
+     "cost": 2,
+     "used": true
+    },
+    {
+     "n": 13,
+     "label": "12",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[12]"
+     ],
+     "nederhofSigns": 36,
+     "tlaSigns": 40,
+     "exact": 31,
+     "cost": 7.5,
+     "used": true
+    },
+    {
+     "n": 14,
+     "label": "13",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[13]"
+     ],
+     "nederhofSigns": 40,
+     "tlaSigns": 36,
+     "exact": 33,
+     "cost": 6.5,
+     "used": true
+    },
+    {
+     "n": 15,
+     "label": "14",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[14]"
+     ],
+     "nederhofSigns": 23,
+     "tlaSigns": 24,
+     "exact": 22,
+     "cost": 2,
+     "used": true
+    },
+    {
+     "n": 16,
+     "label": "15",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[15]"
+     ],
+     "nederhofSigns": 21,
+     "tlaSigns": 23,
+     "exact": 20,
+     "cost": 2.5,
+     "used": true
+    },
+    {
+     "n": 17,
+     "label": "16",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[16]"
+     ],
+     "nederhofSigns": 23,
+     "tlaSigns": 23,
+     "exact": 21,
+     "cost": 4,
+     "used": true
+    },
+    {
+     "n": 18,
+     "label": "17",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[17]"
+     ],
+     "nederhofSigns": 20,
+     "tlaSigns": 19,
+     "exact": 17,
+     "cost": 3.5,
+     "used": true
+    },
+    {
+     "n": 19,
+     "label": "18",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[18]"
+     ],
+     "nederhofSigns": 23,
+     "tlaSigns": 22,
+     "exact": 20,
+     "cost": 3,
+     "used": true
+    },
+    {
+     "n": 20,
+     "label": "19",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[19]"
+     ],
+     "nederhofSigns": 23,
+     "tlaSigns": 23,
+     "exact": 22,
+     "cost": 0.5,
+     "used": true
+    },
+    {
+     "n": 21,
+     "label": "20",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[20]"
+     ],
+     "nederhofSigns": 19,
+     "tlaSigns": 19,
+     "exact": 18,
+     "cost": 0.5,
+     "used": true
+    },
+    {
+     "n": 22,
+     "label": "21",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[21]"
+     ],
+     "nederhofSigns": 22,
+     "tlaSigns": 22,
+     "exact": 18,
+     "cost": 3.0,
+     "used": true
+    },
+    {
+     "n": 23,
+     "label": "22",
+     "section": "main text",
+     "orientation": null,
+     "tlaLabels": [
+      "[22]"
+     ],
+     "nederhofSigns": 21,
+     "tlaSigns": 21,
+     "exact": 19,
+     "cost": 2,
+     "used": true
+    },
+    {
+     "n": 24,
+     "label": null,
+     "section": "text accompanying scene",
+     "orientation": null,
+     "tlaLabels": [
+      "[C.1]"
+     ],
+     "nederhofSigns": 7,
+     "tlaSigns": 7,
+     "exact": 7,
+     "cost": 0,
+     "used": true
+    },
+    {
+     "n": 25,
+     "label": null,
+     "section": "text accompanying scene",
+     "orientation": null,
+     "tlaLabels": [
+      "[C.2]"
+     ],
+     "nederhofSigns": 10,
+     "tlaSigns": 10,
+     "exact": 8,
+     "cost": 2,
+     "used": true
+    }
+   ],
+   "linesUsed": 25,
+   "quadratsInUsedLines": 195,
+   "token": {
+    "quadrat": {
+     "inside": 130,
+     "across": 56,
+     "open": 9
+    },
+    "enclosure": {
+     "inside": 1
+    },
+    "lone": {
+     "inside": 171,
+     "open": 9
+    },
+    "byOrientation": {
+     "None": {
+      "inside": 130,
+      "across": 56,
+      "open": 9
+     }
+    },
+    "byLine": {
+     "1": {
+      "inside": 3
+     },
+     "2": {
+      "inside": 6
+     },
+     "3": {
+      "inside": 7,
+      "across": 4
+     },
+     "4": {
+      "across": 5,
+      "inside": 6
+     },
+     "5": {
+      "open": 1,
+      "inside": 5,
+      "across": 7
+     },
+     "6": {
+      "open": 1,
+      "across": 3,
+      "inside": 5
+     },
+     "7": {
+      "open": 1,
+      "inside": 7,
+      "across": 2
+     },
+     "8": {
+      "inside": 9
+     },
+     "9": {
+      "open": 3,
+      "across": 3,
+      "inside": 2
+     },
+     "10": {
+      "inside": 5,
+      "across": 3
+     },
+     "11": {
+      "open": 2,
+      "inside": 7,
+      "across": 2
+     },
+     "12": {
+      "inside": 9,
+      "across": 2
+     },
+     "13": {
+      "inside": 10,
+      "across": 1
+     },
+     "14": {
+      "open": 1,
+      "inside": 6,
+      "across": 5
+     },
+     "15": {
+      "inside": 6,
+      "across": 2
+     },
+     "16": {
+      "across": 2,
+      "inside": 4
+     },
+     "17": {
+      "across": 2,
+      "inside": 4
+     },
+     "18": {
+      "across": 4,
+      "inside": 2
+     },
+     "19": {
+      "inside": 4,
+      "across": 1
+     },
+     "20": {
+      "across": 3,
+      "inside": 3
+     },
+     "21": {
+      "inside": 7
+     },
+     "22": {
+      "inside": 4,
+      "across": 4
+     },
+     "23": {
+      "across": 1,
+      "inside": 4
+     },
+     "24": {
+      "inside": 1
+     },
+     "25": {
+      "inside": 4
+     }
+    }
+   },
+   "word": {
+    "quadrat": {
+     "inside": 150,
+     "across": 36,
+     "open": 9
+    },
+    "enclosure": {
+     "inside": 1
+    },
+    "lone": {
+     "inside": 171,
+     "open": 9
+    },
+    "byOrientation": {
+     "None": {
+      "inside": 150,
+      "across": 36,
+      "open": 9
+     }
+    },
+    "byLine": {
+     "1": {
+      "inside": 3
+     },
+     "2": {
+      "inside": 6
+     },
+     "3": {
+      "inside": 9,
+      "across": 2
+     },
+     "4": {
+      "inside": 7,
+      "across": 4
+     },
+     "5": {
+      "open": 1,
+      "inside": 7,
+      "across": 5
+     },
+     "6": {
+      "open": 1,
+      "across": 2,
+      "inside": 6
+     },
+     "7": {
+      "open": 1,
+      "inside": 8,
+      "across": 1
+     },
+     "8": {
+      "inside": 9
+     },
+     "9": {
+      "open": 3,
+      "inside": 4,
+      "across": 1
+     },
+     "10": {
+      "inside": 6,
+      "across": 2
+     },
+     "11": {
+      "open": 2,
+      "inside": 7,
+      "across": 2
+     },
+     "12": {
+      "inside": 11
+     },
+     "13": {
+      "inside": 10,
+      "across": 1
+     },
+     "14": {
+      "open": 1,
+      "inside": 9,
+      "across": 2
+     },
+     "15": {
+      "inside": 7,
+      "across": 1
+     },
+     "16": {
+      "across": 2,
+      "inside": 4
+     },
+     "17": {
+      "across": 2,
+      "inside": 4
+     },
+     "18": {
+      "across": 3,
+      "inside": 3
+     },
+     "19": {
+      "inside": 4,
+      "across": 1
+     },
+     "20": {
+      "across": 2,
+      "inside": 4
+     },
+     "21": {
+      "inside": 7
+     },
+     "22": {
+      "inside": 6,
+      "across": 2
+     },
+     "23": {
+      "across": 1,
+      "inside": 4
+     },
+     "24": {
+      "inside": 1
+     },
+     "25": {
+      "inside": 4
+     }
+    }
+   }
+  }
+ ],
+ "tests": {
+  "token": {
+   "ea614": {
+    "lines": 18,
+    "colLines": 5,
+    "diff": -0.00048138639281131157,
+    "pExact": 0.5067693744164332,
+    "splits": 8568,
+    "row": [
+     121,
+     328
+    ],
+    "col": [
+     42,
+     114
+    ]
+   },
+   "ea567": {
+    "lines": 27,
+    "colLines": 3,
+    "diff": -0.23148148148148148,
+    "pExact": 0.9938461538461538,
+    "splits": 2925,
+    "row": [
+     62,
+     216
+    ],
+    "col": [
+     1,
+     18
+    ]
+   },
+   "ea562": {
+    "lines": 14,
+    "colLines": 0,
+    "diff": null,
+    "pExact": null,
+    "splits": 0,
+    "row": [
+     35,
+     122
+    ],
+    "col": [
+     0,
+     0
+    ]
+   },
+   "ea101": {
+    "lines": 9,
+    "colLines": 9,
+    "diff": null,
+    "pExact": null,
+    "splits": 0,
+    "row": [
+     0,
+     0
+    ],
+    "col": [
+     7,
+     49
+    ]
+   },
+   "ea574": {
+    "lines": 0,
+    "colLines": 0,
+    "diff": null,
+    "pExact": null,
+    "splits": 0,
+    "row": [
+     0,
+     0
+    ],
+    "col": [
+     0,
+     0
+    ]
+   },
+   "ea581": {
+    "lines": 27,
+    "colLines": 20,
+    "diff": -0.014973262032085544,
+    "pExact": 0.5992815558032949,
+    "splits": 888030,
+    "row": [
+     17,
+     55
+    ],
+    "col": [
+     50,
+     170
+    ]
+   },
+   "pooled": {
+    "texts": [
+     "ea614",
+     "ea567",
+     "ea581"
+    ],
+    "sumDiff": -0.24693612990637834,
+    "p": 0.972680136599317,
+    "perms": 200000
+   }
+  },
+  "word": {
+   "ea614": {
+    "lines": 18,
+    "colLines": 5,
+    "diff": -0.014655541292254992,
+    "pExact": 0.6125116713352008,
+    "splits": 8568,
+    "row": [
+     94,
+     328
+    ],
+    "col": [
+     31,
+     114
+    ]
+   },
+   "ea567": {
+    "lines": 27,
+    "colLines": 3,
+    "diff": -0.17700258397932817,
+    "pExact": 0.9661538461538461,
+    "splits": 2925,
+    "row": [
+     50,
+     215
+    ],
+    "col": [
+     1,
+     18
+    ]
+   },
+   "ea562": {
+    "lines": 14,
+    "colLines": 0,
+    "diff": null,
+    "pExact": null,
+    "splits": 0,
+    "row": [
+     26,
+     122
+    ],
+    "col": [
+     0,
+     0
+    ]
+   },
+   "ea101": {
+    "lines": 9,
+    "colLines": 9,
+    "diff": null,
+    "pExact": null,
+    "splits": 0,
+    "row": [
+     0,
+     0
+    ],
+    "col": [
+     7,
+     49
+    ]
+   },
+   "ea574": {
+    "lines": 0,
+    "colLines": 0,
+    "diff": null,
+    "pExact": null,
+    "splits": 0,
+    "row": [
+     0,
+     0
+    ],
+    "col": [
+     0,
+     0
+    ]
+   },
+   "pooled": {
+    "texts": [
+     "ea614",
+     "ea567"
+    ],
+    "sumDiff": -0.19165812527158316,
+    "p": 0.9625901870490647,
+    "perms": 200000
+   }
+  }
+ }
+}
