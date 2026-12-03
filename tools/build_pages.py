@@ -12,6 +12,7 @@ import pages_two_layer as TL
 import page_depth as PD
 import page_boundaries as PB
 import page_second_text as PS
+import page_crossing as PCR
 import page_resolutions as PR
 import page_hieratic as PH
 import page_ptolemy as PT
@@ -27,7 +28,7 @@ import page_study as PSTUDY
 
 NAV = [('index', 'トップ', 'Top'), ('concept', '考え方', 'Concept'), ('operators', '演算子', 'Operators'),
        ('derivations', '二層の導出', 'Derivations'), ('notation', '記法', 'Notation'),
-       ('pilot', 'パイロット調査', 'Pilot'), ('rahman', 'ラフマン再読', 'Rahman'), ('ptolemy', 'd20 石で読む', 'd20 on the stone'), ('depth', '深さの在りか', 'Depth'), ('boundaries', '方形と語', 'Boundaries'), ('second-text', '二つ目のテキスト', 'Second texts'), ('resolutions', '未決の解決', 'Resolutions'), ('hieratic', 'ヒエラティックの筆', 'Hieratic'), ('determinatives', '限定符と CLOSE', 'Determinatives'), ('variation', '配置の揺れ', 'Variation'), ('running-text', '走る本文の層 B', 'Running text'), ('rosetta', 'ロゼッタ', 'Rosetta'), ('sources', '出典', 'Sources')]
+       ('pilot', 'パイロット調査', 'Pilot'), ('rahman', 'ラフマン再読', 'Rahman'), ('ptolemy', 'd20 石で読む', 'd20 on the stone'), ('depth', '深さの在りか', 'Depth'), ('boundaries', '方形と語', 'Boundaries'), ('second-text', '二つ目のテキスト', 'Second texts'), ('crossing', 'またぐ割合', 'Crossing'), ('resolutions', '未決の解決', 'Resolutions'), ('hieratic', 'ヒエラティックの筆', 'Hieratic'), ('determinatives', '限定符と CLOSE', 'Determinatives'), ('variation', '配置の揺れ', 'Variation'), ('running-text', '走る本文の層 B', 'Running text'), ('rosetta', 'ロゼッタ', 'Rosetta'), ('sources', '出典', 'Sources')]
 
 def bi(ja, en, tag='span', cls=''):
     c = f' {cls}' if cls else ''
@@ -148,6 +149,7 @@ index = f'''
 <a class="card" href="depth"><strong>{bi("深さの在りか", "Where the depth sits")}</strong><span>{bi("同じ語の配置の木と機能の木の高さ、漢字の字の中の木との比較。", "Layout height against function height for the same words, beside the tree inside a kanji.")}</span></a>
 <a class="card" href="boundaries"><strong>{bi("方形の境目と語の境目", "Quadrat and word boundaries")}</strong><span>{bi("EA 581 と EA 162 で、方形が TLA の語の境目をまたぐ頻度。", "How often a quadrat crosses a TLA word boundary, in EA 581 and EA 162.")}</span></a>
 <a class="card" href="second-text"><strong>{bi("二つ目のテキスト", "Second texts")}</strong><span>{bi("列で横の結合が増えるか：EA 614・EA 567・EA 162 で EA 581 の観察を確かめる。", "Do horizontal joins rise in columns? The EA 581 observation checked on EA 614, EA 567 and EA 162.")}</span></a>
+<a class="card" href="crossing"><strong>{bi("またぐ割合は行と列で変わるか", "Does the crossing rate follow rows or columns?")}</strong><span>{bi("EA 614・567・562・101・574 に境目の数え方を広げる：またぐ割合は行でも列でも約三分の一で、向きでは変わらない。", "The boundary count extended to EA 614, 567, 562, 101 and 574: about one third of quadrats cross a word in rows and in columns alike.")}</span></a>
 <a class="card" href="ptolemy"><strong>{bi("d20 石で読む", "d20 on the stone")}</strong><span>{bi("ロゼッタ・ストーンのカルトゥーシュを石そのもので読み直す：二つの転置、一つの木。", "The Rosetta Stone cartouche re-read from the stone itself: two transpositions, one tree.")}</span></a>
 <a class="card" href="resolutions"><strong>{bi("未決の解決", "Resolutions")}</strong><span>{bi("d03・d20・d22 の未決を文法書のページで決める：限定符の木、図の向き、書記上の転置。", "The open points of d03, d20 and d22 settled from the grammars: the determinative tree, the figure's orientation, graphic transposition.")}</span></a>
 <a class="card" href="hieratic"><strong>{bi("ヒエラティックの筆", "Hieratic strokes")}</strong><span>{bi("AKU-PAL の模写は筆ごとの輪郭を写すが、筆の順の欄はない。重なりから読める順と、歩きの層が OPEN である理由。", "AKU-PAL facsimiles outline single strokes but have no stroke-order field: what order the overlaps show, and why a walk layer stays OPEN.")}</span></a>
@@ -470,6 +472,7 @@ SRC.append((bi('二層の導出とラフマン再読', 'Two-layer derivations an
 SRC.append((bi('深さの在りか（漢字の木）', 'Where the depth sits (kanji trees)'), PD.SOURCES))
 SRC.append((bi('方形の境目と語の境目（語の区切り）', 'Quadrat and word boundaries (word division)'), PB.SOURCES))
 SRC.append((bi('二つ目のテキスト（行と列）', 'Second texts (rows and columns)'), PS.SOURCES))
+SRC.append((bi('またぐ割合（行と列）', 'Crossing rate (rows and columns)'), PCR.SOURCES))
 SRC.append((bi('未決の解決（d03・d20・d22）', 'Resolutions (d03, d20, d22)'), PR.SOURCES))
 SRC.append((bi('ヒエラティックの筆（AKU-PAL）', 'Hieratic strokes (AKU-PAL)'), PH.SOURCES))
 SRC.append((bi('d20 石で読む（ロゼッタ・ストーン）', 'd20 on the stone (Rosetta Stone)'), PT.SOURCES))
@@ -487,8 +490,8 @@ sources = f'''
 {src_html}
 <h2>{bi("このサイトのライセンス", "Licences of this site")}</h2>
 <p>{bi(
- "EA 581 と EA 162 の Unicode 符号列（data/ea581-lines.json、data/ea162-lines.json）は HieroJax（GPL-3.0）から取ったもので、GPL-3.0 の下にある。EA 614・EA 567・EA 162・EA 101 の符号列と行の向きの根拠（data/second-text-lines.json）も HieroJax から取り、GPL-3.0 の下にある。TLA の語の区切りの抜粋（data/ea581-tla-words.json、data/ea162-tla-words.json）は AES から取ったもので、CC BY-SA 4.0 の下にある。そこから作った data/running-text.json も CC BY-SA 4.0 とする。data/running-text-signs.json は Allen の記号表から読んだ値（音価・表語の語・限定符の種類）だけで、本文は含まない。data/rosetta/ のうち Rosetta Stone Online の TEI に由来する部分は CC BY-SA 4.0 である。TLA のロゼッタ本文は学術的な引用の範囲で使い、<a href=\"rosetta\">ロゼッタ</a>のページでは言い換えにとどめる。字形は Noto Sans Egyptian Hieroglyphs（OFL 1.1）。漢字側の数字は「順序の漢字」の項数調査（KanjiVG、CC BY-SA 3.0）による。",
- "The EA 581 and EA 162 Unicode strings (data/ea581-lines.json, data/ea162-lines.json) come from HieroJax (GPL-3.0) and stay under GPL-3.0, as do the EA 614, EA 567, EA 162 and EA 101 strings with their orientation evidence (data/second-text-lines.json). The TLA word-division extracts (data/ea581-tla-words.json, data/ea162-tla-words.json) come from AES and stay under CC BY-SA 4.0. data/running-text.json, made from the first, is CC BY-SA 4.0 too. data/running-text-signs.json holds only values read from Allen's sign list (phonetic values, ideogram words, determinative classes), no running text. The part of data/rosetta/ that comes from the Rosetta Stone Online TEI is CC BY-SA 4.0. The TLA Rosetta text is used within academic quotation, and the <a href=\"rosetta\">Rosetta</a> page paraphrases it. Glyphs are Noto Sans Egyptian Hieroglyphs (OFL 1.1). Kanji numbers come from the Kanji in Order arity census (KanjiVG, CC BY-SA 3.0).")}</p>
+ "EA 581 と EA 162 の Unicode 符号列（data/ea581-lines.json、data/ea162-lines.json）は HieroJax（GPL-3.0）から取ったもので、GPL-3.0 の下にある。EA 614・EA 567・EA 162・EA 101 の符号列と行の向きの根拠（data/second-text-lines.json）も HieroJax から取り、GPL-3.0 の下にある。TLA の語の区切りの抜粋（data/ea581-tla-words.json、data/ea162-tla-words.json、data/ea614-tla-words.json ほか EA 567・562・101・574 の同種のファイル）は AES から取ったもので、CC BY-SA 4.0 の下にある。そこから作った data/running-text.json も CC BY-SA 4.0 とする。data/running-text-signs.json は Allen の記号表から読んだ値（音価・表語の語・限定符の種類）だけで、本文は含まない。data/rosetta/ のうち Rosetta Stone Online の TEI に由来する部分は CC BY-SA 4.0 である。TLA のロゼッタ本文は学術的な引用の範囲で使い、<a href=\"rosetta\">ロゼッタ</a>のページでは言い換えにとどめる。字形は Noto Sans Egyptian Hieroglyphs（OFL 1.1）。漢字側の数字は「順序の漢字」の項数調査（KanjiVG、CC BY-SA 3.0）による。",
+ "The EA 581 and EA 162 Unicode strings (data/ea581-lines.json, data/ea162-lines.json) come from HieroJax (GPL-3.0) and stay under GPL-3.0, as do the EA 614, EA 567, EA 162 and EA 101 strings with their orientation evidence (data/second-text-lines.json). The TLA word-division extracts (data/ea581-tla-words.json, data/ea162-tla-words.json, and the same kind of files for EA 614, 567, 562, 101 and 574) come from AES and stay under CC BY-SA 4.0. data/running-text.json, made from the first, is CC BY-SA 4.0 too. data/running-text-signs.json holds only values read from Allen's sign list (phonetic values, ideogram words, determinative classes), no running text. The part of data/rosetta/ that comes from the Rosetta Stone Online TEI is CC BY-SA 4.0. The TLA Rosetta text is used within academic quotation, and the <a href=\"rosetta\">Rosetta</a> page paraphrases it. Glyphs are Noto Sans Egyptian Hieroglyphs (OFL 1.1). Kanji numbers come from the Kanji in Order arity census (KanjiVG, CC BY-SA 3.0).")}</p>
 '''
 
 PAGES = [('index', 'トップ', 'Top', index), ('concept', '考え方', 'Concept', concept),
@@ -499,6 +502,7 @@ PAGES += [('derivations', '二層の導出', 'Two-layer derivations', _der), ('n
           ('rahman', 'ラフマン再読', 'Rahman re-read', _rah), ('depth', '深さの在りか', 'Where the depth sits', PD.pages(bi)),
           ('boundaries', '方形の境目と語の境目', 'Quadrat and word boundaries', PB.pages(bi)),
           ('second-text', '二つ目のテキスト', 'Second texts', PS.pages(bi)),
+          ('crossing', 'またぐ割合は行と列で変わるか', 'Crossing rate, rows and columns', PCR.pages(bi)),
           ('resolutions', '未決の解決', 'Resolutions', PR.pages(bi)),
           ('hieratic', 'ヒエラティックの筆', 'Hieratic strokes', PH.pages(bi)),
           ('determinatives', '限定符と CLOSE', 'Determinatives and CLOSE', PDT.pages(bi)),
