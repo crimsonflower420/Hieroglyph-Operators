@@ -803,6 +803,82 @@ def check_findings(errors):
         fail(errors, 'findings.html', f'numbers outside a checked count: {leftover}')
 
 
+def check_interlinear(errors):
+    """Every interlinear token is the next word of its source, and a line joins only a recorded pair."""
+    import interlinear as IL
+    data = IL.build()
+    for sec, got in data.items():
+        path = SITE / 'read' / f'{sec}.html'
+        if not path.exists():
+            fail(errors, sec, 'interlinear page is missing')
+            continue
+        page = path.read_text(encoding='utf8')
+        blocks = re.findall(r'<div class="il-w[^"]*"[^>]*>', page)
+        if not blocks:
+            fail(errors, sec, 'interlinear words are missing')
+            continue
+
+        def attrs(block):
+            out = {}
+            for key, value in re.findall(r'data-([a-z]+)="([^"]*)"', block):
+                out[key] = unescape(value)
+            return out
+
+        shown = [attrs(b) for b in blocks]
+        flat_d = [tok for row in got['D'] for tok in row]
+        expect = (
+            [('H', tok) for tok in got['H']]
+            + [('D', tok) for tok in flat_d]
+            + [('G', tok) for tok in got['G']]
+        )
+        if len(shown) != len(expect):
+            fail(errors, sec, f'interlinear tokens {len(shown)} != {len(expect)}')
+            continue
+        for i, (script, tok) in enumerate(expect):
+            cell = shown[i]
+            if cell.get('script') != script or cell.get('form') != tok['form']:
+                fail(errors, sec, f'token {i} {cell.get("form")!r} != {tok["form"]!r}')
+                break
+            if cell.get('gloss') != tok['gloss'] or cell.get('morph') != tok['morph']:
+                fail(errors, sec, f'gloss of {tok["form"]!r} is not the interlinear gloss')
+                break
+            if IL.letters(cell.get('morph') or '') != IL.letters(tok['form']) and script == 'G':
+                fail(errors, sec, f'morphemes of {tok["form"]!r} do not keep its letters')
+                break
+            if script != 'G' and cell.get('morph') != tok['form']:
+                fail(errors, sec, f'morphemes of {tok["form"]!r} are not the form')
+                break
+            want_rest = '1' if 'r' in (tok.get('mark') or '') else '0'
+            if cell.get('rest') != want_rest:
+                fail(errors, sec, f'restoration mark of {tok["form"]!r} does not match the edition')
+                break
+            if script == 'H' and cell.get('codes', '') != ','.join(tok.get('codes') or []):
+                fail(errors, sec, f'signs of {tok["form"]!r} are not the RSO codes')
+                break
+        pair_ids = {p['id'] for p in got['pairs']}
+        used = set()
+        for cell in shown:
+            for pid in (cell.get('pair') or '').split():
+                used.add(pid)
+                if pid not in pair_ids:
+                    fail(errors, sec, f'link {pid} is not a form-matched, name-matched, or frame pair')
+        for pid in pair_ids:
+            if pid not in used:
+                fail(errors, sec, f'pair {pid} is not drawn')
+        # A published translation is not copied into the paraphrase.
+        align, _pilot, dem, _grk, _ogis = IL._load()
+        unit = next(u for u in align['units'] if u['rsoSection'] == sec)
+        para = (unit.get('paraphrase_en') or '').strip()
+        if len(para) >= 40 and para[:40] in page:
+            fail(errors, sec, 'alignment paraphrase is copied onto the page')
+        for sent in dem['sentences']:
+            if sent['locatedBesideSection'] != sec:
+                continue
+            de = (sent.get('translation_de') or '').strip()
+            if len(de) >= 12 and de in page:
+                fail(errors, sec, 'German translation is copied onto the page')
+
+
 def check_licence(errors):
     html = (SITE / 'licences.html').read_text(encoding='utf8')
     if '監査' not in html or 'Audit' not in html:
@@ -836,6 +912,7 @@ def main():
     check_causatives(align, dem, grk, errors)
     check_voice(align, dem, grk, errors)
     check_findings(errors)
+    check_interlinear(errors)
     check_licence(errors)
     if errors:
         print(f'{len(errors)} mismatch(es):')

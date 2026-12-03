@@ -1,0 +1,623 @@
+"""Full word-by-word interlinear for the five core sections.
+
+Each token is a word of that script's clause, in order. Hieroglyphic words are
+the RSO words. Demotic words are the placed TLA sentence. Greek words are the
+OGIS 90 clause, with the edition's line-break hyphens joined and its brackets
+kept. A line is drawn only where form-matched, name-matched, or a frame row
+pairs two words. The paraphrase is written here. It is not the German
+translation and not the alignment paraphrase.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+import demotic_count as DC
+import page_frames as PF
+import quadrat_word_align as QW
+
+ROOT = Path(__file__).resolve().parent.parent
+CORE = ('section-37', 'section-38', 'section-43', 'section-45', 'section-47')
+Y = '\ua7bd'
+_PUNCT = '.,;:··'
+
+
+def letters(text):
+    out = []
+    for ch in text or '':
+        name = unicodedata.name(ch, '')
+        if name.startswith('GREEK') and unicodedata.category(ch).startswith('L'):
+            out.append(ch)
+    return ''.join(out)
+
+
+def stem(text):
+    text = (text or '').replace(Y, 'j').replace('ï', 'i').replace('j', 'i')
+    text = re.sub(r'[⌈⌉\[\]{}()<>.:={}\-]', '', text)
+    return text.lower()
+
+
+def _load():
+    align = json.loads((ROOT / 'data/rosetta/alignment.json').read_text(encoding='utf8'))
+    pilot = json.loads((ROOT / 'data/rosetta/pilot-mdc.json').read_text(encoding='utf8'))
+    dem = json.loads((ROOT / 'data/rosetta/demotic-map.json').read_text(encoding='utf8'))
+    grk = json.loads((ROOT / 'data/rosetta/greek-map.json').read_text(encoding='utf8'))
+    ogis = {}
+    for line in (ROOT / 'data/rosetta/ogis90.txt').read_text(encoding='utf8').splitlines():
+        if '\t' not in line:
+            continue
+        num, text = line.split('\t', 1)
+        if num.strip().isdigit():
+            ogis[int(num)] = text
+    return align, pilot, dem, grk, ogis
+
+
+def _walk(text):
+    """Edition words. A hyphen at a line break stays inside one word."""
+    depth = angle = curly = 0
+    buf = []
+    tokens = []
+
+    def flush():
+        chars = list(buf)
+        buf.clear()
+        while chars and chars[0][0] in _PUNCT:
+            chars.pop(0)
+        while chars and chars[-1][0] in _PUNCT:
+            chars.pop()
+        if chars:
+            tokens.append(chars)
+
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if ch.isspace():
+            flush()
+            i += 1
+            continue
+        if ch == '-':
+            rest = text[i + 1:]
+            if rest == '' or rest[0].isspace():
+                i += 1
+                while i < len(text) and text[i].isspace():
+                    i += 1
+                continue
+        if ch in '[⌈':
+            depth += 1
+            buf.append((ch, 'rest'))
+        elif ch in ']⌉':
+            buf.append((ch, 'rest'))
+            depth = max(0, depth - 1)
+        elif ch == '<':
+            angle += 1
+            buf.append((ch, 'add'))
+        elif ch == '>':
+            buf.append((ch, 'add'))
+            angle = max(0, angle - 1)
+        elif ch == '{':
+            curly += 1
+            buf.append((ch, 'omit'))
+        elif ch == '}':
+            buf.append((ch, 'omit'))
+            curly = max(0, curly - 1)
+        else:
+            flag = 'rest' if depth else ('add' if angle else ('omit' if curly else ''))
+            buf.append((ch, flag))
+        i += 1
+    flush()
+    return tokens
+
+
+def greek_tokens(section, grk, ogis):
+    src = next(s for s in grk['sections'] if s['section'] == section)
+    start = src['lineFrom']
+    text = ' '.join(ogis[n] for n in range(start, start + 5) if n in ogis)
+    words = _walk(text)
+    forms = [''.join(ch for ch, _flag in w) for w in words]
+    lets = [letters(w) for w in forms]
+    target = letters(src['text'])
+    for i in range(len(words)):
+        acc = ''
+        for j in range(i, len(words)):
+            acc += lets[j]
+            if acc == target:
+                out = []
+                for w in words[i:j + 1]:
+                    form = ''.join(ch for ch, _flag in w)
+                    flags = ''.join(flag[:1] for _ch, flag in w)  # r, a, o or empty
+                    # flags as a string of codes: r restored, a added, o omitted, . plain
+                    code = ''.join({'rest': 'r', 'add': 'a', 'omit': 'o', '': '.'}[flag] for _ch, flag in w)
+                    out.append({'form': form, 'mark': code})
+                return out
+            if len(acc) > len(target) or not target.startswith(acc):
+                break
+    raise RuntimeError(f'Greek clause of {section} is not a span of OGIS 90')
+
+
+# Leipzig gloss, one per Greek token, in clause order.
+G_GLOSS = {
+    'section-37': [
+        'ADJ.DAT.SG.F', 'N.DAT.SG.F', 'AOR.IND.ACT.3SG', 'ART.DAT.PL.M', 'N.DAT.PL.M',
+        'ART.GEN.PL', 'PREP', 'ART.ACC.SG.F', 'N.ACC.SG.F', 'N.GEN.PL.N',
+        'ADJ.GEN.PL', 'ART.ACC.PL.N', 'PTCP.PRS.ACT.ACC.PL.N', 'ADJ.ACC.PL.N', 'ADJ.ACC.PL.N',
+        'ART.DAT.SG.M', 'ADJ.DAT.SG.M', 'N.DAT.SG.M', 'NAME.DAT.SG.M', 'PTCP.PF.PASS.DAT.SG.M',
+        'PREP', 'ART.GEN.SG.M', 'NAME.GEN', 'N.DAT.SG.M', 'NAME.DAT.SG.M',
+        'NAME.DAT.SG.M', 'ADV', 'PTCL', 'CONJ', 'ART.ACC.PL.N',
+        'ART.GEN.PL', 'N.GEN.PL.M', 'PRON.GEN.SG.M', 'N.GEN.PL.M', 'NAME.GEN.PL.M',
+        'CONJ', 'ART.ACC.PL.N', 'ART.GEN.PL', 'N.GEN.PL.M', 'N.GEN.PL.M',
+        'NAME.GEN.PL.M', 'CONJ', 'ART.ACC.PL.N', 'ART.GEN.PL', 'N.GEN.PL.M',
+        'NAME.GEN.PL.M', 'CONJ', 'ART.ACC.PL.N', 'ART.GEN.PL', 'N.GEN.PL.M',
+        'NAME.GEN.PL.M', 'PRS.INF.ACT', 'ADV',
+    ],
+    'section-38': [
+        'AOR.INF.ACT', 'PTCL', 'ART.GEN.SG.M', 'ADJ.GEN.SG.M', 'N.GEN.SG.M',
+        'NAME.GEN.SG.M', 'N.GEN.SG.M', 'NAME.GEN.SG.M', 'NAME.GEN.SG.M', 'N.ACC.SG.F',
+        'PREP', 'ADJ.DAT.SG.M', 'N.DAT.SG.N', 'PREP', 'ART.DAT.SG.M',
+        'ADJ.SUP.DAT.SG.M', 'N.DAT.SG.M', 'REL.DAT.SG.F', 'FUT.IND.PASS.3SG', 'NAME.GEN.SG.M',
+        'ART.GEN.SG.M', 'PTCP.AOR.ACT.GEN.SG.M', 'ART.DAT.SG.F', 'NAME.DAT.SG.F', 'REL.DAT.SG.F',
+        'FUT.IND.MID.3SG', 'ART.NOM.SG.M', 'ADJ.SUP.NOM.SG.M', 'N.NOM.SG.M', 'ART.GEN.SG.N',
+        'N.GEN.SG.N', 'PTCP.PRS.ACT.NOM.SG.M', 'PRON.DAT.SG.M', 'N.ACC.SG.N', 'ADJ.ACC.SG.N',
+        'REL.NOM.ACC.PL.N', 'FUT.IND.MID.3SG', 'PTCP.PF.PASS.NOM.ACC.PL.N', 'ART.ACC.SG.M', 'ART.GEN.PL',
+        'ADJ.GEN.PL.M', 'N.ACC.SG.M',
+    ],
+    'section-43': [
+        'CONJ', 'PREP', 'ART.DAT.PL.F', 'ADJ.DAT.PL.F', 'N.DAT.PL.F',
+        'PREP', 'REL.DAT.PL.F', 'N.NOM.PL.F', 'ART.GEN.PL', 'N.GEN.PL.M',
+        'PRS.IND.MID.3PL', 'CONJ', 'ART.ACC.SG.M', 'ART.GEN.SG.M', 'N.GEN.SG.M',
+        'NAME.GEN.SG.M', 'NAME.GEN.SG.M', 'N.ACC.SG.M', 'PRS.INF.ACT',
+    ],
+    'section-45': [
+        'CONJ', 'PREP', 'PRON.DAT.SG', 'AOR.SBJV.PASS.3SG', 'ART.NOM.ACC.PL.N',
+        'PTCP.PRS.MID.PASS.NOM.ACC.PL.N', 'ART.DAT.SG.F', 'N.DAT.SG.F', 'ART.GEN.SG.F', 'N.GEN.SG.F',
+    ],
+    'section-47': [
+        'CONJ', 'PRS.IND.ACT.3SG', 'ART.GEN.SG.M', 'N.GEN.SG.M', 'ART.GEN.SG.M',
+        'ADJ.ACC.SG', 'PTCP.AOR.ACT.GEN.SG.M', 'ART.ACC.SG.F', 'PTCL', 'ADV',
+        'N.ACC.SG.F', 'CONJ', 'ART.ACC.SG.F', 'ADV',
+    ],
+}
+
+# Morpheme cut. The letters, ignoring the hyphen and the brackets, are the form.
+G_SEG = {
+    'ἀγαθῆι': 'ἀγαθ-ῆι', 'τύχηι': 'τύχ-ηι', 'ἔδοξεν': 'ἔ-δοξ-εν', 'ἱερεύσι': 'ἱερεύ-σι',
+    'χώραν': 'χώρ-αν', 'ἱερῶν': 'ἱερ-ῶν', 'πάντων': 'πάντ-ων', 'ὑπάρχοντα': 'ὑπ-άρχ-οντα',
+    'τ[ίμια': 'τ[ίμι-α', 'πάντα]': 'πάντ-α]', 'αἰωνοβίωι': 'αἰωνο-βί-ωι', 'βασιλεῖ': 'βασιλ-εῖ',
+    'Πτολεμαίωι': 'Πτολεμαί-ωι', 'ἠγαπημένωι': 'ἠγαπη-μέν-ωι', 'θεῶι': 'θε-ῶι',
+    'Ἐπιφανεῖ': 'Ἐπιφαν-εῖ', 'Εὐχαρίστωι': 'Εὐχαρίστ-ωι', 'ὁμοίως': 'ὁμοί-ως',
+    'γονέων': 'γον-έων', 'Φιλ<ο>πατόρων': 'Φιλ<ο>-πατόρ-ων', 'προγόνων': 'προ-γόν-ων',
+    'Εὐεργ[ετῶν': 'Εὐεργ[ετ-ῶν', 'Ἀδελφῶν': 'Ἀδελφ-ῶν', 'Σωτήρων': 'Σωτήρ-ων',
+    'ἐπαύξειν': 'ἐπ-αύξ-ειν', 'μεγάλως': 'μεγάλ-ως', 'στῆσαι': 'στῆ-σαι',
+    'αἰωνοβίου': 'αἰωνο-βί-ου', 'βασιλέως': 'βασιλ-έως', 'Πτο<λε>μαίου': 'Πτο<λε>-μαί-ου',
+    'θεοῦ': 'θε-οῦ', 'Ἐπιφανοῦς': 'Ἐπιφαν-οῦς', 'Εὐχαρίστου': 'Εὐχαρίστ-ου',
+    'εἰκόνα': 'εἰκόν-α', 'ἑκάστωι': 'ἑκάστ-ωι', 'ἱερῶι': 'ἱερ-ῶι',
+    'ἐπιφα[νεστάτωι': 'ἐπιφα[νεστ-άτ-ωι', 'τόπωι]': 'τόπ-ωι]',
+    'προσονομασθήσεται': 'προσ-ονομασ-θήσ-εται', 'Πτολεμαίου': 'Πτολεμαί-ου',
+    'ἐπαμύναντος': 'ἐπ-αμύν-αντ-ος', 'Αἰγύπτωι': 'Αἰγύπτ-ωι',
+    'παρεστήξεται': 'παρ-εστήξ-εται', 'κυριώτατος': 'κυρι-ώτατ-ος', 'θεὸς': 'θε-ὸς',
+    'ἱεροῦ': 'ἱερ-οῦ', 'διδοὺς': 'διδ-οὺς', 'αὐτῶι': 'αὐτ-ῶι', 'ὅπλον': 'ὅπλ-ον',
+    'νικητικόν': 'νικητικ-όν', 'ἔσται': 'ἔσ-ται', 'κατεσκευασμέν[α': 'κατεσκευασ-μέν-[α',
+    'Αἰγυπτίων]': 'Αἰγυπτί-ων]', 'τρόπον': 'τρόπ-ον', 'μεγάλαις': 'μεγάλ-αις',
+    'πανηγύρεσιν': 'πανηγύρ-εσιν', 'ἐξοδεῖαι': 'ἐξ-οδεῖ-αι', 'ναῶν': 'να-ῶν',
+    'γίνονται': 'γίν-ονται', 'Εὐ[χαρίστου': 'Εὐ[χαρίστ-ου', 'ναὸν': 'να-ὸν',
+    'συνε]ξοδεύειν': 'συν-ε]ξ-οδεύ-ειν', 'συν]τελεσθῆι': 'συν]τελεσ-θῆι',
+    'νομιζόμενα': 'νομιζ-όμεν-α', 'παραλήψει': 'παρα-λήψ-ει', 'βασιλείας': 'βασιλεί-ας',
+    'ἐστὶν': 'ἐστ-ὶν', 'ἐπιφανῆ': 'ἐπιφαν-ῆ', 'ποιήσαντος': 'ποιή-σαντ-ος',
+}
+
+D_GLOSS = {
+    'pḥ': 'reach', '=s': '3SG.F', 'n': 'PREP', 'ḥꜣty': 'heart(M)', '(n)': 'PREP',
+    'nꜣ': 'DEF.PL', 'wꜥb.w': 'priest(M)\\PL', Y + 'rpy.w': 'temple(M)\\PL',
+    'kmy': 'Egypt', 'ḏr': 'limit', '=w': '3PL', 'md.t-pḥ.w': 'thing(F)=reach\\PL',
+    'nty': 'REL', 'mtw': 'POSS', 'pr-ꜥꜣ': 'house=great', 'ptlwmyꜣs': 'Ptolemy',
+    'ꜥnḫ-ḏ.t': 'live=eternity', 'pꜣ': 'DEF.M.SG', 'nṯr-pr': 'god=come_forth',
+    'nty-nꜣ-ꜥn-tꜣy': 'REL=DEF.PL=beautiful=POSS.F',
+    '=f-md.t-nfr.t': '3SG.M=thing(F)=good(F)', 'ẖn': 'in',
+    Y + 'rm': 'with', 'nṯr.w-mr-' + Y + 't.ṱ=w': 'god\\PL=love=father\\PL',
+    Y + '.' + Y + 'r': 'do\\PTCP', 'dy.t': 'give\\INF', 'ḫpr': 'happen',
+    '=f': '3SG.M', 'nṯr.w-mnḫ.w': 'god\\PL=beneficent\\PL',
+    'nṯr.w-sn.w': 'god\\PL=sibling\\PL', 'nṯr.w-nty-nḥm': 'god\\PL=REL=save',
+    Y + 't.ṱ.w': 'father(M)\\PL', 'nꜣy': 'POSS.PL', 'r': 'PREP', 'ꜥy': 'great',
+    'dy.t-ꜥḥꜥ': 'give\\INF=stand', 'wꜥ': 'INDF.M', 'twtw': 'statue(M)',
+    'nty-nꜣ-ꜥn-tꜣy=f-md.t-nfr.t': 'REL=DEF.PL=beautiful=POSS.F=3SG.M=thing(F)=good(F)',
+    'ḏd': 'say', 'nḏ': 'protector(M)', 'bqy': 'Egypt',
+    'nty-' + Y + 'w': 'REL=CIRC', 'pꜣy': 'POSS.M', 'wḥm': 'explanation(M)',
+    'nḫt.ṱ': 'protect', 'nṯr': 'god(M)', 'tꜣ': 'DEF.F.SG', 'nw.t': 'city(F)',
+    Y + 'w': 'CIRC', 'ḫpš': 'sword(M)', 'qny': 'strong', Y + 'rpy': 'temple(M)',
+    'sp-2': 'occasion=two', 'mꜣꜥ': 'place(M)', 'wnḥ': 'visible',
+    'r-ẖ': 'according_to', 'wp(.t)': 'work(F)',
+    'rmṯ-(n-)km(y)': 'person=of=Egypt', 'ḥb.w': 'feast(M)\\PL', 'ꜥy.w': 'great\\PL',
+    'ḫꜥ': 'appear', 'nṯr.w': 'god(M)\\PL', 'n.' + Y + 'm': 'in',
+    'gꜣ(.t)': 'chapel(F)', 'nṯr-nty-pr': 'god=REL=come_forth',
+    'sḫnt': 'crown(F).DU', 'mtre.t': 'middle(F)', 'sḥn.w': 'crown(M)\\PL',
+    'ḫꜣꜥ': 'place', 'wꜥ.t': 'INDF.F', 'ꜥrꜥy': 'uraeus(M)', '(wn)': 'be',
+    'nbw': 'basket(M)', 'ẖr.r': 'under', 'ḥr': 'on', 'wt': 'papyrus(M)',
+    'smḥ': 'left', 'sḥḏ': 'illuminate', 'šmꜥ': 'Upper_Egypt', 'mḥw': 'Lower_Egypt',
+}
+
+# One paraphrase per script. Written here, not copied from a published translation.
+PARA = {
+    'section-37': {
+        'H': (
+            'よい運命が、上エジプトと下エジプトの二つの祠の清い者たちの心に入る。その多さのように。欠落のあと、彼らを生じさせ、守る二人の神と先祖たちとともに、その全体において、である。',
+            'A good fortune enters the heart of the pure ones of the two shrines of Upper and Lower Egypt, as their quantity does. After the gap, it brings them into being, together with the two protecting gods and the ancestors, in their entirety.',
+        ),
+        'D': (
+            'それはエジプトの神殿の神官すべての心に達する。永遠に生きる王プトレマイオス、出て来る神で、よい事柄が美しい者の、神殿にある名誉と、父を愛する神々、恵みある神々、兄弟の神々、救う神々、彼の父たちの父たちに属するものとであり、それらを大きくするため、である。',
+            'It reaches the heart of all the priests of the temples of Egypt. It is the honours, in the temples, of King Ptolemy who lives forever, the god who comes forth and whose affair is good, and what belongs to the father-loving gods, the beneficent gods, the sibling gods, the saving gods, and the fathers of his fathers, so as to make them great.',
+        ),
+        'G': (
+            'よい運とともに、その地のすべての神殿の神官たちが、プタハに愛され、現れ、恵みある、永遠に生きる王プトレマイオスと、その親と、先祖と、兄弟の神々と、救う神々とに、今ある名誉を大きくすることを決めた、である。角括弧の中は版が補っている。',
+            'With good fortune, the priests of all the temples throughout the land resolved to increase the honours that exist for King Ptolemy, ever-living, beloved of Ptah, manifest and gracious, and for his parents, his ancestors, the sibling gods and the saving gods. Letters inside square brackets are what the edition restores.',
+        ),
+    },
+    'section-38': {
+        'H': (
+            'そして、上下エジプトの王プトレマイオス、永遠に生き、プタハに愛され、出て来る神、よきことの主の像を立たせる。その名は「エジプトを守るプトレマイオス」と言われ、それは「エジプトを強くするプトレマイオス」を説く、である。末尾は欠ける。',
+            'And a statue is set up of the king of Upper and Lower Egypt, Ptolemy, living forever, beloved of Ptah, the god who comes forth, lord of what is good. His name is to be said as Ptolemy who protects Egypt, which explains Ptolemy who strengthens Egypt. The end is missing.',
+        ),
+        'D': (
+            'そして彼らは、永遠に生き、出て来る神で、よい事柄が美しい王プトレマイオスの像を立たせ、彼に「エジプトを守るプトレマイオス」と言う。それは、エジプトを守るプトレマイオスという、彼の説明である。町の神の像が、強い剣を彼に与えながら、神殿の、見えている場所に、二度、ある。それはエジプトの人の仕事に従ってなされる、である。',
+            'And they cause a statue of King Ptolemy, living forever, the god who comes forth and whose affair is good, to stand, and they say for him Ptolemy, protector of Egypt. That is his explanation, Ptolemy who protects Egypt. A statue of the god of the city, while he gives him a strong sword, is in the temple, in the place that is visible, twice. It is done according to the work of a person of Egypt.',
+        ),
+        'G': (
+            'そして、永遠に生き、現れ、恵みある神である王プトレマイオスの像を、それぞれの神殿の、最もよく見える場所に立たせる。それは、エジプトを助けるプトレマイオス、と呼ばれ、そのそばに神殿の最も主な神が立ち、勝利の武器を彼に与える。それはエジプトの人の仕方で作られる、である。角括弧の中は版が補っている。',
+            'And to set up an image of King Ptolemy, ever-living, the manifest and gracious god, in each temple, in the most visible place. It will be called of Ptolemy who defends Egypt, and beside it the chief god of the temple will stand, giving him a weapon of victory. It will be made in the manner of the Egyptians. Letters inside square brackets are what the edition restores.',
+        ),
+    },
+    'section-43': {
+        'H': (
+            'さて、大きな祭りのときに、神が彼の貴い厨子から、彼の家のあと、それらの中に出て来る。そして、出て来る神、よきことの主の貴い厨子を、彼らとともに現させる、である。',
+            'Now, when the great festivals happen, the god comes forth from his noble shrine, after his house, in them. And the noble shrine of the god who comes forth, lord of what is good, is made to appear together with them.',
+        ),
+        'D': (
+            '大きな祭り、すなわち彼らが神々を現させる祭りが起きるとき、出て来る神で、よい事柄が美しい者の厨子を、彼らとともに現させる、である。',
+            'When the great festivals happen, the ones at which they cause the gods to appear, they cause the chapel of the god who comes forth, whose affair is good, to appear together with them.',
+        ),
+        'G': (
+            'そして、大きな祭り、すなわち厨子の出る行列があるときに、現れ、恵みある神の厨子もともに出て行く、である。角括弧の中は版が補い、語は行をまたいで続く。',
+            'And at the great festivals, at which processions of the shrines happen, the shrine of the manifest and gracious god also goes out with them. Letters inside square brackets are restored, and one word continues across the line.',
+        ),
+    },
+    'section-45': {
+        'H': (
+            'その中で、メンフィスで、王の即位の儀式のすべてが彼のために神殿でなされたあと、彼が彼の大きな職を受け取ったときに、である。',
+            'In it, in Memphis, after every rite of the king’s installation had been done for him in the temple, when he had received his great office.',
+        ),
+        'D': (
+            '置いた文は、冠の部分だけである。そして二重の冠が、冠たちのまん中にある、である。',
+            'The placed sentence is only the part about the crowns. And the double crown is in the middle of the crowns.',
+        ),
+        'G': (
+            'その中で、王位を受け取ることに慣らわれていることが果たされるように、である。語の頭は版が補っている。',
+            'So that, in it, what is customary for the taking up of the kingship be completed. The start of one word is what the edition restores.',
+        ),
+    },
+    'section-47': {
+        'H': (
+            'パピルスがその東の隅にあり、それは上エジプトと下エジプトを照らす二人の女神を説く、である。語の頭は欠ける。',
+            'A papyrus is at its eastern corner, which explains the Two Ladies who light Upper and Lower Egypt. The start of the word is missing.',
+        ),
+        'D': (
+            'そして彼らはウラエウスを置き、籠がその下にあり、パピルスの上、左にある。それは、上エジプトと下エジプトを照らす王の説明である、である。',
+            'And they place a uraeus, a basket being under it, on a papyrus, to the left. That is the explanation of the king who lights Upper and Lower Egypt.',
+        ),
+        'G': (
+            'それは、上の地と下の地を明らかにした王のものである、である。語の頭は版が補っている。',
+            'That it is of the king who made the upper land and the lower land manifest. The start of the word is what the edition restores.',
+        ),
+    },
+}
+
+
+def _ids(word):
+    ids = set()
+    for key in ('tlaLemmaIds',):
+        for item in word.get(key) or []:
+            ids.add(str(item))
+    wn = word.get('tlaWn')
+    if wn:
+        for item in str(wn).split(','):
+            if item.strip():
+                ids.add(item.strip())
+    return ids
+
+
+def _dem_gloss(tokens, index):
+    tok = tokens[index]
+    if tok == 'mtw':
+        return 'CNJ' if index in DC.conjunctive_at(tokens) else 'POSS'
+    if tok == 'n' and index + 1 < len(tokens) and tokens[index + 1].startswith('='):
+        return 'DAT'
+    if tok not in D_GLOSS:
+        raise KeyError(tok)
+    return D_GLOSS[tok]
+
+
+def _greek_morph(form):
+    morph = G_SEG.get(form, form)
+    if letters(morph) != letters(form):
+        raise RuntimeError(f'segmentation {morph} does not keep the letters of {form}')
+    return morph
+
+
+def build():
+    """Tokens, glosses, and the pairs that may be linked."""
+    align, pilot, dem, grk, ogis = _load()
+    units = {u['rsoSection']: u for u in align['units']}
+    codes = {}
+    for w in pilot['wordsOut']:
+        codes[(w['section'], w['id'])] = list(w.get('rsoCodes') or [])
+    out = {}
+    for sec in CORE:
+        unit = units[sec]
+        hiero = []
+        for w in unit['hieroglyphic']['words']:
+            form = w.get('translit') or ''
+            gloss = (w.get('gloss') or '').strip() or 'LACUNA'
+            hiero.append({
+                'form': form, 'morph': form, 'gloss': gloss, 'script': 'H',
+                'codes': codes.get((sec, w['id']), []),
+                'mark': mark_form(form),
+                'id': w['id'],
+            })
+        dem_rows = []
+        for sent in dem['sentences']:
+            if sent['locatedBesideSection'] != sec:
+                continue
+            toks = sent['transliteration'].split()
+            row = []
+            for i, tok in enumerate(toks):
+                row.append({
+                    'form': tok, 'morph': tok, 'gloss': _dem_gloss(toks, i),
+                    'script': 'D', 'mark': mark_form(tok),
+                })
+            dem_rows.append(row)
+        greek = []
+        for tok in greek_tokens(sec, grk, ogis):
+            greek.append({
+                'form': tok['form'], 'morph': _greek_morph(tok['form']),
+                'gloss': None, 'script': 'G', 'mark': tok['mark'],
+            })
+        glosses = G_GLOSS[sec]
+        if len(glosses) != len(greek):
+            raise RuntimeError(f'{sec} Greek glosses {len(glosses)} != tokens {len(greek)}')
+        for tok, gloss in zip(greek, glosses):
+            tok['gloss'] = gloss
+        out[sec] = {'H': hiero, 'D': dem_rows, 'G': greek, 'pairs': _pairs(sec, hiero, dem_rows, greek, dem, grk)}
+    return out
+
+
+def _pairs(sec, hiero, dem_rows, greek, dem, grk):
+    dem_toks = [tok for row in dem_rows for tok in row]
+    return _pair_list(sec, hiero, dem_toks, greek, dem, grk)
+
+
+def _pair_list(sec, hiero, dem_toks, greek, dem, grk):
+    align = json.loads((ROOT / 'data/rosetta/alignment.json').read_text(encoding='utf8'))
+    words = next(u for u in align['units'] if u['rsoSection'] == sec)['hieroglyphic']['words']
+    id_of = [_ids(w) for w in words]
+    pairs = []
+    seen = set()
+
+    def take(kind, key, hi, di, gi):
+        if key in seen:
+            return
+        ends = [(s, i) for s, i in (('H', hi), ('D', di), ('G', gi)) if i is not None]
+        if len(ends) < 2:
+            return
+        seen.add(key)
+        pairs.append({'id': key, 'kind': kind, 'ends': ends})
+
+    for n, p in enumerate(p for p in dem['formMatched'] if p['section'] == sec):
+        pid = str(p['hieroglyphic']['id'])
+        want = stem(p['form'])
+        hi = next((i for i, w in enumerate(hiero)
+                   if pid in id_of[i] and (stem(w['form']) == want or stem(w['form']).startswith(want))), None)
+        if hi is None and stem(p['hieroglyphic']['lemma']) == want:
+            hi = next((i for i, w in enumerate(hiero) if stem(w['form']) == want), None)
+        dwant = stem(p['demotic']['lemma'])
+        di = next((i for i, w in enumerate(dem_toks)
+                   if stem(w['form']) == dwant or stem(w['form']).startswith(dwant)), None)
+        take('form', f'form-{n}', hi, di, None)
+    for n, p in enumerate(p for p in grk['nameMatched'] if p['section'] == sec):
+        pid = str(p['hieroglyphic']['id'])
+        gwant = letters(p['greek'])
+        gi = next((i for i, w in enumerate(greek) if letters(w['form']) == gwant), None)
+        lemma_stem = stem(p['hieroglyphic']['lemma'])
+        exact = next((i for i, w in enumerate(hiero) if pid in id_of[i] and stem(w['form']) == lemma_stem), None)
+        if exact is None:
+            exact = next((i for i, w in enumerate(hiero) if pid in id_of[i] and lemma_stem.startswith(stem(w['form']))), None)
+        take('name', f'name-{n}', exact, None, gi)
+    for key, _ja, _en, rows in PF.FRAMES:
+        mine = [r for r in rows if r[1] == sec]
+        by_script = {}
+        for script, _section, forms, _event, _ja, _en in mine:
+            by_script.setdefault(script, forms)
+        located = {}
+        for script, forms in by_script.items():
+            if script == 'H':
+                located['H'] = _locate(hiero, forms)
+            elif script == 'D':
+                located['D'] = _locate(dem_toks, forms)
+            elif script == 'G':
+                located['G'] = _locate(greek, forms)
+        ends = [(s, i) for s, i in located.items() if i is not None]
+        if len({s for s, _i in ends}) >= 2:
+            pairs.append({'id': f'frame-{key}', 'kind': 'frame', 'ends': ends})
+    return pairs
+
+
+def _locate(tokens, forms):
+    stems = [stem(t['form']) for t in tokens]
+    head, nxt = stem(forms[0]), stem(forms[1]) if len(forms) > 1 else None
+    if nxt:
+        for i, got in enumerate(stems):
+            if got == head and (
+                (i + 1 < len(stems) and stems[i + 1] == nxt)
+                or (i > 0 and stems[i - 1] == nxt)
+            ):
+                return i
+    for i, got in enumerate(stems):
+        if got == head:
+            return i
+    return None
+
+
+def mark_form(form):
+    """Bracket flags for an Egyptian transliteration, one code per character."""
+    depth = angle = curly = 0
+    out = []
+    for ch in form:
+        if ch in '[⌈':
+            depth += 1
+            out.append('r')
+        elif ch in ']⌉':
+            out.append('r')
+            depth = max(0, depth - 1)
+        elif ch == '<':
+            angle += 1
+            out.append('a')
+        elif ch == '>':
+            out.append('a')
+            angle = max(0, angle - 1)
+        elif ch == '{':
+            curly += 1
+            out.append('o')
+        elif ch == '}':
+            out.append('o')
+            curly = max(0, curly - 1)
+        elif ch == '…':
+            out.append('r')
+        else:
+            out.append('r' if depth else ('a' if angle else ('o' if curly else '.')))
+    return ''.join(out)
+
+
+def _paint(form, mark):
+    if len(mark) != len(form):
+        mark = ''
+    out = []
+    buf = []
+    cur = ''
+
+    def flush():
+        if not buf:
+            return
+        text = html.escape(''.join(buf))
+        buf.clear()
+        if cur == 'r':
+            out.append(f'<span class="il-rest">{text}</span>')
+        elif cur == 'a':
+            out.append(f'<span class="il-add">{text}</span>')
+        elif cur == 'o':
+            out.append(f'<span class="il-omit">{text}</span>')
+        else:
+            out.append(text)
+
+    for i, ch in enumerate(form):
+        flag = mark[i] if i < len(mark) else '.'
+        if flag != cur:
+            flush()
+            cur = flag
+        buf.append(ch)
+    flush()
+    return ''.join(out)
+
+
+def _glyphs(codes):
+    if not codes:
+        return '<span class="il-gap">—</span>'
+    out = []
+    for code in codes:
+        ch = QW.gardiner_to_char(code)
+        if ch:
+            out.append(f'<span class="h">{ch}</span>')
+        else:
+            out.append(f'<span class="il-gap">{html.escape(code)}</span>')
+    return ''.join(out)
+
+
+def _word(tok, pair_ids):
+    rest = '1' if 'r' in (tok.get('mark') or '') else '0'
+    codes = ','.join(tok.get('codes') or [])
+    pairs = ' '.join(pair_ids)
+    cls = 'il-w'
+    if tok['gloss'] == 'LACUNA' or tok['form'] in ('[…]',) or tok['form'].endswith('[…]'):
+        cls += ' il-lac'
+    if rest == '1':
+        cls += ' il-dmg'
+    glyph = f'<div class="il-g">{_glyphs(tok.get("codes") or [])}</div>' if tok['script'] == 'H' else ''
+    return (
+        f'<div class="{cls}" data-script="{tok["script"]}" data-form="{html.escape(tok["form"], quote=True)}"'
+        f' data-morph="{html.escape(tok["morph"], quote=True)}" data-gloss="{html.escape(tok["gloss"], quote=True)}"'
+        f' data-rest="{rest}" data-codes="{html.escape(codes, quote=True)}" data-pair="{pairs}">'
+        f'{glyph}<pre class="il-pre">{_paint(tok["form"], tok.get("mark") or "")}\n'
+        f'{html.escape(tok["morph"])}\n{html.escape(tok["gloss"])}</pre></div>'
+    )
+
+
+def _row(label_ja, label_en, bi, tokens, pair_of):
+    words = ''.join(_word(tok, pair_of.get(id(tok), [])) for tok in tokens)
+    return (
+        '<div class="il-script"><p class="il-lab">' + bi(label_ja, label_en) + '</p>'
+        f'<div class="il-row">{words}</div></div>'
+    )
+
+
+def html_for(bi, sec):
+    if sec not in CORE:
+        return ''
+    data = build()[sec]
+    pair_of = {}
+    for pair in data['pairs']:
+        for script, index in pair['ends']:
+            if script == 'D':
+                tok = [t for row in data['D'] for t in row][index]
+            else:
+                tok = data[script][index]
+            pair_of.setdefault(id(tok), []).append(pair['id'])
+    counts = (len(data['H']), sum(len(r) for r in data['D']), len(data['G']))
+    lines = next(
+        s for s in json.loads((ROOT / 'data/rosetta/greek-map.json').read_text(encoding='utf8'))['sections']
+        if s['section'] == sec)
+    body = (
+        '<div class="wide il" id="interlinear">'
+        + '<h2>' + bi('逐語', 'Word by word') + '</h2>'
+        + '<p>' + bi(
+            f'この節の clause を、三つの文字で、語の順にすべて書く。ヒエログリフは {counts[0]} 語、デモティックは {counts[1]} 語、ギリシア語は {counts[2]} 語である。ヒエログリフの上の記号は、その語の RSO の符号である。赤い字は版の角括弧の中、山括弧は版が足した字、波括弧は版が読まない字である。細い線は、form-matched か name-matched か、枠の行の最初の形だけを結ぶ。言い換えは、ここでの言い方であり、出版された訳ではない。',
+            f'Every word of this section’s clause, in order, in the three scripts. Hieroglyphic {counts[0]} words, Demotic {counts[1]} words, Greek {counts[2]} words. The signs above a hieroglyphic word are its RSO codes. Red letters stand inside the edition’s square brackets, angle brackets are letters the edition adds, and curly brackets are letters the edition does not read. A thin line joins only a form-matched pair, a name-matched pair, or the first form of a frame row. The paraphrase is the wording written here, and not a published translation.')
+        + '</p>'
+        + '<p class="meta">' + bi(
+            f'ギリシア語は OGIS 90 の {lines["lineFrom"]}–{lines["lineTo"]} 行である。行末のハイフンで分かれた語は、一語に戻してある。',
+            f'The Greek is OGIS 90, lines {lines["lineFrom"]}–{lines["lineTo"]}. A word split by a hyphen at the end of a line is put back together.')
+        + '</p>'
+    )
+    for script, title in (('H', ('ヒエログリフ', 'Hieroglyphic')), ('D', ('デモティック', 'Demotic')), ('G', ('ギリシア語', 'Greek'))):
+        ja, en = PARA[sec][script]
+        body += '<p class="il-para"><b>' + bi(*title) + '</b> ' + bi(ja, en) + '</p>'
+    body += _row('ヒエログリフ', 'Hieroglyphic', bi, data['H'], pair_of)
+    flat = []
+    for n, row in enumerate(data['D']):
+        if n:
+            body += '<p class="meta">' + bi('次の文。', 'The next sentence.') + '</p>'
+        body += _row('デモティック', 'Demotic', bi, row, pair_of)
+        flat.extend(row)
+    body += _row('ギリシア語', 'Greek', bi, data['G'], pair_of)
+    if data['pairs']:
+        items = []
+        for pair in data['pairs']:
+            bits = []
+            for script, index in pair['ends']:
+                tok = (data['H'] if script == 'H' else flat if script == 'D' else data['G'])[index]
+                bits.append(html.escape(tok['form']))
+            items.append('<li>' + pair['kind'] + ' · ' + ' · '.join(bits) + '</li>')
+        body += '<ul class="il-key">' + ''.join(items) + '</ul>'
+    else:
+        body += '<p class="meta">' + bi(
+            'この節で、二つの文字にまたがる form-matched、name-matched、枠の対はない。',
+            'This section has no form-matched, name-matched, or frame pair that reaches two scripts.') + '</p>'
+    body += '<svg class="il-svg" aria-hidden="true"></svg></div>'
+    return body
