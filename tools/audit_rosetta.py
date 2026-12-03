@@ -1069,16 +1069,28 @@ def check_calque(errors):
     page = path.read_text(encoding='utf8')
     data = CQ.compute()
     expect = {}
-    for key, value in data['totals'].items():
-        expect[f'cal-{key}'] = value
-    for row in data['sections']:
+    for tier in ('raw', 'narrow', 'wide'):
+        got = data[tier]['totals']
+        for key in ('word_same_D', 'word_depart_D', 'word_same_G', 'word_depart_G'):
+            expect[f'cal-{tier}-{key}'] = got[key]
+    wide = data['wide']['totals']
+    for kind in CQ.KINDS:
+        expect[f'cal-wide-sec_word_{kind}'] = wide[f'sec_word_{kind}']
+        expect[f'cal-wide-sec_phrase_{kind}'] = wide[f'sec_phrase_{kind}']
+    for kind, cell in wide['by_kind'].items():
+        expect[f'cal-wide-links-{kind}'] = wide['links'].get(kind, 0)
+        expect[f'cal-wide-kind-{kind}-ds'] = cell['same_D']
+        expect[f'cal-wide-kind-{kind}-dd'] = cell['depart_D']
+        expect[f'cal-wide-kind-{kind}-gs'] = cell['same_G']
+        expect[f'cal-wide-kind-{kind}-gd'] = cell['depart_G']
+    for row in data['wide']['sections']:
         if row['word_kind'] is None and row['phrase_kind'] is None:
             continue
         sec = row['section']
-        expect[f'cal-{sec}-ds'] = row['word']['D']['same']
-        expect[f'cal-{sec}-dd'] = row['word']['D']['depart']
-        expect[f'cal-{sec}-gs'] = row['word']['G']['same']
-        expect[f'cal-{sec}-gd'] = row['word']['G']['depart']
+        expect[f'cal-wide-{sec}-ds'] = row['word']['D']['same']
+        expect[f'cal-wide-{sec}-dd'] = row['word']['D']['depart']
+        expect[f'cal-wide-{sec}-gs'] = row['word']['G']['same']
+        expect[f'cal-wide-{sec}-gd'] = row['word']['G']['depart']
     found = {}
     for key, value in re.findall(r'data-k="([^"]+)">(\d+)<', page):
         found.setdefault(key, set()).add(int(value))
@@ -1088,18 +1100,23 @@ def check_calque(errors):
     for key in found:
         if key not in expect:
             fail(errors, 'calque.html', f'extra count {key}')
-    totals = data['totals']
-    if totals['word_same_D'] + totals['word_depart_D'] != sum(1 for pair in data['pairs'] if pair['d']):
-        fail(errors, 'calque.html', 'word pairs do not sum to the Demotic comparisons')
-    greek_pairs = [pair for pair in data['pairs'] if pair['g'] is not None]
-    if totals['word_same_G'] != sum(1 for pair in greek_pairs if pair['g']) or totals['word_depart_G'] != sum(1 for pair in greek_pairs if pair['g'] is False):
-        fail(errors, 'calque.html', 'Greek word pairs do not sum')
-    if sum(totals[f'sec_word_{kind}'] for kind in CQ.KINDS) != sum(1 for row in data['sections'] if row['word_kind']):
-        fail(errors, 'calque.html', 'section word verdicts do not sum')
-    if sum(totals[f'sec_phrase_{kind}'] for kind in CQ.KINDS) != sum(1 for row in data['sections'] if row['phrase_kind']):
-        fail(errors, 'calque.html', 'section phrase verdicts do not sum')
-    if {row['section'] for row in data['departures']} != {'section-26', 'section-47'}:
-        fail(errors, 'calque.html', 'Demotic word departures are not §26 and §47')
+    for tier in ('raw', 'narrow', 'wide'):
+        block = data[tier]
+        totals = block['totals']
+        if totals['word_same_D'] + totals['word_depart_D'] != sum(1 for pair in block['pairs'] if pair['d']):
+            fail(errors, 'calque.html', f'{tier} word pairs do not sum to the Demotic comparisons')
+        greek_pairs = [pair for pair in block['pairs'] if pair['g'] is not None]
+        if totals['word_same_G'] != sum(pair['g'] for pair in greek_pairs) or totals['word_depart_G'] != sum(pair['g'] is False for pair in greek_pairs):
+            fail(errors, 'calque.html', f'{tier} Greek word pairs do not sum')
+        kind_pairs = sum(cell['pairs'] for cell in totals['by_kind'].values())
+        if kind_pairs != len(block['pairs']):
+            fail(errors, 'calque.html', f'{tier} pairs by kind do not sum to the total')
+    if data['narrow']['departures']:
+        fail(errors, 'calque.html', 'a suffix mis-pairing is still counted as a reversal')
+    if {row['section'] for row in data['wide']['departures']} != {'section-53'}:
+        fail(errors, 'calque.html', 'the wide Demotic departure is not §53')
+    if {row['section'] for row in data['raw']['departures']} != {'section-26', 'section-47'}:
+        fail(errors, 'calque.html', 'the uncorrected reversals are not §26 and §47')
     if 'HYPOTHESIS' not in page:
         fail(errors, 'calque.html', 'composition order is not marked HYPOTHESIS')
     if 'sentence level' in page.lower():
