@@ -231,8 +231,8 @@ enter 3SG.F</pre>
  "The phrase level is a noun phrase, a prepositional phrase, or a genitive group. In §37, m jb is a prepositional phrase. n(j) wꜥb.w is an indirect genitive.")}</p>
 <h3 id="clause">{bi("clause の層", "Clause level")}</h3>
 <p>{bi(
- "clause の層は、clause の種類と、そこに書かれている順である。§37 では語幹、接尾、前置詞の順である。記号の並びは clause の順ではない。このサイトに sentence という層はない。",
- "The clause level is the kind of clause, and the order written in it. In §37 the order is stem, suffix, preposition. The order of the signs is not the order of a clause. This site has no layer called a sentence.")}</p>
+ "clause の層は、clause の種類と、そこに書かれている順である。§37 では語幹、接尾、前置詞の順である。二十八節の定動詞と、書かれた主語と目的語の順は<a href=\"/order\">順</a>に数えてある。記号の並びは clause の順ではない。このサイトに sentence という層はない。",
+ "The clause level is the kind of clause, and the order written in it. In §37 the order is stem, suffix, preposition. The order of the finite verb and the written subject and object across the twenty-eight sections is counted on <a href=\"/order\">Order</a>. The order of the signs is not the order of a clause. This site has no layer called a sentence.")}</p>
 
 <h2 id="sdmf">{bi("sḏm.f", "The sḏm.f")}</h2>
 <p>{bi(
