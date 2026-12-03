@@ -23,8 +23,12 @@ import rosetta_layers as LY
 
 ROOT = Path(__file__).resolve().parent.parent
 CORE = ('section-37', 'section-38', 'section-43', 'section-45', 'section-47')
-# The five hand-glossed sections, plus the other readable sections.
-ACTIVE = tuple(sorted(LY.READABLE, key=lambda s: s.replace('sections-', 'section-')))
+# Readable sections, and the damaged sections that still have a clause in one or more scripts.
+DAMAGED = (
+    'section-25', 'section-26', 'section-32', 'section-33', 'section-34',
+    'section-49', 'section-52', 'sections-54-55', 'section-58',
+)
+ACTIVE = tuple(sorted(set(LY.READABLE) | set(DAMAGED), key=lambda s: s.replace('sections-', 'section-')))
 Y = '\ua7bd'
 _PUNCT = '.,;:··'
 
@@ -502,6 +506,120 @@ PARA = {
         'G': (
             'エジプトにいる者たちが、現れ恵みある神である王を大きくし敬うことが知られるように、である。角括弧の中は版が補っている。',
             'So that it be known that those in Egypt magnify and honour the king, the manifest and gracious god, as is customary for them. Letters inside square brackets are what the edition restores.',
+        ),
+    },
+    'section-25': {
+        'H': (
+            '冒頭は欠ける。軍が彼らの頭にあり、彼らはホルスの岸を奪う、と続き、そのあとも欠ける、である。',
+            'The opening is missing. An army is at their head, and they seize the banks of Horus, and a gap follows.',
+        ),
+        'D': (
+            '彼は彼らをその財産において殺させ、メンフィスの神殿に集まる者たちが言う、である。',
+            'He causes them to be slain in respect of the property, and those who gather for the temple of Memphis speak.',
+        ),
+        'G': (
+            '父のときに離反を率い、地と神殿とを害した者たちを、メンフィスに来て、すべて相応に罰した、である。山括弧と角括弧は版のものである。',
+            'Coming to Memphis, he punished, as was due, all who had led the revolt in his father’s time and who had harmed the land and the temples. Angle brackets and square brackets belong to the edition.',
+        ),
+    },
+    'section-26': {
+        'H': (
+            '欠落のあと、陛下が同じことをリンネルについて行い、神殿の側に出す、である。語の頭は欠ける。',
+            'After a gap, his majesty does the like with the linen and puts it out beside the temples. The start of the word is missing.',
+        ),
+        'D': (
+            '神殿にある王のリンネルの代価と、彼の名の地に至るまで残る収入と、である。',
+            'The price of the royal linen that is at the temples, and the income that remains, as far as the land of his name.',
+        ),
+        'G': (
+            '神殿から王の倉に負っていたものを、穀物と銀の多くを、第八年まで放ち、仕上がっていないリンネルの代価も同様である、である。角括弧の中は版が補っている。',
+            'He also released what was owed from the temples to the royal treasury up to the eighth year, a great amount of grain and of silver, and likewise the prices of the linen cloth that had not been finished. Letters inside square brackets are what the edition restores.',
+        ),
+    },
+    'section-32': {
+        'H': (
+            '銀の欠落のあと、多くの物を、生きているアピスのいる場所へ置く、である。',
+            'After a gap at the silver, many things are placed at the seat where the living Apis is.',
+        ),
+        'D': (
+            '彼は金と銀と穀物と、そのほかの物を、アピスの場所に対して多く与える、である。',
+            'He gives gold, silver, grain, and other things, in quantity, for the place of Apis.',
+        ),
+        'G': (
+            'アピスの宮を費のかかる工事で作り、金と銀と高価な石を多くそこに供した、である。山括弧と角括弧は版のものである。',
+            'He furnished the house of Apis with costly work, supplying much gold, silver, and costly stone. Angle brackets and square brackets belong to the edition.',
+        ),
+    },
+    'section-33': {
+        'H': (
+            '陛下が優れた新しい仕事で飾り、生きているアピスを現させた、である。',
+            'His majesty adorned it with excellent new work and caused the living Apis to appear.',
+        ),
+        'D': (
+            '彼は仕事を新たに完成させ、それは非常に美しい、である。',
+            'He caused the work to be completed anew, and it is very fine.',
+        ),
+    },
+    'section-34': {
+        'H': (
+            '彼は神殿と祠に入った。そのあとは欠ける、である。',
+            'He entered the temples and the shrines. What follows is missing.',
+        ),
+        'D': (
+            '彼は神殿と祠を、神々のために、新たに完成させる、である。',
+            'He causes the temples and the chapels to be completed anew for the gods.',
+        ),
+        'G': (
+            '聖所と神殿と祭壇を置き、修理を要するものを直し、神殿の最も尊いことを自分の治世に新たに行う、である。角括弧の中は版が補っている。',
+            'He set up sanctuaries, temples, and altars, and he repaired what needed repair, and he renewed what is most honoured in the temples during his own reign. Letters inside square brackets are what the edition restores.',
+        ),
+    },
+    'section-49': {
+        'H': (
+            '現れの祭りを、アクテトの第二の月の十七日に、エジプトで行う、とあり、末尾は欠ける、である。',
+            'The festival of appearance is kept on the seventeenth day of the second month of akhet, in Egypt, and the end is missing.',
+        ),
+        'G': (
+            'ファオフィの十七日、父から王位を受け取った日も、神殿で名の日とし、その日々を祭りとして行う、である。角括弧と山括弧は版のものである。',
+            'Likewise the seventeenth of Phaophi, the day he received the kingship from his father, is kept as a named day in the temples, and those days are held as festivals. Square brackets and angle brackets belong to the edition.',
+        ),
+    },
+    'section-52': {
+        'H': (
+            '欠落のあと、プタハに愛され、永遠に生き、出て来る神、よきことの主であるプトレマイオスのために、年の頭から、である。',
+            'After the gaps, for Ptolemy, living forever, beloved of Ptah, the god who comes forth, lord of goodness, beginning from the head of the year.',
+        ),
+        'G': (
+            '永遠に生き、プタハに愛され、現れ恵みある王のために、トトの新月から五日、その地の神殿で祭りを行う、である。角括弧の中は版が補っている。',
+            'And to keep a festival and a gathering for the ever-living king, beloved of Ptah, the manifest and gracious god, each year in the temples of the land, from the new moon of Thoth for five days. Letters inside square brackets are what the edition restores.',
+        ),
+    },
+    'sections-54-55': {
+        'H': (
+            '写すことの欠落のあと、出て来る神の神官の職を、彼らの手の印の上に、である。',
+            'After the gap in the copying, the office of priest of the god who comes forth is on the seal of their hand.',
+        ),
+        'D': (
+            'そして彼らは、出て来る神の神官の職を自分たちの指輪に書き、それを自分たちの前に尊ぶ、である。',
+            'And they write the office of priest of the god who comes forth on their rings, and they respect it before them.',
+        ),
+        'G': (
+            'すべての公の文書に入れ、彼らが着ける指輪に彼の祭司職を刻む、である。角括弧の中は版が補っている。',
+            'And to enter it in all the public records, and to engrave his priesthood on the rings they wear. Letters inside square brackets are what the edition restores.',
+        ),
+    },
+    'section-58': {
+        'H': (
+            'この記録を、硬い石の台に、神の言葉と文書とエジプトの文字で書き、置く、である。',
+            'This record is written on a block of hard stone, in the god’s words, in the script, and in the writing of Egypt, and it is set up.',
+        ),
+        'D': (
+            'そして彼らはそれを、第一と第二と第三の神殿に、永遠に生きる王の像のそばに立たせる、である。',
+            'And they cause it to stand in the temples of the first, the second, and the third rank, beside the statue of the king who lives forever.',
+        ),
+        'G': (
+            'この決議を、硬い石の板に、聖なる文字と土地の文字とギリシアの文字で書き、第一と第二と第三の神殿のそれぞれに、永遠に生きる王の像のそばに立たせる、である。角括弧の中は版が補っている。',
+            'This resolution is to be written on a block of hard stone, in the sacred script, the script of the land, and the Greek script, and set up in each of the temples of the first, the second, and the third rank, beside the image of the ever-living king. Letters inside square brackets are what the edition restores.',
         ),
     },
 }
