@@ -26,6 +26,7 @@ This repository holds a research-notes website that reads Egyptian hieroglyphs t
 | `tools/second_text.py` | Horizontal-join share by line orientation on EA 581, 614, 567, 162 and 101 (HieroJax, pinned commit); `--fetch` rebuilds `data/second-text-lines.json`; writes `data/second-text.json` (page `second-text`) |
 | `tools/quadrat_word_align.py` | Aligns TLA word division (via AES, CC BY-SA 4.0) with Nederhof's quadrats for EA 581 and EA 162; `--fetch` rebuilds `data/ea581-tla-words.json`, `data/ea162-tla-words.json`, `data/ea162-lines.json` from pinned commits; writes `data/quadrat-word.json` (page `boundaries`) |
 | `tools/boundaries_more.py` | Quadrat-crosses-word counts on BM EA 614, 567, 562, 101 and 574 (computed line map between TLA labels and HieroJax lines; AES via `--fetch`) and the rows-against-columns test, with EA 581 from `data/quadrat-word.json`; writes `data/boundaries-more.json`, `data/ea574-lines.json` and `data/ea{614,567,562,101,574}-tla-words.json` (page `crossing`) |
+| `tools/same_phrase.py` | Same words in rows and in columns (backlog #11): the offering formula ḥtp-ḏi̯-nswt (TLA lemma 111510) on EA 614, 567, 162, 101, and every word with the same TLA lemma and sign string written in both rows and columns of one stela (EA 581, 614, 567, 162); horizontal-join share inside the word's quadrats, within-word permutation tests; reuses the line map of `data/boundaries-more.json`; writes `data/same-phrase.json` (page `same-phrase`) |
 | `tools/determinatives.py` | CLOSE (word + determinative) in the 26 Rahman derivations and determinative-final words in EA 581, with the arity of the closed word defined three ways; Gardiner 1957 sign-list pages recorded in the script; writes `data/determinatives.json` (page `determinatives`) |
 | `tools/variation.py` | Same spelling, different layout: 14 fixed sign sequences (ḥr D2 Z1, ḥtp R4 X1 Q3 …) in 65 HieroJax texts grouped by encoding line (Nederhof manual / St Andrews RES / Rosmorduc JSesh), period and kind of copy, with the printed transcription each RES text follows; Westcar RES vs JSesh alignment as an encoder control; `--fetch` gets the pages at commit da318801; writes `data/variation.json` (page `variation`) |
 | `tools/running_text.py` | Layer B on the whole text of BM EA 581: each TLA word's signs get a function (PHON, COMPL, LOGO, DET, PL, STROKE, INFL, or OPEN) only where the TLA transliteration and Allen 2010's sign list (pp. 425–454) fit uniquely; trees in the repertoire of the 26 derivations; hB, hBx, hBin against Rahman's figures; `--rebuild-signs` re-reads the sign list from `../sources/res4/allen2010.pdf`; writes `data/running-text-signs.json` (values only) and `data/running-text.json` (CC BY-SA 4.0, derived from the TLA/AES extract) (page `running-text`) |
@@ -42,6 +43,7 @@ python3 tools/depth_compare.py
 python3 tools/quadrat_word_align.py   # add --fetch to rebuild its inputs
 python3 tools/second_text.py         # add --fetch to rebuild data/second-text-lines.json
 python3 tools/boundaries_more.py     # add --fetch to rebuild the TLA extracts and data/ea574-lines.json (needs /tmp/aes cache or --cache)
+python3 tools/same_phrase.py         # needs data/boundaries-more.json; ~4 min (permutation tests)
 python3 tools/variation.py --fetch   # HieroJax pages at da318801 into /tmp, writes data/variation.json
 python3 tools/running_text.py        # add --rebuild-signs to re-read Allen's sign list from the PDF
 python3 tools/build_pages.py
@@ -54,6 +56,7 @@ WRANGLER_CACHE_DIR=/tmp/wrangler-cache npx wrangler pages deploy site --project-
 - Code and the site's own text: CC BY-SA 4.0 for text, MIT for code, unless a file says otherwise.
 - `data/ea581-lines.json` and `data/ea162-lines.json` come from HieroJax and stay under GPL-3.0.
 - `data/variation.json` holds only counts and short layout signatures derived from HieroJax pages (GPL-3.0; JSesh files by S. Rosmorduc, CC BY); it keeps those licences.
+- `data/same-phrase.json` holds TLA/AES-derived word data (CC BY-SA 4.0) and HieroJax quadrat strings (GPL-3.0) and keeps both licences.
 - `data/ea614-tla-words.json`, `ea567-`, `ea562-`, `ea101-` and `ea574-tla-words.json` are TLA/AES extracts like the two below (CC BY-SA 4.0); `data/ea574-lines.json` comes from HieroJax (GPL-3.0).
 - `data/ea581-tla-words.json` and `data/ea162-tla-words.json` are extracts of Thesaurus Linguae Aegyptiae texts via AES (S. D. Schweitzer) and stay under CC BY-SA 4.0.
 - `site/fonts/`: Noto Sans Egyptian Hieroglyphs v2.002, SIL OFL 1.1 (see `site/fonts/OFL.txt`).

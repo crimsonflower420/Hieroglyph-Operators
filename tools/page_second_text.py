@@ -140,6 +140,7 @@ def pages(bi):
 <ul>
 <li>{bi("OPEN：EA 162 の下段5行と場面の文字、EA 101 の上段と下段、EA 614 の人物の脇の文字の向き。資料に記述がないため数えていない。", "OPEN: the orientation of EA 162's lower register and scene texts, EA 101's upper and lower registers, and the captions beside the figures on EA 614. The sources do not state it, so they are not counted.")}</li>
 <li>{bi("OPEN：同じ語句（たとえば供物の定型句）を行と列の両方で比べたとき、差が残るかどうか。", "OPEN: whether the difference remains when the same phrase (for example the offering formula) is compared in rows and in columns.")}</li>
+<li>{bi("更新（2026年12月4日）：同じ語を同じ綴りで行と列の両方に書いたところだけを比べた。EA 614 では語の中の方形の横の結合が行で1 / 12、列で5 / 12 であり、文言を固定しても列の方が多い。ただし数は少なく、供物の定型句そのものは各石碑に一度しかないので判断できない。<a href=\"same-phrase\">同じ語を行と列で比べる</a>を見よ。", "Update (4 Dec 2026): only places where the same word in the same spelling is written in both rows and columns were compared. On EA 614 the quadrats inside such words have 1 / 12 horizontal joins in rows and 5 / 12 in columns, so columns use more even with the wording fixed. The numbers are small, and the offering formula itself occurs once per stela, too few to judge. See <a href=\"same-phrase\">The same words in rows and in columns</a>.")}</li>
 </ul>
 '''
     glyphs = re.compile('([\U00013000-\U000143FF]+)')
