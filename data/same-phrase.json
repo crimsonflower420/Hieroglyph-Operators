@@ -1,0 +1,7766 @@
+{
+ "method": "Same phrase in rows and in columns (backlog #11): is the rise of horizontal joins in columns\n(page second-text) a matter of orientation or of wording?\n\nInputs (all already in the repository; nothing is fetched)\n  data/second-text-lines.json   HieroJax line strings (M.-J. Nederhof, commit da318801, GPL-3.0) with the\n                                orientation the HieroJax page or the British Museum record states.\n  data/ea581-lines.json         EA 581 lines with direction from the St Andrews RES (hrl = row, vrl = column).\n  data/ea162-lines.json         EA 162 lines (same strings as second-text-lines.json; checked below).\n  data/<key>-tla-words.json     TLA word division via AES (S. D. Schweitzer, CC BY-SA 4.0).\n  data/boundaries-more.json     the computed TLA-label -> HieroJax-line map of tools/boundaries_more.py\n                                (EA 614, 567, 562, 101); EA 581 and EA 162 map one TLA label to one line,\n                                as in tools/quadrat_word_align.py.\nOutput  data/same-phrase.json\n\nAssignment of signs to words = tools/quadrat_word_align.align (edit distance, line by line).\nLines excluded by tools/boundaries_more.py (< 60% exact sign matches) are excluded here too.\nCounting rule = tools/second_text.py: an operator node is an operator application of arity >= 2;\nnodes inside cartouches are not counted; the statistic is hor / all nodes.\n\nMatching rules (a match is written in the TLA, not guessed from the signs)\n  F  offering formula: the TLA token with lemma 111510 (ḥtp-ḏi̯-nswt).\n  L  same word, same spelling: every pair (lemma ID, TLA sign string 'hiero') that occurs in at least\n     one row line and at least one column line of the same stela. One stratum = one stela x one such pair.\nWhich quadrats belong to an occurrence\n  inside   (main) quadrats all of whose assigned signs belong to that token and none unassigned\n  touching (variant) quadrats with at least one sign of that token (a quadrat shared by two\n           occurrences counts for each).\nTests (one-sided: columns have the larger share)\n  L: permute the row/column labels among the occurrences of each stratum (wording held fixed);\n     statistic = pooled hor share in column occurrences minus in row occurrences. Exact when the\n     number of relabellings is <= 2,000,000, else 200,000 random relabellings (seed fixed).\n     Occurrences, not nodes, are the units. Occurrences in one line are not independent, so the\n     test is repeated with the occurrences of one stratum in one line summed into one unit (byLine).\n  F: the formula is written once per stela, so the only comparison is between stelae (stela and\n     orientation are confounded); counts are shown, no test.\nA count is not a rule.\n",
+ "formula": [
+  {
+   "key": "ea614",
+   "label": "BM EA 614 (Tjetji)",
+   "tr": "ḥtp-ḏi̯-nsw",
+   "hiero": "M23-X8-R4",
+   "tlaLine": "[15]",
+   "line": 15,
+   "orientation": "col",
+   "inside": [
+    1,
+    1
+   ],
+   "touching": [
+    1,
+    2
+   ],
+   "quadrats": [
+    {
+     "line": 15,
+     "pos": 1,
+     "u": "𓇓𓐱𓏙",
+     "hor": 1,
+     "nodes": 1,
+     "inside": true,
+     "tokens": [
+      518
+     ]
+    },
+    {
+     "line": 15,
+     "pos": 2,
+     "u": "𓊵𓐰𓁹",
+     "hor": 0,
+     "nodes": 1,
+     "inside": false,
+     "tokens": [
+      518,
+      519
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "key": "ea567",
+   "label": "BM EA 567 (Amenemhat)",
+   "tr": "ḥtp-di̯-nswt",
+   "hiero": "M23-X1-R4-X8",
+   "tlaLine": "[A.2]",
+   "line": 2,
+   "orientation": "row",
+   "inside": [
+    0,
+    1
+   ],
+   "touching": [
+    0,
+    1
+   ],
+   "quadrats": [
+    {
+     "line": 2,
+     "pos": 10,
+     "u": "𓏏𓐰𓊵",
+     "hor": 0,
+     "nodes": 1,
+     "inside": true,
+     "tokens": [
+      12
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "key": "ea162",
+   "label": "BM EA 162 (Imeny)",
+   "tr": "ḥtp-di̯-nswt",
+   "hiero": "M23-X1-R4-X8",
+   "tlaLine": "[A.1]",
+   "line": 1,
+   "orientation": "row",
+   "inside": [
+    0,
+    1
+   ],
+   "touching": [
+    0,
+    1
+   ],
+   "quadrats": [
+    {
+     "line": 1,
+     "pos": 2,
+     "u": "𓏏𓐰𓊵",
+     "hor": 0,
+     "nodes": 1,
+     "inside": true,
+     "tokens": [
+      0
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "key": "ea101",
+   "label": "BM EA 101 (Nebipusenusret)",
+   "tr": "ḥtp-ḏi̯-nswt",
+   "hiero": "M23-X1-R4-X8",
+   "tlaLine": "[I.5]",
+   "line": 36,
+   "orientation": null,
+   "inside": [
+    0,
+    1
+   ],
+   "touching": [
+    1,
+    2
+   ],
+   "quadrats": [
+    {
+     "line": 36,
+     "pos": 14,
+     "u": "𓏏𓐰𓊵",
+     "hor": 0,
+     "nodes": 1,
+     "inside": true,
+     "tokens": [
+      270
+     ]
+    },
+    {
+     "line": 36,
+     "pos": 15,
+     "u": "𓏙𓐱𓊨",
+     "hor": 1,
+     "nodes": 1,
+     "inside": false,
+     "tokens": [
+      270,
+      271
+     ]
+    }
+   ],
+   "note": "line has no stated orientation"
+  }
+ ],
+ "texts": [
+  {
+   "key": "ea581",
+   "label": "BM EA 581 (Intef son of Senet)",
+   "lineTotalMismatches": [],
+   "orientations": [
+    "col",
+    "row"
+   ],
+   "wholeText": {
+    "row": {
+     "lines": 7,
+     "hor": 12,
+     "nodes": 73
+    },
+    "col": {
+     "lines": 20,
+     "hor": 93,
+     "nodes": 235
+    }
+   },
+   "strata": [
+    {
+     "key": "ea581",
+     "lemma": "10050",
+     "hiero": "I9",
+     "lemmaForm": "=f",
+     "occurrences": [
+      {
+       "token": 11,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 2,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 27,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 3,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 131,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 13,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 142,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 14,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 171,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 17,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 181,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 18,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 187,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 18,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 211,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 21,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 215,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 21,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 265,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 26,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea581",
+     "lemma": "10090",
+     "hiero": "S29",
+     "lemmaForm": "=s",
+     "occurrences": [
+      {
+       "token": 42,
+       "tr": "=s",
+       "hiero": "S29",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        2,
+        4
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 51,
+       "tr": "=s",
+       "hiero": "S29",
+       "line": 6,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 102,
+       "tr": "=s",
+       "hiero": "S29",
+       "line": 10,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        3
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea581",
+     "lemma": "78870",
+     "hiero": "N35",
+     "lemmaForm": "n",
+     "occurrences": [
+      {
+       "token": 2,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 1,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 38,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 41,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        2,
+        4
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 50,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 6,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 64,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 7,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 73,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 8,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 76,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 8,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 109,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 11,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 111,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 11,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 129,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 13,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 134,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 13,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 164,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 16,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 173,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 17,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 177,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 18,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 186,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 18,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 208,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 21,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea581",
+     "lemma": "850787",
+     "hiero": "N35",
+     "lemmaForm": "n.j",
+     "occurrences": [
+      {
+       "token": 24,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 3,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 98,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 10,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 160,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 16,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 190,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 19,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 251,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 25,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 270,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 27,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea581",
+     "lemma": "851809",
+     "hiero": "D4",
+     "lemmaForm": "jri̯",
+     "occurrences": [
+      {
+       "token": 68,
+       "tr": "jri̯(.w)",
+       "hiero": "D4",
+       "line": 7,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 132,
+       "tr": "jri̯",
+       "hiero": "D4",
+       "line": 13,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    }
+   ],
+   "inside": {
+    "row": {
+     "hor": 0,
+     "nodes": 0,
+     "occurrences": 11,
+     "share": null
+    },
+    "col": {
+     "hor": 0,
+     "nodes": 0,
+     "occurrences": 26,
+     "share": null
+    }
+   },
+   "insideTest": null,
+   "touching": {
+    "row": {
+     "hor": 4,
+     "nodes": 19,
+     "occurrences": 11,
+     "share": 0.2105
+    },
+    "col": {
+     "hor": 8,
+     "nodes": 35,
+     "occurrences": 26,
+     "share": 0.2286
+    }
+   },
+   "touchingTest": {
+    "observedDiff": 0.018,
+    "p": 0.32591337043314783,
+    "atLeastAsExtreme": 65182,
+    "iterations": 200000,
+    "seed": 20261204,
+    "relabellings": 7076160,
+    "exact": false
+   },
+   "insideTestByLine": null,
+   "touchingTestByLine": {
+    "observedDiff": 0.018,
+    "p": 0.3337782587782588,
+    "atLeastAsExtreme": 111028,
+    "relabellings": 332640,
+    "exact": true
+   },
+   "lemmaOnly": {
+    "strata": 10,
+    "inside": {
+     "row": {
+      "hor": 0,
+      "nodes": 4,
+      "occurrences": 19,
+      "share": 0.0
+     },
+     "col": {
+      "hor": 1,
+      "nodes": 2,
+      "occurrences": 39,
+      "share": 0.5
+     }
+    },
+    "touching": {
+     "row": {
+      "hor": 5,
+      "nodes": 31,
+      "occurrences": 19,
+      "share": 0.1613
+     },
+     "col": {
+      "hor": 19,
+      "nodes": 59,
+      "occurrences": 39,
+      "share": 0.322
+     }
+    },
+    "insideTest": {
+     "observedDiff": 0.5,
+     "p": 0.032849835750821246,
+     "atLeastAsExtreme": 6569,
+     "iterations": 200000,
+     "seed": 20261204,
+     "relabellings": 34871316480,
+     "exact": false
+    },
+    "spellingDiffers": [
+     {
+      "key": "ea581",
+      "lemma": "10050",
+      "hiero": null,
+      "lemmaForm": "=f",
+      "occurrences": [
+       {
+        "token": 11,
+        "tr": "=f",
+        "hiero": "I9",
+        "line": 2,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 27,
+        "tr": "=f",
+        "hiero": "I9",
+        "line": 3,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 116,
+        "tr": "={j}〈f〉",
+        "hiero": "A1",
+        "line": 11,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         4
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 131,
+        "tr": "=f",
+        "hiero": "I9",
+        "line": 13,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 142,
+        "tr": "=f",
+        "hiero": "I9",
+        "line": 14,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 171,
+        "tr": "=f",
+        "hiero": "I9",
+        "line": 17,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 181,
+        "tr": "=f",
+        "hiero": "I9",
+        "line": 18,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 187,
+        "tr": "=f",
+        "hiero": "I9",
+        "line": 18,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 211,
+        "tr": "=f",
+        "hiero": "I9",
+        "line": 21,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 215,
+        "tr": "=f",
+        "hiero": "I9",
+        "line": 21,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 265,
+        "tr": "=f",
+        "hiero": "I9",
+        "line": 26,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     },
+     {
+      "key": "ea581",
+      "lemma": "107520",
+      "hiero": null,
+      "lemmaForm": "ḥr",
+      "occurrences": [
+       {
+        "token": 61,
+        "tr": "ḥr",
+        "hiero": "D2-D21",
+        "line": 7,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓁷𓐰𓂋"
+        ]
+       },
+       {
+        "token": 86,
+        "tr": "ḥr",
+        "hiero": "D2",
+        "line": 9,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 101,
+        "tr": "ḥr",
+        "hiero": "D2",
+        "line": 10,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         3
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 204,
+        "tr": "ḥr",
+        "hiero": "D2",
+        "line": 20,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 213,
+        "tr": "ḥr",
+        "hiero": "D2-Z1",
+        "line": 21,
+        "orientation": "col",
+        "inside": [
+         1,
+         1
+        ],
+        "touching": [
+         1,
+         1
+        ],
+        "insideQuadrats": [
+         "𓁷𓐱𓏤"
+        ]
+       },
+       {
+        "token": 234,
+        "tr": "ḥr",
+        "hiero": "D2",
+        "line": 23,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         3
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     },
+     {
+      "key": "ea581",
+      "lemma": "185810",
+      "hiero": null,
+      "lemmaForm": "ḏd",
+      "occurrences": [
+       {
+        "token": 10,
+        "tr": "ḏd",
+        "hiero": "I10-D46",
+        "line": 2,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 110,
+        "tr": "{f}〈ḏ〉d",
+        "hiero": "I9-D46",
+        "line": 11,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 147,
+        "tr": "ḏd.⸮t(w)?",
+        "hiero": "I9A-D46",
+        "line": 14,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 193,
+        "tr": "ḏd.t",
+        "hiero": "I10-D46-X1",
+        "line": 19,
+        "orientation": "col",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓵔𓐰𓂧𓐰𓏏"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "ea581",
+      "lemma": "21930",
+      "hiero": null,
+      "lemmaForm": "jwi̯",
+      "occurrences": [
+       {
+        "token": 49,
+        "tr": "jy.t",
+        "hiero": "M18-X1-D54",
+        "line": 6,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓏏𓐰𓂻"
+        ]
+       },
+       {
+        "token": 90,
+        "tr": "jy.t",
+        "hiero": "M18-M17-M17-X1",
+        "line": 9,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     },
+     {
+      "key": "ea581",
+      "lemma": "850787",
+      "hiero": null,
+      "lemmaForm": "n.j",
+      "occurrences": [
+       {
+        "token": 20,
+        "tr": "n.t",
+        "hiero": "N35-X1",
+        "line": 3,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓈖𓐰𓏏"
+        ]
+       },
+       {
+        "token": 24,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 3,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 47,
+        "tr": "n.t",
+        "hiero": "N35-X1",
+        "line": 5,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         3
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 98,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 10,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 160,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 16,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 190,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 19,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 251,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 25,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 270,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 27,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     },
+     {
+      "key": "ea581",
+      "lemma": "851809",
+      "hiero": null,
+      "lemmaForm": "jri̯",
+      "occurrences": [
+       {
+        "token": 16,
+        "tr": "jri̯.n",
+        "hiero": "D4-N35",
+        "line": 2,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 68,
+        "tr": "jri̯(.w)",
+        "hiero": "D4",
+        "line": 7,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 132,
+        "tr": "jri̯",
+        "hiero": "D4",
+        "line": 13,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     },
+     {
+      "key": "ea581",
+      "lemma": "854540",
+      "hiero": null,
+      "lemmaForm": "s.t",
+      "occurrences": [
+       {
+        "token": 31,
+        "tr": "s,t",
+        "hiero": "Q1-X1-O1",
+        "line": 4,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓏏𓐰𓉐"
+        ]
+       },
+       {
+        "token": 94,
+        "tr": "s,t.pl",
+        "hiero": "Q1-X1-O1-Z2",
+        "line": 10,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         2,
+         3
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 275,
+        "tr": "s,t.pl",
+        "hiero": "Q1-Z3",
+        "line": 27,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         1
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     },
+     {
+      "key": "ea581",
+      "lemma": "91900",
+      "hiero": null,
+      "lemmaForm": "r",
+      "occurrences": [
+       {
+        "token": 26,
+        "tr": "jr",
+        "hiero": "M17-D21",
+        "line": 3,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 260,
+        "tr": "r",
+        "hiero": "D21",
+        "line": 26,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     }
+    ]
+   },
+   "strataWithNodes": 0
+  },
+  {
+   "key": "ea614",
+   "label": "BM EA 614 (Tjetji)",
+   "lineTotalMismatches": [],
+   "orientations": [
+    "col",
+    "row"
+   ],
+   "wholeText": {
+    "row": {
+     "lines": 13,
+     "hor": 90,
+     "nodes": 407
+    },
+    "col": {
+     "lines": 5,
+     "hor": 81,
+     "nodes": 178
+    }
+   },
+   "strata": [
+    {
+     "key": "ea614",
+     "lemma": "10050",
+     "hiero": "I9",
+     "lemmaForm": "=f",
+     "occurrences": [
+      {
+       "token": 13,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 1,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 16,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 1,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        2,
+        4
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 21,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 1,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 26,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 1,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 30,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 1,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 35,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 1,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 40,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 2,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 46,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 2,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 54,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 2,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 57,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 2,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 63,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 3,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 72,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 3,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 74,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 3,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 99,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 4,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 109,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 4,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 112,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 4,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 117,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 4,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 120,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 4,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 124,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 4,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 129,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 132,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 167,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 186,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 6,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 191,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 6,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 196,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 6,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 204,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 6,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 224,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 7,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 229,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 7,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 246,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 8,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 249,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 8,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 256,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 8,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 270,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 8,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 299,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 9,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 338,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 10,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 348,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 10,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 353,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 10,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 451,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 13,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        2,
+        4
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 458,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 13,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        3
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 466,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 13,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 477,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 14,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        3
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 483,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 14,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 501,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 14,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 506,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 14,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 510,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 14,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 514,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 14,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 525,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 15,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 566,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 17,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 569,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 17,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 572,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 17,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 576,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 17,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 585,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 17,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 594,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 17,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 602,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 18,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 612,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 18,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 620,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 18,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        3
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 632,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 19,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 635,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 19,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 642,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 19,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 649,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 19,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 651,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 19,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 653,
+       "tr": "=f",
+       "hiero": "I9",
+       "line": 19,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "10090",
+     "hiero": "S29",
+     "lemmaForm": "=s",
+     "occurrences": [
+      {
+       "token": 342,
+       "tr": "=s",
+       "hiero": "S29",
+       "line": 10,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 588,
+       "tr": "=s",
+       "hiero": "S29",
+       "line": 17,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 592,
+       "tr": "=s",
+       "hiero": "S29",
+       "line": 17,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "107520",
+     "hiero": "D2-Z1",
+     "lemmaForm": "ḥr",
+     "occurrences": [
+      {
+       "token": 478,
+       "tr": "ḥr",
+       "hiero": "D2-Z1",
+       "line": 14,
+       "orientation": "row",
+       "inside": [
+        0,
+        1
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": [
+        "𓁷𓐰𓏤"
+       ]
+      },
+      {
+       "token": 616,
+       "tr": "ḥr",
+       "hiero": "D2-Z1",
+       "line": 18,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        4
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "162870",
+     "hiero": "D28-Z1",
+     "lemmaForm": "kꜣ",
+     "occurrences": [
+      {
+       "token": 347,
+       "tr": "kꜣ",
+       "hiero": "D28-Z1",
+       "line": 10,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 648,
+       "tr": "kꜣ",
+       "hiero": "D28-Z1",
+       "line": 19,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "24640",
+     "hiero": "M17-G17",
+     "lemmaForm": "jm",
+     "occurrences": [
+      {
+       "token": 460,
+       "tr": "jm",
+       "hiero": "M17-G17",
+       "line": 13,
+       "orientation": "row",
+       "inside": [
+        1,
+        1
+       ],
+       "touching": [
+        1,
+        1
+       ],
+       "insideQuadrats": [
+        "𓇋𓐱𓅓"
+       ]
+      },
+      {
+       "token": 559,
+       "tr": "jm",
+       "hiero": "M17-G17",
+       "line": 16,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 630,
+       "tr": "jm",
+       "hiero": "M17-G17",
+       "line": 19,
+       "orientation": "col",
+       "inside": [
+        1,
+        1
+       ],
+       "touching": [
+        1,
+        1
+       ],
+       "insideQuadrats": [
+        "𓇋𓐱𓅓"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "30750",
+     "hiero": "Aa1-X1",
+     "lemmaForm": "jḫ.t",
+     "occurrences": [
+      {
+       "token": 208,
+       "tr": "(j)ḫ,t",
+       "hiero": "Aa1-X1",
+       "line": 6,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 216,
+       "tr": "(j)ḫ,t",
+       "hiero": "Aa1-X1",
+       "line": 7,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 279,
+       "tr": "(j)ḫ,t",
+       "hiero": "Aa1-X1",
+       "line": 9,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 362,
+       "tr": "(j)ḫ,t",
+       "hiero": "Aa1-X1",
+       "line": 11,
+       "orientation": "row",
+       "inside": [
+        0,
+        1
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": [
+        "𓐍𓐰𓏏"
+       ]
+      },
+      {
+       "token": 367,
+       "tr": "(j)ḫ,t",
+       "hiero": "Aa1-X1",
+       "line": 11,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        4
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 464,
+       "tr": "(j)ḫ,t",
+       "hiero": "Aa1-X1",
+       "line": 13,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        4
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 486,
+       "tr": "(j)ḫ,t",
+       "hiero": "Aa1-X1",
+       "line": 14,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 539,
+       "tr": "(j)ḫ,t",
+       "hiero": "Aa1-X1",
+       "line": 15,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "450367",
+     "hiero": "M23-X1-T28-D1",
+     "lemmaForm": "ẖr.j-tp-nswt",
+     "occurrences": [
+      {
+       "token": 65,
+       "tr": "ẖr(,j)-tp-nswt",
+       "hiero": "M23-X1-T28-D1",
+       "line": 3,
+       "orientation": "row",
+       "inside": [
+        0,
+        1
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": [
+        "𓏏𓐰𓌨𓐰𓁶"
+       ]
+      },
+      {
+       "token": 498,
+       "tr": "ẖr,(j)-tp-nswt",
+       "hiero": "M23-X1-T28-D1",
+       "line": 14,
+       "orientation": "row",
+       "inside": [
+        0,
+        1
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": [
+        "𓏏𓐰𓌨𓐰𓁶"
+       ]
+      },
+      {
+       "token": 562,
+       "tr": "ẖr,j-tp-nswt",
+       "hiero": "M23-X1-T28-D1",
+       "line": 16,
+       "orientation": "col",
+       "inside": [
+        1,
+        2
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": [
+        "𓇓𓐱𓐷𓏏𓐰𓌨𓐰𓁶𓐸"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "600425",
+     "hiero": "G17-D21-Z1-S19-X1",
+     "lemmaForm": "jm.j-rʾ-ḫtm.t",
+     "occurrences": [
+      {
+       "token": 64,
+       "tr": "(j)m(,j)-rʾ-ḫtm,(w)t",
+       "hiero": "G17-D21-Z1-S19-X1",
+       "line": 3,
+       "orientation": "row",
+       "inside": [
+        0,
+        3
+       ],
+       "touching": [
+        0,
+        3
+       ],
+       "insideQuadrats": [
+        "𓅓𓐴𓐷𓂋𓐰𓏤𓐸",
+        "𓋨𓐰𓏏"
+       ]
+      },
+      {
+       "token": 561,
+       "tr": "(j)m,j-rʾ-ḫtm.(w)t",
+       "hiero": "G17-D21-Z1-S19-X1",
+       "line": 16,
+       "orientation": "col",
+       "inside": [
+        1,
+        3
+       ],
+       "touching": [
+        1,
+        3
+       ],
+       "insideQuadrats": [
+        "𓅓𓐴𓂋𓐱𓏤",
+        "𓋨𓐻𓏏"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "60220",
+     "hiero": "O1-Z1",
+     "lemmaForm": "pr",
+     "occurrences": [
+      {
+       "token": 19,
+       "tr": "pr",
+       "hiero": "O1-Z1",
+       "line": 1,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 227,
+       "tr": "pr",
+       "hiero": "O1-Z1",
+       "line": 7,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 551,
+       "tr": "pr",
+       "hiero": "O1-Z1",
+       "line": 16,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "64360",
+     "hiero": "G17",
+     "lemmaForm": "m",
+     "occurrences": [
+      {
+       "token": 83,
+       "tr": "m",
+       "hiero": "G17",
+       "line": 3,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 126,
+       "tr": "m",
+       "hiero": "G17",
+       "line": 4,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 474,
+       "tr": "m",
+       "hiero": "G17",
+       "line": 14,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 622,
+       "tr": "m",
+       "hiero": "G17",
+       "line": 18,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        1
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "709340",
+     "hiero": "V14-V14-M17",
+     "lemmaForm": "Ṯṯj",
+     "occurrences": [
+      {
+       "token": 67,
+       "tr": "Ṯṯj",
+       "hiero": "V14-V14-M17",
+       "line": 3,
+       "orientation": "row",
+       "inside": [
+        0,
+        1
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": [
+        "𓎀𓐰𓎀"
+       ]
+      },
+      {
+       "token": 564,
+       "tr": "Ṯṯj",
+       "hiero": "V14-V14-M17",
+       "line": 16,
+       "orientation": "col",
+       "inside": [
+        1,
+        2
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": [
+        "𓐷𓎀𓐰𓎀𓐸𓐱𓇋"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "72470",
+     "hiero": "U6-D21-D21-X1",
+     "lemmaForm": "mri̯",
+     "occurrences": [
+      {
+       "token": 61,
+       "tr": "mrr.t",
+       "hiero": "U6-D21-D21-X1",
+       "line": 3,
+       "orientation": "row",
+       "inside": [
+        0,
+        1
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": [
+        "𓂋𓐰𓂋𓐰𓏏"
+       ]
+      },
+      {
+       "token": 556,
+       "tr": "mrr.(w)t",
+       "hiero": "U6-D21-D21-X1",
+       "line": 16,
+       "orientation": "col",
+       "inside": [
+        0,
+        1
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": [
+        "𓂋𓐰𓂋𓐰𓏏"
+       ]
+      },
+      {
+       "token": 634,
+       "tr": "mrr.t",
+       "hiero": "U6-D21-D21-X1",
+       "line": 19,
+       "orientation": "col",
+       "inside": [
+        1,
+        2
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": [
+        "𓌸𓐱𓐷𓂋𓐰𓂋𓐰𓏏𓐸"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "78870",
+     "hiero": "N35",
+     "lemmaForm": "n",
+     "occurrences": [
+      {
+       "token": 147,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 168,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 175,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 6,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 184,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 6,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 192,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 6,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 203,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 6,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 271,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 8,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 300,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 9,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 331,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 10,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 341,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 10,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 352,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 10,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 372,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 11,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 467,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 13,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 560,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 16,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 573,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 17,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 584,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 17,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 601,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 18,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 611,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 18,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 641,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 19,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "81660",
+     "hiero": "V30",
+     "lemmaForm": "nb",
+     "occurrences": [
+      {
+       "token": 36,
+       "tr": "nb(.t)",
+       "hiero": "V30",
+       "line": 1,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 158,
+       "tr": "nb",
+       "hiero": "V30",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 209,
+       "tr": "nb(.t)",
+       "hiero": "V30",
+       "line": 6,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 259,
+       "tr": "nb(.t)",
+       "hiero": "V30",
+       "line": 8,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 346,
+       "tr": "nb(.t)",
+       "hiero": "V30",
+       "line": 10,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 359,
+       "tr": "nb",
+       "hiero": "V30",
+       "line": 10,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 378,
+       "tr": "nb",
+       "hiero": "V30",
+       "line": 11,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 383,
+       "tr": "nb",
+       "hiero": "V30",
+       "line": 11,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 470,
+       "tr": "⸢nb.t⸣",
+       "hiero": "V30",
+       "line": 13,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 487,
+       "tr": "nb(.t)",
+       "hiero": "V30",
+       "line": 14,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 540,
+       "tr": "nb(.t)",
+       "hiero": "V30",
+       "line": 15,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "81660",
+     "hiero": "V30-X1",
+     "lemmaForm": "nb",
+     "occurrences": [
+      {
+       "token": 145,
+       "tr": "nb.t",
+       "hiero": "V30-X1",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 268,
+       "tr": "nb.t",
+       "hiero": "V30-X1",
+       "line": 8,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 325,
+       "tr": "nb.t",
+       "hiero": "V30-X1",
+       "line": 10,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 329,
+       "tr": "nb.t",
+       "hiero": "V30-X1",
+       "line": 10,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 452,
+       "tr": "nb.t",
+       "hiero": "V30-X1",
+       "line": 13,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        2,
+        4
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 526,
+       "tr": "nb.t",
+       "hiero": "V30-X1",
+       "line": 15,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "850787",
+     "hiero": "N35",
+     "lemmaForm": "n.j",
+     "occurrences": [
+      {
+       "token": 24,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 1,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 87,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 3,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 110,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 4,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 133,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 143,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 149,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 159,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 163,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 177,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 6,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 222,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 7,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 262,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 8,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 280,
+       "tr": "n(.t)",
+       "hiero": "N35",
+       "line": 9,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        3
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 334,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 10,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 384,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 11,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 499,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 14,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 550,
+       "tr": "n(,j)",
+       "hiero": "N35",
+       "line": 16,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "850800",
+     "hiero": "V28-N35-D36",
+     "lemmaForm": "ḥnꜥ",
+     "occurrences": [
+      {
+       "token": 380,
+       "tr": "ḥnꜥ",
+       "hiero": "V28-N35-D36",
+       "line": 11,
+       "orientation": "row",
+       "inside": [
+        0,
+        1
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": [
+        "𓈖𓐰𓂝"
+       ]
+      },
+      {
+       "token": 650,
+       "tr": "ḥnꜥ",
+       "hiero": "V28-N35-D36",
+       "line": 19,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "854523",
+     "hiero": "D21-N35-D41",
+     "lemmaForm": "rmn",
+     "occurrences": [
+      {
+       "token": 231,
+       "tr": "r(m)n",
+       "hiero": "D21-N35-D41",
+       "line": 7,
+       "orientation": "row",
+       "inside": [
+        0,
+        1
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": [
+        "𓂋𓐰𓈖𓐰𓂢"
+       ]
+      },
+      {
+       "token": 587,
+       "tr": "r(m)n",
+       "hiero": "D21-N35-D41",
+       "line": 17,
+       "orientation": "col",
+       "inside": [
+        0,
+        1
+       ],
+       "touching": [
+        1,
+        3
+       ],
+       "insideQuadrats": [
+        "𓈖𓐰𓂢"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "ea614",
+     "lemma": "91900",
+     "hiero": "D21",
+     "lemmaForm": "r",
+     "occurrences": [
+      {
+       "token": 33,
+       "tr": "r",
+       "hiero": "D21",
+       "line": 1,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        3
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 47,
+       "tr": "r",
+       "hiero": "D21",
+       "line": 2,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 292,
+       "tr": "r",
+       "hiero": "D21",
+       "line": 9,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 322,
+       "tr": "r",
+       "hiero": "D21",
+       "line": 10,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 376,
+       "tr": "r",
+       "hiero": "D21",
+       "line": 11,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 449,
+       "tr": "r",
+       "hiero": "D21",
+       "line": 13,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 580,
+       "tr": "r",
+       "hiero": "D21",
+       "line": 17,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 593,
+       "tr": "r",
+       "hiero": "D21",
+       "line": 17,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 624,
+       "tr": "r",
+       "hiero": "D21",
+       "line": 18,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 626,
+       "tr": "r",
+       "hiero": "D21",
+       "line": 19,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 636,
+       "tr": "r",
+       "hiero": "D21",
+       "line": 19,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    }
+   ],
+   "inside": {
+    "row": {
+     "hor": 1,
+     "nodes": 12,
+     "occurrences": 117,
+     "share": 0.0833
+    },
+    "col": {
+     "hor": 5,
+     "nodes": 12,
+     "occurrences": 46,
+     "share": 0.4167
+    }
+   },
+   "insideTest": {
+    "observedDiff": 0.3333,
+    "p": 0.04041479792601037,
+    "atLeastAsExtreme": 8082,
+    "iterations": 200000,
+    "seed": 20261204,
+    "relabellings": 1335971389352065779872728350720,
+    "exact": false
+   },
+   "touching": {
+    "row": {
+     "hor": 43,
+     "nodes": 176,
+     "occurrences": 117,
+     "share": 0.2443
+    },
+    "col": {
+     "hor": 25,
+     "nodes": 73,
+     "occurrences": 46,
+     "share": 0.3425
+    }
+   },
+   "touchingTest": {
+    "observedDiff": 0.0981,
+    "p": 0.01714991425042875,
+    "atLeastAsExtreme": 3429,
+    "iterations": 200000,
+    "seed": 20261204,
+    "relabellings": 1335971389352065779872728350720,
+    "exact": false
+   },
+   "insideTestByLine": {
+    "observedDiff": 0.3333,
+    "p": 0.040519797401013,
+    "atLeastAsExtreme": 8103,
+    "iterations": 200000,
+    "seed": 20261204,
+    "relabellings": 7908814577664000,
+    "exact": false
+   },
+   "touchingTestByLine": {
+    "observedDiff": 0.0981,
+    "p": 0.027439862800685996,
+    "atLeastAsExtreme": 5487,
+    "iterations": 200000,
+    "seed": 20261204,
+    "relabellings": 7908814577664000,
+    "exact": false
+   },
+   "lemmaOnly": {
+    "strata": 27,
+    "inside": {
+     "row": {
+      "hor": 3,
+      "nodes": 38,
+      "occurrences": 155,
+      "share": 0.0789
+     },
+     "col": {
+      "hor": 8,
+      "nodes": 20,
+      "occurrences": 61,
+      "share": 0.4
+     }
+    },
+    "touching": {
+     "row": {
+      "hor": 52,
+      "nodes": 232,
+      "occurrences": 155,
+      "share": 0.2241
+     },
+     "col": {
+      "hor": 37,
+      "nodes": 99,
+      "occurrences": 61,
+      "share": 0.3737
+     }
+    },
+    "insideTest": {
+     "observedDiff": 0.3211,
+     "p": 0.001214993925030375,
+     "atLeastAsExtreme": 242,
+     "iterations": 200000,
+     "seed": 20261204,
+     "relabellings": 15137481912435615240646333082173440000000,
+     "exact": false
+    },
+    "spellingDiffers": [
+     {
+      "key": "ea614",
+      "lemma": "10100",
+      "hiero": null,
+      "lemmaForm": "=sn",
+      "occurrences": [
+       {
+        "token": 358,
+        "tr": "=sn",
+        "hiero": "S29-N35-Z2",
+        "line": 10,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 645,
+        "tr": "={s}sn",
+        "hiero": "S29-S29-N35-Z2",
+        "line": 19,
+        "orientation": "col",
+        "inside": [
+         1,
+         2
+        ],
+        "touching": [
+         2,
+         4
+        ],
+        "insideQuadrats": [
+         "𓋴𓐱𓐷𓈖𓐰𓏥𓐸"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "ea614",
+      "lemma": "107520",
+      "hiero": null,
+      "lemmaForm": "ḥr",
+      "occurrences": [
+       {
+        "token": 242,
+        "tr": "ḥr",
+        "hiero": "D2-D21",
+        "line": 8,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓁷𓐰𓂋"
+        ]
+       },
+       {
+        "token": 275,
+        "tr": "ḥr",
+        "hiero": "D2-D21",
+        "line": 8,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓁷𓐰𓂋"
+        ]
+       },
+       {
+        "token": 478,
+        "tr": "ḥr",
+        "hiero": "D2-Z1",
+        "line": 14,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓁷𓐰𓏤"
+        ]
+       },
+       {
+        "token": 616,
+        "tr": "ḥr",
+        "hiero": "D2-Z1",
+        "line": 18,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         4
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 646,
+        "tr": "ḥr",
+        "hiero": "D2",
+        "line": 19,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     },
+     {
+      "key": "ea614",
+      "lemma": "185810",
+      "hiero": null,
+      "lemmaForm": "ḏd",
+      "occurrences": [
+       {
+        "token": 68,
+        "tr": "ḏd",
+        "hiero": "I10-D46",
+        "line": 3,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓆓𓐻𓂧"
+        ]
+       },
+       {
+        "token": 600,
+        "tr": "ḏd.t(w)",
+        "hiero": "I10-D46-X1",
+        "line": 18,
+        "orientation": "col",
+        "inside": [
+         0,
+         2
+        ],
+        "touching": [
+         0,
+         2
+        ],
+        "insideQuadrats": [
+         "𓆓𓐳𓂧𓐰𓏏"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "ea614",
+      "lemma": "21930",
+      "hiero": null,
+      "lemmaForm": "jwi̯",
+      "occurrences": [
+       {
+        "token": 207,
+        "tr": "jwi̯.t",
+        "hiero": "D54-X1-G43",
+        "line": 6,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓂻𓐰𓏏"
+        ]
+       },
+       {
+        "token": 361,
+        "tr": "jwi̯.t",
+        "hiero": "D54-X1-G43",
+        "line": 11,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓂻𓐰𓏏"
+        ]
+       },
+       {
+        "token": 603,
+        "tr": "jwi̯",
+        "hiero": "M18-G43",
+        "line": 18,
+        "orientation": "col",
+        "inside": [
+         1,
+         1
+        ],
+        "touching": [
+         1,
+         1
+        ],
+        "insideQuadrats": [
+         "𓇍𓐱𓅱"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "ea614",
+      "lemma": "25090",
+      "hiero": null,
+      "lemmaForm": "jmꜣḫ.w",
+      "occurrences": [
+       {
+        "token": 66,
+        "tr": "jmꜣḫ,w",
+        "hiero": "M17-U1-F39-Aa1-G43",
+        "line": 3,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓄪𓐻𓐍"
+        ]
+       },
+       {
+        "token": 563,
+        "tr": "jmꜣḫ,w",
+        "hiero": "F39-Aa1-G43",
+        "line": 16,
+        "orientation": "col",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓄪𓐻𓐍"
+        ]
+       },
+       {
+        "token": 656,
+        "tr": "jmꜣḫ,w",
+        "hiero": "F39-Aa1-G43",
+        "line": 19,
+        "orientation": "col",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓄪𓑐𓐻𓐍"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "ea614",
+      "lemma": "30750",
+      "hiero": null,
+      "lemmaForm": "jḫ.t",
+      "occurrences": [
+       {
+        "token": 208,
+        "tr": "(j)ḫ,t",
+        "hiero": "Aa1-X1",
+        "line": 6,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 216,
+        "tr": "(j)ḫ,t",
+        "hiero": "Aa1-X1",
+        "line": 7,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 279,
+        "tr": "(j)ḫ,t",
+        "hiero": "Aa1-X1",
+        "line": 9,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 319,
+        "tr": "ḫ,t",
+        "hiero": "Aa1-X1-Y2",
+        "line": 10,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓐍𓐰𓏏𓐰𓏝"
+        ]
+       },
+       {
+        "token": 362,
+        "tr": "(j)ḫ,t",
+        "hiero": "Aa1-X1",
+        "line": 11,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓐍𓐰𓏏"
+        ]
+       },
+       {
+        "token": 367,
+        "tr": "(j)ḫ,t",
+        "hiero": "Aa1-X1",
+        "line": 11,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         4
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 459,
+        "tr": "(j)ḫ,t",
+        "hiero": "Aa1-X1-Y2",
+        "line": 13,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓐍𓐰𓏏𓐰𓏝"
+        ]
+       },
+       {
+        "token": 464,
+        "tr": "(j)ḫ,t",
+        "hiero": "Aa1-X1",
+        "line": 13,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         4
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 486,
+        "tr": "(j)ḫ,t",
+        "hiero": "Aa1-X1",
+        "line": 14,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 539,
+        "tr": "(j)ḫ,t",
+        "hiero": "Aa1-X1",
+        "line": 15,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     },
+     {
+      "key": "ea614",
+      "lemma": "400458",
+      "hiero": null,
+      "lemmaForm": "nfr",
+      "occurrences": [
+       {
+        "token": 453,
+        "tr": "nfr.t",
+        "hiero": "F35-D21-X1",
+        "line": 13,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 621,
+        "tr": "nfr",
+        "hiero": "F35",
+        "line": 18,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         1
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     },
+     {
+      "key": "ea614",
+      "lemma": "47280",
+      "hiero": null,
+      "lemmaForm": "wr",
+      "occurrences": [
+       {
+        "token": 48,
+        "tr": "wr.pl",
+        "hiero": "G36-D21-A1-Z2",
+        "line": 2,
+        "orientation": "row",
+        "inside": [
+         0,
+         2
+        ],
+        "touching": [
+         0,
+         2
+        ],
+        "insideQuadrats": [
+         "𓅨𓐰𓂋",
+         "𓀀𓐰𓏥"
+        ]
+       },
+       {
+        "token": 233,
+        "tr": "wr.pl",
+        "hiero": "G36-D21-A1-Z2A",
+        "line": 7,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         1,
+         3
+        ],
+        "insideQuadrats": [
+         "𓅨𓐰𓂋"
+        ]
+       },
+       {
+        "token": 381,
+        "tr": "wr.pl",
+        "hiero": "G36-D21-A1-Z2",
+        "line": 11,
+        "orientation": "row",
+        "inside": [
+         0,
+         2
+        ],
+        "touching": [
+         0,
+         2
+        ],
+        "insideQuadrats": [
+         "𓅨𓑉𓐰𓂋",
+         "𓀀𓐰𓏥"
+        ]
+       },
+       {
+        "token": 607,
+        "tr": "wr.pl",
+        "hiero": "G36-D21-A40-Z2A",
+        "line": 18,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         2,
+         4
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     },
+     {
+      "key": "ea614",
+      "lemma": "600425",
+      "hiero": null,
+      "lemmaForm": "jm.j-rʾ-ḫtm.t",
+      "occurrences": [
+       {
+        "token": 58,
+        "tr": "(j)m(,j)-rʾ-n(,j)-ḫtm,(w)t",
+        "hiero": "G17-D21-Z1-N35-S19-X1",
+        "line": 2,
+        "orientation": "row",
+        "inside": [
+         0,
+         3
+        ],
+        "touching": [
+         0,
+         3
+        ],
+        "insideQuadrats": [
+         "𓂋𓐰𓏤",
+         "𓈖𓐰𓋨𓐻𓏏"
+        ]
+       },
+       {
+        "token": 64,
+        "tr": "(j)m(,j)-rʾ-ḫtm,(w)t",
+        "hiero": "G17-D21-Z1-S19-X1",
+        "line": 3,
+        "orientation": "row",
+        "inside": [
+         0,
+         3
+        ],
+        "touching": [
+         0,
+         3
+        ],
+        "insideQuadrats": [
+         "𓅓𓐴𓐷𓂋𓐰𓏤𓐸",
+         "𓋨𓐰𓏏"
+        ]
+       },
+       {
+        "token": 561,
+        "tr": "(j)m,j-rʾ-ḫtm.(w)t",
+        "hiero": "G17-D21-Z1-S19-X1",
+        "line": 16,
+        "orientation": "col",
+        "inside": [
+         1,
+         3
+        ],
+        "touching": [
+         1,
+         3
+        ],
+        "insideQuadrats": [
+         "𓅓𓐴𓂋𓐱𓏤",
+         "𓋨𓐻𓏏"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "ea614",
+      "lemma": "60220",
+      "hiero": null,
+      "lemmaForm": "pr",
+      "occurrences": [
+       {
+        "token": 19,
+        "tr": "pr",
+        "hiero": "O1-Z1",
+        "line": 1,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 227,
+        "tr": "pr",
+        "hiero": "O1-Z1",
+        "line": 7,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 254,
+        "tr": "pr",
+        "hiero": "O1_-Z1",
+        "line": 8,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 551,
+        "tr": "pr",
+        "hiero": "O1-Z1",
+        "line": 16,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     },
+     {
+      "key": "ea614",
+      "lemma": "64360",
+      "hiero": null,
+      "lemmaForm": "m",
+      "occurrences": [
+       {
+        "token": 83,
+        "tr": "m",
+        "hiero": "G17",
+        "line": 3,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 126,
+        "tr": "m",
+        "hiero": "G17",
+        "line": 4,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 474,
+        "tr": "m",
+        "hiero": "G17",
+        "line": 14,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 488,
+        "tr": "jm",
+        "hiero": "M17-G17",
+        "line": 14,
+        "orientation": "row",
+        "inside": [
+         1,
+         1
+        ],
+        "touching": [
+         1,
+         1
+        ],
+        "insideQuadrats": [
+         "𓇋𓐱𓅓"
+        ]
+       },
+       {
+        "token": 622,
+        "tr": "m",
+        "hiero": "G17",
+        "line": 18,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         1
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     },
+     {
+      "key": "ea614",
+      "lemma": "72470",
+      "hiero": null,
+      "lemmaForm": "mri̯",
+      "occurrences": [
+       {
+        "token": 53,
+        "tr": "mri̯.t.n",
+        "hiero": "U6-D21-X1-N35",
+        "line": 2,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         2
+        ],
+        "insideQuadrats": [
+         "𓌸𓐰𓂋"
+        ]
+       },
+       {
+        "token": 61,
+        "tr": "mrr.t",
+        "hiero": "U6-D21-D21-X1",
+        "line": 3,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓂋𓐰𓂋𓐰𓏏"
+        ]
+       },
+       {
+        "token": 70,
+        "tr": "mri̯.y",
+        "hiero": "U6-M17-M17",
+        "line": 3,
+        "orientation": "row",
+        "inside": [
+         1,
+         1
+        ],
+        "touching": [
+         2,
+         3
+        ],
+        "insideQuadrats": [
+         "𓇋𓐱𓇋"
+        ]
+       },
+       {
+        "token": 245,
+        "tr": "mri̯",
+        "hiero": "U6-D21-N36",
+        "line": 8,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 252,
+        "tr": "mrr.w",
+        "hiero": "U7-D21-D21-G43",
+        "line": 8,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓌻𓐰𓂋𓐰𓂋"
+        ]
+       },
+       {
+        "token": 345,
+        "tr": "mri̯.t.n",
+        "hiero": "U6-D21-X1-N35",
+        "line": 10,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 556,
+        "tr": "mrr.(w)t",
+        "hiero": "U6-D21-D21-X1",
+        "line": 16,
+        "orientation": "col",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓂋𓐰𓂋𓐰𓏏"
+        ]
+       },
+       {
+        "token": 634,
+        "tr": "mrr.t",
+        "hiero": "U6-D21-D21-X1",
+        "line": 19,
+        "orientation": "col",
+        "inside": [
+         1,
+         2
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": [
+         "𓌸𓐱𓐷𓂋𓐰𓂋𓐰𓏏𓐸"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "ea614",
+      "lemma": "81660",
+      "hiero": null,
+      "lemmaForm": "nb",
+      "occurrences": [
+       {
+        "token": 36,
+        "tr": "nb(.t)",
+        "hiero": "V30",
+        "line": 1,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 145,
+        "tr": "nb.t",
+        "hiero": "V30-X1",
+        "line": 5,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 158,
+        "tr": "nb",
+        "hiero": "V30",
+        "line": 5,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 209,
+        "tr": "nb(.t)",
+        "hiero": "V30",
+        "line": 6,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 259,
+        "tr": "nb(.t)",
+        "hiero": "V30",
+        "line": 8,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 268,
+        "tr": "nb.t",
+        "hiero": "V30-X1",
+        "line": 8,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 325,
+        "tr": "nb.t",
+        "hiero": "V30-X1",
+        "line": 10,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 329,
+        "tr": "nb.t",
+        "hiero": "V30-X1",
+        "line": 10,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 346,
+        "tr": "nb(.t)",
+        "hiero": "V30",
+        "line": 10,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 359,
+        "tr": "nb",
+        "hiero": "V30",
+        "line": 10,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 378,
+        "tr": "nb",
+        "hiero": "V30",
+        "line": 11,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 383,
+        "tr": "nb",
+        "hiero": "V30",
+        "line": 11,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 452,
+        "tr": "nb.t",
+        "hiero": "V30-X1",
+        "line": 13,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         2,
+         4
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 470,
+        "tr": "⸢nb.t⸣",
+        "hiero": "V30",
+        "line": 13,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 487,
+        "tr": "nb(.t)",
+        "hiero": "V30",
+        "line": 14,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 494,
+        "tr": "nb.w",
+        "hiero": "V30-G43",
+        "line": 14,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 526,
+        "tr": "nb.t",
+        "hiero": "V30-X1",
+        "line": 15,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 540,
+        "tr": "nb(.t)",
+        "hiero": "V30",
+        "line": 15,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     },
+     {
+      "key": "ea614",
+      "lemma": "850787",
+      "hiero": null,
+      "lemmaForm": "n.j",
+      "occurrences": [
+       {
+        "token": 24,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 1,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 76,
+        "tr": "n.t",
+        "hiero": "N35-X1",
+        "line": 3,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 87,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 3,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 110,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 4,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 133,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 5,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 143,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 5,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 149,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 5,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 159,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 5,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 163,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 5,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 177,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 6,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 211,
+        "tr": "n.t",
+        "hiero": "N35-X1",
+        "line": 7,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓈖𓐰𓏏"
+        ]
+       },
+       {
+        "token": 222,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 7,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 262,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 8,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 280,
+        "tr": "n(.t)",
+        "hiero": "N35",
+        "line": 9,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         3
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 334,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 10,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 384,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 11,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 454,
+        "tr": "n.t",
+        "hiero": "N35-X1",
+        "line": 13,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 499,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 14,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 546,
+        "tr": "n.w",
+        "hiero": "W24-Z1",
+        "line": 16,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 550,
+        "tr": "n(,j)",
+        "hiero": "N35",
+        "line": 16,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 608,
+        "tr": "n.w",
+        "hiero": "W24-Z1",
+        "line": 18,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         2,
+         3
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     },
+     {
+      "key": "ea614",
+      "lemma": "851711",
+      "hiero": null,
+      "lemmaForm": "rḏi̯",
+      "occurrences": [
+       {
+        "token": 123,
+        "tr": "ḏi̯.n",
+        "hiero": "D36-N35",
+        "line": 4,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 190,
+        "tr": "rdi̯.n",
+        "hiero": "D21-D36-N35",
+        "line": 6,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓂋𓐰𓂞𓐰𓈖"
+        ]
+       },
+       {
+        "token": 303,
+        "tr": "rḏi̯.n",
+        "hiero": "D21-D37-N35",
+        "line": 9,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 337,
+        "tr": "rdi̯.t.n",
+        "hiero": "D21-D36-X1-N35",
+        "line": 10,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓂋𓐰𓂞𓐰𓏏𓐰𓈖"
+        ]
+       },
+       {
+        "token": 465,
+        "tr": "ḏi̯.n",
+        "hiero": "D37-N35",
+        "line": 13,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 589,
+        "tr": "di̯",
+        "hiero": "X8",
+        "line": 17,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 610,
+        "tr": "ḏi̯.t(w)",
+        "hiero": "D37-X1",
+        "line": 18,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 640,
+        "tr": "ḏi̯",
+        "hiero": "D37",
+        "line": 19,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     },
+     {
+      "key": "ea614",
+      "lemma": "854540",
+      "hiero": null,
+      "lemmaForm": "s.t",
+      "occurrences": [
+       {
+        "token": 121,
+        "tr": "s,t",
+        "hiero": "Q1-X1-O1",
+        "line": 4,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓏏𓐰𓉐"
+        ]
+       },
+       {
+        "token": 127,
+        "tr": "s,t",
+        "hiero": "X1-Q1-N36",
+        "line": 4,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         2
+        ],
+        "insideQuadrats": [
+         "𓊨𓐰𓈘"
+        ]
+       },
+       {
+        "token": 307,
+        "tr": "s,t",
+        "hiero": "Q1-X1",
+        "line": 9,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓊨𓐰𓏏"
+        ]
+       },
+       {
+        "token": 450,
+        "tr": "s,t.pl",
+        "hiero": "Q1-X1-Z2",
+        "line": 13,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         2,
+         5
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 524,
+        "tr": "s,t.pl",
+        "hiero": "Q1-Q1-Q1",
+        "line": 15,
+        "orientation": "col",
+        "inside": [
+         1,
+         1
+        ],
+        "touching": [
+         1,
+         1
+        ],
+        "insideQuadrats": [
+         "𓊨𓐱𓊨𓐱𓊨"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "ea614",
+      "lemma": "854573",
+      "hiero": null,
+      "lemmaForm": "tꜣ",
+      "occurrences": [
+       {
+        "token": 96,
+        "tr": "tꜣ",
+        "hiero": "N17",
+        "line": 4,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 164,
+        "tr": "tꜣ",
+        "hiero": "N17",
+        "line": 5,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 172,
+        "tr": "tꜣ",
+        "hiero": "N17",
+        "line": 6,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 496,
+        "tr": "tꜣ",
+        "hiero": "N17",
+        "line": 14,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 577,
+        "tr": "tꜣ",
+        "hiero": "N16",
+        "line": 17,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     }
+    ]
+   },
+   "strataWithNodes": 9
+  },
+  {
+   "key": "ea567",
+   "label": "BM EA 567 (Amenemhat)",
+   "lineTotalMismatches": [],
+   "orientations": [
+    "col",
+    "row"
+   ],
+   "wholeText": {
+    "row": {
+     "lines": 24,
+     "hor": 66,
+     "nodes": 303
+    },
+    "col": {
+     "lines": 3,
+     "hor": 6,
+     "nodes": 24
+    }
+   },
+   "strata": [
+    {
+     "key": "ea567",
+     "lemma": "72420",
+     "hiero": "F20-N37-N35-D36-V37-Z2B",
+     "lemmaForm": "jm.j-rʾ-šnꜥ",
+     "occurrences": [
+      {
+       "token": 259,
+       "tr": "jm,j-rʾ-šnꜥ,pl",
+       "hiero": "F20-N37-N35-D36-V37-Z2B",
+       "line": 18,
+       "orientation": "row",
+       "inside": [
+        1,
+        4
+       ],
+       "touching": [
+        1,
+        4
+       ],
+       "insideQuadrats": [
+        "𓄓𓐻𓈙𓐰𓈖",
+        "𓂝𓐰𓎩𓐱𓏩"
+       ]
+      },
+      {
+       "token": 334,
+       "tr": "jm,j-rʾ-šnꜥ,pl",
+       "hiero": "F20-N37-N35-D36-V37-Z2B",
+       "line": 27,
+       "orientation": "col",
+       "inside": [
+        1,
+        3
+       ],
+       "touching": [
+        1,
+        3
+       ],
+       "insideQuadrats": [
+        "𓄓𓐰𓈙𓐰𓈖",
+        "𓂝𓐰𓎩𓐱𓏩"
+       ]
+      }
+     ]
+    }
+   ],
+   "inside": {
+    "row": {
+     "hor": 1,
+     "nodes": 4,
+     "occurrences": 1,
+     "share": 0.25
+    },
+    "col": {
+     "hor": 1,
+     "nodes": 3,
+     "occurrences": 1,
+     "share": 0.3333
+    }
+   },
+   "insideTest": {
+    "observedDiff": 0.0833,
+    "p": 0.5,
+    "atLeastAsExtreme": 1,
+    "relabellings": 2,
+    "exact": true
+   },
+   "touching": {
+    "row": {
+     "hor": 1,
+     "nodes": 4,
+     "occurrences": 1,
+     "share": 0.25
+    },
+    "col": {
+     "hor": 1,
+     "nodes": 3,
+     "occurrences": 1,
+     "share": 0.3333
+    }
+   },
+   "touchingTest": {
+    "observedDiff": 0.0833,
+    "p": 0.5,
+    "atLeastAsExtreme": 1,
+    "relabellings": 2,
+    "exact": true
+   },
+   "insideTestByLine": {
+    "observedDiff": 0.0833,
+    "p": 0.5,
+    "atLeastAsExtreme": 1,
+    "relabellings": 2,
+    "exact": true
+   },
+   "touchingTestByLine": {
+    "observedDiff": 0.0833,
+    "p": 0.5,
+    "atLeastAsExtreme": 1,
+    "relabellings": 2,
+    "exact": true
+   },
+   "lemmaOnly": {
+    "strata": 5,
+    "inside": {
+     "row": {
+      "hor": 4,
+      "nodes": 11,
+      "occurrences": 7,
+      "share": 0.3636
+     },
+     "col": {
+      "hor": 3,
+      "nodes": 8,
+      "occurrences": 5,
+      "share": 0.375
+     }
+    },
+    "touching": {
+     "row": {
+      "hor": 6,
+      "nodes": 18,
+      "occurrences": 7,
+      "share": 0.3333
+     },
+     "col": {
+      "hor": 3,
+      "nodes": 8,
+      "occurrences": 5,
+      "share": 0.375
+     }
+    },
+    "insideTest": {
+     "observedDiff": 0.0114,
+     "p": 0.5972222222222222,
+     "atLeastAsExtreme": 43,
+     "relabellings": 72,
+     "exact": true
+    },
+    "spellingDiffers": [
+     {
+      "key": "ea567",
+      "lemma": "119180",
+      "hiero": null,
+      "lemmaForm": "ḫnt.j-jmn.tjw",
+      "occurrences": [
+       {
+        "token": 15,
+        "tr": "Ḫnt(,j)-jmn,tjw",
+        "hiero": "W17-N35-X1-R14-G4-A40",
+        "line": 3,
+        "orientation": "row",
+        "inside": [
+         1,
+         2
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": [
+         "𓈖𓐰𓏏𓐱𓋀"
+        ]
+       },
+       {
+        "token": 289,
+        "tr": "Ḫnt(,j)-jmn,tjw",
+        "hiero": "W17-N35-R14-G4-A40",
+        "line": 22,
+        "orientation": "row",
+        "inside": [
+         1,
+         2
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": [
+         "𓈖𓐰𓋀𓐱𓅂"
+        ]
+       },
+       {
+        "token": 320,
+        "tr": "Ḫnt(,j)-jmn,tjw",
+        "hiero": "W17-N35-X1-G130-A40",
+        "line": 25,
+        "orientation": "col",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓈖𓐰𓏏"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "ea567",
+      "lemma": "26660",
+      "hiero": null,
+      "lemmaForm": "jn",
+      "occurrences": [
+       {
+        "token": 103,
+        "tr": "jn",
+        "hiero": "M17-N35",
+        "line": 8,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 332,
+        "tr": "jn",
+        "hiero": "M17-N35B",
+        "line": 27,
+        "orientation": "col",
+        "inside": [
+         1,
+         1
+        ],
+        "touching": [
+         1,
+         1
+        ],
+        "insideQuadrats": [
+         "𓇋𓐱𓈖︂"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "ea567",
+      "lemma": "600435",
+      "hiero": null,
+      "lemmaForm": "Jmn-m-ḥꜣ.t",
+      "occurrences": [
+       {
+        "token": 260,
+        "tr": "Jmn-m-ḥꜣ,t",
+        "hiero": "M17-Y5-N35-G17-F4-X1-Z1-A1",
+        "line": 18,
+        "orientation": "row",
+        "inside": [
+         1,
+         3
+        ],
+        "touching": [
+         1,
+         3
+        ],
+        "insideQuadrats": [
+         "𓏠𓐰𓈖",
+         "𓄂𓐰𓏏𓐱𓏤"
+        ]
+       },
+       {
+        "token": 335,
+        "tr": "Jmn-m-ḥꜣ,t",
+        "hiero": "M17-Y5-N35-G17-F4-X1-Z1",
+        "line": 27,
+        "orientation": "col",
+        "inside": [
+         1,
+         2
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": [
+         "𓇋𓐱𓐷𓏠𓐰𓈖𓐸"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "ea567",
+      "lemma": "851711",
+      "hiero": null,
+      "lemmaForm": "rḏi̯",
+      "occurrences": [
+       {
+        "token": 80,
+        "tr": "rdi̯.t(w)",
+        "hiero": "D21-X8-X1",
+        "line": 7,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         3
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 175,
+        "tr": "di̯",
+        "hiero": "D37",
+        "line": 13,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         3
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 323,
+        "tr": "rdi̯.t",
+        "hiero": "D21-D36-X1",
+        "line": 26,
+        "orientation": "col",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓂋𓐰𓂝"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "strataWithNodes": 1
+  },
+  {
+   "key": "ea162",
+   "label": "BM EA 162 (Imeny)",
+   "lineTotalMismatches": [],
+   "orientations": [
+    "col",
+    "row"
+   ],
+   "wholeText": {
+    "row": {
+     "lines": 5,
+     "hor": 7,
+     "nodes": 53
+    },
+    "col": {
+     "lines": 3,
+     "hor": 9,
+     "nodes": 30
+    }
+   },
+   "strata": [
+    {
+     "key": "ea162",
+     "lemma": "162870",
+     "hiero": "D28-Z1",
+     "lemmaForm": "kꜣ",
+     "occurrences": [
+      {
+       "token": 26,
+       "tr": "kꜣ",
+       "hiero": "D28-Z1",
+       "line": 3,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 84,
+       "tr": "kꜣ",
+       "hiero": "D28-Z1",
+       "line": 8,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea162",
+     "lemma": "450158",
+     "hiero": "O29",
+     "lemmaForm": "ꜥꜣ",
+     "occurrences": [
+      {
+       "token": 50,
+       "tr": "ꜥꜣ",
+       "hiero": "O29",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 77,
+       "tr": "ꜥꜣ",
+       "hiero": "O29",
+       "line": 7,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea162",
+     "lemma": "49460",
+     "hiero": "D4-Q1",
+     "lemmaForm": "Wsjr",
+     "occurrences": [
+      {
+       "token": 2,
+       "tr": "Wsjr",
+       "hiero": "D4-Q1",
+       "line": 1,
+       "orientation": "row",
+       "inside": [
+        0,
+        1
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": [
+        "𓁹𓐰𓊨"
+       ]
+      },
+      {
+       "token": 80,
+       "tr": "Wsjr",
+       "hiero": "D4-Q1",
+       "line": 8,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea162",
+     "lemma": "78870",
+     "hiero": "N35",
+     "lemmaForm": "n",
+     "occurrences": [
+      {
+       "token": 25,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 3,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 37,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 4,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 56,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 79,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 8,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 83,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 8,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea162",
+     "lemma": "81660",
+     "hiero": "V30",
+     "lemmaForm": "nb",
+     "occurrences": [
+      {
+       "token": 23,
+       "tr": "nb(.t)",
+       "hiero": "V30",
+       "line": 2,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 76,
+       "tr": "nb",
+       "hiero": "V30",
+       "line": 7,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    },
+    {
+     "key": "ea162",
+     "lemma": "850787",
+     "hiero": "N35",
+     "lemmaForm": "n.j",
+     "occurrences": [
+      {
+       "token": 27,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 3,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 53,
+       "tr": "n(.w)",
+       "hiero": "N35",
+       "line": 5,
+       "orientation": "row",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        0,
+        1
+       ],
+       "insideQuadrats": []
+      },
+      {
+       "token": 85,
+       "tr": "n",
+       "hiero": "N35",
+       "line": 8,
+       "orientation": "col",
+       "inside": [
+        0,
+        0
+       ],
+       "touching": [
+        1,
+        2
+       ],
+       "insideQuadrats": []
+      }
+     ]
+    }
+   ],
+   "inside": {
+    "row": {
+     "hor": 0,
+     "nodes": 1,
+     "occurrences": 9,
+     "share": 0.0
+    },
+    "col": {
+     "hor": 0,
+     "nodes": 0,
+     "occurrences": 7,
+     "share": null
+    }
+   },
+   "insideTest": null,
+   "touching": {
+    "row": {
+     "hor": 4,
+     "nodes": 13,
+     "occurrences": 9,
+     "share": 0.3077
+    },
+    "col": {
+     "hor": 3,
+     "nodes": 10,
+     "occurrences": 7,
+     "share": 0.3
+    }
+   },
+   "touchingTest": {
+    "observedDiff": -0.0077,
+    "p": 0.7,
+    "atLeastAsExtreme": 336,
+    "relabellings": 480,
+    "exact": true
+   },
+   "insideTestByLine": null,
+   "touchingTestByLine": {
+    "observedDiff": -0.0077,
+    "p": 0.5833333333333334,
+    "atLeastAsExtreme": 112,
+    "relabellings": 192,
+    "exact": true
+   },
+   "lemmaOnly": {
+    "strata": 10,
+    "inside": {
+     "row": {
+      "hor": 0,
+      "nodes": 7,
+      "occurrences": 14,
+      "share": 0.0
+     },
+     "col": {
+      "hor": 3,
+      "nodes": 9,
+      "occurrences": 11,
+      "share": 0.3333
+     }
+    },
+    "touching": {
+     "row": {
+      "hor": 4,
+      "nodes": 20,
+      "occurrences": 14,
+      "share": 0.2
+     },
+     "col": {
+      "hor": 6,
+      "nodes": 19,
+      "occurrences": 11,
+      "share": 0.3158
+     }
+    },
+    "insideTest": {
+     "observedDiff": 0.3333,
+     "p": 0.14583333333333334,
+     "atLeastAsExtreme": 1680,
+     "relabellings": 11520,
+     "exact": true
+    },
+    "spellingDiffers": [
+     {
+      "key": "ea162",
+      "lemma": "103300",
+      "hiero": null,
+      "lemmaForm": "ḥꜣb",
+      "occurrences": [
+       {
+        "token": 52,
+        "tr": "ḥꜣb.pl",
+        "hiero": "O22-W3-Z2",
+        "line": 5,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         2
+        ],
+        "insideQuadrats": [
+         "𓉲𓐰𓎱"
+        ]
+       },
+       {
+        "token": 75,
+        "tr": "ḥ(ꜣ)b",
+        "hiero": "V28-D58-O22-W3",
+        "line": 7,
+        "orientation": "col",
+        "inside": [
+         1,
+         2
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": [
+         "𓎛𓐱𓃀",
+         "𓉲𓐰𓎱"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "ea162",
+      "lemma": "400002",
+      "hiero": null,
+      "lemmaForm": "Jmny",
+      "occurrences": [
+       {
+        "token": 32,
+        "tr": "Jmny",
+        "hiero": "M17-Y5-N35-M17-M17",
+        "line": 3,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓏠𓐰𓈖"
+        ]
+       },
+       {
+        "token": 87,
+        "tr": "Jmny",
+        "hiero": "M17-Y5-N35-M17-M17-A50",
+        "line": 8,
+        "orientation": "col",
+        "inside": [
+         2,
+         3
+        ],
+        "touching": [
+         2,
+         3
+        ],
+        "insideQuadrats": [
+         "𓇋𓐱𓐷𓏠𓐰𓈖𓐸",
+         "𓇋𓐱𓇋"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "ea162",
+      "lemma": "81660",
+      "hiero": null,
+      "lemmaForm": "nb",
+      "occurrences": [
+       {
+        "token": 8,
+        "tr": "nb.t(.pl)",
+        "hiero": "V30-X1",
+        "line": 1,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓎟𓐰𓏏"
+        ]
+       },
+       {
+        "token": 23,
+        "tr": "nb(.t)",
+        "hiero": "V30",
+        "line": 2,
+        "orientation": "row",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         1,
+         2
+        ],
+        "insideQuadrats": []
+       },
+       {
+        "token": 76,
+        "tr": "nb",
+        "hiero": "V30",
+        "line": 7,
+        "orientation": "col",
+        "inside": [
+         0,
+         0
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": []
+       }
+      ]
+     },
+     {
+      "key": "ea162",
+      "lemma": "851809",
+      "hiero": null,
+      "lemmaForm": "jri̯",
+      "occurrences": [
+       {
+        "token": 33,
+        "tr": "jri̯.n",
+        "hiero": "D4-N35",
+        "line": 3,
+        "orientation": "row",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓁹𓐰𓈖"
+        ]
+       },
+       {
+        "token": 78,
+        "tr": "jrr.w",
+        "hiero": "D4-D21-G43",
+        "line": 7,
+        "orientation": "col",
+        "inside": [
+         0,
+         1
+        ],
+        "touching": [
+         0,
+         1
+        ],
+        "insideQuadrats": [
+         "𓁹𓐰𓂋"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "ea162",
+      "lemma": "854242",
+      "hiero": null,
+      "lemmaForm": "jm.j-rʾ-mšꜥ-wr",
+      "occurrences": [
+       {
+        "token": 31,
+        "tr": "(j)m(,j)-rʾ-mšꜥ,pl-wr",
+        "hiero": "G17-D21-Z1-A12-Z3-G36-D21",
+        "line": 3,
+        "orientation": "row",
+        "inside": [
+         0,
+         2
+        ],
+        "touching": [
+         0,
+         2
+        ],
+        "insideQuadrats": [
+         "𓂋𓐰𓏤",
+         "𓅨𓐰𓂋"
+        ]
+       },
+       {
+        "token": 86,
+        "tr": "(j)m(,j)-r(ʾ)-mšꜥ,pl-wr",
+        "hiero": "G17-D21-A12-Z2-G36-D21",
+        "line": 8,
+        "orientation": "col",
+        "inside": [
+         0,
+         3
+        ],
+        "touching": [
+         0,
+         3
+        ],
+        "insideQuadrats": [
+         "𓅓𓐰𓂋",
+         "𓀎𓐰𓏥",
+         "𓅨𓐰𓂋"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "strataWithNodes": 1
+  },
+  {
+   "key": "ea562",
+   "label": "BM EA 562 (Intef)",
+   "lineTotalMismatches": [],
+   "orientations": [
+    "row"
+   ],
+   "wholeText": {
+    "row": {
+     "lines": 14,
+     "hor": 26,
+     "nodes": 155
+    },
+    "col": {
+     "lines": 0,
+     "hor": 0,
+     "nodes": 0
+    }
+   },
+   "strata": [],
+   "inside": {
+    "row": {
+     "hor": 0,
+     "nodes": 0,
+     "occurrences": 0,
+     "share": null
+    },
+    "col": {
+     "hor": 0,
+     "nodes": 0,
+     "occurrences": 0,
+     "share": null
+    }
+   },
+   "insideTest": null,
+   "touching": {
+    "row": {
+     "hor": 0,
+     "nodes": 0,
+     "occurrences": 0,
+     "share": null
+    },
+    "col": {
+     "hor": 0,
+     "nodes": 0,
+     "occurrences": 0,
+     "share": null
+    }
+   },
+   "touchingTest": null,
+   "insideTestByLine": null,
+   "touchingTestByLine": null,
+   "lemmaOnly": {
+    "strata": 0,
+    "inside": {
+     "row": {
+      "hor": 0,
+      "nodes": 0,
+      "occurrences": 0,
+      "share": null
+     },
+     "col": {
+      "hor": 0,
+      "nodes": 0,
+      "occurrences": 0,
+      "share": null
+     }
+    },
+    "touching": {
+     "row": {
+      "hor": 0,
+      "nodes": 0,
+      "occurrences": 0,
+      "share": null
+     },
+     "col": {
+      "hor": 0,
+      "nodes": 0,
+      "occurrences": 0,
+      "share": null
+     }
+    },
+    "insideTest": null,
+    "spellingDiffers": []
+   },
+   "strataWithNodes": 0
+  },
+  {
+   "key": "ea101",
+   "label": "BM EA 101 (Nebipusenusret)",
+   "lineTotalMismatches": [],
+   "orientations": [
+    "col"
+   ],
+   "wholeText": {
+    "row": {
+     "lines": 0,
+     "hor": 0,
+     "nodes": 0
+    },
+    "col": {
+     "lines": 9,
+     "hor": 30,
+     "nodes": 69
+    }
+   },
+   "strata": [],
+   "inside": {
+    "row": {
+     "hor": 0,
+     "nodes": 0,
+     "occurrences": 0,
+     "share": null
+    },
+    "col": {
+     "hor": 0,
+     "nodes": 0,
+     "occurrences": 0,
+     "share": null
+    }
+   },
+   "insideTest": null,
+   "touching": {
+    "row": {
+     "hor": 0,
+     "nodes": 0,
+     "occurrences": 0,
+     "share": null
+    },
+    "col": {
+     "hor": 0,
+     "nodes": 0,
+     "occurrences": 0,
+     "share": null
+    }
+   },
+   "touchingTest": null,
+   "insideTestByLine": null,
+   "touchingTestByLine": null,
+   "lemmaOnly": {
+    "strata": 0,
+    "inside": {
+     "row": {
+      "hor": 0,
+      "nodes": 0,
+      "occurrences": 0,
+      "share": null
+     },
+     "col": {
+      "hor": 0,
+      "nodes": 0,
+      "occurrences": 0,
+      "share": null
+     }
+    },
+    "touching": {
+     "row": {
+      "hor": 0,
+      "nodes": 0,
+      "occurrences": 0,
+      "share": null
+     },
+     "col": {
+      "hor": 0,
+      "nodes": 0,
+      "occurrences": 0,
+      "share": null
+     }
+    },
+    "insideTest": null,
+    "spellingDiffers": []
+   },
+   "strataWithNodes": 0
+  }
+ ],
+ "pooled": {
+  "inside": {
+   "row": {
+    "hor": 2,
+    "nodes": 17,
+    "occurrences": 138,
+    "share": 0.1176
+   },
+   "col": {
+    "hor": 6,
+    "nodes": 15,
+    "occurrences": 80,
+    "share": 0.4
+   }
+  },
+  "insideTest": {
+   "observedDiff": 0.2824,
+   "p": 0.021989890050549746,
+   "atLeastAsExtreme": 4397,
+   "iterations": 200000,
+   "seed": 20261204,
+   "relabellings": 9075405414218413237348037228381601792000,
+   "exact": false
+  },
+  "insideTestByLine": {
+   "observedDiff": 0.2824,
+   "p": 0.022304888475557623,
+   "atLeastAsExtreme": 4460,
+   "iterations": 200000,
+   "seed": 20261204,
+   "relabellings": 1010222623147834736640000,
+   "exact": false
+  },
+  "touching": {
+   "row": {
+    "hor": 52,
+    "nodes": 212,
+    "occurrences": 138,
+    "share": 0.2453
+   },
+   "col": {
+    "hor": 37,
+    "nodes": 121,
+    "occurrences": 80,
+    "share": 0.3058
+   }
+  },
+  "touchingTest": {
+   "observedDiff": 0.0605,
+   "p": 0.014584927075364624,
+   "atLeastAsExtreme": 2916,
+   "iterations": 200000,
+   "seed": 20261204,
+   "relabellings": 9075405414218413237348037228381601792000,
+   "exact": false
+  },
+  "touchingTestByLine": {
+   "observedDiff": 0.0605,
+   "p": 0.022394888025559872,
+   "atLeastAsExtreme": 4478,
+   "iterations": 200000,
+   "seed": 20261204,
+   "relabellings": 1010222623147834736640000,
+   "exact": false
+  },
+  "lemmaOnlyInside": {
+   "row": {
+    "hor": 7,
+    "nodes": 60,
+    "occurrences": 195,
+    "share": 0.1167
+   },
+   "col": {
+    "hor": 15,
+    "nodes": 39,
+    "occurrences": 116,
+    "share": 0.3846
+   }
+  },
+  "lemmaOnlyInsideTest": {
+   "observedDiff": 0.2679,
+   "p": 0.00020999895000524998,
+   "atLeastAsExtreme": 41,
+   "iterations": 200000,
+   "seed": 20261204,
+   "relabellings": 437831451860830790871933551549000434398347132928000000000,
+   "exact": false
+  },
+  "lemmaOnlyInsideTestByLine": {
+   "observedDiff": 0.2679,
+   "p": 0.0001399993000035,
+   "atLeastAsExtreme": 27,
+   "iterations": 200000,
+   "seed": 20261204,
+   "relabellings": 28460396557669975437401589075148800000,
+   "exact": false
+  }
+ },
+ "sources": {
+  "hierojax": "M.-J. Nederhof, HieroJax, commit da318801e00b10b4b5c5ec8d9cc6f8fddcc9eb5a (GPL-3.0)",
+  "tla": "TLA texts via AES (S. D. Schweitzer), commit 35276d2527cca1a055e31ed5f6683e777717170f (CC BY-SA 4.0)"
+ }
+}
