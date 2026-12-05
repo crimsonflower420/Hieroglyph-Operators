@@ -1539,9 +1539,9 @@
     },
     {
      "id": "n16",
-     "code": "U7",
+     "code": "U6",
      "value": "mr",
-     "glyph": "𓌻"
+     "glyph": "𓌸"
     },
     {
      "id": "n17",
@@ -1625,8 +1625,8 @@
    "claim.en": "Citing Loy (2000), the book transcribes the Rosetta Stone cartouche as /ptwlmjs-ɑnx-ʤttɑ:-pth-mrj/ and translates it 'Ptolemy, the ever-living, beloved of Ptah' (pp. 65–66, 84). The transcription keeps written order; the translation follows spoken order. The figure is one small image (265×49 px), used on both pages.",
    "std.ja": "読みは ptwlmys ꜥnḫ ḏt mry Ptḥ「プトレマイオス、永遠に生きる、プタハに愛された」である。Ptḥ は mry の前に書かれ、後に読まれる。神名を前に書く敬意の転置で、Gardiner は mry Imn を（Gardiner 1957, §57, p. 51）、Allen は mry-jmn を挙げる（Allen 2010, §4.15, p. 44）。読みの順は同じ石のギリシア語が示している。Πτολεμαίου αἰωνοβίου, ἠγαπημένου ὑπὸ τοῦ Φθᾶ（OGIS 90, ll. 3–4）。",
    "std.en": "The reading is ptwlmys ꜥnḫ ḏt mry Ptḥ, 'Ptolemy, living forever, beloved of Ptah'. Ptḥ is written before mry and read after it: honorific transposition of a god's name, as in Gardiner's mry Imn (Gardiner 1957, §57, p. 51) and Allen's mry-jmn (Allen 2010, §4.15, p. 44). The Greek on the same stone gives the reading order: Πτολεμαίου αἰωνοβίου, ἠγαπημένου ὑπὸ τοῦ Φθᾶ (OGIS 90, ll. 3–4).",
-   "note.ja": "石そのもの（『エジプト誌』図版 52 の原寸の版画にある第6・12・14行の三つのカルトゥーシュと、二枚の写真）と照らすと、本書の図とは配置が二か所で違う。第一に、ꜥnḫ ḏt は一つの方形である。コブラ I10 が上を覆い、その頭の下に ꜥnḫ、尾の下に t と土地の記号が収まる。本書の図は ꜥnḫ を独立させ、I10・t・土地を三段に積む。第二に、名の二本の葦は s と同じ間隔で立つ縦長の記号であり、組になっていない。ḏt の土地の記号は粒のない N17 である。層 A は石の配置をとり、本書の配置は比べるために残す。石の配置では、配置の歩きと読みの食い違いが二つある。ꜥnḫ をコブラの下に置く書記上の転置と、Ptḥ を前に出す敬意の転置である。どちらも、木は一つのまま、歩きの上の区切られた入れ替えとして記す。記号はすべて右、つまり行の始まりを向く（Gardiner 1957, §16, p. 25）。",
-   "note.en": "Set against the stone itself (the three long cartouches in lines 6, 12 and 14 of the life-size engraving in the Description de l'Égypte, pl. 52, and two photographs), the book's figure differs in layout at two points. First, ꜥnḫ ḏt is one quadrat: the cobra I10 runs across the top, with ꜥnḫ under its head and t over the land sign under its tail. The book's figure sets ꜥnḫ apart and stacks I10, t and land three high. Second, the two reeds of the name are tall signs spaced like s, not a pair. The land sign in ḏt is the plain N17, without grains. Layer A takes the stone's layout; the book's is kept for comparison. On the stone's layout, the walk over the layout and the reading differ at two points: graphic transposition, with ꜥnḫ set under the cobra, and honorific transposition, with Ptḥ written first. Both are recorded as scoped swaps on the walk over one tree. All signs face right, towards the start of the line (Gardiner 1957, §16, p. 25).",
+   "note.ja": "石そのもの（『エジプト誌』図版 52 の原寸の版画にある第6・12・14行の三つのカルトゥーシュと、二枚の写真）と照らすと、本書の図とは配置が二か所で違う。第一に、ꜥnḫ ḏt は一つの方形である。コブラ I10 が上を覆い、その頭の下に ꜥnḫ、尾の下に t と土地の記号が収まる。本書の図は ꜥnḫ を独立させ、I10・t・土地を三段に積む。第二に、名の二本の葦は s と同じ間隔で立つ縦長の記号であり、組になっていない。ḏt の土地の記号は粒のない N17 である。層 A は石の配置をとり、本書の配置は比べるために残す。石の配置では、配置の歩きと読みの食い違いが二つある。ꜥnḫ をコブラの下に置く書記上の転置と、Ptḥ を前に出す敬意の転置である。どちらも、木は一つのまま、歩きの上の区切られた入れ替えとして記す。記号はすべて右、つまり行の始まりを向く（Gardiner 1957, §16, p. 25）。2026年12月5日の再確認（項目12）：第12行には鍬がなく、第14行には V4 がない。綴りは第6行にしたがう。鍬は立てた形の U6 であり、U7 から改めた（層 B は変わらない）。ḏt の土地の記号は版画と TLA では N17 である。RSO は尾の下の二つを Z13 の上の X1 と読み、この食い違いは OPEN とする。石の証拠で N16 を示すものはない。",
+   "note.en": "Set against the stone itself (the three long cartouches in lines 6, 12 and 14 of the life-size engraving in the Description de l'Égypte, pl. 52, and two photographs), the book's figure differs in layout at two points. First, ꜥnḫ ḏt is one quadrat: the cobra I10 runs across the top, with ꜥnḫ under its head and t over the land sign under its tail. The book's figure sets ꜥnḫ apart and stacks I10, t and land three high. Second, the two reeds of the name are tall signs spaced like s, not a pair. The land sign in ḏt is the plain N17, without grains. Layer A takes the stone's layout; the book's is kept for comparison. On the stone's layout, the walk over the layout and the reading differ at two points: graphic transposition, with ꜥnḫ set under the cobra, and honorific transposition, with Ptḥ written first. Both are recorded as scoped swaps on the walk over one tree. All signs face right, towards the start of the line (Gardiner 1957, §16, p. 25). Rechecked 5 Dec 2026 (item 12): line 12 has no hoe and line 14 no V4; the spelling follows line 6. The hoe is the upright U6, corrected from U7 (layer B unchanged). The land sign in ḏt is N17 in the engraving and in TLA; RSO reads the two signs under the tail as Z13 over X1, and this disagreement stays OPEN. No witness of the stone shows N16.",
    "refs_list": [
     "Gardiner 1957",
     "Allen 2010",
@@ -1646,15 +1646,15 @@
     "𓆓𓐰𓋹𓐱𓐷𓏏𓐰𓇿𓐸",
     "𓊪𓐰𓏏",
     "𓎛",
-    "𓌻",
+    "𓌸",
     "𓇋",
     "𓇋"
    ],
    "cartouche": true,
    "A.book": "[CARTOUCHE [LINE11 [⿱ n1 n2] n3 [⿱ n4 n5] [⿰ n6 n7] n8 n9 [⿳ n10 n11 n12] [⿱ n13 n14] n15 n16 [⿰ n17 n18]]]",
    "A.book.source": "Rahman 2023, pp. 65 and 84 (one 265×49 px figure, after Loy 2000)",
-   "A.basis": "the stone, not the reading order: Description de l'Égypte, Antiquités V, pl. 52 (life size), long cartouche in ll. 6, 12 and 14, all three alike; photographs Todd 2017 (CC0) and Nolde16 2016 (CC BY-SA 4.0) of one long cartouche agree",
-   "B.basis": "reading ptwlmys ꜥnḫ ḏt mry Ptḥ: Gardiner 1957 §57, p. 51; Allen 2010 §4.15, p. 44; the Greek on the same stone, OGIS 90, ll. 3–4, 8, 9; N17 in ḏt: Gardiner 1957, sign list N16–N17, p. 486, and vocabulary, p. 602",
+   "A.basis": "the stone, not the reading order: Description de l'Égypte, Antiquités V, pl. 52 (life size), long cartouche in ll. 6, 12 and 14 (= RSO x+6, x+12, x+14), the ꜥnḫ ḏt quadrat alike in all three; the spelling follows l. 6, the only one with both V4 and the hoe (l. 12 has no hoe, l. 14 no V4: DE pl. 52, RSO TEI v1.1, TLA Birk 2022); hoe upright U6 (DE ll. 6, 14; RSO; TLA); photographs Todd 2017 (CC0) and Nolde16 2016 (CC BY-SA 4.0) show l. 6 (by content)",
+   "B.basis": "reading ptwlmys ꜥnḫ ḏt mry Ptḥ: Gardiner 1957 §57, p. 51; Allen 2010 §4.15, p. 44; the Greek on the same stone, OGIS 90, ll. 3–4, 8, 9; N17 in ḏt: DE pl. 52 (plain strip, ll. 6, 12, 14) and TLA Birk 2022 (N17 in all three); RSO TEI reads the two signs under the tail as Z13 over X1 (OPEN); Gardiner 1957, sign list N16–N17, p. 487, and vocabulary, p. 603",
    "A.status": "SETTLED (BM EA 24; Description pl. 52)",
    "B.status": "SETTLED (Gardiner 1957 §§56–57; Allen 2010 §4.15)",
    "reorder_list": [

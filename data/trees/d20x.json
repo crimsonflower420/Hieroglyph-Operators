@@ -1,7 +1,7 @@
 {
  "d20x-cart": {
   "ja": {
-   "bracket": "[⿴P [Frame 𓍹𓍺] [⿴′ [LP [LP [LP [LP [⿱P 𓊪𓏏] [L′ [V4 𓍯] L⁰]] [L′ [⿱P 𓃭𓐝] L⁰]] [L′ [LP [LP [M17 𓇋] [L′ [M17 𓇋] L⁰]] [L′ [S29 𓋴] L⁰]] L⁰]] [L′ [LP [LP [LP [I10P 𓆓𓋹𓏏𓇿] [L′ [⿱P 𓊪𓏏] L⁰]] [L′ [V28 𓎛] L⁰]] [L′ [LP [LP [U7 𓌸] [L′ [M17 𓇋] L⁰]] [L′ [M17 𓇋] L⁰]] L⁰]] L⁰]] ⿴⁰]]",
+   "bracket": "[⿴P [Frame 𓍹𓍺] [⿴′ [LP [LP [LP [LP [⿱P 𓊪𓏏] [L′ [V4 𓍯] L⁰]] [L′ [⿱P 𓃭𓐝] L⁰]] [L′ [LP [LP [M17 𓇋] [L′ [M17 𓇋] L⁰]] [L′ [S29 𓋴] L⁰]] L⁰]] [L′ [LP [LP [LP [I10P 𓆓𓋹𓏏𓇿] [L′ [⿱P 𓊪𓏏] L⁰]] [L′ [V28 𓎛] L⁰]] [L′ [LP [LP [U6 𓌸] [L′ [M17 𓇋] L⁰]] [L′ [M17 𓇋] L⁰]] L⁰]] L⁰]] ⿴⁰]]",
    "steps": [
     "方形 2 が行の後ろの部分になる。前に空きの枠が残る。",
     "方形 1 が前に入り、方形 1–2 の行ができる。",
@@ -31,7 +31,7 @@
    "w": 1244.4
   },
   "en": {
-   "bracket": "[⿴P [Frame 𓍹𓍺] [⿴′ [LP [LP [LP [LP [⿱P 𓊪𓏏] [L′ [V4 𓍯] L⁰]] [L′ [⿱P 𓃭𓐝] L⁰]] [L′ [LP [LP [M17 𓇋] [L′ [M17 𓇋] L⁰]] [L′ [S29 𓋴] L⁰]] L⁰]] [L′ [LP [LP [LP [I10P 𓆓𓋹𓏏𓇿] [L′ [⿱P 𓊪𓏏] L⁰]] [L′ [V28 𓎛] L⁰]] [L′ [LP [LP [U7 𓌸] [L′ [M17 𓇋] L⁰]] [L′ [M17 𓇋] L⁰]] L⁰]] L⁰]] ⿴⁰]]",
+   "bracket": "[⿴P [Frame 𓍹𓍺] [⿴′ [LP [LP [LP [LP [⿱P 𓊪𓏏] [L′ [V4 𓍯] L⁰]] [L′ [⿱P 𓃭𓐝] L⁰]] [L′ [LP [LP [M17 𓇋] [L′ [M17 𓇋] L⁰]] [L′ [S29 𓋴] L⁰]] L⁰]] [L′ [LP [LP [LP [I10P 𓆓𓋹𓏏𓇿] [L′ [⿱P 𓊪𓏏] L⁰]] [L′ [V28 𓎛] L⁰]] [L′ [LP [LP [U6 𓌸] [L′ [M17 𓇋] L⁰]] [L′ [M17 𓇋] L⁰]] L⁰]] L⁰]] ⿴⁰]]",
    "steps": [
     "Quadrat 2 becomes the back part of the line; a slot waits in front.",
     "Quadrat 1 fills the front slot: the line now runs from quadrat 1 to 2.",
