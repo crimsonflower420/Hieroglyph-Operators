@@ -15,9 +15,15 @@ BR = json.loads((ROOT / 'data/trees/d20-brackets.json').read_text(encoding='utf8
 REFS = [
  ('Allen 2010', 'Allen, J. P. <i>Middle Egyptian: An Introduction to the Language and Culture of Hieroglyphs</i>. 2nd ed., revised. Cambridge University Press, 2010. Loci: §4.15 (p. 44); §24.10 (p. 365).', ''),
  ('Budge 1913', 'Budge, E. A. W. <i>The Rosetta Stone</i>. London: British Museum, 1913 (“Method of decipherment”).', 'https://archive.org/details/rosettastone00budguoft'),
+ ('Budge 1904', 'Budge, E. A. W. <i>The Decrees of Memphis and Canopus</i>, vol. I: <i>The Rosetta Stone</i>. London: Kegan Paul, 1904. Loci: hieroglyphic text with translation, pp. 190, 210–211 (§38; n. “Line 6 … begins here”), 213, 221 (§49; n. “Line 12 of the Rosetta Stone begins here”), 226. Public domain; scan University of Toronto.', 'https://archive.org/details/decreesofmemphis01budg'),
+ ('Champollion 1822', 'Champollion, J.-F. <i>Lettre à M. Dacier relative à l’alphabet des hiéroglyphes phonétiques</i>. Paris: Firmin Didot, 1822, pl. I no. 2 (the Rosetta cartouche). The scan photographs the folded plate only in part.', 'https://archive.org/details/bub_gb_h7H_eE4Gl58C'),
+ ('RSO 2017', 'Werning, D. A., E.-S. Lincke, T. Georgakopoulos et al. (eds). <i>The Rosetta Stone</i>, TEI/EpiDoc v1.1 (hieroglyphic text x+1 to x+14 with layout markup). Berlin: Humboldt-Universität, 2017. CC BY-SA 4.0. Loci: lines x+6, x+7, x+12, x+14 (cartouches).', 'https://osf.io/download/uepv6/'),
+ ('TLA Birk 2022', 'Thesaurus Linguae Aegyptiae, Rosettana, hieroglyphic text FNXUNEJ2OBGDPM6HCHZJC2672Q (R. Birk, text 2022; J. Treptow, hieroglyphs), corpus edition 21; sentences 14, 26 and 33 (the three long cartouches). TLA notes that the hieroglyphs are not arranged in quadrats as on the original. Only sign identities are used here.', 'https://thesaurus-linguae-aegyptiae.de/text/FNXUNEJ2OBGDPM6HCHZJC2672Q'),
+ ('Sethe Urk. II', 'Sethe, K. <i>Hieroglyphische Urkunden der griechisch-römischen Zeit</i> (Urk. II), Heft 3, Leipzig 1916, pp. 166–198 (Memphis decree). Not found open; the archive.org item of Urk. II holds Heft 2 (to p. II 158).', 'https://archive.org/details/hieroglyphische-urkunden-der-griechisch-romischen-zeit.-ii'),
+ ('Unikemet 17.0', 'The Unicode Consortium. Unikemet.txt, Unicode 17.0 (kEH_Desc for U+133F8 Z013, U+131FE N016, U+131FF N017, U+13338 U006, U+1333B U007).', 'https://www.unicode.org/Public/17.0.0/ucd/Unikemet.txt'),
  ('Davidson 1967', 'Davidson, D. “The logical form of action sentences.” In N. Rescher (ed.), <i>The Logic of Decision and Action</i>, 81–95. Pittsburgh: University of Pittsburgh Press, 1967.', ''),
  ('DE V pl. 52', '<i>Description de l’Égypte</i>, Antiquités, vol. V, pl. 52: “Pierre trouvée à Rosette (partie supérieure, en écriture hiéroglyphique)”, life size (“grandeur naturelle”). Paris: Imprimerie impériale (NYPL dates the print 1809). NYPL Digital Collections b14212718-1268220; public domain, via Wikimedia Commons.', 'https://commons.wikimedia.org/wiki/File:Papyrus,_hi%C3%A9roglyphes,_inscriptions_et_m%C3%A9dailles._Pierre_trouv%C3%A9e_%C3%A0_Rosette,_(partie_sup%C3%A9rieure,_en_%C3%A9criture_hi%C3%A9roglyphique)_(NYPL_b14212718-1268220).tiff'),
- ('Gardiner 1957', 'Gardiner, A. H. <i>Egyptian Grammar</i>. 3rd ed., revised. Oxford: Griffith Institute, 1957. Loci: §16 (p. 25); §§56–57 (p. 51); §379, 2 (p. 295); sign list N16–N17 (p. 486); vocabulary, ḏt (p. 602).', ''),
+ ('Gardiner 1957', 'Gardiner, A. H. <i>Egyptian Grammar</i>. 3rd ed., revised. Oxford: Griffith Institute, 1957. Loci: §16 (p. 25); §§56–57 (p. 51); §379, 2 (p. 295); sign list N16–N17 (p. 487); U6–U7 (p. 516); vocabulary, ḏt (p. 603).', ''),
  ('Heim & Kratzer 1998', 'Heim, I., and A. Kratzer. <i>Semantics in Generative Grammar</i>. Oxford: Blackwell, 1998. Functional Application: ch. 3, p. 44; Predicate Modification: ch. 4, p. 65; Predicate Abstraction: ch. 5, p. 114.', ''),
  ('Kratzer 1996', 'Kratzer, A. “Severing the external argument from its verb.” In J. Rooryck and L. Zaring (eds.), <i>Phrase Structure and the Lexicon</i>, 109–137. Dordrecht: Kluwer, 1996 (Voice, Event Identification, and the Holder role for states).', ''),
  ('Larson 1988', 'Larson, R. K. “On the double object construction.” <i>Linguistic Inquiry</i> 19 (1988): 335–391 (VP shells).', ''),
@@ -59,6 +65,63 @@ def plate(bi, src, alt, cap_ja, cap_en, cls='plate'):
 
 def F(s): return f'<div class="formula">{s}</div>'
 
+STONE = json.loads((ROOT / 'data/d20-stone.json').read_text(encoding='utf8'))
+
+def editions(bi):
+    """§8 (backlog #12, 5 Dec 2026): the cartouche against further editions, encodings and photographs."""
+    yn = lambda v: bi('あり', 'yes') if v else bi('なし', 'no')
+    hoe = lambda h: h if h else bi('なし', 'none')
+    def slot(x): return ' / '.join(x)
+    rows = ''.join(
+        f'<tr><td>{r["line"]}</td><td>{yn(r["rso"]["V4_present"])}</td><td>{hoe(r["rso"]["hoe"])}</td><td translate="no">{slot(r["rso"]["land_slot"])}</td>'
+        f'<td>{yn(r["tla"]["V4_present"])}</td><td>{hoe(r["tla"]["hoe"])}</td><td translate="no">{slot(r["tla"]["land_slot"])}</td></tr>'
+        for r in STONE['long_cartouches'])
+    W = [  # witness, kind, direction, under the tail, label
+     (bi('『エジプト誌』図版 52', 'Description de l’Égypte, pl. 52'), bi('原寸の版画（模写）', 'life-size engraving (facsimile)'),
+      bi('右から左（三つとも）', 'right to left (all three)'), bi('半円の X1 の下に粒のない長い帯：N17（三つとも）', 'dome-shaped X1 over a long strip without grains: N17 (all three)'), bi('観察（このサイト）', 'observation (this site)')),
+     (bi('写真二枚（Todd 2017、Nolde16 2016）', 'two photographs (Todd 2017, Nolde16 2016)'), bi('石の写真', 'photographs of the stone'),
+      bi('ライオンとコブラは右向き', 'lion and cobra face right'), bi('丸い小さな記号の下に平らな帯。粒は見えないが、石の肌理のため写真だけでは粒がないとは言えない', 'a flat strip under a small rounded sign; no grains visible, but the grain of the stone means the photographs alone cannot rule grains out'), bi('観察（このサイト）', 'observation (this site)')),
+     ('RSO TEI v1.1', bi('符号化された刊本（CC BY-SA 4.0）', 'encoded edition (CC BY-SA 4.0)'),
+      bi('右から左（行に horizontal-rtl と記す）', 'right to left (lines marked horizontal-rtl)'), bi('Z13（Unikemet の説明は「幾何学的な円」）の上に X1。第6行の上の記号は「不確か」とされる。土地の記号はない', 'Z13 (Unikemet: “a geometrical circle”) over X1; the upper sign in line 6 is marked unclear. No land sign'), bi('出典', 'source')),
+     ('TLA (Birk 2022)', bi('符号化された刊本。配置は原石どおりではないと明記', 'encoded edition; states that its layout is not the original’s'),
+      bi('記さない', 'not recorded'), bi('X1 と N17（三つとも）', 'X1 and N17 (all three)'), bi('出典', 'source')),
+     ('Budge 1904', bi('活字の刊本（模写ではない）', 'typeset edition (not a facsimile)'),
+      bi('左から右に組む', 'set left to right'), bi('粒のある N16（p. 211 第6行、p. 226 第14行）。p. 221（第12行）は走査で粒が見えない', 'N16 with grains (p. 211, line 6; p. 226, line 14); on p. 221 (line 12) no grains show in the scan'), bi('観察（このサイト）', 'observation (this site)')),
+     ('Champollion 1822', bi('石版の図版 I', 'lithographed plate I'), '—', bi('走査は折り込み図版の一部だけで、第2番が写っていない', 'the scan catches only part of the folded plate; no. 2 is not in it'), bi('使えない', 'not usable')),
+     ('Sethe, Urk. II', bi('手書きの刊本', 'autographed edition'), '—', bi('第3分冊（pp. 166–198）は見つからない。archive.org の Urk. II は第2分冊（II 158 まで）', 'Heft 3 (pp. 166–198) not found; the archive.org Urk. II is Heft 2 (to II 158)'), bi('届かない', 'not reached')),
+     ('Quirke &amp; Andrews 1988', bi('模写（著作権あり）', 'facsimile drawing (in copyright)'), '—', bi('見ていない', 'not seen'), bi('届かない', 'not reached')),
+    ]
+    wit = ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>' for a, b, c, d, e in W)
+    return f'''<h2 id="editions">{bi("8. 刊本・符号化・写真と照らす（2026年12月5日）", "8. Against further editions, encodings and photographs (5 December 2026)")}</h2>
+<p>{bi(
+ "§2 の版画と写真に加えて、手に入る刊本と符号化をすべて当たった。問いは二つである。行の向きと、ḏt の土地の記号が粒のある N16 か粒のない N17 かである。符号化された二つの刊本（RSO と TLA）はスクリプトで読み、像は目で見て、何が見えるかを頁・図版・行とともに記録した <span class=\"cite\">(data/d20-stone.json; tools/d20_stone.py)</span>。",
+ "Beyond the engraving and photographs of §2, every edition and encoding that could be reached was checked. There are two questions: the direction of the line, and whether the land sign in ḏt is N16 (with grains) or N17 (without). The two encoded editions (RSO and TLA) were read by script; the images were looked at by eye, and what each shows is recorded with its page, plate and line <span class=\"cite\">(data/d20-stone.json; tools/d20_stone.py)</span>.")}</p>
+<table class="cmp">
+<tr><th>{bi("証拠", "Witness")}</th><th>{bi("種類", "Kind")}</th><th>{bi("向き", "Direction")}</th><th>{bi("尾の下の二つの記号", "The two signs under the tail")}</th><th>{bi("ラベル", "Label")}</th></tr>
+{wit}
+</table>
+<p>{bi(
+ "長い三つのカルトゥーシュを符号化どうしで並べると次のとおりである（記号の順は各刊本のもの。RSO の行番号 x+6 などは版画の第6行などにあたる）。",
+ "The three long cartouches, side by side in the two encodings (sign order as in each edition; RSO's line numbers x+6 etc. are lines 6 etc. of the engraving):")}</p>
+<table class="cmp">
+<tr><th rowspan="2">{bi("行", "Line")}</th><th colspan="3">RSO TEI v1.1</th><th colspan="3">TLA (Birk 2022)</th></tr>
+<tr><th>V4</th><th>{bi("鍬", "hoe")}</th><th>{bi("尾の下", "under the tail")}</th><th>V4</th><th>{bi("鍬", "hoe")}</th><th>{bi("尾の下", "under the tail")}</th></tr>
+{rows}
+</table>
+<ul class="keys">
+<li>{bi("<b>向き</b>：右から左である。版画の三つ、写真二枚、RSO が一致する <span class=\"cite\">(DE V pl. 52; Todd 2017; Nolde16 2016; RSO 2017)</span>。Budge の活字だけが左から右に組む <span class=\"cite\">(Budge 1904, pp. 211, 221, 226)</span>。", "<b>Direction</b>: right to left. The three engraved cartouches, both photographs and RSO agree <span class=\"cite\">(DE V pl. 52; Todd 2017; Nolde16 2016; RSO 2017)</span>. Only Budge's type is set left to right <span class=\"cite\">(Budge 1904, pp. 211, 221, 226)</span>.")}</li>
+<li>{bi("<b>N16 か N17 か</b>：石の証拠で N16 を示すものはない。版画は三つとも粒のない帯を描き、TLA は三つとも N17 とする <span class=\"cite\">(DE V pl. 52; TLA Birk 2022)</span>。写真には粒が見えないが、写真だけでは決められない。N16 を刷るのは Budge の活字だけであり、Budge は石にない V4 や鍬まで同じ形で補うので、石の証拠にはならない <span class=\"cite\">(Budge 1904, pp. 211, 221, 226)</span>。層 A は N17 のままとする。", "<b>N16 or N17</b>: no witness of the stone shows N16. The engraving draws a strip without grains in all three, and TLA has N17 in all three <span class=\"cite\">(DE V pl. 52; TLA Birk 2022)</span>. The photographs show no grains but cannot decide on their own. Only Budge's type prints N16, and Budge also supplies the V4 and the hoe where the stone lacks them, always in the same form, so his text is no evidence for the stone <span class=\"cite\">(Budge 1904, pp. 211, 221, 226)</span>. Layer A keeps N17.")}</li>
+<li>{bi("<b>OPEN</b>：RSO は尾の下の二つを Z13（円）の上の X1 と読む。位置ごとに比べると、TLA の X1 が RSO の Z13 に、TLA の N17 が RSO の X1 にあたる。二つの刊本は、記号が二つ縦に重なる点では一致し、それが何かで食い違う。版画の形（上は半円、下は長い帯）は TLA の読みに合うが、これは模写一つの証言である。", "<b>OPEN</b>: RSO reads the two signs under the tail as X1 under Z13 (a circle). Slot by slot, TLA's X1 is RSO's Z13 and TLA's N17 is RSO's X1. The two editions agree that two signs are stacked there and disagree on what they are. The engraving's shapes (a dome above, a long strip below) fit TLA's reading, but that is the testimony of one facsimile.")}</li>
+<li>{bi("<b>綴りの違い</b>：第12行には鍬（mr）がなく、第14行には V4（wꜣ）がない。版画・RSO・TLA が一致する。§2 の「三つとも同じ」は方形の組み方についてだけ正しく、綴りについては正しくなかった。層 A は両方をそなえる第6行にしたがう。", "<b>Spelling differences</b>: line 12 has no hoe (mr), and line 14 has no V4 (wꜣ). The engraving, RSO and TLA agree. The earlier statement that all three are alike holds for the grouping only, not for the spelling. Layer A follows line 6, which has both.")}</li>
+<li>{bi("<b>鍬は U6</b>：版画（第6・14行）でも RSO と TLA でも、鍬は立てた形の U6 である。Gardiner は U7 を U6 の横にした別の形とし、使い方は同じとする <span class=\"cite\">(Gardiner 1957, sign list U6–U7, p. 516)</span>。d20 の n16 を U7 から U6 に改めた。層 B（PHON2 mr）は変わらない。本書の図の鍬も立てた形に見える。", "<b>The hoe is U6</b>: in the engraving (lines 6 and 14), in RSO and in TLA the hoe is the upright U6. Gardiner gives U7 as the horizontal alternative of U6, used the same way <span class=\"cite\">(Gardiner 1957, sign list U6–U7, p. 516)</span>. d20's n16 is corrected from U7 to U6. Layer B (PHON2 mr) is unchanged. The hoe in the book's figure also looks upright.")}</li>
+<li>{bi("<b>カルトゥーシュの数</b>：石には六つある。第6行に長いもの一つと短いもの二つ、第7行に欠けで切れたもの一つ（p・t、V4、ライオンの跡まで）、第12行と第14行に長いもの一つずつである（版画と RSO が一致）。Budge 1913 は「五度」と書く。", "<b>How many cartouches</b>: six on the stone: in line 6 the long one and two short ones; in line 7 one cut off by the break (p/t, V4 and a trace of the lion survive); one long one each in lines 12 and 14 (the engraving and RSO agree). Budge 1913 says 'five times'.")}</li>
+<li>{bi("<b>HYPOTHESIS</b>：本書の図の配置（ꜥnḫ を独立させ、I10・X1・土地を三段に積む）は、石ではなく Budge 1904 の活字の組み方と同じである。本書の図は右から左で鍬が立っている点で Budge と違う。本書が引く Loy 2000 はまだ確かめていない。", "<b>HYPOTHESIS</b>: the book's layout (ꜥnḫ apart, then I10, X1 and land three high) matches the way Budge 1904 sets the group in type, not the stone. The book's figure differs from Budge in running right to left and in its upright hoe. Loy 2000, which the book cites, is still untraced.")}</li>
+<li>{bi("<b>引用の訂正</b>：Gardiner の N16–N17 は p. 487、語彙の ḏt は p. 603 である（これまで p. 486 と p. 602 としていた。PDF の頁の画像で確かめた）。", "<b>Citation fix</b>: Gardiner's N16–N17 is on p. 487 and the vocabulary entry ḏt on p. 603 (previously given as pp. 486 and 602; checked on the page images).")}</li>
+</ul>
+<div class="note"><p>{bi(
+ "<strong>並行関係（グラントの承認待ち）。</strong>HYPOTHESIS。Budge の活字は、六つのカルトゥーシュを一つの決まった形に揃えて刷る。漢字の印刷の字体が、手書きや碑の一つ一つの字形の揺れを一つの形に揃えるのと似ている。石そのものは、同じ称号でも行ごとに記号を落とす。導出を刊本の活字から作ると、この揺れは見えなくなる。統語の主張ではない。",
+ "<strong>Parallel (for Grant to approve).</strong> HYPOTHESIS. Budge's type sets all six cartouches in one fixed form, much as a printed kanji typeface levels the variation of individual hand-written or carved character shapes to one form. The stone itself drops signs from line to line even in the same epithet. A derivation made from a typeset edition cannot see this variation. This is not a syntax claim.")}</p></div>'''
+
 def pages(bi):
     g = {s['id']: s['glyph'] for s in D['signs_list']}
     _, book_q = DV.quadrats(D['A_book_tree'], g)
@@ -96,6 +159,7 @@ def pages(bi):
     final = (fl('∀t [t ⪰ t<sub>0</sub> →') + ' ' + fl(f'∃s [<i>live</i>(s) ∧ <i>Holder</i>(s, {ptol}) ∧ t ⊆ τ(s)]]', 1) + '<br>'
              + fl('∧ ∃e [<i>love</i>(e) ∧') + ' ' + fl(f'<i>Agent</i>(e, {ptah}) ∧ <i>Theme</i>(e, {ptol})]', 1))
 
+    EDITIONS = editions(bi)
     return f'''<div class="study">
 <p class="meta"><a href="rahman#d20">{bi("ラフマン再読", "Rahman re-read")}</a> › d20</p>
 <h1>{bi("d20 プトレマイオスの称号：石で確かめる二つの転置", "d20 Ptolemy's epithet: two transpositions, checked on the stone")}</h1>
@@ -104,8 +168,9 @@ def pages(bi):
  "This page re-reads the Rosetta Stone cartouche ptwlmys ꜥnḫ ḏt mry Ptḥ, 'Ptolemy, living forever, beloved of Ptah', from the stone itself rather than from the book's small figure. The one string of signs holds two kinds of mismatch between written and read order. One tree and two walks state both, without movement.")}</p>
 
 <ul class="keys">
-<li>{bi("<b>配置は本書の図と違う。</b>石では ꜥnḫ ḏt が一つの方形である。コブラ I10 が上を覆い、頭の下に ꜥnḫ、尾の下に t と土地の記号が入る。三つのカルトゥーシュ（第6・12・14行）が同じである。", "<b>The layout differs from the book's figure.</b> On the stone ꜥnḫ ḏt is one quadrat: the cobra I10 runs across the top, with ꜥnḫ under its head and t over the land sign under its tail. All three long cartouches (lines 6, 12, 14) agree.")}</li>
+<li>{bi("<b>配置は本書の図と違う。</b>石では ꜥnḫ ḏt が一つの方形である。コブラ I10 が上を覆い、頭の下に ꜥnḫ、尾の下に t と土地の記号が入る。三つの長いカルトゥーシュ（第6・12・14行）で、この方形は同じである。", "<b>The layout differs from the book's figure.</b> On the stone ꜥnḫ ḏt is one quadrat: the cobra I10 runs across the top, with ꜥnḫ under its head and t over the land sign under its tail. This quadrat is the same in all three long cartouches (lines 6, 12, 14).")}</li>
 <li>{bi("<b>ḏt の土地の記号は N17 である。</b>粒のない平らな帯で、Gardiner の語彙も ḏt をこの形で書く。", "<b>The land sign in ḏt is N17,</b> a plain strip without grains; Gardiner's vocabulary writes ḏt with this form too.")}</li>
+<li>{bi("<b>三つの長いカルトゥーシュは綴りが少し違う。</b>第12行には鍬がなく、第14行には V4 がない。層 A は両方をそなえる第6行にしたがう。鍬は立てた形の U6 である（2026年12月5日に U7 から改めた）。", "<b>The three long cartouches differ slightly in spelling:</b> line 12 has no hoe and line 14 no V4. Layer A follows line 6, which has both. The hoe is the upright U6 (corrected from U7 on 5 December 2026).")}</li>
 <li>{bi("<b>転置は二つある。</b>ꜥnḫ をコブラの下に置く書記上の転置と、Ptḥ を mry より前に書く敬意の転置である。どちらも木を変えず、歩きの上の区切られた入れ替えとして記す。", "<b>There are two transpositions:</b> graphic, with ꜥnḫ set under the cobra, and honorific, with Ptḥ written before mry. Neither changes the tree; each is a scoped swap on the walk.")}</li>
 <li>{bi("<b>読みの順は石が自分で示す。</b>同じ石のギリシア語は Πτολεμαίου αἰωνοβίου, ἠγαπημένου ὑπὸ τοῦ Φθᾶ と、話し言葉の順で書く。", "<b>The stone gives its own reading order:</b> its Greek text has Πτολεμαίου αἰωνοβίου, ἠγαπημένου ὑπὸ τοῦ Φθᾶ, in spoken order.")}</li>
 <li>{bi("<b>記号はすべて右、行の始まりを向く。</b>行は右から左に読む。", "<b>Every sign faces right, towards the start of the line;</b> the line reads right to left.")}</li>
@@ -121,8 +186,8 @@ def pages(bi):
 
 <h2 id="stone">{bi("2. 石が示すもの", "2. What the stone shows")}</h2>
 <p>{bi(
- "大英博物館の記録によれば、ヒエログリフの部分は14行が残る <span class=\"cite\">(BM EA 24)</span>。石の像は三つ使った。『エジプト誌』の原寸の版画（図版 52）と、一つの長いカルトゥーシュを撮った二枚の写真である <span class=\"cite\">(DE V pl. 52; Todd 2017; Nolde16 2016)</span>。版画では、長いカルトゥーシュが第6・12・14行にあり、第6行には名だけの短いものもある。Budge は、カルトゥーシュは一つで「少しずつ変えて五度」くり返されると書く <span class=\"cite\">(Budge 1913)</span>。",
- "The British Museum record gives 14 surviving lines of hieroglyphs <span class=\"cite\">(BM EA 24)</span>. Three images of the stone were used: the life-size engraving of the Description de l'Égypte (pl. 52) and two photographs of one long cartouche <span class=\"cite\">(DE V pl. 52; Todd 2017; Nolde16 2016)</span>. In the engraving the long cartouche stands in lines 6, 12 and 14, and line 6 also has a short one with the name alone. Budge writes that there is one cartouche, 'five times repeated with slight modifications' <span class=\"cite\">(Budge 1913)</span>.")}</p>
+ "大英博物館の記録によれば、ヒエログリフの部分は14行が残る <span class=\"cite\">(BM EA 24)</span>。石の像は三つ使った。『エジプト誌』の原寸の版画（図版 52）と、一つの長いカルトゥーシュを撮った二枚の写真である <span class=\"cite\">(DE V pl. 52; Todd 2017; Nolde16 2016)</span>。版画では、長いカルトゥーシュが第6・12・14行にあり、第6行には名だけの短いものが二つある。第7行には、石の欠けで切れたものが一つある（§8）。Budge は、カルトゥーシュは一つで「少しずつ変えて五度」くり返されると書く <span class=\"cite\">(Budge 1913)</span>。",
+ "The British Museum record gives 14 surviving lines of hieroglyphs <span class=\"cite\">(BM EA 24)</span>. Three images of the stone were used: the life-size engraving of the Description de l'Égypte (pl. 52) and two photographs of one long cartouche <span class=\"cite\">(DE V pl. 52; Todd 2017; Nolde16 2016)</span>. In the engraving the long cartouche stands in lines 6, 12 and 14; line 6 also has two short ones with the name alone, and line 7 has one cut off by the broken edge (§8). Budge writes that there is one cartouche, 'five times repeated with slight modifications' <span class=\"cite\">(Budge 1913)</span>.")}</p>
 {plate(bi, "descr-l6-long.jpg", "Engraving of the long cartouche of Ptolemy V, line 6 of the hieroglyphic text of the Rosetta Stone", "第6行の長いカルトゥーシュ（版画、原寸の図版から切り出し）。右端が行の始まりで、左端に結びの縦線がある。<span class=\"cite\">DE V pl. 52、パブリックドメイン（NYPL）。</span>", "The long cartouche in line 6 (engraving, cropped from the life-size plate). The line starts at the right; the tie bar closes it on the left. <span class=\"cite\">DE V pl. 52, public domain (NYPL).</span>")}
 <div class="plates2">
 {plate(bi, "descr-l6-ankh-djet.jpg", "Detail of the engraving: cobra over ankh, t and a flat land sign", "ꜥnḫ ḏt の方形（第6行、拡大）。コブラの頭の下に ꜥnḫ、尾の下に t と粒のない土地の記号。<span class=\"cite\">DE V pl. 52。</span>", "The ꜥnḫ ḏt quadrat (line 6, enlarged): ꜥnḫ under the cobra's head, t and a grainless land sign under its tail. <span class=\"cite\">DE V pl. 52.</span>", '')}
@@ -140,14 +205,14 @@ def pages(bi):
 <tr><th></th><th>{bi("本書の図", "Book's figure")}</th><th>{bi("石（版画三か所・写真二枚）", "Stone (engraving ×3, photographs ×2)")}</th></tr>
 <tr><td>{bi("向き", "Direction")}</td><td>{bi("右から左、記号は右向き", "right to left, signs face right")}</td><td>{bi("同じ。結びの縦線は左端", "the same; tie bar at the left end")}</td></tr>
 <tr><td>ꜥnḫ ḏt</td><td>{bi("ꜥnḫ が独立し、I10・t・土地を三段に積む（⿳）", "ꜥnḫ alone, then I10, t and land stacked three high (⿳)")}</td><td>{bi("一つの方形：I10 が上、その下に ꜥnḫ と（t の下に土地）が並ぶ", "one quadrat: I10 on top, below it ꜥnḫ beside (t over land)")}</td></tr>
-<tr><td>{bi("ḏt の土地の記号", "Land sign in ḏt")}</td><td>{bi("図からは N16 と N17 を区別できない", "N16 and N17 cannot be told apart in the figure")}</td><td>{bi("粒のない平らな帯：N17", "a plain strip without grains: N17")}</td></tr>
+<tr><td>{bi("ḏt の土地の記号", "Land sign in ḏt")}</td><td>{bi("図からは N16 と N17 を区別できない", "N16 and N17 cannot be told apart in the figure")}</td><td>{bi("粒のない平らな帯：N17（RSO は別に読む。§8）", "a plain strip without grains: N17 (RSO reads it otherwise; §8)")}</td></tr>
 <tr><td>{bi("名の i i と s", "i i and s of the name")}</td><td>{bi("二本の葦を組にする（⿰）", "the two reeds paired (⿰)")}</td><td>{bi("三つの縦長の記号が同じ間隔で立つ", "three tall signs at even spacing")}</td></tr>
 <tr><td>mry {bi("の i i", "i i")}</td><td>{bi("組にする（⿰）", "paired (⿰)")}</td><td>{bi("二つの縦長の記号", "two tall signs")}</td></tr>
 <tr><td>{bi("名だけの短いカルトゥーシュ", "Short cartouche (name only)")}</td><td>{bi("p. 84 の別の図は左から右、ライオンは左向き", "the separate p. 84 figure runs left to right, lion facing left")}</td><td>{bi("第6行では右から左、ライオンは右向き。本書の図は左右を反転した描き直しである", "in line 6 it runs right to left, lion facing right; the book's figure is a mirrored redrawing")}</td></tr>
 </table>
 <p>{bi(
- "N17 について。Gardiner は N17 を N16（粒のある平らな土地）の別の形とし、N16 は「土地」の限定符として ḏt「所領」に、そこから ḏt「永遠」にも使われると書く <span class=\"cite\">(Gardiner 1957, sign list N16–N17, p. 486)</span>。その語彙は ḏt「永遠」を N17 で書く <span class=\"cite\">(Gardiner 1957, vocabulary, p. 602)</span>。石の形は、この語の標準の綴りと合っている。",
- "On N17: Gardiner treats N17 as an alternative form of N16 (flat land with grains), and says N16 is the land determinative in ḏt 'estate', whence also in ḏt 'eternity' <span class=\"cite\">(Gardiner 1957, sign list N16–N17, p. 486)</span>. His vocabulary writes ḏt 'eternity' with N17 <span class=\"cite\">(Gardiner 1957, vocabulary, p. 602)</span>. The stone's form matches the standard spelling of the word.")}</p>
+ "N17 について。Gardiner は N17 を N16（粒のある平らな土地）の別の形とし、N16 は「土地」の限定符として ḏt「所領」に、そこから ḏt「永遠」にも使われると書く <span class=\"cite\">(Gardiner 1957, sign list N16–N17, p. 487)</span>。その語彙は ḏt「永遠」を N17 で書く <span class=\"cite\">(Gardiner 1957, vocabulary, p. 603)</span>。石の形は、この語の標準の綴りと合っている。",
+ "On N17: Gardiner treats N17 as an alternative form of N16 (flat land with grains), and says N16 is the land determinative in ḏt 'estate', whence also in ḏt 'eternity' <span class=\"cite\">(Gardiner 1957, sign list N16–N17, p. 487)</span>. His vocabulary writes ḏt 'eternity' with N17 <span class=\"cite\">(Gardiner 1957, vocabulary, p. 603)</span>. The stone's form matches the standard spelling of the word.")}</p>
 
 <h2 id="layerA">{bi("3. 層 A：配置の木", "3. Layer A: the layout tree")}</h2>
 <p>{bi(
@@ -236,10 +301,13 @@ def pages(bi):
 <li>{bi("方法：二次資料の小さな図は層 A を変えうる。図から作った導出は、できるかぎり物そのものと照らす。", "Method: a small figure in a secondary source can change layer A. Derivations made from figures are checked against the object wherever possible.")}</li>
 </ul>
 
-<h2 id="open">{bi("8. 未決の点", "8. Open points")}</h2>
+{EDITIONS}
+
+<h2 id="open">{bi("9. 未決の点", "9. Open points")}</h2>
 <div class="flag"><ul>
-<li>{bi("<b>OPEN</b>：Quirke &amp; Andrews 1988 の模写と大英博物館の高解像度の写真はまだ見ていない（博物館のサイトはこの環境から読めなかった）。N17 と方形の組み方は版画三か所と写真二枚で一致しているが、写真がどの行かは特定していない。", "<b>OPEN</b>: the Quirke &amp; Andrews 1988 facsimile and the British Museum's high-resolution photographs have not been seen (the museum's site could not be read from here). N17 and the grouping agree across three engraved cartouches and two photographs, but which line the photographs show has not been identified.")}</li>
-<li>{bi("<b>OPEN</b>：Budge のいう五度のうち、版画で見たのは長い形三つと短い形一つである。残りは確かめていない。", "<b>OPEN</b>: of Budge's five occurrences, three long and one short were checked in the engraving; the rest were not.")}</li>
+<li>{bi("<b>OPEN</b>：尾の下の二つの記号。版画と TLA は X1 の上下に N17 を置くが、RSO は Z13 の上の X1 と読む。Quirke &amp; Andrews 1988 の模写か大英博物館の高解像度の写真で決めたい（博物館のサイトはこの環境から読めない）。", "<b>OPEN</b>: the two signs under the tail. The engraving and TLA have X1 over N17; RSO reads Z13 over X1. The Quirke &amp; Andrews 1988 facsimile or a British Museum high-resolution photograph should decide (the museum's site cannot be read from here).")}</li>
+<li>{bi("<b>HYPOTHESIS</b>：二枚の写真は第6行のカルトゥーシュである。根拠は中身で、V4 と鍬の両方をもつ長いカルトゥーシュは第6行だけである。", "<b>HYPOTHESIS</b>: both photographs show the cartouche of line 6. The basis is content: line 6 is the only long cartouche with both V4 and the hoe.")}</li>
+<li>{bi("<b>OPEN</b>：Sethe, Urk. II 第3分冊（pp. 166–198）は見つからなかった。", "<b>OPEN</b>: Sethe, Urk. II Heft 3 (pp. 166–198) was not found.")}</li>
 <li>{bi("<b>OPEN</b>：本書の図の出どころ（Loy 2000）は確かめていない。", "<b>OPEN</b>: the source of the book's figure (Loy 2000) has not been traced.")}</li>
 </ul></div>
 

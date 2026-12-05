@@ -48,7 +48,7 @@ SIGN = {  # code: (code point, sound, picture EN, picture JA, short EN, short JA
  'I10': (0x13193, 'ḏ', 'cobra', 'コブラ', 'cobra', 'コブラ'),
  'N17': (0x131FF, 'land', 'strip of land', '細長い土地', 'land', '土地'),
  'V28': (0x1339B, 'ḥ', 'twisted wick', 'よった灯心', 'wick', '灯心'),
- 'U7': (0x13338, 'mr', 'hoe', '鍬', 'hoe', '鍬'),
+ 'U6': (0x13338, 'mr', 'hoe', '鍬', 'hoe', '鍬'),
 }
 def gloss(code, lang, short=False):
     cp, snd, pe, pj, se, sj = SIGN[code]
@@ -176,7 +176,7 @@ def q7(b):
 def quad_names(lang):
     if lang == 'ja': return ['p/t', 'wꜣ', 'l/m', 'i', 'i', 's', 'ꜥnḫ ḏt', 'p/t', 'ḥ', 'mr', 'i', 'i']
     return ['p/t', 'wꜣ', 'l/m', 'i', 'i', 's', 'ꜥnḫ ḏt', 'p/t', 'ḥ', 'mr', 'i', 'i']
-LINE_CODES = [('Q3', 'X1'), 'V4', ('E23', 'Aa15'), 'M17', 'M17', 'S29', 'Q7', ('Q3', 'X1'), 'V28', 'U7', 'M17', 'M17']
+LINE_CODES = [('Q3', 'X1'), 'V4', ('E23', 'Aa15'), 'M17', 'M17', 'S29', 'Q7', ('Q3', 'X1'), 'V28', 'U6', 'M17', 'M17']
 LEAF_IDS = ['n1', 'n3', 'n4', 'n6', 'n7', 'n8', 'n9', 'n13', 'n15', 'n16', 'n17', 'n18']
 def quad_group(k):
     c = LINE_CODES[k]

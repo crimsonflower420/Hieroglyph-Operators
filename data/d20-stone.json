@@ -1,0 +1,225 @@
+{
+ "item": "backlog #12 d20 against the stone",
+ "date": "2026-12-05",
+ "sources_programmatic": {
+  "RSO": "RSO TEI/EpiDoc v1.1, ed. D. A. Werning, E.-S. Lincke, T. Georgakopoulos et al., HU Berlin 2017; CC BY-SA 4.0; https://osf.io/download/uepv6/",
+  "TLA": "TLA text FNXUNEJ2OBGDPM6HCHZJC2672Q (R. Birk, text 2022; J. Treptow, hieroglyphs); corpus edition 21; TLA notes that the hieroglyphs are not arranged as on the original. Features only."
+ },
+ "long_cartouches": [
+  {
+   "line": "x+6",
+   "rso_tei": "(cartouche (vert Q3 X1)V4 (vert E23 Aa15)M17 M17 S29 (insert_bottom_left I10 (hori S34 (vert ?Z13 X1)))(vert Q3 X1)V28 U6 M17 M17)",
+   "rso": {
+    "V4_present": true,
+    "hoe": "U6",
+    "land_slot": [
+     "Z13",
+     "X1"
+    ],
+    "N16_present": false,
+    "n_signs": 18
+   },
+   "tla_sentence": 14,
+   "tla_sentence_id": "ICADMfiDZ3GQW0QzugeYAuobq9I",
+   "tla": {
+    "V4_present": true,
+    "hoe": "U6",
+    "land_slot": [
+     "X1",
+     "N17"
+    ],
+    "N16_present": false,
+    "n_signs": 18
+   },
+   "agree": {
+    "V4_present": true,
+    "hoe": true
+   }
+  },
+  {
+   "line": "x+12",
+   "rso_tei": "(cartouche [gap] #V4 (vert E23 Aa15)M17 M17 S29 (insert_bottom_left I10 (hori S34 (vert Z13 X1)))(vert Q3 X1)V28 M17 M17)",
+   "rso": {
+    "V4_present": true,
+    "hoe": null,
+    "land_slot": [
+     "Z13",
+     "X1"
+    ],
+    "N16_present": false,
+    "n_signs": 15
+   },
+   "tla_sentence": 26,
+   "tla_sentence_id": "ICADU4sjeaqMdk1wj8QnTFNvhGA",
+   "tla": {
+    "V4_present": true,
+    "hoe": null,
+    "land_slot": [
+     "X1",
+     "N17"
+    ],
+    "N16_present": false,
+    "n_signs": 15
+   },
+   "agree": {
+    "V4_present": true,
+    "hoe": true
+   }
+  },
+  {
+   "line": "x+14",
+   "rso_tei": "(cartouche (vert Q3 X1)(vert E23 Aa15)M17 M17 S29 (insert_bottom_left I10 (hori S34 (vert Z13 X1)))(vert Q3 X1)V28 U6 M17 M17)",
+   "rso": {
+    "V4_present": false,
+    "hoe": "U6",
+    "land_slot": [
+     "Z13",
+     "X1"
+    ],
+    "N16_present": false,
+    "n_signs": 17
+   },
+   "tla_sentence": 33,
+   "tla_sentence_id": "ICADU9brm7GUCEe5qtKqJiij1UM",
+   "tla": {
+    "V4_present": false,
+    "hoe": "U6",
+    "land_slot": [
+     "X1",
+     "N17"
+    ],
+    "N16_present": false,
+    "n_signs": 17
+   },
+   "agree": {
+    "V4_present": true,
+    "hoe": true
+   }
+  }
+ ],
+ "other_cartouches_rso": [
+  {
+   "line": "x+6",
+   "rso_tei": "(cartouche (vert Q3 X1)V4 (vert E23 Aa15)M17 M17 S29)",
+   "kind": "short (name only)"
+  },
+  {
+   "line": "x+6",
+   "rso_tei": "(cartouche (vert Q3 X1)V4 (vert E23 Aa15)M17 M17 S29)",
+   "kind": "short (name only)"
+  },
+  {
+   "line": "x+7",
+   "rso_tei": "(cartouche (vert Q3 X1)V4 [gap] #Aa15 [gap])",
+   "kind": "damaged after Aa15; length unknown"
+  }
+ ],
+ "image_sources": [
+  {
+   "id": "DE",
+   "kind": "engraved facsimile, life size",
+   "label": "source (observation, this site)",
+   "cite": "Description de l'Égypte, Antiquités V, pl. 52 (NYPL b14212718-1268220), crops already on the page (site/img/d20/descr-*.jpg)",
+   "url": "https://commons.wikimedia.org/wiki/File:Papyrus,_hi%C3%A9roglyphes,_inscriptions_et_m%C3%A9dailles._Pierre_trouv%C3%A9e_%C3%A0_Rosette,_(partie_sup%C3%A9rieure,_en_%C3%A9criture_hi%C3%A9roglyphique)_(NYPL_b14212718-1268220).tiff",
+   "direction": "right to left in all three: tie bar at the left end, lion E23 and cobra I10 face right",
+   "land": "all three: a dome-shaped sign (X1) over a long plain strip; no grains drawn under the strip -> N17",
+   "cartouches": "six in all, as in RSO: x+6 the long one and two short ones (name only); x+7 one cut by the broken left edge after p/t, V4 and a trace of the lion; x+12 long; x+14 long. Budge 1913 speaks of one cartouche \"five times repeated with slight modifications\".",
+   "per_line": {
+    "x+6": "V4 present; hoe upright (U6); full spelling",
+    "x+12": "right end at the broken edge; no hoe between V28 and the two final reeds",
+    "x+14": "no V4 between p/t and l/m; hoe upright (U6)"
+   }
+  },
+  {
+   "id": "TODD",
+   "kind": "photograph 5184×3456 (CC0)",
+   "label": "source (observation, this site)",
+   "cite": "G. Todd 2017, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Egyptian_Hieroglyphics_with_Royal_Cartouche_from_Rosetta_Stone_(35483685014).jpg",
+   "which_line": "x+6 (HYPOTHESIS from content: the photographed cartouche has V4 and the hoe; of the three long cartouches only x+6 has both in DE, RSO and TLA)",
+   "direction": "lion and cobra face right",
+   "land": "a flat strip under a small rounded sign; no grains visible, but the strip is about 120 px wide and the stone surface is grainy at this scale: grains cannot be excluded from the photograph alone"
+  },
+  {
+   "id": "NOLDE",
+   "kind": "photograph 4000×2664 (CC BY-SA 4.0)",
+   "label": "source (observation, this site)",
+   "cite": "Nolde16 2016, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Cartouche_2.jpg",
+   "which_line": "x+6, the same cartouche as TODD (same damage pattern and neighbours)",
+   "direction": "lion and cobra face right",
+   "land": "as TODD: flat strip, small rounded sign above it, no grains visible; not decisive on its own"
+  },
+  {
+   "id": "BUDGE1904",
+   "kind": "typeset edition (hieroglyphic type), not a facsimile",
+   "label": "source (observation, this site)",
+   "cite": "Budge 1904, The Decrees of Memphis and Canopus I (The Rosetta Stone), archive.org decreesofmemphis01budg",
+   "url": "https://archive.org/details/decreesofmemphis01budg",
+   "direction": "typeset left to right (cartouche opens on the left; lion faces left)",
+   "land": "the land sign is typeset with three grains (N16) on p. 190 (§8, restored part), p. 211 (§38, stone line 6) and p. 226 (stone line 14); on p. 221 (§49, stone line 12) the grains are not visible in the scan",
+   "per_page": {
+    "p. 190 (pdf 212)": "restored part (not on the stone): ꜥnḫ before the cobra; I10 / X1 / land three high; hoe U7 (horizontal); no final reeds",
+    "p. 211 (pdf 233), §38, stone line 6 (n. \"Line 6 ... begins here\" on p. 210)": "ꜥnḫ before the cobra; I10 / X1 / N16 three high; V4 present; hoe U7; two final reeds",
+    "p. 213 (pdf 235), §41": "ends with the hoe U7; no final reeds",
+    "p. 221 (pdf 243), §49, stone line 12 (n. 1 \"Line 12 of the Rosetta Stone begins here\")": "full spelling with V4 and hoe U7 (the stone has no hoe here)",
+    "p. 226 (pdf 248), stone line 14": "full spelling with V4 (the stone has no V4 here); hoe U7; N16"
+   },
+   "note": "Budge normalises: the same full spelling, layout and N16 recur whether or not the stone has the sign, so this edition cannot decide N16 vs N17 on the stone."
+  },
+  {
+   "id": "CHAMPOLLION",
+   "kind": "lithographed plate",
+   "label": "not usable",
+   "cite": "Champollion 1822, Lettre à M. Dacier, pl. I no. 2 (the Rosetta cartouche, per p. 6 n. 1 of the letter)",
+   "url": "https://archive.org/details/bub_gb_h7H_eE4Gl58C",
+   "note": "the Google scan photographs the folded plate only in part; no. 2 is not in the captured area. The text says it gives the (name) cartouche; not checked."
+  },
+  {
+   "id": "SETHE",
+   "kind": "autographed edition",
+   "label": "not reachable",
+   "cite": "Sethe, Urk. II, Heft 3 (1916), pp. 166–198",
+   "url": "https://archive.org/details/hieroglyphische-urkunden-der-griechisch-romischen-zeit.-ii",
+   "note": "the archive.org item titled Urk. II holds Heft 2 only (its last page is II 158); Heft 3 was not found open."
+  },
+  {
+   "id": "QA1988",
+   "kind": "facsimile drawing",
+   "label": "not reachable",
+   "cite": "Quirke & Andrews 1988 (BM)",
+   "url": "",
+   "note": "in copyright and not online; the BM collection page refuses the box (HTTP 403)."
+  }
+ ],
+ "gardiner_1957": [
+  {
+   "locus": "sign list N16, p. 487",
+   "finding": "N16 = flat alluvial land with grains of sand beneath it; det. land in ḏt \"estate\", whence also in ḏt \"eternity\". Checked on the page image (pdf p. 523)."
+  },
+  {
+   "locus": "sign list N17, p. 487",
+   "finding": "N17 = alternative form of N16 (no grains); \"Use as last\"; note 1: common at all periods."
+  },
+  {
+   "locus": "vocabulary, p. 603",
+   "finding": "ḏt (N 17) eternity — written with N17 (pdf p. 639, left column)."
+  },
+  {
+   "locus": "sign list U6–U7, p. 516",
+   "finding": "U6 hoe (upright), phon. mr; U7 alternative form of U6 (horizontal), \"Use as last\"."
+  }
+ ],
+ "summary": {
+  "direction": "right to left (DE pl. 52, three cartouches; both photographs; RSO TEI declares the hieroglyphic lines horizontal-rtl). Budge 1904 typesets left to right.",
+  "N16_vs_N17": "No witness of the stone shows or encodes N16: DE pl. 52 draws a plain strip in all three cartouches; TLA encodes N17 in all three; RSO encodes no land sign at all (see below); the photographs show no grains but cannot exclude them. Only Budge 1904, a typeset normalisation, prints N16. Decision for layer A: N17 stays (DE pl. 52; TLA).",
+  "rso_reading": "RSO encodes the two small signs under the tail as Z13 (U+133F8; Unikemet 17.0 kEH_Desc \"A geometrical circle\") over X1, in all three; in x+6 the upper sign is marked <unclear>. Slot by slot this is TLA X1 -> RSO Z13 and TLA N17 -> RSO X1. The two encodings agree that there are two small signs stacked under the tail; they disagree on what the signs are. OPEN.",
+  "spelling_differences": "The three long cartouches are not identical: x+12 has no hoe (mr) and x+14 has no V4 (wꜣ); x+6 has the full spelling. DE, RSO and TLA agree on both omissions. Layer A of d20 follows x+6.",
+  "hoe": "The hoe is upright, U6, in DE (x+6, x+14), RSO and TLA; d20 had U7 (the horizontal form, which Budge 1904 prints). Gardiner p. 516: U7 is an alternative form of U6, same use. Layer A leaf n16 changed U7 -> U6; layer B unchanged.",
+  "book_vs_budge": "HYPOTHESIS: the book's figure (Rahman 2023 pp. 65, 84, after Loy 2000) shares its layout with Budge's 1904 type (ꜥnḫ before the cobra; I10, X1 and land three high), not with the stone. Loy 2000 not traced (OPEN)."
+ },
+ "derivation_change": {
+  "d20 n16": "U7 -> U6 (layer A leaf; A.book shares the leaf list and the book figure is too small to tell U6 from U7)",
+  "citations fixed": "Gardiner 1957 sign list N16–N17 p. 486 -> p. 487; vocabulary ḏt p. 602 -> p. 603"
+ }
+}
