@@ -1,0 +1,630 @@
+{
+ "generated_by": "tools/stacked_dets.py",
+ "standard": "SUBLEXICAL-DERIVATIONS-v1 (notation v1); every tree HYPOTHESIS",
+ "method": "1. A token's determinative run is its final run of signs from DETX (below), number strokes (Z1-Z5A, Z2B) dropped.\n     The first sign of a token is never counted; A1/B1 on pronouns, O1 in pr / pr-nswt and N5 in rꜥ / hrw words are not\n     counted (there the sign is the word, see GUARDS). Identical repeated signs (D54 D54 D54) are repetition, not stacking.\n     DETX = determinatives.DETSET (A1 A40 B1 D19 D54 G37 N25 O49 O1) plus N23 N5 S28 X4 X2 O36 Y1 and the Y1 variant,\n     each with its Gardiner 1957 page below (page images read; pdf page = printed page + 36).\n  2. A word is STACKED when the run has two or more different signs. Each stacked token is then reviewed by hand against\n     the sign-list entries (REVIEW), because a sign that is a determinative in one word is a phonogram or ideogram in\n     another (W24 phon. nw, N26 phon. in Abydos, N25 in a name).\n  3. Layout: each stacked token's sign string is searched in the Nederhof lines of its stela; the determinative signs are\n     placed in the quadrat tree (same quadrat? lowest common operator?). Never guessed: no match -> 'not found'.\n  4. Layer-B height of the three ways of writing the closure of a word with n determinatives (structure only, no\n     function labels): single CLOSE, nested CLOSE(CLOSE(w d1) d2), flat CLOSE(w PAIR(d1 d2)); depth_compare.h rule.",
+ "gardiner": {
+  "A1": {
+   "page": 442,
+   "entry": "Ideo. 'man'; det. man's relationships or occupations; also 'I', 'me' (a pronoun use)"
+  },
+  "A40": {
+   "page": 446,
+   "entry": "Det. god (exx. Ptah, Mont); ideo. or det. 'I' when a god is speaking"
+  },
+  "B1": {
+   "page": 448,
+   "entry": "Det. female, goddess, woman's relationships; as suffix 1st pers. sing. 'my' (fem.) from Dyn. XIX"
+  },
+  "D19": {
+   "page": 452,
+   "entry": "Ideo. or det. nose; det. smell (ex. sn 'smell'), face, joy"
+  },
+  "D54": {
+   "page": 457,
+   "entry": "Ideo. in iw 'come'; det. movement (exx. 'go', 'approach')"
+  },
+  "G37": {
+   "page": 471,
+   "entry": "Det. small, narrow; bad, defective (exx. nds 'small', bin 'bad')"
+  },
+  "N25": {
+   "page": 488,
+   "entry": "Ideo. or det. hill-country, foreign land; det. desert (ex. smt 'desert')"
+  },
+  "O1": {
+   "page": 492,
+   "entry": "Ideo. pr 'house'; det. house, building (exx. 'room'); also in st 'seat'"
+  },
+  "O49": {
+   "page": 498,
+   "entry": "Ideo. niwt 'village'; det. village, town (ex. Wist 'Thebes')"
+  },
+  "Y1": {
+   "page": 533,
+   "entry": "Det. writing and things written; also abstract notions (ex. rḫ 'know')"
+  },
+  "N5": {
+   "page": 485,
+   "entry": "Ideo. or det. in rꜥ 'sun', 'day' and hrw 'day'; det. sun or actions of sun, time generally (exx. wnwt 'hour', ḥꜥw 'period', (n)ḥḥ 'eternity'; sf 'yesterday')"
+  },
+  "N23": {
+   "page": 488,
+   "entry": "Det. land (exx. tꜣ 'land', tꜣš 'boundary'); in Dyn. XVIII N21 tends to replace it"
+  },
+  "N18": {
+   "page": 487,
+   "entry": "Ideo. in jw 'island'; det. desert or foreign country (exx. ꜣḫt 'horizon', Ṯḥnw 'Libya')"
+  },
+  "O36": {
+   "page": 496,
+   "entry": "Ideo. or det. in jnb 'wall'; det. wall (exx. sbty 'surrounding wall', wmt.t 'bulwark')"
+  },
+  "S28": {
+   "page": 507,
+   "entry": "Det. in ḫbs (ḥbs) 'clothe', 'clothing'; det. cloth, notions connected with clothing (exx. 'naked', 'conceal', 'uncover')"
+  },
+  "X2": {
+   "page": 531,
+   "entry": "Det. bread (ex. t 'bread'); the groups of bread and beer signs occur as a generic det. food (ex. prt-ḫrw)"
+  },
+  "X4": {
+   "page": 532,
+   "entry": "Det. bread, food (exx. t 'bread', prt-ḫrw 'invocation offerings')"
+  },
+  "I5": {
+   "page": 475,
+   "entry": "Det. in sḳ (sḳ) 'collect', 'gather together'; ꜣd 'be aggressive' is listed under I3 (p. 475), not I5"
+  },
+  "W24": {
+   "page": 530,
+   "entry": "Phon. nw; phon. det. in kd 'build', 'form' (M.K.); from M.K. accompanies Aa27 in nd 'protect', 'ask'; occasional alternative to W22/W23 as det. pot (p. 531)"
+  },
+  "N26": {
+   "page": 489,
+   "entry": "Ideo. dw 'mountain'; phon. ḏw (ḏwi 'call', ꜣbḏw 'Abydos'): a phonogram in ꜣbḏw, not a determinative"
+  },
+  "Y2": {
+   "page": 533,
+   "entry": "O.K. form of Y1 ('use as last'); Y1: det. writing and things written, abstract notions (exx. mꜣꜥt 'truth', rḫ 'know')"
+  }
+ },
+ "detx": [
+  "A1",
+  "A40",
+  "B1",
+  "D19",
+  "D54",
+  "G37",
+  "N23",
+  "N25",
+  "N5",
+  "O1",
+  "O36",
+  "O49",
+  "S28",
+  "US248Y1VARB",
+  "X2",
+  "X4",
+  "Y1",
+  "Y2"
+ ],
+ "texts": {
+  "ea581": {
+   "name": "EA 581",
+   "tokens": 274,
+   "written": 274,
+   "detFinal": 71,
+   "runLengths": {
+    "1": 71
+   },
+   "repeated": [],
+   "stackedTokens": 0
+  },
+  "ea162": {
+   "name": "EA 162",
+   "tokens": 133,
+   "written": 133,
+   "detFinal": 7,
+   "runLengths": {
+    "1": 6,
+    "2": 1
+   },
+   "repeated": [],
+   "stackedTokens": 1
+  },
+  "ea614": {
+   "name": "EA 614",
+   "tokens": 667,
+   "written": 667,
+   "detFinal": 71,
+   "runLengths": {
+    "1": 70,
+    "2": 1
+   },
+   "repeated": [],
+   "stackedTokens": 1
+  },
+  "ea567": {
+   "name": "EA 567",
+   "tokens": 335,
+   "written": 335,
+   "detFinal": 45,
+   "runLengths": {
+    "1": 43,
+    "2": 2
+   },
+   "repeated": [],
+   "stackedTokens": 2
+  },
+  "ea562": {
+   "name": "EA 562",
+   "tokens": 199,
+   "written": 199,
+   "detFinal": 26,
+   "runLengths": {
+    "1": 20,
+    "2": 6
+   },
+   "repeated": [],
+   "stackedTokens": 6
+  },
+  "ea101": {
+   "name": "EA 101",
+   "tokens": 312,
+   "written": 312,
+   "detFinal": 30,
+   "runLengths": {
+    "1": 29,
+    "2": 1
+   },
+   "repeated": [],
+   "stackedTokens": 1
+  },
+  "ea574": {
+   "name": "EA 574",
+   "tokens": 276,
+   "written": 276,
+   "detFinal": 26,
+   "runLengths": {
+    "1": 25,
+    "2": 1
+   },
+   "repeated": [
+    "nmt,t.pl"
+   ],
+   "stackedTokens": 0
+  }
+ },
+ "stacked": [
+  {
+   "tr": "tʾ.pl",
+   "hiero": "X1-X2-X4-Z2",
+   "gloss": "Brot (allg.)",
+   "lemma": "tʾ",
+   "pos": "substantive",
+   "pair": [
+    "X2",
+    "X4"
+   ],
+   "baseSigns": 1,
+   "texts": {
+    "ea162": 1
+   },
+   "tokens": 1,
+   "review": "two determinatives",
+   "layout": [
+    {
+     "line": 2,
+     "how": "whole token",
+     "quadrats": 2,
+     "detQuadrats": 2,
+     "op": null,
+     "rel": "determinatives in different quadrats",
+     "text": "ea162"
+    }
+   ],
+   "hSingle": 1,
+   "hNested": 2,
+   "hFlat": 2
+  },
+  {
+   "tr": "qd",
+   "hiero": "Aa28-D46-W24-Y2",
+   "gloss": "Charakter",
+   "lemma": "qd",
+   "pos": "substantive",
+   "pair": [
+    "W24",
+    "Y2"
+   ],
+   "baseSigns": 2,
+   "texts": {
+    "ea614": 1
+   },
+   "tokens": 1,
+   "review": "phonetic determinative + determinative",
+   "layout": [
+    {
+     "line": 7,
+     "how": "determinatives only, reversed",
+     "quadrats": 2,
+     "detQuadrats": 2,
+     "op": null,
+     "rel": "determinatives in different quadrats",
+     "text": "ea614"
+    },
+    {
+     "line": 14,
+     "how": "whole token",
+     "quadrats": 2,
+     "detQuadrats": 1,
+     "op": "ver",
+     "rel": "determinatives share a quadrat, base elsewhere",
+     "text": "ea614"
+    }
+   ],
+   "hSingle": 2,
+   "hNested": 3,
+   "hFlat": 2
+  },
+  {
+   "tr": "šms,pl",
+   "hiero": "T18-N37-S29-D54-A40-Z2",
+   "gloss": "Gefolge",
+   "lemma": "šms.w",
+   "pos": "substantive",
+   "pair": [
+    "D54",
+    "A40"
+   ],
+   "baseSigns": 3,
+   "texts": {
+    "ea567": 1
+   },
+   "tokens": 1,
+   "review": "two determinatives (A40 reading OPEN)",
+   "layout": [
+    {
+     "line": 5,
+     "how": "whole token",
+     "quadrats": 3,
+     "detQuadrats": 2,
+     "op": null,
+     "rel": "determinatives in different quadrats",
+     "text": "ea567"
+    }
+   ],
+   "hSingle": 2,
+   "hNested": 3,
+   "hFlat": 2
+  },
+  {
+   "tr": "ḥtp〈.t〉",
+   "hiero": "R4-X1-Q3-X2-X4",
+   "gloss": "Speiseopfer",
+   "lemma": "ḥtp",
+   "pos": "substantive",
+   "pair": [
+    "X2",
+    "X4"
+   ],
+   "baseSigns": 3,
+   "texts": {
+    "ea567": 1
+   },
+   "tokens": 1,
+   "review": "two determinatives",
+   "layout": [
+    {
+     "line": 16,
+     "how": "whole token",
+     "quadrats": 2,
+     "detQuadrats": 1,
+     "op": "ver",
+     "rel": "determinatives share a quadrat, base elsewhere",
+     "text": "ea567"
+    },
+    {
+     "line": 23,
+     "how": "whole token",
+     "quadrats": 2,
+     "detQuadrats": 1,
+     "op": "ver",
+     "rel": "determinatives share a quadrat, base elsewhere",
+     "text": "ea567"
+    }
+   ],
+   "hSingle": 2,
+   "hNested": 3,
+   "hFlat": 2
+  },
+  {
+   "tr": "r(m)ṯ.pl",
+   "hiero": "D21-V13-A1-B1-Z3",
+   "gloss": "Mensch; Mann",
+   "lemma": "rmṯ",
+   "pos": "substantive",
+   "pair": [
+    "A1",
+    "B1"
+   ],
+   "baseSigns": 2,
+   "texts": {
+    "ea562": 5
+   },
+   "tokens": 5,
+   "review": "two determinatives",
+   "layout": [
+    {
+     "line": 2,
+     "how": "whole token",
+     "quadrats": 3,
+     "detQuadrats": 2,
+     "op": null,
+     "rel": "determinatives in different quadrats",
+     "text": "ea562"
+    },
+    {
+     "line": 8,
+     "how": "whole token",
+     "quadrats": 3,
+     "detQuadrats": 2,
+     "op": null,
+     "rel": "determinatives in different quadrats",
+     "text": "ea562"
+    },
+    {
+     "line": 9,
+     "how": "whole token",
+     "quadrats": 3,
+     "detQuadrats": 2,
+     "op": null,
+     "rel": "determinatives in different quadrats",
+     "text": "ea562"
+    },
+    {
+     "line": 11,
+     "how": "whole token",
+     "quadrats": 3,
+     "detQuadrats": 2,
+     "op": null,
+     "rel": "determinatives in different quadrats",
+     "text": "ea562"
+    },
+    {
+     "line": 13,
+     "how": "whole token",
+     "quadrats": 3,
+     "detQuadrats": 2,
+     "op": null,
+     "rel": "determinatives in different quadrats",
+     "text": "ea562"
+    }
+   ],
+   "hSingle": 2,
+   "hNested": 3,
+   "hFlat": 2
+  },
+  {
+   "tr": "tʾ.pl",
+   "hiero": "X1-X2-X4-Z3",
+   "gloss": "Brot (allg.)",
+   "lemma": "tʾ",
+   "pos": "substantive",
+   "pair": [
+    "X2",
+    "X4"
+   ],
+   "baseSigns": 1,
+   "texts": {
+    "ea562": 1
+   },
+   "tokens": 1,
+   "review": "two determinatives",
+   "layout": [
+    {
+     "line": 6,
+     "how": "whole token",
+     "quadrats": 1,
+     "detQuadrats": 1,
+     "op": "ver",
+     "rel": "determinatives share a quadrat with the base",
+     "text": "ea562"
+    }
+   ],
+   "hSingle": 1,
+   "hNested": 2,
+   "hFlat": 2
+  }
+ ],
+ "stackedTokens": 10,
+ "stackedWords": 6,
+ "stackedLemmas": 5,
+ "review": {
+  "A1|B1": {
+   "word": "rmṯ 'people'",
+   "cls": "same class (man + woman)",
+   "note_en": "Gardiner lists A1 (man, p. 442) and B1 (woman, p. 448) each as a determinative and also lists 'people' as one generic determinative of its own (§24, p. 31): the pair is a listed unit.",
+   "note_ja": "ガーディナーは A1（男、p. 442）と B1（女、p. 448）をそれぞれ限定符として挙げ、さらに「人々」を独立した総称限定符として挙げる（§24、p. 31）。この対は記号表に載った一つの単位である。",
+   "verdict": "two determinatives"
+  },
+  "X2|X4": {
+   "word": "tʾ 'bread' / ḥtp 'offering'",
+   "cls": "same class (bread, food)",
+   "note_en": "X2 is a determinative 'bread' (p. 531) and X4 a determinative 'bread, food' (p. 532); Gardiner says groups of bread (and beer) signs serve as a generic determinative 'food' (p. 531), but he does not list the pair X2+X4 itself.",
+   "note_ja": "X2 は限定符「パン」（p. 531）、X4 は限定符「パン、食べ物」（p. 532）である。ガーディナーはパン（とビール）の記号の組が総称限定符「食べ物」として働くと述べる（p. 531）が、X2+X4 の対そのものは挙げていない。",
+   "verdict": "two determinatives"
+  },
+  "D54|A40": {
+   "word": "šms.w 'retinue'",
+   "cls": "different classes (movement + god)",
+   "note_en": "D54 is a determinative of movement (p. 457) and A40 of a god (p. 446). Whether A40 closes the word as 'of the god' is not stated in the sign list.",
+   "note_ja": "D54 は動きの限定符（p. 457）、A40 は神の限定符（p. 446）である。A40 が語を「神の」として閉じるかどうかは記号表に書かれていない。",
+   "verdict": "two determinatives (A40 reading OPEN)"
+  },
+  "X2|B1": {
+   "word": "Jtʾ (name)",
+   "cls": "not stacked",
+   "note_en": "X1 is the word-sign for t (p. 531); the role of the loaf X2 after it (a second t or a determinative 'bread') is not stated, so only B1 is counted.",
+   "note_ja": "X1 は語の記号 t である（p. 531）。その後ろのパンの記号 X2 の役割（二つ目の t か、限定符「パン」か）は書かれていないので、数えるのは B1 だけにする。",
+   "verdict": "not stacked (X2 role OPEN)"
+  },
+  "W24|Y2": {
+   "word": "qd 'character'",
+   "cls": "phonetic determinative + determinative",
+   "note_en": "W24 is a 'phonetic determinative' in kd 'build', 'form' (p. 530) and Y2 is the O.K. form of Y1, determinative of writing and abstract notions (p. 533). So the first is a sounded determinative, the second a plain one.",
+   "note_ja": "W24 は kd「建てる」「形」の「音を伴う限定符」（p. 530）、Y2 は Y1 の古王国の形で書くことと抽象概念の限定符（p. 533）である。つまり前者は音を伴う限定符、後者は通常の限定符である。",
+   "verdict": "phonetic determinative + determinative"
+  }
+ },
+ "notStacked": [
+  {
+   "tr": "Jtʾ",
+   "hiero": "M17-X1-X2-B1",
+   "gloss": "PN/f",
+   "lemma": "Jtꜣ",
+   "pos": "entity_name",
+   "pair": [
+    "X2",
+    "B1"
+   ],
+   "baseSigns": 2,
+   "texts": {
+    "ea101": 1
+   },
+   "tokens": 1,
+   "review": "not stacked (X2 role OPEN)",
+   "layout": [
+    {
+     "line": 37,
+     "how": "whole token",
+     "quadrats": 3,
+     "detQuadrats": 2,
+     "op": null,
+     "rel": "determinatives in different quadrats",
+     "text": "ea101"
+    }
+   ],
+   "hSingle": 2,
+   "hNested": 3,
+   "hFlat": 2
+  }
+ ],
+ "excluded": [
+  {
+   "sign": "D54 D54 D54",
+   "word": "nmt.t 'stride' (EA 574)",
+   "why_en": "the same sign three times: repetition of one determinative (plural or intensity is not stated), not three different determinatives.",
+   "why_ja": "同じ記号の三連であり、異なる三つの限定符ではなく一つの限定符の反復である（複数か強調かは記号表に書かれていない）。"
+  }
+ ],
+ "near": [
+  {
+   "sign": "N26 O49",
+   "word": "nb-ꜣbḏ.w 'lord of Abydos' (EA 101, 15 tokens)",
+   "page": 489,
+   "en": "N26 is a phonogram in ꜣbḏw 'Abydos' (p. 489); only O49 (town, p. 498) is the determinative.",
+   "ja": "N26 は ꜣbḏw「アビュドス」の中で音を表す（p. 489）。限定符は O49（町、p. 498）だけである。"
+  },
+  {
+   "sign": "W24 + D54 / O1 / O49 / Y1-variant",
+   "word": "ꜥn.w, m-ẖnw, Jwn.w, sfn.w (EA 581)",
+   "page": 530,
+   "en": "W24 is nw (phonogram), p. 530; the determinative is the last sign (D54, O1, O49).",
+   "ja": "W24 は nw（音）である（p. 530）。限定符は最後の記号（D54、O1、O49）である。"
+  },
+  {
+   "sign": "N25 A17",
+   "word": "Z(m).tj-šrj (name, EA 574)",
+   "page": 488,
+   "en": "Two words in one TLA token (Zmtj, šrj): the N25 closes the first, the child sign the second; not stacked.",
+   "ja": "TLA の一つの語形に語が二つある（Zmtj と šrj）。N25 は前の語を、子どもの記号は後の語を閉じる。重なりではない。"
+  },
+  {
+   "sign": "N17 N23",
+   "word": "tp.j-tꜣ (EA 567)",
+   "page": 487,
+   "en": "N17 is the word-sign for 'land' (N16, p. 487) and N23 its determinative: one determinative.",
+   "ja": "N17 は「土地」の語の記号（N16、p. 487）、N23 がその限定符である。限定符は一つである。"
+  }
+ ],
+ "ea581": {
+  "words": {
+   "N23": [
+    {
+     "tr": "jw",
+     "hiero": "N18-Z1-N23",
+     "gloss": "Insel",
+     "role": "determinative (counted)"
+    }
+   ],
+   "O36": [
+    {
+     "tr": "jnb.pl",
+     "hiero": "O36-Z3",
+     "gloss": "Mauer",
+     "role": "first sign: the word itself"
+    }
+   ],
+   "S28": [
+    {
+     "tr": "ḥbs",
+     "hiero": "V28-D58-S29-S28",
+     "gloss": "verhüllen",
+     "role": "determinative (counted)"
+    }
+   ],
+   "X4": [
+    {
+     "tr": "ḏf(ꜣ).pl",
+     "hiero": "I9A-I9-X4-Z2",
+     "gloss": "Nahrung; Speise",
+     "role": "determinative (counted)"
+    }
+   ],
+   "N5": [
+    {
+     "tr": "rk",
+     "hiero": "D21-V31-N5",
+     "gloss": "Zeit",
+     "role": "determinative (counted)"
+    }
+   ],
+   "I5": [
+    {
+     "tr": "ꜣd",
+     "hiero": "G1-D46-I5",
+     "gloss": "Wut; Aggression",
+     "role": "not counted"
+    },
+    {
+     "tr": "sꜣq.w",
+     "hiero": "I5-G43",
+     "gloss": "zusammenfügen; sich zusammennehmen",
+     "role": "first sign: the word itself"
+    }
+   ]
+  },
+  "lowerBandOld": 29,
+  "lowerBandNew": 36,
+  "withY1var": 71,
+  "runningTextTwoDet": [
+   {
+    "tr": "jt.pl",
+    "codes": "X1-I9-A40-Z3",
+    "B": "[PL [CLOSE [CLOSE X1:OPEN I9:DET] A40:DET] Z3:PL]",
+    "hB": 3,
+    "hBflat": 2,
+    "status": "partial"
+   },
+   {
+    "tr": "sm",
+    "codes": "S29-G17-F37-US248Y1VARB",
+    "B": "[CLOSE [CLOSE [SPELL2 S29:PHON1 G17:PHON1] F37:DET] US248Y1VARB:DET]",
+    "hB": 3,
+    "hBflat": 2,
+    "status": "decided"
+   }
+  ]
+ }
+}
