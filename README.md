@@ -32,6 +32,7 @@ This repository holds a research-notes website that reads Egyptian hieroglyphs t
 | `tools/variation.py` | Same spelling, different layout: 14 fixed sign sequences (ḥr D2 Z1, ḥtp R4 X1 Q3 …) in 65 HieroJax texts grouped by encoding line (Nederhof manual / St Andrews RES / Rosmorduc JSesh), period and kind of copy, with the printed transcription each RES text follows; Westcar RES vs JSesh alignment as an encoder control; `--fetch` gets the pages at commit da318801; writes `data/variation.json` (page `variation`) |
 | `tools/running_text.py` | Layer B on the whole text of BM EA 581: each TLA word's signs get a function (PHON, COMPL, LOGO, DET, PL, STROKE, INFL, or OPEN) only where the TLA transliteration and Allen 2010's sign list (pp. 425–454) fit uniquely; trees in the repertoire of the 26 derivations; hB, hBx, hBin against Rahman's figures; `--rebuild-signs` re-reads the sign list from `../sources/res4/allen2010.pdf`; writes `data/running-text-signs.json` (values only) and `data/running-text.json` (CC BY-SA 4.0, derived from the TLA/AES extract) (page `running-text`) |
 | `tools/stacked_dets.py` | Stacked determinatives (backlog #14): words with two different determinatives in the final run of the TLA sign strings of EA 581, 162, 614, 567, 562, 101, 574 (determinative signs checked on Gardiner 1957 page images, hand review of every stacked word, repetition D54 D54 D54 set apart), layout of the pair in Nederhof's lines, layer-B heights of nested and flat CLOSE; EA 581 lower band widened with N23, N5, S28, X4, Y2 (O36 and I5 checked, not counted); writes `data/stacked-determinatives.json` (page `stacked`) |
+| `tools/y1_variant.py` | The Y1 variant US248Y1VARB (backlog #16, first half): the JSesh `signs_description.xml` entries for Y1, US248Y1VARB and Y2 (pinned commit f463cdd, sha256 checked; `--fetch` gets it into `/tmp/jsesh`), the Y1/Y2/variant counts on the seven stelae in the TLA sign strings against Nederhof's Unicode lines, the 36 EA 581 words with the sign, and the check that copying Y1 onto the variant changes no layer-B row; writes `data/y1-variant.json` (page `y1-variant`) |
 | `data/kanji-arity-reference.json` | Kanji arity census numbers, pinned to Kanji-Morphology 3e3ba46 and KanjiVG 70a0b7ae |
 | `notes/` | Research notes with sources |
 
@@ -49,6 +50,7 @@ python3 tools/stacked_dets.py          # ~1 s; reads data/*-tla-words.json and t
 python3 tools/same_phrase.py         # needs data/boundaries-more.json; ~4 min (permutation tests)
 python3 tools/variation.py --fetch   # HieroJax pages at da318801 into /tmp, writes data/variation.json
 python3 tools/running_text.py        # add --rebuild-signs to re-read Allen's sign list from the PDF
+python3 tools/y1_variant.py       # ~1 s; add --fetch to get the JSesh file; needs data/running-text.json
 python3 tools/d20_stone.py           # reads data/rosetta/; writes data/d20-stone.json
 python3 tools/build_pages.py
 python3 tools/audit_rosetta.py   # or: make audit
@@ -61,6 +63,7 @@ WRANGLER_CACHE_DIR=/tmp/wrangler-cache npx wrangler pages deploy site --project-
 - `data/ea581-lines.json` and `data/ea162-lines.json` come from HieroJax and stay under GPL-3.0.
 - `data/variation.json` holds only counts and short layout signatures derived from HieroJax pages (GPL-3.0; JSesh files by S. Rosmorduc, CC BY); it keeps those licences.
 - `data/stacked-determinatives.json` holds TLA/AES-derived word forms and sign strings (CC BY-SA 4.0) and only line numbers and quadrat relations from HieroJax (GPL-3.0); it keeps both licences.
+- `data/y1-variant.json` holds three JSesh sign descriptions (CC BY), TLA/AES-derived word forms (CC BY-SA 4.0) and counts from HieroJax (GPL-3.0); it keeps those licences.
 - `data/same-phrase.json` holds TLA/AES-derived word data (CC BY-SA 4.0) and HieroJax quadrat strings (GPL-3.0) and keeps both licences.
 - `data/d20-stone.json` holds sign codes from the RSO TEI (CC BY-SA 4.0) and sign-identity features from the TLA Rosettana (CC BY-SA 4.0); it keeps those licences. No images are stored.
 - `data/ea614-tla-words.json`, `ea567-`, `ea562-`, `ea101-` and `ea574-tla-words.json` are TLA/AES extracts like the two below (CC BY-SA 4.0); `data/ea574-lines.json` comes from HieroJax (GPL-3.0).

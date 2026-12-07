@@ -848,13 +848,15 @@ def main():
               'thisOnly': sum(1 for i in mine if not prev[i]),
               'previousOnlyWords': [rows[i]['tr'] + ' ' + rows[i]['codes'] + ' [' + rows[i]['status'] + ']' for i, v in prev.items() if v and i not in mine][:40],
               'thisOnlyWords': [rows[i]['tr'] + ' ' + rows[i]['codes'] for i in sorted(mine) if not prev[i]][:40]}
-    S2 = dict(S); S2['US248Y1VARB'] = dict(S['Y1'], note='HYPOTHESIS: JSesh user variant of Y1 (naming rule); Y1 entry copied')
+    S2 = dict(S); S2['US248Y1VARB'] = dict(S['Y1'], note='JSesh signs_description.xml: variant of Y1 (isSimilar y); Y1 entry copied (backlog 16, data/y1-variant.json)')
     rows2, _ = process(S2)
     d2 = [r for r in rows2 if r.get('nSigns') and r['status'] == 'decided' and r['nSigns'] >= 2]
     p2 = [r for r in rows2 if r.get('nSigns') and r['status'] == 'partial' and r['nSigns'] >= 2]
-    sens = {'assumption': 'HYPOTHESIS: US248Y1VARB read as Y1 (Allen: determinative ABSTRACT/WRITING; Gardiner p. 533), so it can be a determinative',
+    sens = {'assumption': 'US248Y1VARB read as Y1 (source: JSesh signs_description.xml, "Early 12th dynasty variant of Y1"; Allen: determinative ABSTRACT/WRITING; Gardiner p. 533), so it can be a determinative and carries Y1\'s ideogram words',
             'decidedMulti': summ(d2), 'partialMulti': summ(p2),
-            'signOpenShare': round(sum(1 for r in rows2 if r.get('roles') for x in r['roles'] if x == 'OPEN') / tot_signs, 3)}
+            'signOpenShare': round(sum(1 for r in rows2 if r.get('roles') for x in r['roles'] if x == 'OPEN') / tot_signs, 3),
+            # backlog 16: how many rows differ from the main run when the variant carries a full copy of the Y1 entry
+            'rowsDifferingFromMainRun': sum(1 for r, q in zip(rows, rows2) if (r.get('roles'), r.get('status'), r.get('B')) != (q.get('roles'), q.get('status'), q.get('B')))}
     DCJ = json.load(open(ROOT / 'data/depth-compare.json', encoding='utf8'))['rahman']
     pick = lambda d: {k: d[k] for k in ('n', 'meanHB', 'meanHBx', 'meanHBin', 'hB', 'hBx', 'hBin', 'Bx_gt_in', 'Bx_eq_in', 'Bx_lt_in')}
     out = {
