@@ -1,0 +1,673 @@
+{
+ "generated_by": "tools/y1_variant.py",
+ "jsesh": {
+  "repo": "https://github.com/rosmord/jsesh",
+  "commit": "f463cdd61bc4066e2fe8960cda9a2ec1fa74ee5e",
+  "commitDate": "2026-10-27",
+  "file": "jsesh/src/main/resources/jsesh/glyphs/resources/signs_description.xml",
+  "sha256": "4701c34ee0012c50b0a291027c0ed48b4389404a4cb92a81808fcc4d4c85d8cd",
+  "licence": "CC BY (the file header per the JSesh README)",
+  "note": "description is an approximate plain-text rendering of descriptionRaw (JSesh markup; sign pictures are lost), descriptionRaw is exact",
+  "entries": {
+   "Y1": {
+    "description": "Papyrus roll. Used either as ideogram in Y1:t*1, mDA.t, papyrus-roll, as phonogram mDA.t, as determinative for written and abstract things, and as abbreviation for dmD, \"total\". Y2- is the old shape, used until the end of the 11th dynasty. The US248Y1VARBshape appears at the beginning of the 12th dynasty (Louvre C1, 8, Sesostris the 1st), along with Y1. All examples quoted by Schenkel for US248Y1VARB are from the beginning of the 12th dynasty. Bibliography GEG, p. 533. Paleography: Fischer, JNES 16 (1957), 228 Fischer, ZÄS 86 (1961), 24 Schenkel, Frühmittelägyptische Studien, p. 27-28",
+    "descriptionRaw": "+lPapyrus roll. Used either as ideogram in +s-Y1:t*1-+l, +s-+tmDA.t, +s-!\n+ipapyrus-roll, +s-+las phonogram +s-+tmDA.t, +s-+las determinative for+s-!\n+lwritten and abstract things, and as abbreviation for +s-+tdmD, +s-+l\"+s-+itotal\".+s-!\nY2-+l is the old shape, used until the end of the+s-!\n+l11th dynasty. The +s-US248Y1VARB-+lshape appears at the beginning of the 12th +s-!\n+ldynasty (Louvre C1, 8, Sesostris the 1st), along with +s-Y1-+l.+s-!\n+lAll examples quoted by Schenkel for +s-US248Y1VARB-+l are from the beginning of+s-!\n+lthe 12th dynasty.+s-!\n+bBibliography+s-!\n+iGEG, +s-+lp. 533.+s-!\n+lPaleography:+s-!\n+lFischer, +s-+iJNES +s-+l16 (1957), 228+s-!\n+lFischer, +s-+iZÄS +s-+l86 (1961), 24+s-!\n+lSchenkel, +s-+iFrühmittelägyptische Studien, +s-+lp. 27-28+s-!\n",
+    "variantOf": [
+     {
+      "base": "Y2",
+      "isSimilar": "y",
+      "linguistic": "unspecified"
+     }
+    ],
+    "tags": [
+     "writing implement"
+    ],
+    "transliterations": [
+     [
+      "dmD",
+      "phonogram"
+     ],
+     [
+      "mDAt",
+      "phonogram"
+     ]
+    ]
+   },
+   "US248Y1VARB": {
+    "description": "Early 12th dynasty variant of Y1 Y1. For references, see the Y1 notice.",
+    "descriptionRaw": "+lEarly 12th dynasty variant of Y1 +s-Y1-+l.+s-!\n+lFor references, see the Y1 notice.+s-!\n",
+    "variantOf": [
+     {
+      "base": "Y1",
+      "isSimilar": "y",
+      "linguistic": "unspecified"
+     }
+    ],
+    "tags": [
+     "writing implement"
+    ],
+    "transliterations": []
+   },
+   "Y2": {
+    "description": "O.K. shape of Y1. See Y1 for more information.",
+    "descriptionRaw": "+lO.K. shape of +s-Y1-+l. See Y1 for more information.+s-!\n",
+    "variantOf": [
+     {
+      "base": "Y1",
+      "isSimilar": "y",
+      "linguistic": "full"
+     }
+    ],
+    "tags": [
+     "writing implement"
+    ],
+    "transliterations": [
+     [
+      "dmD",
+      "phonogram"
+     ],
+     [
+      "mDAt",
+      "phonogram"
+     ]
+    ]
+   }
+  }
+ },
+ "stelae": [
+  {
+   "key": "ea614",
+   "name": "EA 614",
+   "who": "Tjetji",
+   "date": "11th Dynasty",
+   "tokens": 729,
+   "tla": {
+    "Y1 family": 0,
+    "Y2 family": 24,
+    "US248Y1VARB": 0
+   },
+   "nederhof": {
+    "Y1 family": 0,
+    "Y2 family": 24,
+    "US248Y1VARB": 0
+   },
+   "agree": true
+  },
+  {
+   "key": "ea101",
+   "name": "EA 101",
+   "who": "Nebipusenusret",
+   "date": "12th Dynasty",
+   "tokens": 313,
+   "tla": {
+    "Y1 family": 3,
+    "Y2 family": 1,
+    "US248Y1VARB": 0
+   },
+   "nederhof": {
+    "Y1 family": 3,
+    "Y2 family": 1,
+    "US248Y1VARB": 0
+   },
+   "agree": true
+  },
+  {
+   "key": "ea162",
+   "name": "EA 162",
+   "who": "Imeny",
+   "date": "12th Dynasty",
+   "tokens": 134,
+   "tla": {
+    "Y1 family": 0,
+    "Y2 family": 0,
+    "US248Y1VARB": 0
+   },
+   "nederhof": {
+    "Y1 family": 0,
+    "Y2 family": 0,
+    "US248Y1VARB": 0
+   },
+   "agree": true
+  },
+  {
+   "key": "ea562",
+   "name": "EA 562",
+   "who": "Intef",
+   "date": "12th Dynasty",
+   "tokens": 205,
+   "tla": {
+    "Y1 family": 0,
+    "Y2 family": 0,
+    "US248Y1VARB": 11
+   },
+   "nederhof": {
+    "Y1 family": 0,
+    "Y2 family": 0,
+    "US248Y1VARB": 11
+   },
+   "agree": true
+  },
+  {
+   "key": "ea567",
+   "name": "EA 567",
+   "who": "Amenemhat",
+   "date": "12th Dynasty",
+   "tokens": 336,
+   "tla": {
+    "Y1 family": 2,
+    "Y2 family": 1,
+    "US248Y1VARB": 0
+   },
+   "nederhof": {
+    "Y1 family": 2,
+    "Y2 family": 1,
+    "US248Y1VARB": 0
+   },
+   "agree": true
+  },
+  {
+   "key": "ea574",
+   "name": "EA 574",
+   "who": "",
+   "date": "12th Dynasty",
+   "tokens": 281,
+   "tla": {
+    "Y1 family": 5,
+    "Y2 family": 1,
+    "US248Y1VARB": 0
+   },
+   "nederhof": {
+    "Y1 family": 5,
+    "Y2 family": 1,
+    "US248Y1VARB": 0
+   },
+   "agree": true
+  },
+  {
+   "key": "ea581",
+   "name": "EA 581",
+   "who": "Intef son of Senet",
+   "date": "12th Dynasty, Senusret I",
+   "tokens": 277,
+   "tla": {
+    "Y1 family": 0,
+    "Y2 family": 3,
+    "US248Y1VARB": 37
+   },
+   "nederhof": {
+    "Y1 family": 0,
+    "Y2 family": 3,
+    "US248Y1VARB": 37
+   },
+   "agree": true
+  }
+ ],
+ "words": [
+  {
+   "tr": "šꜣ(.w).n",
+   "pos": "verb",
+   "gloss": "bestimmen; anordnen",
+   "codes": "M8E-G1-US248Y1VARB-N35",
+   "at": 3,
+   "where": "before further signs",
+   "role": "OPEN",
+   "row": 29,
+   "wordStatus": "partial",
+   "line": 3
+  },
+  {
+   "tr": "bꜣk.t{pl}",
+   "pos": "verb",
+   "gloss": "arbeiten",
+   "codes": "G29-V31-X1-US248Y1VARB-Z2",
+   "at": 4,
+   "where": "before a plural stroke",
+   "role": "OPEN",
+   "row": 40,
+   "wordStatus": "emend",
+   "line": 5
+  },
+  {
+   "tr": "ꜣḫ,pl",
+   "pos": "substantive",
+   "gloss": "Macht",
+   "codes": "Aa1-G25-US248Y1VARB-Z2A",
+   "at": 3,
+   "where": "before a plural stroke",
+   "role": "DET",
+   "row": 58,
+   "wordStatus": "decided",
+   "line": 7
+  },
+  {
+   "tr": "gr",
+   "pos": "verb",
+   "gloss": "schweigen",
+   "codes": "W11-D21-US248Y1VARB",
+   "at": 3,
+   "where": "last sign",
+   "role": "DET",
+   "row": 72,
+   "wordStatus": "decided",
+   "line": 8
+  },
+  {
+   "tr": "rḫ",
+   "pos": "verb",
+   "gloss": "wissen",
+   "codes": "D21-Aa1-US248Y1VARB",
+   "at": 3,
+   "where": "last sign",
+   "role": "DET",
+   "row": 87,
+   "wordStatus": "decided",
+   "line": 9
+  },
+  {
+   "tr": "mdwi̯.w",
+   "pos": "verb",
+   "gloss": "sprechen",
+   "codes": "S43-D46-G43-G43-US248Y1VARB",
+   "at": 5,
+   "where": "last sign",
+   "role": "DET",
+   "row": 92,
+   "wordStatus": "decided",
+   "line": 10
+  },
+  {
+   "tr": "rḫ",
+   "pos": "verb",
+   "gloss": "kennen",
+   "codes": "D21-Aa1-US248Y1VARB",
+   "at": 3,
+   "where": "last sign",
+   "role": "DET",
+   "row": 96,
+   "wordStatus": "decided",
+   "line": 10
+  },
+  {
+   "tr": "ṯꜣz(.pl)",
+   "pos": "substantive",
+   "gloss": "Spruch",
+   "codes": "S24-US248Y1VARB",
+   "at": 2,
+   "where": "last sign",
+   "role": "DET",
+   "row": 97,
+   "wordStatus": "decided",
+   "line": 10
+  },
+  {
+   "tr": "sfn(.w)",
+   "pos": "verb",
+   "gloss": "sanftmütig sein",
+   "codes": "S29-I9-N35-W24-US248Y1VARB",
+   "at": 5,
+   "where": "last sign",
+   "role": "DET",
+   "row": 104,
+   "wordStatus": "partial",
+   "line": 11
+  },
+  {
+   "tr": "sḏm",
+   "pos": "verb",
+   "gloss": "hören",
+   "codes": "Ff4-Z1-US248Y1VARB",
+   "at": 3,
+   "where": "last sign",
+   "role": "DET",
+   "row": 105,
+   "wordStatus": "partial",
+   "line": 11
+  },
+  {
+   "tr": "ḫn",
+   "pos": "substantive",
+   "gloss": "Rede",
+   "codes": "Aa1-N35-US248Y1VARB",
+   "at": 3,
+   "where": "last sign",
+   "role": "DET",
+   "row": 124,
+   "wordStatus": "decided",
+   "line": 12
+  },
+  {
+   "tr": "ꜣḫ,t",
+   "pos": "substantive",
+   "gloss": "Nützliches",
+   "codes": "Aa1-G25-X1-US248Y1VARB",
+   "at": 4,
+   "where": "last sign",
+   "role": "DET",
+   "row": 133,
+   "wordStatus": "decided",
+   "line": 13
+  },
+  {
+   "tr": "rḫ",
+   "pos": "verb",
+   "gloss": "wissen",
+   "codes": "D21-Aa1-US248Y1VARB",
+   "at": 3,
+   "where": "last sign",
+   "role": "DET",
+   "row": 143,
+   "wordStatus": "decided",
+   "line": 14
+  },
+  {
+   "tr": "pẖr",
+   "pos": "verb",
+   "gloss": "umhergehen",
+   "codes": "Q3-F32-F46-US248Y1VARB",
+   "at": 4,
+   "where": "last sign",
+   "role": "DET",
+   "row": 144,
+   "wordStatus": "partial",
+   "line": 14
+  },
+  {
+   "tr": "sm",
+   "pos": "verb",
+   "gloss": "versorgen",
+   "codes": "S29-G17-F37-US248Y1VARB",
+   "at": 4,
+   "where": "last sign",
+   "role": "DET",
+   "row": 167,
+   "wordStatus": "decided",
+   "line": 17
+  },
+  {
+   "tr": "jḫ,t.pl",
+   "pos": "substantive",
+   "gloss": "Sache",
+   "codes": "Aa1-X1-US248Y1VARB-Z2",
+   "at": 3,
+   "where": "before a plural stroke",
+   "role": "DET",
+   "row": 170,
+   "wordStatus": "partial",
+   "line": 17
+  },
+  {
+   "tr": "rḫ",
+   "pos": "verb",
+   "gloss": "wissen",
+   "codes": "D21-Aa1-US248Y1VARB",
+   "at": 3,
+   "where": "last sign",
+   "role": "DET",
+   "row": 176,
+   "wordStatus": "decided",
+   "line": 18
+  },
+  {
+   "tr": "rḫ",
+   "pos": "verb",
+   "gloss": "wissen",
+   "codes": "D21-Aa1-US248Y1VARB",
+   "at": 3,
+   "where": "last sign",
+   "role": "DET",
+   "row": 180,
+   "wordStatus": "decided",
+   "line": 18
+  },
+  {
+   "tr": "sbꜣ",
+   "pos": "verb",
+   "gloss": "unterrichten",
+   "codes": "S29-D58-N14-US248Y1VARB",
+   "at": 4,
+   "where": "last sign",
+   "role": "DET",
+   "row": 182,
+   "wordStatus": "decided",
+   "line": 18
+  },
+  {
+   "tr": "mtj",
+   "pos": "verb",
+   "gloss": "richtig sein; maßvoll sein",
+   "codes": "D52-X1-D50-D50-US248Y1VARB",
+   "at": 5,
+   "where": "last sign",
+   "role": "DET",
+   "row": 189,
+   "wordStatus": "partial",
+   "line": 19
+  },
+  {
+   "tr": "rḫ",
+   "pos": "verb",
+   "gloss": "wissen",
+   "codes": "D21-Aa1-US248Y1VARB",
+   "at": 3,
+   "where": "last sign",
+   "role": "DET",
+   "row": 192,
+   "wordStatus": "decided",
+   "line": 19
+  },
+  {
+   "tr": "sḏm.w",
+   "pos": "verb",
+   "gloss": "hören",
+   "codes": "Ff4-G43-US248Y1VARB",
+   "at": 3,
+   "where": "last sign",
+   "role": "DET",
+   "row": 198,
+   "wordStatus": "partial",
+   "line": 20
+  },
+  {
+   "tr": "sḏm",
+   "pos": "verb",
+   "gloss": "hören",
+   "codes": "Ff4-Z1-US248Y1VARB",
+   "at": 3,
+   "where": "last sign",
+   "role": "DET",
+   "row": 199,
+   "wordStatus": "partial",
+   "line": 20
+  },
+  {
+   "tr": "mꜣꜥ,t",
+   "pos": "substantive",
+   "gloss": "Gerechtigkeit",
+   "codes": "Aa11-X1-US248Y1VARB",
+   "at": 3,
+   "where": "last sign",
+   "role": "DET",
+   "row": 201,
+   "wordStatus": "decided",
+   "line": 20
+  },
+  {
+   "tr": "ꜥqꜣ",
+   "pos": "verb",
+   "gloss": "richtig sein",
+   "codes": "D42-G1-N29-D50-D50-US248Y1VARB",
+   "at": 6,
+   "where": "last sign",
+   "role": "DET",
+   "row": 237,
+   "wordStatus": "partial",
+   "line": 24
+  },
+  {
+   "tr": "mtj",
+   "pos": "verb",
+   "gloss": "richtig sein; maßvoll sein",
+   "codes": "D52-X1-D50-D50-US248Y1VARB",
+   "at": 5,
+   "where": "last sign",
+   "role": "DET",
+   "row": 240,
+   "wordStatus": "partial",
+   "line": 24
+  },
+  {
+   "tr": "mn",
+   "pos": "verb",
+   "gloss": "gefestigt sein",
+   "codes": "Y5-N35-US248Y1VARB",
+   "at": 3,
+   "where": "last sign",
+   "role": "DET",
+   "row": 245,
+   "wordStatus": "decided",
+   "line": 25
+  },
+  {
+   "tr": "jqr",
+   "pos": "verb",
+   "gloss": "trefflich sein; fähig sein",
+   "codes": "M17-N29-D21-US248Y1VARB",
+   "at": 4,
+   "where": "last sign",
+   "role": "DET",
+   "row": 247,
+   "wordStatus": "decided",
+   "line": 25
+  },
+  {
+   "tr": "sḫr",
+   "pos": "substantive",
+   "gloss": "Plan",
+   "codes": "S29-Aa1-D21-US248Y1VARB",
+   "at": 4,
+   "where": "last sign",
+   "role": "DET",
+   "row": 248,
+   "wordStatus": "decided",
+   "line": 25
+  },
+  {
+   "tr": "mḏd",
+   "pos": "verb",
+   "gloss": "(jmdm.) ergeben sein",
+   "codes": "Aa23-US248Y1VARB",
+   "at": 2,
+   "where": "last sign",
+   "role": "DET",
+   "row": 249,
+   "wordStatus": "decided",
+   "line": 25
+  },
+  {
+   "tr": "rḫ(.w)",
+   "pos": "verb",
+   "gloss": "wissen",
+   "codes": "D21-Aa1-US248Y1VARB",
+   "at": 3,
+   "where": "last sign",
+   "role": "DET",
+   "row": 255,
+   "wordStatus": "decided",
+   "line": 26
+  },
+  {
+   "tr": "sbꜣ",
+   "pos": "verb",
+   "gloss": "unterrichten",
+   "codes": "S29-D58-N14-US248Y1VARB",
+   "at": 4,
+   "where": "last sign",
+   "role": "DET",
+   "row": 256,
+   "wordStatus": "decided",
+   "line": 26
+  },
+  {
+   "tr": "rḫ",
+   "pos": "substantive",
+   "gloss": "Wissen",
+   "codes": "D21-Aa1-US248Y1VARB",
+   "at": 3,
+   "where": "last sign",
+   "role": "DET",
+   "row": 258,
+   "wordStatus": "decided",
+   "line": 26
+  },
+  {
+   "tr": "nḏnḏ",
+   "pos": "verb",
+   "gloss": "fragen; beraten",
+   "codes": "N35-Aa27-W24-US248Y1VARB-N35-Aa27-W24-US248Y1VARB",
+   "at": 4,
+   "where": "before further signs",
+   "role": "OPEN",
+   "row": 259,
+   "wordStatus": "partial",
+   "line": 26
+  },
+  {
+   "tr": "nḏnḏ",
+   "pos": "verb",
+   "gloss": "fragen; beraten",
+   "codes": "N35-Aa27-W24-US248Y1VARB-N35-Aa27-W24-US248Y1VARB",
+   "at": 8,
+   "where": "last sign",
+   "role": "DET",
+   "row": 259,
+   "wordStatus": "partial",
+   "line": 26
+  },
+  {
+   "tr": "mdw.w",
+   "pos": "verb",
+   "gloss": "sprechen",
+   "codes": "S43-D46-G43-G43-US248Y1VARB",
+   "at": 5,
+   "where": "last sign",
+   "role": "DET",
+   "row": 267,
+   "wordStatus": "decided",
+   "line": 27
+  },
+  {
+   "tr": "mꜣꜥ,t",
+   "pos": "substantive",
+   "gloss": "Wahrheit",
+   "codes": "Aa11-X1-US248Y1VARB",
+   "at": 3,
+   "where": "last sign",
+   "role": "DET",
+   "row": 271,
+   "wordStatus": "decided",
+   "line": 27
+  }
+ ],
+ "wordSummary": {
+  "signs": 37,
+  "tokens": 36,
+  "where": {
+   "before further signs": 2,
+   "before a plural stroke": 3,
+   "last sign": 32
+  },
+  "role": {
+   "OPEN": 3,
+   "DET": 34
+  }
+ },
+ "sensitivity": {
+  "rowsDifferingFromMainRun": 0,
+  "decidedMulti": 113,
+  "meanHB": 1.69,
+  "meanHBin": 1.124,
+  "mainDecidedMulti": 113,
+  "mainMeanHB": 1.69,
+  "mainMeanHBin": 1.124
+ }
+}

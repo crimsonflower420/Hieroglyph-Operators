@@ -523,7 +523,7 @@
   }
  },
  "y1Sensitivity": {
-  "assumption": "HYPOTHESIS: US248Y1VARB read as Y1 (Allen: determinative ABSTRACT/WRITING; Gardiner p. 533), so it can be a determinative",
+  "assumption": "US248Y1VARB read as Y1 (source: JSesh signs_description.xml, \"Early 12th dynasty variant of Y1\"; Allen: determinative ABSTRACT/WRITING; Gardiner p. 533), so it can be a determinative and carries Y1's ideogram words",
   "decidedMulti": {
    "n": 113,
    "hB": {
@@ -592,7 +592,8 @@
    "Bx_eq_in": 8,
    "Bx_lt_in": 27
   },
-  "signOpenShare": 0.207
+  "signOpenShare": 0.207,
+  "rowsDifferingFromMainRun": 0
  },
  "rows": [
   {

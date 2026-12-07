@@ -19,6 +19,7 @@ import page_hieratic as PH
 import page_ptolemy as PT
 import page_determinatives as PDT
 import page_stacked as PSTK
+import page_y1_variant as PY1
 import page_variation as PV
 import page_running_text as PRT
 import page_rosetta as PRO
@@ -30,7 +31,7 @@ import page_study as PSTUDY
 
 NAV = [('index', 'トップ', 'Top'), ('concept', '考え方', 'Concept'), ('operators', '演算子', 'Operators'),
        ('derivations', '二層の導出', 'Derivations'), ('notation', '記法', 'Notation'),
-       ('pilot', 'パイロット調査', 'Pilot'), ('rahman', 'ラフマン再読', 'Rahman'), ('ptolemy', 'd20 石で読む', 'd20 on the stone'), ('depth', '深さの在りか', 'Depth'), ('boundaries', '方形と語', 'Boundaries'), ('second-text', '二つ目のテキスト', 'Second texts'), ('crossing', 'またぐ割合', 'Crossing'), ('same-phrase', '同じ語を行と列で', 'Same words'), ('resolutions', '未決の解決', 'Resolutions'), ('hieratic', 'ヒエラティックの筆', 'Hieratic'), ('determinatives', '限定符と CLOSE', 'Determinatives'), ('stacked', '重なる限定符', 'Stacked determinatives'), ('variation', '配置の揺れ', 'Variation'), ('running-text', '走る本文の層 B', 'Running text'), ('rosetta', 'ロゼッタ', 'Rosetta'), ('sources', '出典', 'Sources')]
+       ('pilot', 'パイロット調査', 'Pilot'), ('rahman', 'ラフマン再読', 'Rahman'), ('ptolemy', 'd20 石で読む', 'd20 on the stone'), ('depth', '深さの在りか', 'Depth'), ('boundaries', '方形と語', 'Boundaries'), ('second-text', '二つ目のテキスト', 'Second texts'), ('crossing', 'またぐ割合', 'Crossing'), ('same-phrase', '同じ語を行と列で', 'Same words'), ('resolutions', '未決の解決', 'Resolutions'), ('hieratic', 'ヒエラティックの筆', 'Hieratic'), ('determinatives', '限定符と CLOSE', 'Determinatives'), ('stacked', '重なる限定符', 'Stacked determinatives'), ('y1-variant', 'Y1 の異体', 'Y1 variant'), ('variation', '配置の揺れ', 'Variation'), ('running-text', '走る本文の層 B', 'Running text'), ('rosetta', 'ロゼッタ', 'Rosetta'), ('sources', '出典', 'Sources')]
 
 def bi(ja, en, tag='span', cls=''):
     c = f' {cls}' if cls else ''
@@ -158,6 +159,7 @@ index = f'''
 <a class="card" href="hieratic"><strong>{bi("ヒエラティックの筆", "Hieratic strokes")}</strong><span>{bi("AKU-PAL の模写は筆ごとの輪郭を写すが、筆の順の欄はない。重なりから読める順と、歩きの層が OPEN である理由。", "AKU-PAL facsimiles outline single strokes but have no stroke-order field: what order the overlaps show, and why a walk layer stays OPEN.")}</span></a>
 <a class="card" href="determinatives"><strong>{bi("限定符と CLOSE", "Determinatives and CLOSE")}</strong><span>{bi("限定符は語を閉じる演算子か：ラフマンの26導出と EA 581 での分布、閉じられる語の項数。", "Determinatives as closure operators: their distribution over the 26 derivations and EA 581, and the arity of the closed word.")}</span></a>
 <a class="card" href="stacked"><strong>{bi("重なる限定符", "Stacked determinatives")}</strong><span>{bi("限定符を二つ以上もつ語は七つの石碑で稀：記号表で確かめると5種10例だけ。CLOSE は入れ子に書く。N23・N5・S28・X4 で EA 581 の下限の帯も広げた。", "Words with two or more determinatives are rare on seven stelae: 5 words (10 occurrences) once the sign list is checked. CLOSE is written nested. N23, N5, S28 and X4 also widen the EA 581 lower band.")}</span></a>
+<a class="card" href="y1-variant"><strong>{bi("Y1 の異体 US248Y1VARB", "The Y1 variant US248Y1VARB")}</strong><span>{bi("EA 581 で37回出る巻物の符号を JSesh の定義で確かめた：第12王朝初めの Y1 の異体。七つの石碑では時代に沿って分かれ、層 B の数は動かない。", "The roll sign that occurs 37 times on EA 581, checked against the JSesh definition: an early-12th-Dynasty variant of Y1. It divides by period on seven stelae, and the layer-B numbers do not move.")}</span></a>
 <a class="card" href="variation"><strong>{bi("同じ語、違う配置", "Same word, different layout")}</strong><span>{bi("同じ綴りの方形の配置は、時代よりも写しの種類（記念物の写しかヒエラティックの転写か）と符号化する人で変わる。", "The layout of one spelling changes with the kind of copy (monument copy or hieratic transcription) and the encoder more than with period.")}</span></a>
 <a class="card" href="running-text"><strong>{bi("走る本文の層 B", "Layer B on running text")}</strong><span>{bi("EA 581 の全語に層 B を当て、hB・hBx・hBin をラフマンの教材と比べる：石碑の語では深さが方形の中にある。OPEN の割合も示す。", "Layer B on every word of EA 581, with hB, hBx and hBin set against Rahman's examples: in the stela's words the depth sits inside the quadrat. OPEN shares are reported.")}</span></a>
 <a class="card" href="rosetta"><strong>{bi("ロゼッタのヒエログリフ", "Rosetta hieroglyphs")}</strong><span>{bi("EA 24 のヒエログリフ部分の準備。版の配置、記号の内訳、機能の木の試し。字形の側だけであり、統語の主張はしない。", "Groundwork on the hieroglyphic section of EA 24: edition layout, the sign inventory, and a pilot of the function trees. The glyph side only, with no claim about syntax.")}</span></a>
@@ -483,6 +485,7 @@ SRC.append((bi('ヒエラティックの筆（AKU-PAL）', 'Hieratic strokes (AK
 SRC.append((bi('d20 石で読む（ロゼッタ・ストーン）', 'd20 on the stone (Rosetta Stone)'), PT.SOURCES))
 SRC.append((bi('限定符と CLOSE', 'Determinatives and CLOSE'), PDT.SOURCES))
 SRC.append((bi('重なる限定符', 'Stacked determinatives'), PSTK.SOURCES))
+SRC.append((bi('Y1 の異体', 'The Y1 variant'), PY1.SOURCES))
 SRC.append((bi('同じ語、違う配置', 'Same word, different layout'), PV.SOURCES))
 SRC.append((bi('走る本文の層 B', 'Layer B on running text'), PRT.SOURCES))
 src_html = ''
@@ -514,6 +517,7 @@ PAGES += [('derivations', '二層の導出', 'Two-layer derivations', _der), ('n
           ('hieratic', 'ヒエラティックの筆', 'Hieratic strokes', PH.pages(bi)),
           ('determinatives', '限定符と CLOSE', 'Determinatives and CLOSE', PDT.pages(bi)),
           ('stacked', '重なる限定符', 'Stacked determinatives', PSTK.pages(bi)),
+          ('y1-variant', 'Y1 の異体 US248Y1VARB', 'The Y1 variant US248Y1VARB', PY1.pages(bi)),
           ('variation', '同じ語、違う配置', 'Same word, different layout', PV.pages(bi)),
           ('running-text', '走る本文の層 B', 'Layer B on running text', PRT.pages(bi)),
           ('rosetta', 'ロゼッタ・ストーンのヒエログリフ', 'The Rosetta Stone hieroglyphs', PRO.pages(bi)),
