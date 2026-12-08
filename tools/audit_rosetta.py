@@ -147,6 +147,7 @@ def page_list():
     found = sorted((SITE / 'read').glob('*.html'))
     for name in ('morphosyntax.html', 'lexical.html', 'frames.html', 'causatives.html', 'voice.html', 'layers.html', 'guide.html', 'findings.html', 'order.html', 'calque.html', 'tense.html'):
         found.append(SITE / name)
+    found.append(SITE / 'hieroglyphs' / 'folding.html')
     return found
 
 
@@ -1303,6 +1304,46 @@ def check_suffix_hosts(dem, errors):
         fail(errors, 'rosetta.html', 'the section counts do not sum to the kept total')
 
 
+def check_folding(errors):
+    """The folding page's counts match a fresh computation and the page says them."""
+    import folding as FD
+    fresh = FD.compute()
+    saved = json.loads((ROOT / 'data' / 'folding.json').read_text(encoding='utf8'))
+    if fresh['cases'] != saved['cases'] or fresh['crossing'] != saved['crossing']:
+        fail(errors, 'folding.html', 'data/folding.json is stale; run python3 tools/folding.py')
+    page = (SITE / 'hieroglyphs' / 'folding.html').read_text(encoding='utf8')
+    en = ja_en(page)[1]
+    cases, cr = fresh['cases'], fresh['crossing']
+    rd = sum(1 for x in cr if x['readable'])
+    nh = sum(1 for c in cases if c['kind'] == 'honorific')
+    qc = fresh['quadratClasses']['readable']
+    for needle in (
+        f'{len(cases)} cases ({nh} honorific, {len(cases) - nh} graphic)',
+        f'{rd} quadrats cross a word cut',
+        f'{qc["crossing"]} of the {qc["oneWord"] + qc["partOfWord"] + qc["crossing"]} quadrats',
+        f'That makes {len(cr)} in all',
+    ):
+        if needle not in en:
+            fail(errors, 'folding.html', f'page does not state: {needle}')
+    # the crossing count must agree with the layers page count
+    if qc['crossing'] != rd:
+        fail(errors, 'folding.html', 'readable crossing count differs from the quadrat classes')
+    lay = LY.compute()
+    if lay['two'] != qc['crossing'] or lay['one'] != qc['oneWord'] or lay['part'] != qc['partOfWord']:
+        fail(errors, 'folding.html', 'quadrat classes differ from rosetta_layers')
+    if len(cr) != len(page.split('<details>')[1].split('</table>')[0].split('<tr>')) - 2:
+        fail(errors, 'folding.html', 'the full list of crossing quadrats has the wrong number of rows')
+    # every transposition case is a word of the section
+    ids = {w['id'] for u in align_units() for w in u['hieroglyphic']['words']}
+    for c in cases:
+        if not set(c['wordIds']) <= ids:
+            fail(errors, 'folding.html', f'case {c["label"]} {c["sec"]} has an unknown word id')
+
+
+def align_units():
+    return json.loads((DATA / 'alignment.json').read_text(encoding='utf8'))['units']
+
+
 def main():
     align, pilot, dem, grk = load()
     by_sec, all_forms, _ids = egy_index(align, pilot, dem, grk)
@@ -1328,6 +1369,7 @@ def main():
     check_findings(errors)
     check_interlinear(errors)
     check_order(errors)
+    check_folding(errors)
     check_calque(errors)
     check_tense(errors)
     check_suffix_hosts(dem, errors)

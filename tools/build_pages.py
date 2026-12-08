@@ -28,10 +28,11 @@ import page_layers as PLAYERS
 import page_guide as PG
 import page_reader as PREAD
 import page_study as PSTUDY
+import page_folding as PFOLD
 
 NAV = [('index', 'トップ', 'Top'), ('concept', '考え方', 'Concept'), ('operators', '演算子', 'Operators'),
        ('derivations', '二層の導出', 'Derivations'), ('notation', '記法', 'Notation'),
-       ('pilot', 'パイロット調査', 'Pilot'), ('rahman', 'ラフマン再読', 'Rahman'), ('ptolemy', 'd20 石で読む', 'd20 on the stone'), ('depth', '深さの在りか', 'Depth'), ('boundaries', '方形と語', 'Boundaries'), ('second-text', '二つ目のテキスト', 'Second texts'), ('crossing', 'またぐ割合', 'Crossing'), ('same-phrase', '同じ語を行と列で', 'Same words'), ('resolutions', '未決の解決', 'Resolutions'), ('hieratic', 'ヒエラティックの筆', 'Hieratic'), ('determinatives', '限定符と CLOSE', 'Determinatives'), ('stacked', '重なる限定符', 'Stacked determinatives'), ('y1-variant', 'Y1 の異体', 'Y1 variant'), ('variation', '配置の揺れ', 'Variation'), ('running-text', '走る本文の層 B', 'Running text'), ('rosetta', 'ロゼッタ', 'Rosetta'), ('sources', '出典', 'Sources')]
+       ('pilot', 'パイロット調査', 'Pilot'), ('rahman', 'ラフマン再読', 'Rahman'), ('ptolemy', 'd20 石で読む', 'd20 on the stone'), ('folding', '折りたたみと読み順', 'Folding'), ('depth', '深さの在りか', 'Depth'), ('boundaries', '方形と語', 'Boundaries'), ('second-text', '二つ目のテキスト', 'Second texts'), ('crossing', 'またぐ割合', 'Crossing'), ('same-phrase', '同じ語を行と列で', 'Same words'), ('resolutions', '未決の解決', 'Resolutions'), ('hieratic', 'ヒエラティックの筆', 'Hieratic'), ('determinatives', '限定符と CLOSE', 'Determinatives'), ('stacked', '重なる限定符', 'Stacked determinatives'), ('y1-variant', 'Y1 の異体', 'Y1 variant'), ('variation', '配置の揺れ', 'Variation'), ('running-text', '走る本文の層 B', 'Running text'), ('rosetta', 'ロゼッタ', 'Rosetta'), ('sources', '出典', 'Sources')]
 
 def bi(ja, en, tag='span', cls=''):
     c = f' {cls}' if cls else ''
@@ -155,6 +156,7 @@ index = f'''
 <a class="card" href="crossing"><strong>{bi("またぐ割合は行と列で変わるか", "Does the crossing rate follow rows or columns?")}</strong><span>{bi("EA 614・567・562・101・574 に境目の数え方を広げる：またぐ割合は行でも列でも約三分の一で、向きでは変わらない。", "The boundary count extended to EA 614, 567, 562, 101 and 574: about one third of quadrats cross a word in rows and in columns alike.")}</span></a>
 <a class="card" href="same-phrase"><strong>{bi("同じ語を行と列で比べる", "The same words in rows and in columns")}</strong><span>{bi("文言を固定して向きだけを変える：EA 614 では同じ綴りの語でも列の方が横の結合が多い。供物の定型句は各石碑に一度しかなく判断できない。", "Wording held fixed, orientation varied: on EA 614 the same word in the same spelling uses more horizontal joins in columns. The offering formula occurs once per stela, too few to judge.")}</span></a>
 <a class="card" href="ptolemy"><strong>{bi("d20 石で読む", "d20 on the stone")}</strong><span>{bi("ロゼッタ・ストーンのカルトゥーシュを石そのもので読み直す：二つの転置、一つの木。刊本・符号化・写真との照合（N16 か N17 か）も加えた。", "The Rosetta Stone cartouche re-read from the stone itself: two transpositions, one tree; now also checked against editions, encodings and photographs (N16 or N17?).")}</span></a>
+<a class="card" href="folding"><strong>{bi("折りたたみと読み順", "Folding and reading order")}</strong><span>{bi(f"ロゼッタで、書いた順と読む順が違う例{len(PFOLD.F['cases'])}と、語の境目をまたぐ方形{sum(1 for x in PFOLD.F['crossing'] if x['readable'])}を数え、デモティックとギリシア語と照合した：構成素の置き場が違う所には集まらない。", f"On the Rosetta, {len(PFOLD.F['cases'])} cases where writing differs from reading and {sum(1 for x in PFOLD.F['crossing'] if x['readable'])} quadrats across a word cut, checked against the Demotic and the Greek: they do not gather where constituent placement differs.")}</span></a>
 <a class="card" href="resolutions"><strong>{bi("未決の解決", "Resolutions")}</strong><span>{bi("d03・d20・d22 の未決を文法書のページで決める：限定符の木、図の向き、書記上の転置。", "The open points of d03, d20 and d22 settled from the grammars: the determinative tree, the figure's orientation, graphic transposition.")}</span></a>
 <a class="card" href="hieratic"><strong>{bi("ヒエラティックの筆", "Hieratic strokes")}</strong><span>{bi("AKU-PAL の模写は筆ごとの輪郭を写すが、筆の順の欄はない。重なりから読める順と、歩きの層が OPEN である理由。", "AKU-PAL facsimiles outline single strokes but have no stroke-order field: what order the overlaps show, and why a walk layer stays OPEN.")}</span></a>
 <a class="card" href="determinatives"><strong>{bi("限定符と CLOSE", "Determinatives and CLOSE")}</strong><span>{bi("限定符は語を閉じる演算子か：ラフマンの26導出と EA 581 での分布、閉じられる語の項数。", "Determinatives as closure operators: their distribution over the 26 derivations and EA 581, and the arity of the closed word.")}</span></a>
@@ -521,7 +523,8 @@ PAGES += [('derivations', '二層の導出', 'Two-layer derivations', _der), ('n
           ('variation', '同じ語、違う配置', 'Same word, different layout', PV.pages(bi)),
           ('running-text', '走る本文の層 B', 'Layer B on running text', PRT.pages(bi)),
           ('rosetta', 'ロゼッタ・ストーンのヒエログリフ', 'The Rosetta Stone hieroglyphs', PRO.pages(bi)),
-          ('ptolemy', 'd20 プトレマイオスの称号を石で読む', "d20 Ptolemy's epithet on the stone", PT.pages(bi))]
+          ('ptolemy', 'd20 プトレマイオスの称号を石で読む', "d20 Ptolemy's epithet on the stone", PT.pages(bi)),
+          ('folding', '折りたたみと読み順：ロゼッタのヒエログリフ', 'Folding and reading order on the Rosetta hieroglyphs', PFOLD.pages(bi))]
 PAGES += PT.figure_pages(bi)
 HIERO = [('/hieroglyphs/' if s == 'index' else f'/hieroglyphs/{s}', j, e, s) for s, j, e in NAV]
 HIERO = [('/', 'ロゼッタ', 'Rosetta', 'home')] + HIERO
