@@ -110,7 +110,7 @@ def pages(bi):
 <li>{bi("行と列は、それぞれ本文の違う部分を担う。語の種類（称号・祈りの定型・名）が割合に効く可能性は除けない（バックログ11：同じ定型を行と列で比べる）。", "Rows and columns carry different parts of each text. An effect of word type (titles, offering formula, names) on the rate cannot be excluded (backlog item 11: the same formula in rows and in columns).")}</li>
 <li>{bi("符号化はすべて Nederhof のもの、語の区切りは TLA 2018年の抜粋のものである。現行の TLA は確かめていない。", "All encodings are Nederhof's, and the word division is the TLA 2018 excerpt; the current TLA was not checked.")}</li>
 <li>{bi("列の標本は小さい（EA 567 は方形18個、EA 614 は114個。OPEN を除く）。差が小さいことは、差がないことの証明ではない。", "The column samples are small (EA 567: 18 quadrats; EA 614: 114; OPEN left out). A small difference is not a proof of none.")}</li>
-<li>{bi("OPEN：テキストごとの割合の開き（EA 162 の17%から EA 614 の36%）の原因。方形の大きさか、語の種類か、符号化者か。ここでは決めない。", "OPEN: what sets the spread between texts (17% in EA 162 to 36% in EA 614): quadrat size, word type or encoder. Not decided here.")}</li>
+<li>{bi("OPEN：テキストごとの割合の開き（EA 162 の17%から EA 614 の36%）の原因。方形の大きさか、語の種類か、符号化者か。ここでは決めない。<b>2026年12月8日の更新：</b><a href=\"crossing-rate\">またぐ割合はなぜ石碑で違うか</a>で調べた。方形の大きさと語の種類で開きの大部分が説明できる。符号化者は OPEN のままである。", "OPEN: what sets the spread between texts (17% in EA 162 to 36% in EA 614): quadrat size, word type or encoder. Not decided here. <b>Update 8 Dec 2026:</b> tested on <a href=\"crossing-rate\">Why the crossing rate differs between stelae</a>; quadrat size and word type account for most of the spread. The encoder stays OPEN.")}</li>
 </ul>
 <div class="note"><p>{bi(
  "<strong>並行関係（グラントの承認待ち）。</strong>漢字では字の境目が語の境目の内側にあり、書く向き（縦か横か）はその関係を変えない。ヒエログリフの方形がまたぐ割合も、同じ石碑の行と列でほぼ同じ（三つの石碑の合算で33%と31%）であり、漢字との違いを書字の向きで説明することはできない。統語の主張ではない。",

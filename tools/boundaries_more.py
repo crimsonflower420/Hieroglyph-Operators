@@ -104,7 +104,8 @@ def line_map(A_lines, B_labels):
     return out, D[n][m]
 
 
-def analyse(T, LT, W):
+def analyse(T, LT, W, keep=None):
+    """keep: optional dict; if given, receives the per-quadrat groups, tokens and word map (tools/crossing_rate.py)."""
     toks = []
     for s in W['sentences']:
         for t in s['token']:
@@ -161,6 +162,7 @@ def analyse(T, LT, W):
                 'byOrientation': {str(k): dict(v) for k, v in by_or.items()},
                 'byLine': {n: dict(c) for n, c in by_line.items()}}
     tok_c, word_c = census(lambda i: i), census(lambda i: word_of[i])
+    if keep is not None: keep.update(groups=groups, toks=toks, word_of=word_of, map=mp)
     return {'key': T['key'], 'label': T['label'], 'tla': T['tla'], 'tlaTokens': len(toks), 'tlaTokensWithSigns': sum(1 for t in toks if t['signs']),
             'tlaLabels': len(labels), 'hierojaxLines': len(LT['lines']), 'lineMapCost': total,
             'lines': per_line, 'linesUsed': sum(p['used'] for p in per_line),
