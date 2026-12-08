@@ -169,7 +169,8 @@ def classify(labels):
     if None in labels: return 'open'
     return 'inside'
 
-def analyse(T):
+def analyse(T, keep=None):
+    """keep: optional dict; if given, receives the groups, tokens and word map (tools/crossing_rate.py)."""
     W = json.load(open(ROOT / f'data/{T["key"]}-tla-words.json', encoding='utf8'))
     E = json.load(open(ROOT / f'data/{T["key"]}-lines.json', encoding='utf8'))
     labels = list(dict.fromkeys(t['lineCount'] for s in W['sentences'] for t in s['token']))
@@ -271,6 +272,7 @@ def analyse(T):
                            if toks[i]['signs'] and not any(key(x) == key(i) for g in groups for x in g['labels'] if x is not None)]
         return res, rows
 
+    if keep is not None: keep.update(groups=groups, toks=toks, word_of=word_of)
     tok_c, tok_rows = census(lambda i: i)
     word_c, word_rows = census(lambda i: word_of[i])
 
