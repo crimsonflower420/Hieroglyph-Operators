@@ -1,0 +1,5930 @@
+{
+ "meta": {
+  "made": "7 Dec 2026",
+  "tei": "RSO TEI v1.1 (CC BY-SA 4.0), hieroglyphic_version zone",
+  "readableSections": [
+   "section-36",
+   "section-37",
+   "section-38",
+   "section-39",
+   "section-40",
+   "section-41",
+   "section-42",
+   "section-43",
+   "section-44",
+   "section-45",
+   "section-46",
+   "section-47",
+   "section-48",
+   "section-50",
+   "section-51",
+   "section-53",
+   "section-56",
+   "section-57",
+   "sections-28-30"
+  ],
+  "teiSigns": 1463,
+  "rsoSlots": 1457,
+  "alignment": {
+   "cost": 24,
+   "substitutions": 18,
+   "teiOnly": 6,
+   "rsoOnly": 0
+  },
+  "unassignedTeiSigns": 4
+ },
+ "cases": [
+  {
+   "kind": "honorific",
+   "rule": "H1",
+   "sec": "section-25",
+   "wordIds": [
+    "PTOL_0080"
+   ],
+   "quad": 13,
+   "line": "x+1",
+   "label": "jdb.w-Ḥr",
+   "read": "jdb.w, then Ḥr",
+   "writtenFirst": "Ḥr (falcon)",
+   "writtenSigns": [
+    "G5"
+   ],
+   "signs": [
+    "G5"
+   ],
+   "D": {
+    "rel": "U",
+    "note": "no counterpart: Demotic has no \"Egypt\" in this clause"
+   },
+   "G": {
+    "rel": "U",
+    "note": "one word: χώραν \"land\""
+   },
+   "evidenceFound": {
+    "D": true,
+    "G": true
+   },
+   "secLabel": "§25"
+  },
+  {
+   "kind": "honorific",
+   "rule": "H1",
+   "sec": "section-26",
+   "wordIds": [
+    "PTOL_0165"
+   ],
+   "quad": 28,
+   "line": "x+2",
+   "label": "pr-nsw",
+   "read": "pr, then nsw",
+   "writtenFirst": "nsw (sedge)",
+   "writtenSigns": [
+    "M23",
+    "X1"
+   ],
+   "signs": [
+    "M23"
+   ],
+   "D": {
+    "rel": "S",
+    "note": "pr-pr-ꜥꜣ \"house of Pharaoh\": head, then possessor"
+   },
+   "G": {
+    "rel": "U",
+    "note": "one word: βασιλικὸν \"royal\", no head noun"
+   },
+   "evidenceFound": {
+    "D": true,
+    "G": true
+   },
+   "secLabel": "§26"
+  },
+  {
+   "kind": "honorific",
+   "rule": "H1",
+   "sec": "sections-28-30",
+   "wordIds": [
+    "PTOL_0420"
+   ],
+   "quad": 70,
+   "line": "x+3",
+   "label": "ḥw.t-nṯr",
+   "read": "ḥw.t, then nṯr",
+   "writtenFirst": "nṯr",
+   "writtenSigns": [
+    "R8"
+   ],
+   "signs": [
+    "R8"
+   ],
+   "D": {
+    "rel": "U",
+    "note": "one word: ı͗rpj.w \"temple\""
+   },
+   "G": {
+    "rel": "U",
+    "note": "one word: ἱερὰ \"temples\""
+   },
+   "evidenceFound": {
+    "D": true,
+    "G": true
+   },
+   "secLabel": "§28–30"
+  },
+  {
+   "kind": "graphic",
+   "rule": "G2",
+   "sec": "section-38",
+   "wordIds": [
+    "PTOL_0935",
+    "PTOL_0936"
+   ],
+   "quad": 177,
+   "line": "x+6",
+   "label": "mtw=tw",
+   "read": "m-w-t, then w-t",
+   "writtenFirst": "both w, then both t",
+   "writtenSigns": [
+    "Aa15",
+    "Z7",
+    "Z7",
+    "X1",
+    "X1"
+   ],
+   "signs": [
+    "Aa15",
+    "Z7",
+    "Z7",
+    "X1",
+    "X1"
+   ],
+   "D": {
+    "rel": "S",
+    "note": "mtw =w: the conjunctive marker, then the pronoun"
+   },
+   "G": {
+    "rel": "U",
+    "note": "no counterpart: the Greek has an infinitive (στῆσαι)"
+   },
+   "evidenceFound": {
+    "D": true,
+    "G": true
+   },
+   "secLabel": "§38"
+  },
+  {
+   "kind": "graphic",
+   "rule": "G1",
+   "sec": "section-38",
+   "wordIds": [
+    "PTOL_0960",
+    "PTOL_0965",
+    "PTOL_0970",
+    "PTOL_0975",
+    "PTOL_0980"
+   ],
+   "quad": 186,
+   "line": "x+6",
+   "label": "ꜥnḫ ḏ.t",
+   "read": "ꜥnḫ, then ḏ.t",
+   "writtenFirst": "ḏ (cobra I10)",
+   "writtenSigns": [
+    "I10"
+   ],
+   "signs": [
+    "Q3",
+    "X1",
+    "V4",
+    "E23",
+    "Aa15",
+    "M17",
+    "M17",
+    "S29",
+    "I10",
+    "S34",
+    "Z13",
+    "X1",
+    "Q3",
+    "X1",
+    "V28",
+    "U6",
+    "M17",
+    "M17"
+   ],
+   "D": {
+    "rel": "S",
+    "note": "ꜥnḫ-ḏ.t: ꜥnḫ, then ḏ.t"
+   },
+   "G": {
+    "rel": "U",
+    "note": "one word: αἰωνοβίου \"ever-living\" (placed before the king's name)"
+   },
+   "evidenceFound": {
+    "D": true,
+    "G": true
+   },
+   "secLabel": "§38"
+  },
+  {
+   "kind": "honorific",
+   "rule": "H3",
+   "sec": "section-38",
+   "wordIds": [
+    "PTOL_0960",
+    "PTOL_0965",
+    "PTOL_0970",
+    "PTOL_0975",
+    "PTOL_0980"
+   ],
+   "quad": 186,
+   "line": "x+6",
+   "label": "mr.y Ptḥ",
+   "read": "mr.y, then Ptḥ",
+   "writtenFirst": "Ptḥ",
+   "writtenSigns": [
+    "Q3",
+    "X1",
+    "V28"
+   ],
+   "signs": [
+    "Q3",
+    "X1",
+    "V4",
+    "E23",
+    "Aa15",
+    "M17",
+    "M17",
+    "S29",
+    "I10",
+    "S34",
+    "Z13",
+    "X1",
+    "Q3",
+    "X1",
+    "V28",
+    "U6",
+    "M17",
+    "M17"
+   ],
+   "D": {
+    "rel": "U",
+    "note": "no counterpart: the epithet is not in the Demotic clause"
+   },
+   "G": {
+    "rel": "U",
+    "note": "no counterpart: the epithet is not in the Greek clause"
+   },
+   "evidenceFound": {
+    "D": true,
+    "G": true
+   },
+   "secLabel": "§38"
+  },
+  {
+   "kind": "graphic",
+   "rule": "G2",
+   "sec": "section-43",
+   "wordIds": [
+    "PTOL_1550",
+    "PTOL_1555"
+   ],
+   "quad": 288,
+   "line": "x+8",
+   "label": "mtw=tw",
+   "read": "m-w-t, then w-t",
+   "writtenFirst": "both w, then both t",
+   "writtenSigns": [
+    "Aa15",
+    "Z7",
+    "Z7",
+    "X1",
+    "X1"
+   ],
+   "signs": [
+    "Aa15",
+    "Z7",
+    "Z7",
+    "X1",
+    "X1"
+   ],
+   "D": {
+    "rel": "S",
+    "note": "mtw =w: the conjunctive marker, then the pronoun"
+   },
+   "G": {
+    "rel": "U",
+    "note": "no counterpart: the Greek has an infinitive"
+   },
+   "evidenceFound": {
+    "D": true,
+    "G": true
+   },
+   "secLabel": "§43"
+  },
+  {
+   "kind": "graphic",
+   "rule": "G2",
+   "sec": "section-46",
+   "wordIds": [
+    "PTOL_1885",
+    "PTOL_1890"
+   ],
+   "quad": 348,
+   "line": "x+9",
+   "label": "mtw=tw",
+   "read": "m-w-t, then w-t",
+   "writtenFirst": "both w, then both t",
+   "writtenSigns": [
+    "Aa15",
+    "Z7",
+    "Z7",
+    "X1",
+    "X1"
+   ],
+   "signs": [
+    "Aa15",
+    "Z7",
+    "Z7",
+    "X1",
+    "X1"
+   ],
+   "D": {
+    "rel": "S",
+    "note": "mtw =w: the conjunctive marker, then the pronoun"
+   },
+   "G": {
+    "rel": "U",
+    "note": "no counterpart: the Greek has an infinitive (ἐπιθεῖναι)"
+   },
+   "evidenceFound": {
+    "D": true,
+    "G": true
+   },
+   "secLabel": "§46"
+  },
+  {
+   "kind": "honorific",
+   "rule": "H1",
+   "sec": "section-49",
+   "wordIds": [
+    "PTOL_2120"
+   ],
+   "quad": 389,
+   "line": "x+10",
+   "label": "jdb.w-Ḥr",
+   "read": "jdb.w, then Ḥr",
+   "writtenFirst": "Ḥr (falcon)",
+   "writtenSigns": [
+    "G7D"
+   ],
+   "signs": [
+    "G7D"
+   ],
+   "D": {
+    "rel": "U",
+    "note": "one word: Km(j) \"Egypt\""
+   },
+   "G": {
+    "rel": "U",
+    "note": "one word: Αἴγυπτον \"Egypt\""
+   },
+   "evidenceFound": {
+    "D": true,
+    "G": true
+   },
+   "secLabel": "§49"
+  },
+  {
+   "kind": "graphic",
+   "rule": "G1",
+   "sec": "section-52",
+   "wordIds": [
+    "PTOL_2590",
+    "PTOL_2595",
+    "PTOL_2605"
+   ],
+   "quad": 482,
+   "line": "x+12",
+   "label": "ꜥnḫ ḏ.t",
+   "read": "ꜥnḫ, then ḏ.t",
+   "writtenFirst": "ḏ (cobra I10)",
+   "writtenSigns": [
+    "I10"
+   ],
+   "signs": [
+    "V4",
+    "E23",
+    "Aa15",
+    "M17",
+    "M17",
+    "S29",
+    "I10",
+    "S34",
+    "Z13",
+    "X1",
+    "Q3",
+    "X1",
+    "V28",
+    "M17",
+    "M17"
+   ],
+   "D": {
+    "rel": "S",
+    "note": "ꜥnḫ-ḏ.t: ꜥnḫ, then ḏ.t"
+   },
+   "G": {
+    "rel": "U",
+    "note": "one word: αἰωνοβίωι \"ever-living\" (placed before the king's name)"
+   },
+   "evidenceFound": {
+    "D": true,
+    "G": true
+   },
+   "secLabel": "§52"
+  },
+  {
+   "kind": "honorific",
+   "rule": "H3",
+   "sec": "section-52",
+   "wordIds": [
+    "PTOL_2590",
+    "PTOL_2595",
+    "PTOL_2605"
+   ],
+   "quad": 482,
+   "line": "x+12",
+   "label": "mr.y Ptḥ",
+   "read": "mr.y, then Ptḥ",
+   "writtenFirst": "Ptḥ",
+   "writtenSigns": [
+    "Q3",
+    "X1",
+    "V28"
+   ],
+   "signs": [
+    "V4",
+    "E23",
+    "Aa15",
+    "M17",
+    "M17",
+    "S29",
+    "I10",
+    "S34",
+    "Z13",
+    "X1",
+    "Q3",
+    "X1",
+    "V28",
+    "M17",
+    "M17"
+   ],
+   "D": {
+    "rel": "U",
+    "note": "no counterpart: not in the Demotic clause"
+   },
+   "G": {
+    "rel": "S",
+    "note": "ἠγαπημένωι ὑπὸ τοῦ Φθᾶ \"beloved by Ptah\": beloved, then Ptah (the phrase stands before the king's name)"
+   },
+   "evidenceFound": {
+    "D": true,
+    "G": true
+   },
+   "secLabel": "§52"
+  },
+  {
+   "kind": "honorific",
+   "rule": "H2",
+   "sec": "section-53",
+   "wordIds": [
+    "PTOL_2815",
+    "PTOL_2820"
+   ],
+   "quad": 527,
+   "line": "x+12",
+   "label": "ḥm- nṯr",
+   "read": "ḥm, then nṯr",
+   "writtenFirst": "nṯr",
+   "writtenSigns": [
+    "R8"
+   ],
+   "signs": [
+    "R8",
+    "U36"
+   ],
+   "D": {
+    "rel": "S",
+    "note": "wꜥb (n) pꜣ nṯr-pr \"priests of the god\": head, then god (a different head noun)"
+   },
+   "G": {
+    "rel": "S",
+    "note": "ἱερεῖς τοῦ θεοῦ \"priests of the god\": head, then god (a different head noun)"
+   },
+   "evidenceFound": {
+    "D": true,
+    "G": true
+   },
+   "secLabel": "§53"
+  },
+  {
+   "kind": "honorific",
+   "rule": "H1",
+   "sec": "section-58",
+   "wordIds": [
+    "PTOL_3230"
+   ],
+   "quad": 621,
+   "line": "x+14",
+   "label": "md(w).(w)-nṯr",
+   "read": "md.w, then nṯr",
+   "writtenFirst": "nṯr",
+   "writtenSigns": [
+    "R8"
+   ],
+   "signs": [
+    "N35",
+    "R8",
+    "S43"
+   ],
+   "D": {
+    "rel": "S",
+    "note": "a Demotic compound “writing of the words of the god”: md, then nṯr"
+   },
+   "G": {
+    "rel": "X",
+    "note": "ἱεροῖς γράμμασιν \"sacred letters\": the modifier first (an adjective, a different construction)"
+   },
+   "evidenceFound": {
+    "D": true,
+    "G": true
+   },
+   "secLabel": "§58"
+  },
+  {
+   "kind": "graphic",
+   "rule": "G1",
+   "sec": "section-58",
+   "wordIds": [
+    "PTOL_3365",
+    "PTOL_3370",
+    "PTOL_3380"
+   ],
+   "quad": 660,
+   "line": "x+14",
+   "label": "ꜥnḫ ḏ.t",
+   "read": "ꜥnḫ, then ḏ.t",
+   "writtenFirst": "ḏ (cobra I10)",
+   "writtenSigns": [
+    "I10"
+   ],
+   "signs": [
+    "Q3",
+    "X1",
+    "E23",
+    "Aa15",
+    "M17",
+    "M17",
+    "S29",
+    "I10",
+    "S34",
+    "Z13",
+    "X1",
+    "Q3",
+    "X1",
+    "V28",
+    "U6",
+    "M17",
+    "M17"
+   ],
+   "D": {
+    "rel": "S",
+    "note": "ꜥnḫ-ḏ.t: ꜥnḫ, then ḏ.t"
+   },
+   "G": {
+    "rel": "U",
+    "note": "one word: αἰωνοβίου \"ever-living\" (placed before the king's name)"
+   },
+   "evidenceFound": {
+    "D": true,
+    "G": true
+   },
+   "secLabel": "§58"
+  },
+  {
+   "kind": "honorific",
+   "rule": "H3",
+   "sec": "section-58",
+   "wordIds": [
+    "PTOL_3365",
+    "PTOL_3370",
+    "PTOL_3380"
+   ],
+   "quad": 660,
+   "line": "x+14",
+   "label": "mr.y Ptḥ",
+   "read": "mr.y, then Ptḥ",
+   "writtenFirst": "Ptḥ",
+   "writtenSigns": [
+    "Q3",
+    "X1",
+    "V28"
+   ],
+   "signs": [
+    "Q3",
+    "X1",
+    "E23",
+    "Aa15",
+    "M17",
+    "M17",
+    "S29",
+    "I10",
+    "S34",
+    "Z13",
+    "X1",
+    "Q3",
+    "X1",
+    "V28",
+    "U6",
+    "M17",
+    "M17"
+   ],
+   "D": {
+    "rel": "U",
+    "note": "no counterpart: not in the Demotic clause"
+   },
+   "G": {
+    "rel": "U",
+    "note": "no counterpart: not in the Greek clause"
+   },
+   "evidenceFound": {
+    "D": true,
+    "G": true
+   },
+   "secLabel": "§58"
+  }
+ ],
+ "nested": [
+  {
+   "quad": 107,
+   "sec": "section-34",
+   "line": "x+4"
+  },
+  {
+   "quad": 342,
+   "sec": "section-45",
+   "line": "x+9"
+  },
+  {
+   "quad": 480,
+   "sec": "section-51",
+   "line": "x+11"
+  }
+ ],
+ "insertQuadrats": 39,
+ "crossing": [
+  {
+   "quad": 4,
+   "sec": "section-25",
+   "secLabel": "§25",
+   "line": "x+1",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "wn",
+    "=s"
+   ],
+   "wordIds": [
+    "PTOL_0030",
+    "PTOL_0035"
+   ],
+   "signs": [
+    "E34",
+    "N35",
+    "O34"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 6,
+   "sec": "section-25",
+   "secLabel": "§25",
+   "line": "x+1",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "m",
+    "dp",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_0040",
+    "PTOL_0045",
+    "PTOL_0050"
+   ],
+   "signs": [
+    "Aa15",
+    "D1",
+    "Z1",
+    "O34",
+    "N35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 9,
+   "sec": "section-25",
+   "secLabel": "§25",
+   "line": "x+1",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "s.tmn",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_0055",
+    "PTOL_0060"
+   ],
+   "signs": [
+    "D54",
+    "O34",
+    "N35",
+    "Z2"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 19,
+   "sec": "section-26",
+   "secLabel": "§26",
+   "line": "x+2",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "ḥm",
+    "=f"
+   ],
+   "wordIds": [
+    "PTOL_0105",
+    "PTOL_0110"
+   ],
+   "signs": [
+    "U36",
+    "A40",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 20,
+   "sec": "section-26",
+   "secLabel": "§26",
+   "line": "x+2",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "r",
+    "tꜣ"
+   ],
+   "wordIds": [
+    "PTOL_0115",
+    "PTOL_0120"
+   ],
+   "signs": [
+    "D21",
+    "N16",
+    "N21",
+    "Z1"
+   ],
+   "D": {
+    "linkedWords": 1,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 26,
+   "sec": "section-26",
+   "secLabel": "§26",
+   "line": "x+2",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "n(ï)",
+    "pꜣq.t"
+   ],
+   "wordIds": [
+    "PTOL_0145",
+    "PTOL_0150"
+   ],
+   "signs": [
+    "N35",
+    "Q3",
+    "W11",
+    "H4",
+    "V6"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 27,
+   "sec": "section-26",
+   "secLabel": "§26",
+   "line": "x+2",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "rd",
+    "r"
+   ],
+   "wordIds": [
+    "PTOL_0155",
+    "PTOL_0160"
+   ],
+   "signs": [
+    "D21",
+    "X1",
+    "D36",
+    "D21"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 30,
+   "sec": "section-26",
+   "secLabel": "§26",
+   "line": "x+2",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "wnḫ",
+    "r"
+   ],
+   "wordIds": [
+    "PTOL_0170",
+    "PTOL_0175"
+   ],
+   "signs": [
+    "E34",
+    "N35",
+    "Z13",
+    "D21"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 33,
+   "sec": "section-26",
+   "secLabel": "§26",
+   "line": "x+2",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "ḥ(n)ꜥ",
+    "nw"
+   ],
+   "wordIds": [
+    "PTOL_0185",
+    "PTOL_0190"
+   ],
+   "signs": [
+    "V1",
+    "N35",
+    "D54",
+    "Z9",
+    "D40"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 43,
+   "sec": "sections-28-30",
+   "secLabel": "§28–30",
+   "line": "x+3",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ꜥw.ï",
+    "nṯr"
+   ],
+   "wordIds": [
+    "PTOL_0230",
+    "PTOL_0235"
+   ],
+   "signs": [
+    "Z7",
+    "Z5A",
+    "Z5A"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 45,
+   "sec": "sections-28-30",
+   "secLabel": "§28–30",
+   "line": "x+3",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "nb",
+    "ḫw",
+    "m"
+   ],
+   "wordIds": [
+    "PTOL_0240",
+    "PTOL_0245",
+    "PTOL_0250"
+   ],
+   "signs": [
+    "V30",
+    "Aa1",
+    "D43",
+    "Aa15"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 47,
+   "sec": "sections-28-30",
+   "secLabel": "§28–30",
+   "line": "x+3",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "r",
+    "jr",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_0260",
+    "PTOL_0265",
+    "PTOL_0270"
+   ],
+   "signs": [
+    "D21",
+    "D4",
+    "O34",
+    "N35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 50,
+   "sec": "sections-28-30",
+   "secLabel": "§28–30",
+   "line": "x+3",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "jn",
+    "dp(.ï).(w)-ꜥ"
+   ],
+   "wordIds": [
+    "PTOL_0275",
+    "PTOL_0280"
+   ],
+   "signs": [
+    "N35",
+    "D1",
+    "Z1",
+    "D36",
+    "Z2"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 51,
+   "sec": "sections-28-30",
+   "secLabel": "§28–30",
+   "line": "x+3",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "jb",
+    "=f",
+    "ꜥq"
+   ],
+   "wordIds": [
+    "PTOL_0285",
+    "PTOL_0290",
+    "PTOL_0295"
+   ],
+   "signs": [
+    "F34",
+    "Z1",
+    "I9",
+    "W10",
+    "N29"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 52,
+   "sec": "sections-28-30",
+   "secLabel": "§28–30",
+   "line": "x+3",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ꜥq",
+    "ḥr"
+   ],
+   "wordIds": [
+    "PTOL_0295",
+    "PTOL_0300"
+   ],
+   "signs": [
+    "D54",
+    "D2",
+    "Z1"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 53,
+   "sec": "sections-28-30",
+   "secLabel": "§28–30",
+   "line": "x+3",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "sḫr.(w)",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_0305",
+    "PTOL_0310"
+   ],
+   "signs": [
+    "H6",
+    "H6",
+    "H6",
+    "O34",
+    "N35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 55,
+   "sec": "sections-28-30",
+   "secLabel": "§28–30",
+   "line": "x+3",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "m",
+    "ꜣ.t",
+    "nb"
+   ],
+   "wordIds": [
+    "PTOL_0315",
+    "PTOL_0320",
+    "PTOL_0325"
+   ],
+   "signs": [
+    "Aa15",
+    "F3",
+    "N5",
+    "V30"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 57,
+   "sec": "sections-28-30",
+   "secLabel": "§28–30",
+   "line": "x+3",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ḫ.t",
+    "nb"
+   ],
+   "wordIds": [
+    "PTOL_0340",
+    "PTOL_0345"
+   ],
+   "signs": [
+    "D21",
+    "O49",
+    "X1",
+    "V30"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 59,
+   "sec": "sections-28-30",
+   "secLabel": "§28–30",
+   "line": "x+3",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ḏꜥr",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_0350",
+    "PTOL_0355"
+   ],
+   "signs": [
+    "D54",
+    "O34",
+    "N35",
+    "Z2"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 60,
+   "sec": "sections-28-30",
+   "secLabel": "§28–30",
+   "line": "x+3",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "r",
+    "ꜥb"
+   ],
+   "wordIds": [
+    "PTOL_0360",
+    "PTOL_0365"
+   ],
+   "signs": [
+    "D21",
+    "W10",
+    "R2A"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 61,
+   "sec": "sections-28-30",
+   "secLabel": "§28–30",
+   "line": "x+3",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ḏ.t",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_0370",
+    "PTOL_0375"
+   ],
+   "signs": [
+    "I10",
+    "X1",
+    "Z13",
+    "O34",
+    "N35",
+    "Z2"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 66,
+   "sec": "sections-28-30",
+   "secLabel": "§28–30",
+   "line": "x+3",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "jṯ.n",
+    "=f",
+    "sḫn"
+   ],
+   "wordIds": [
+    "PTOL_0390",
+    "PTOL_0395",
+    "PTOL_0400"
+   ],
+   "signs": [
+    "N35",
+    "I9",
+    "D32",
+    "W24"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 67,
+   "sec": "sections-28-30",
+   "secLabel": "§28–30",
+   "line": "x+3",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "jm",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_0405",
+    "PTOL_0410"
+   ],
+   "signs": [
+    "N35",
+    "O34",
+    "N35",
+    "Z2"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 78,
+   "sec": "section-32",
+   "secLabel": "§32",
+   "line": "x+4",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "ḥn(ꜥ)",
+    "ḫ.t",
+    "nb"
+   ],
+   "wordIds": [
+    "PTOL_0450",
+    "PTOL_0455",
+    "PTOL_0460"
+   ],
+   "signs": [
+    "F18",
+    "D21",
+    "Aa1",
+    "X1",
+    "V30"
+   ],
+   "D": {
+    "linkedWords": 1,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 80,
+   "sec": "section-32",
+   "secLabel": "§32",
+   "line": "x+4",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "ꜥš(ꜣ)",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_0470",
+    "PTOL_0475"
+   ],
+   "signs": [
+    "D36",
+    "N37A",
+    "O34",
+    "N35"
+   ],
+   "D": {
+    "linkedWords": 1,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 82,
+   "sec": "section-32",
+   "secLabel": "§32",
+   "line": "x+4",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "r",
+    "ḥw.t-"
+   ],
+   "wordIds": [
+    "PTOL_0480",
+    "PTOL_0485"
+   ],
+   "signs": [
+    "D21",
+    "O6",
+    "X1",
+    "O1"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 83,
+   "sec": "section-32",
+   "secLabel": "§32",
+   "line": "x+4",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "sḫn",
+    "ntï"
+   ],
+   "wordIds": [
+    "PTOL_0490",
+    "PTOL_0495"
+   ],
+   "signs": [
+    "O34",
+    "W24",
+    "N33",
+    "N35",
+    "X1",
+    "Z4"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 93,
+   "sec": "section-33",
+   "secLabel": "§33",
+   "line": "x+4",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "m",
+    "kꜣ.t"
+   ],
+   "wordIds": [
+    "PTOL_0535",
+    "PTOL_0540"
+   ],
+   "signs": [
+    "Aa15",
+    "D28",
+    "X1",
+    "A9"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 95,
+   "sec": "section-33",
+   "secLabel": "§33",
+   "line": "x+4",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "{n}",
+    "mꜣ(w)"
+   ],
+   "wordIds": [
+    "PTOL_0550",
+    "PTOL_0555"
+   ],
+   "signs": [
+    "N35",
+    "G3",
+    "Y1"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 99,
+   "sec": "section-33",
+   "secLabel": "§33",
+   "line": "x+4",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "m-šs",
+    "mꜣꜥ"
+   ],
+   "wordIds": [
+    "PTOL_0570",
+    "PTOL_0575"
+   ],
+   "signs": [
+    "Aa15",
+    "V6",
+    "Z1",
+    "H6"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 101,
+   "sec": "section-33",
+   "secLabel": "§33",
+   "line": "x+4",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "sḫꜥ.n",
+    "=f"
+   ],
+   "wordIds": [
+    "PTOL_0580",
+    "PTOL_0585"
+   ],
+   "signs": [
+    "N28",
+    "D36",
+    "N35",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 105,
+   "sec": "section-33",
+   "secLabel": "§33",
+   "line": "x+4",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "r",
+    "=s",
+    "ꜥ{s}q.n"
+   ],
+   "wordIds": [
+    "PTOL_0600",
+    "PTOL_0605",
+    "PTOL_0610"
+   ],
+   "signs": [
+    "D21",
+    "O34",
+    "D36",
+    "O34"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 106,
+   "sec": "section-34",
+   "secLabel": "§34",
+   "line": "x+4",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "ꜥ{s}q.n",
+    ".f"
+   ],
+   "wordIds": [
+    "PTOL_0610",
+    "PTOL_0615"
+   ],
+   "signs": [
+    "F20",
+    "X1",
+    "N35",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 1,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 125,
+   "sec": "section-36",
+   "secLabel": "§36",
+   "line": "x+5",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "rd",
+    "n",
+    "=f"
+   ],
+   "wordIds": [
+    "PTOL_0665",
+    "PTOL_0670",
+    "PTOL_0675"
+   ],
+   "signs": [
+    "D21",
+    "X1",
+    "D36",
+    "N35",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 3,
+    "rel": "S"
+   },
+   "G": {
+    "linkedWords": 2,
+    "rel": "S"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 129,
+   "sec": "section-36",
+   "secLabel": "§36",
+   "line": "x+5",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "nṯr.w",
+    "qn"
+   ],
+   "wordIds": [
+    "PTOL_0680",
+    "PTOL_0690"
+   ],
+   "signs": [
+    "N29",
+    "W24",
+    "Z9",
+    "D40",
+    "N35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 130,
+   "sec": "section-36",
+   "secLabel": "§36",
+   "line": "x+5",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "qn",
+    "nḫt"
+   ],
+   "wordIds": [
+    "PTOL_0690",
+    "PTOL_0695"
+   ],
+   "signs": [
+    "M3",
+    "Aa1",
+    "X1",
+    "Z9",
+    "D40"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 134,
+   "sec": "section-36",
+   "secLabel": "§36",
+   "line": "x+5",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ḥn(ꜥ)",
+    "ḫ.t",
+    "nb"
+   ],
+   "wordIds": [
+    "PTOL_0715",
+    "PTOL_0720",
+    "PTOL_0725"
+   ],
+   "signs": [
+    "F18",
+    "D21",
+    "Aa1",
+    "X1",
+    "V30"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 136,
+   "sec": "section-36",
+   "secLabel": "§36",
+   "line": "x+5",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "r-ꜣw",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_0735",
+    "PTOL_0740"
+   ],
+   "signs": [
+    "D21",
+    "F40",
+    "O34",
+    "N35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 138,
+   "sec": "section-36",
+   "secLabel": "§36",
+   "line": "x+5",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "r",
+    "jꜣw.t"
+   ],
+   "wordIds": [
+    "PTOL_0745",
+    "PTOL_0750"
+   ],
+   "signs": [
+    "D21",
+    "O44"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 144,
+   "sec": "section-36",
+   "secLabel": "§36",
+   "line": "x+5",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ẖr",
+    "=f"
+   ],
+   "wordIds": [
+    "PTOL_0770",
+    "PTOL_0775"
+   ],
+   "signs": [
+    "T28",
+    "D21",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 1,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 147,
+   "sec": "section-36",
+   "secLabel": "§36",
+   "line": "x+5",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ẖrd.(w)",
+    "=f"
+   ],
+   "wordIds": [
+    "PTOL_0785",
+    "PTOL_0790"
+   ],
+   "signs": [
+    "A17",
+    "Z2",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 148,
+   "sec": "section-36",
+   "secLabel": "§36",
+   "line": "x+5",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ḏ.t",
+    "ḥnꜥ"
+   ],
+   "wordIds": [
+    "PTOL_0795",
+    "PTOL_0800"
+   ],
+   "signs": [
+    "I10",
+    "X1",
+    "N35"
+   ],
+   "D": {
+    "linkedWords": 1,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 152,
+   "sec": "section-37",
+   "secLabel": "§37",
+   "line": "x+5",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ꜥq",
+    "=s"
+   ],
+   "wordIds": [
+    "PTOL_0815",
+    "PTOL_0820"
+   ],
+   "signs": [
+    "W10",
+    "N29",
+    "D54",
+    "O34"
+   ],
+   "D": {
+    "linkedWords": 1,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 153,
+   "sec": "section-37",
+   "secLabel": "§37",
+   "line": "x+5",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "m",
+    "jb",
+    "n(ï)"
+   ],
+   "wordIds": [
+    "PTOL_0825",
+    "PTOL_0830",
+    "PTOL_0835"
+   ],
+   "signs": [
+    "Aa15",
+    "F34",
+    "Z1",
+    "N35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 155,
+   "sec": "section-37",
+   "secLabel": "§37",
+   "line": "x+5",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "n(ï)",
+    "jtr.tï"
+   ],
+   "wordIds": [
+    "PTOL_0845",
+    "PTOL_0850"
+   ],
+   "signs": [
+    "W24",
+    "Z1"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 177,
+   "sec": "section-38",
+   "secLabel": "§38",
+   "line": "x+6",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "mtw",
+    "=tw"
+   ],
+   "wordIds": [
+    "PTOL_0935",
+    "PTOL_0936"
+   ],
+   "signs": [
+    "Aa15",
+    "Z7",
+    "Z7",
+    "X1",
+    "X1"
+   ],
+   "D": {
+    "linkedWords": 1,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 1,
+    "rel": "U"
+   },
+   "transposed": true
+  },
+  {
+   "quad": 186,
+   "sec": "section-38",
+   "secLabel": "§38",
+   "line": "x+6",
+   "readable": true,
+   "cartouche": true,
+   "words": [
+    "Ptwlmys",
+    "ꜥnḫ",
+    "ḏ.t",
+    "mr.y",
+    "Ptḥ"
+   ],
+   "wordIds": [
+    "PTOL_0960",
+    "PTOL_0965",
+    "PTOL_0970",
+    "PTOL_0975",
+    "PTOL_0980"
+   ],
+   "signs": [
+    "Q3",
+    "X1",
+    "V4",
+    "E23",
+    "Aa15",
+    "M17",
+    "M17",
+    "S29",
+    "I10",
+    "S34",
+    "Z13",
+    "X1",
+    "Q3",
+    "X1",
+    "V28",
+    "U6",
+    "M17",
+    "M17"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 1,
+    "rel": "U"
+   },
+   "transposed": true
+  },
+  {
+   "quad": 189,
+   "sec": "section-38",
+   "secLabel": "§38",
+   "line": "x+6",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "nb-",
+    "nfr.(w)"
+   ],
+   "wordIds": [
+    "PTOL_0995",
+    "PTOL_1000"
+   ],
+   "signs": [
+    "V30",
+    "F35",
+    "F35",
+    "F35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 192,
+   "sec": "section-38",
+   "secLabel": "§38",
+   "line": "x+6",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "kꜣ.tw",
+    "rn",
+    "=f"
+   ],
+   "wordIds": [
+    "PTOL_1005",
+    "PTOL_1010",
+    "PTOL_1015"
+   ],
+   "signs": [
+    "Z7",
+    "X1",
+    "V10",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 197,
+   "sec": "section-38",
+   "secLabel": "§38",
+   "line": "x+6",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "wḥꜥ",
+    "=f"
+   ],
+   "wordIds": [
+    "PTOL_1035",
+    "PTOL_1040"
+   ],
+   "signs": [
+    "P4",
+    "D36",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 200,
+   "sec": "section-38",
+   "secLabel": "§38",
+   "line": "x+6",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "Ptwlmys",
+    "⌈nḫt⌉"
+   ],
+   "wordIds": [
+    "PTOL_1050",
+    "PTOL_1055"
+   ],
+   "signs": [
+    "M3",
+    "Z9",
+    "D40"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 202,
+   "sec": "section-39",
+   "secLabel": "§39",
+   "line": "x+7",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "⌈r‘.(w)⌉-pr",
+    "nb"
+   ],
+   "wordIds": [
+    "PTOL_1080",
+    "PTOL_1085"
+   ],
+   "signs": [
+    "Q3",
+    "Z13",
+    "V30"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 203,
+   "sec": "section-39",
+   "secLabel": "§39",
+   "line": "x+7",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ḥr",
+    "rn",
+    "=f"
+   ],
+   "wordIds": [
+    "PTOL_1090",
+    "PTOL_1095",
+    "PTOL_1100"
+   ],
+   "signs": [
+    "D2",
+    "Z1",
+    "V10",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 212,
+   "sec": "section-39",
+   "secLabel": "§39",
+   "line": "x+7",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "m",
+    "sp"
+   ],
+   "wordIds": [
+    "PTOL_1120",
+    "PTOL_1125"
+   ],
+   "signs": [
+    "Aa15",
+    "O34",
+    "Q3",
+    "O49"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 213,
+   "sec": "section-39",
+   "secLabel": "§39",
+   "line": "x+7",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "3",
+    "m",
+    "ẖr(.t)-h(rw)"
+   ],
+   "wordIds": [
+    "PTOL_1130",
+    "PTOL_1135",
+    "PTOL_1140"
+   ],
+   "signs": [
+    "Z2",
+    "Aa15",
+    "T28",
+    "D21"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 215,
+   "sec": "section-39",
+   "secLabel": "§39",
+   "line": "x+7",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ẖr(.t)-h(rw)",
+    "ḥl(ꜥ)"
+   ],
+   "wordIds": [
+    "PTOL_1140",
+    "PTOL_1145"
+   ],
+   "signs": [
+    "V28",
+    "D21"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 216,
+   "sec": "section-40",
+   "secLabel": "§40",
+   "line": "x+7",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "jr",
+    "rd"
+   ],
+   "wordIds": [
+    "PTOL_1150",
+    "PTOL_1155"
+   ],
+   "signs": [
+    "D4",
+    "D21",
+    "X1",
+    "D36"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 218,
+   "sec": "section-40",
+   "secLabel": "§40",
+   "line": "x+7",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "m-bꜣḥ",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_1165",
+    "PTOL_1170"
+   ],
+   "signs": [
+    "Aa15",
+    "D53",
+    "O34",
+    "N35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 222,
+   "sec": "section-40",
+   "secLabel": "§40",
+   "line": "x+7",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "dp-rd",
+    "nb"
+   ],
+   "wordIds": [
+    "PTOL_1185",
+    "PTOL_1190"
+   ],
+   "signs": [
+    "D1",
+    "D56",
+    "V30"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 229,
+   "sec": "section-40",
+   "secLabel": "§40",
+   "line": "x+7",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "mj",
+    "jr"
+   ],
+   "wordIds": [
+    "PTOL_1215",
+    "PTOL_1220"
+   ],
+   "signs": [
+    "W19",
+    "M17",
+    "D4"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 234,
+   "sec": "section-40",
+   "secLabel": "§40",
+   "line": "x+7",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "m",
+    "ḥꜣb.(w)"
+   ],
+   "wordIds": [
+    "PTOL_1240",
+    "PTOL_1245"
+   ],
+   "signs": [
+    "Aa15",
+    "W4"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 239,
+   "sec": "section-40",
+   "secLabel": "§40",
+   "line": "x+7",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "dp-tr.(w)",
+    "ḥl(ꜥ)"
+   ],
+   "wordIds": [
+    "PTOL_1250",
+    "PTOL_1255"
+   ],
+   "signs": [
+    "V28",
+    "D21"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 240,
+   "sec": "section-40",
+   "secLabel": "§40",
+   "line": "x+7",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "h(rw)",
+    "n(ï)",
+    "ḫꜥ"
+   ],
+   "wordIds": [
+    "PTOL_1260",
+    "PTOL_1265",
+    "PTOL_1270"
+   ],
+   "signs": [
+    "O4",
+    "Z13",
+    "N35",
+    "N28",
+    "D36"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 243,
+   "sec": "section-40",
+   "secLabel": "§40",
+   "line": "x+7",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "h(rw)",
+    "m",
+    "rn",
+    "=f"
+   ],
+   "wordIds": [
+    "PTOL_1285",
+    "PTOL_1290",
+    "PTOL_1295",
+    "PTOL_1300"
+   ],
+   "signs": [
+    "O4",
+    "N5",
+    "Aa15",
+    "V10",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 251,
+   "sec": "section-41",
+   "secLabel": "§41",
+   "line": "x+7",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "sḫm",
+    "n(ï)"
+   ],
+   "wordIds": [
+    "PTOL_1320",
+    "PTOL_1325"
+   ],
+   "signs": [
+    "Aa1",
+    "D43",
+    "N35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 260,
+   "sec": "section-41",
+   "secLabel": "§41",
+   "line": "x+8",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "mḥ",
+    "m",
+    "ꜥ.ꜣt"
+   ],
+   "wordIds": [
+    "PTOL_1365",
+    "PTOL_1370",
+    "PTOL_1375"
+   ],
+   "signs": [
+    "V22",
+    "Aa15",
+    "O29"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 261,
+   "sec": "section-41",
+   "secLabel": "§41",
+   "line": "x+8",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ꜥ.ꜣt",
+    "nb",
+    "n(ï)",
+    "mꜣꜥ"
+   ],
+   "wordIds": [
+    "PTOL_1375",
+    "PTOL_1380",
+    "PTOL_1385",
+    "PTOL_1390"
+   ],
+   "signs": [
+    "X1",
+    "O1",
+    "V30",
+    "N35",
+    "N17"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 264,
+   "sec": "section-41",
+   "secLabel": "§41",
+   "line": "x+8",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "nb",
+    "ḥr",
+    "rn"
+   ],
+   "wordIds": [
+    "PTOL_1405",
+    "PTOL_1410",
+    "PTOL_1415"
+   ],
+   "signs": [
+    "V30",
+    "D2",
+    "Z1",
+    "V10"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 265,
+   "sec": "section-41",
+   "secLabel": "§41",
+   "line": "x+8",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "=f",
+    "ḥtp",
+    "m"
+   ],
+   "wordIds": [
+    "PTOL_1420",
+    "PTOL_1425",
+    "PTOL_1430"
+   ],
+   "signs": [
+    "I9",
+    "R4",
+    "Aa15"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 278,
+   "sec": "section-43",
+   "secLabel": "§43",
+   "line": "x+8",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "jrf",
+    "ḫp(r)"
+   ],
+   "wordIds": [
+    "PTOL_1475",
+    "PTOL_1480"
+   ],
+   "signs": [
+    "D21",
+    "I9",
+    "O49",
+    "O1"
+   ],
+   "D": {
+    "linkedWords": 1,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 281,
+   "sec": "section-43",
+   "secLabel": "§43",
+   "line": "x+8",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "pr(j)",
+    "nṯr",
+    "m"
+   ],
+   "wordIds": [
+    "PTOL_1495",
+    "PTOL_1500",
+    "PTOL_1505"
+   ],
+   "signs": [
+    "I9A",
+    "R8",
+    "F45A"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 282,
+   "sec": "section-43",
+   "secLabel": "§43",
+   "line": "x+8",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "qb.t",
+    "=f"
+   ],
+   "wordIds": [
+    "PTOL_1510",
+    "PTOL_1515"
+   ],
+   "signs": [
+    "W15",
+    "X1",
+    "O1",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 285,
+   "sec": "section-43",
+   "secLabel": "§43",
+   "line": "x+8",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "r-sꜣ",
+    "pr"
+   ],
+   "wordIds": [
+    "PTOL_1525",
+    "PTOL_1530"
+   ],
+   "signs": [
+    "D21",
+    "Aa18",
+    "Z13",
+    "Z1"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 286,
+   "sec": "section-43",
+   "secLabel": "§43",
+   "line": "x+8",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "=f",
+    "jm",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_1535",
+    "PTOL_1540",
+    "PTOL_1545"
+   ],
+   "signs": [
+    "I9",
+    "P1",
+    "O34",
+    "N35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 288,
+   "sec": "section-43",
+   "secLabel": "§43",
+   "line": "x+8",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "mtw",
+    "=tw"
+   ],
+   "wordIds": [
+    "PTOL_1550",
+    "PTOL_1555"
+   ],
+   "signs": [
+    "Aa15",
+    "Z7",
+    "Z7",
+    "X1",
+    "X1"
+   ],
+   "D": {
+    "linkedWords": 1,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": true
+  },
+  {
+   "quad": 296,
+   "sec": "section-43",
+   "secLabel": "§43",
+   "line": "x+8",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "nb-",
+    "nfr.(w)"
+   ],
+   "wordIds": [
+    "PTOL_1590",
+    "PTOL_1595"
+   ],
+   "signs": [
+    "V30",
+    "F35",
+    "F35",
+    "F35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 297,
+   "sec": "section-43",
+   "secLabel": "§43",
+   "line": "x+8",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ḥn(ꜥ)",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_1600",
+    "PTOL_1605"
+   ],
+   "signs": [
+    "F18",
+    "D21",
+    "O34",
+    "N35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 299,
+   "sec": "section-44",
+   "secLabel": "§44",
+   "line": "x+8",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "r",
+    "rd(.t)"
+   ],
+   "wordIds": [
+    "PTOL_1610",
+    "PTOL_1615"
+   ],
+   "signs": [
+    "D21",
+    "D21",
+    "X1",
+    "D36"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 304,
+   "sec": "section-44",
+   "secLabel": "§44",
+   "line": "x+8",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ṯn",
+    "m"
+   ],
+   "wordIds": [
+    "PTOL_1635",
+    "PTOL_1640"
+   ],
+   "signs": [
+    "V13",
+    "N35",
+    "Aa15"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 308,
+   "sec": "section-44",
+   "secLabel": "§44",
+   "line": "x+9",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "nb",
+    "ḥr-dp"
+   ],
+   "wordIds": [
+    "PTOL_1680",
+    "PTOL_1685"
+   ],
+   "signs": [
+    "V30",
+    "D2",
+    "Z1",
+    "D1",
+    "Z1"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 310,
+   "sec": "section-44",
+   "secLabel": "§44",
+   "line": "x+9",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "tn",
+    "m"
+   ],
+   "wordIds": [
+    "PTOL_1695",
+    "PTOL_1700"
+   ],
+   "signs": [
+    "V13",
+    "N35",
+    "Aa15"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 317,
+   "sec": "section-44",
+   "secLabel": "§44",
+   "line": "x+9",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "wn",
+    "ḥr-dp"
+   ],
+   "wordIds": [
+    "PTOL_1720",
+    "PTOL_1725"
+   ],
+   "signs": [
+    "E34",
+    "N35",
+    "D2",
+    "Z1"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 330,
+   "sec": "section-44",
+   "secLabel": "§44",
+   "line": "x+9",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ḥm",
+    "=f"
+   ],
+   "wordIds": [
+    "PTOL_1770",
+    "PTOL_1775"
+   ],
+   "signs": [
+    "U36",
+    "G17",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 331,
+   "sec": "section-45",
+   "secLabel": "§45",
+   "line": "x+9",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "jm",
+    "=f",
+    "m"
+   ],
+   "wordIds": [
+    "PTOL_1780",
+    "PTOL_1785",
+    "PTOL_1790"
+   ],
+   "signs": [
+    "P1",
+    "I9",
+    "Aa15"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 336,
+   "sec": "section-45",
+   "secLabel": "§45",
+   "line": "x+9",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "m-ḫt",
+    "jr",
+    "n",
+    "=f"
+   ],
+   "wordIds": [
+    "PTOL_1800",
+    "PTOL_1805",
+    "PTOL_1810",
+    "PTOL_1815"
+   ],
+   "signs": [
+    "M3",
+    "D4",
+    "N35",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 337,
+   "sec": "section-45",
+   "secLabel": "§45",
+   "line": "x+9",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "jr(.w)",
+    "nb"
+   ],
+   "wordIds": [
+    "PTOL_1820",
+    "PTOL_1825"
+   ],
+   "signs": [
+    "M17",
+    "H8",
+    "A53",
+    "V30"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 338,
+   "sec": "section-45",
+   "secLabel": "§45",
+   "line": "x+9",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "n(ï)",
+    "bs"
+   ],
+   "wordIds": [
+    "PTOL_1830",
+    "PTOL_1835"
+   ],
+   "signs": [
+    "N35",
+    "D58",
+    "S29"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 342,
+   "sec": "section-45",
+   "secLabel": "§45",
+   "line": "x+9",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "r",
+    "ḥw.t-nṯr"
+   ],
+   "wordIds": [
+    "PTOL_1845",
+    "PTOL_1850"
+   ],
+   "signs": [
+    "D21",
+    "O6",
+    "R8",
+    "X1",
+    "O49"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 344,
+   "sec": "section-45",
+   "secLabel": "§45",
+   "line": "x+9",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "šsp.n",
+    "=f"
+   ],
+   "wordIds": [
+    "PTOL_1860",
+    "PTOL_1865"
+   ],
+   "signs": [
+    "O42",
+    "N35",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 348,
+   "sec": "section-46",
+   "secLabel": "§46",
+   "line": "x+9",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "mtw",
+    "=tw"
+   ],
+   "wordIds": [
+    "PTOL_1885",
+    "PTOL_1890"
+   ],
+   "signs": [
+    "Aa15",
+    "Z7",
+    "Z7",
+    "X1",
+    "X1"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": true
+  },
+  {
+   "quad": 349,
+   "sec": "section-46",
+   "secLabel": "§46",
+   "line": "x+9",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "rd(.t)",
+    "m"
+   ],
+   "wordIds": [
+    "PTOL_1895",
+    "PTOL_1900"
+   ],
+   "signs": [
+    "D21",
+    "X1",
+    "D36",
+    "Aa15"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 350,
+   "sec": "section-46",
+   "secLabel": "§46",
+   "line": "x+9",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "gs",
+    "ḥr.ï"
+   ],
+   "wordIds": [
+    "PTOL_1905",
+    "PTOL_1910"
+   ],
+   "signs": [
+    "Aa15",
+    "Z1",
+    "D2",
+    "N1"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 351,
+   "sec": "section-46",
+   "secLabel": "§46",
+   "line": "x+9",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "n(ï)",
+    "xxxp.t",
+    "nt.ï"
+   ],
+   "wordIds": [
+    "PTOL_1915",
+    "PTOL_1920",
+    "PTOL_1925"
+   ],
+   "signs": [
+    "N35",
+    "Q3",
+    "Aa5a",
+    "X1",
+    "N35",
+    "X1",
+    "Z4"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 360,
+   "sec": "section-46",
+   "secLabel": "§46",
+   "line": "x+9",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "n(ï)",
+    "sḫm.tï",
+    "[p]n"
+   ],
+   "wordIds": [
+    "PTOL_1955",
+    "PTOL_1960",
+    "PTOL_1965"
+   ],
+   "signs": [
+    "N35",
+    "S5",
+    "W24"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 366,
+   "sec": "section-47",
+   "secLabel": "§47",
+   "line": "x+10",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "wḥꜥ",
+    "=f"
+   ],
+   "wordIds": [
+    "PTOL_2005",
+    "PTOL_2010"
+   ],
+   "signs": [
+    "P4",
+    "D36",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 377,
+   "sec": "section-48",
+   "secLabel": "§48",
+   "line": "x+10",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "š(m.w)",
+    "ꜥrq(.y)"
+   ],
+   "wordIds": [
+    "PTOL_2055",
+    "PTOL_2060"
+   ],
+   "signs": [
+    "N37A",
+    "F20",
+    "N5"
+   ],
+   "D": {
+    "linkedWords": 1,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 378,
+   "sec": "section-48",
+   "secLabel": "§48",
+   "line": "x+10",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "h(rw)-",
+    "ms(w.t)-"
+   ],
+   "wordIds": [
+    "PTOL_2065",
+    "PTOL_2070"
+   ],
+   "signs": [
+    "O4",
+    "Z13",
+    "F31",
+    "S29"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 388,
+   "sec": "section-49",
+   "secLabel": "§49",
+   "line": "x+10",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "ḫꜥ",
+    "m"
+   ],
+   "wordIds": [
+    "PTOL_2110",
+    "PTOL_2115"
+   ],
+   "signs": [
+    "N28",
+    "D36",
+    "Aa15"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 395,
+   "sec": "section-49",
+   "secLabel": "§49",
+   "line": "x+10",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "mj.t.t",
+    "-(j)r.{w}< ï>"
+   ],
+   "wordIds": [
+    "PTOL_2130",
+    "PTOL_2131"
+   ],
+   "signs": [
+    "X1",
+    "X1",
+    "D21",
+    "D21",
+    "D21"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 397,
+   "sec": "section-49",
+   "secLabel": "§49",
+   "line": "x+10",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "ꜣbd",
+    "ꜣḫ.t"
+   ],
+   "wordIds": [
+    "PTOL_2140",
+    "PTOL_2150"
+   ],
+   "signs": [
+    "N12",
+    "N12",
+    "M8A"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 398,
+   "sec": "section-49",
+   "secLabel": "§49",
+   "line": "x+10",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "ꜣḫ.t",
+    "17"
+   ],
+   "wordIds": [
+    "PTOL_2150",
+    "PTOL_2160"
+   ],
+   "signs": [
+    "X1",
+    "Z13"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 400,
+   "sec": "section-49",
+   "secLabel": "§49",
+   "line": "x+10",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "jr",
+    "n",
+    "=f"
+   ],
+   "wordIds": [
+    "PTOL_2165",
+    "PTOL_2170",
+    "PTOL_2175"
+   ],
+   "signs": [
+    "D4",
+    "N35",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 406,
+   "sec": "section-49",
+   "secLabel": "§49",
+   "line": "x+10",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "ḫꜥ(.w)",
+    "m"
+   ],
+   "wordIds": [
+    "PTOL_2190",
+    "PTOL_2200"
+   ],
+   "signs": [
+    "N28",
+    "D36",
+    "Aa15"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 414,
+   "sec": "section-49",
+   "secLabel": "§49",
+   "line": "x+10",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "jt",
+    "=f"
+   ],
+   "wordIds": [
+    "PTOL_2225",
+    "PTOL_2230"
+   ],
+   "signs": [
+    "X1",
+    "I9",
+    "Z1",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 418,
+   "sec": "section-49",
+   "secLabel": "§49",
+   "line": "x+10",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "-rf",
+    "ḫnt"
+   ],
+   "wordIds": [
+    "PTOL_2240",
+    "PTOL_2245"
+   ],
+   "signs": [
+    "D21",
+    "I9",
+    "Z9",
+    "Z1"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 420,
+   "sec": "section-49",
+   "secLabel": "§49",
+   "line": "x+10",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "(j)ḫ.t",
+    "nb"
+   ],
+   "wordIds": [
+    "PTOL_2255",
+    "PTOL_2260"
+   ],
+   "signs": [
+    "Aa1",
+    "X1",
+    "Y1",
+    "V30"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 429,
+   "sec": "section-49",
+   "secLabel": "§49",
+   "line": "x+11",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "jr=tw",
+    "h(rw).(w)"
+   ],
+   "wordIds": [
+    "PTOL_2300",
+    "PTOL_2305"
+   ],
+   "signs": [
+    "D4",
+    "Z7",
+    "X1",
+    "O1",
+    "N5"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 433,
+   "sec": "section-49",
+   "secLabel": "§49",
+   "line": "x+11",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "sw",
+    "17"
+   ],
+   "wordIds": [
+    "PTOL_2315",
+    "PTOL_2320"
+   ],
+   "signs": [
+    "N5",
+    "V20"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 435,
+   "sec": "section-49",
+   "secLabel": "§49",
+   "line": "x+11",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "17",
+    "ꜥrq(.y)",
+    "m"
+   ],
+   "wordIds": [
+    "PTOL_2320",
+    "PTOL_2325",
+    "PTOL_2330"
+   ],
+   "signs": [
+    "F20",
+    "N5",
+    "Aa15"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 436,
+   "sec": "section-49",
+   "secLabel": "§49",
+   "line": "x+11",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "ꜣbd",
+    "nb"
+   ],
+   "wordIds": [
+    "PTOL_2335",
+    "PTOL_2340"
+   ],
+   "signs": [
+    "N12",
+    "N14",
+    "X1",
+    "Z13",
+    "V30"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 448,
+   "sec": "section-49",
+   "secLabel": "§49",
+   "line": "x+11",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "ꜣw",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_2380",
+    "PTOL_2385"
+   ],
+   "signs": [
+    "F40",
+    "O34",
+    "N35",
+    "Z2"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 458,
+   "sec": "section-50",
+   "secLabel": "§50",
+   "line": "x+11",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "jr(.t)",
+    "ḫ.t",
+    "nb"
+   ],
+   "wordIds": [
+    "PTOL_2425",
+    "PTOL_2430",
+    "PTOL_2435"
+   ],
+   "signs": [
+    "D4",
+    "Aa1",
+    "X1",
+    "V30"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 461,
+   "sec": "section-50",
+   "secLabel": "§50",
+   "line": "x+11",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "n(ï)",
+    "jr(.w)",
+    "m"
+   ],
+   "wordIds": [
+    "PTOL_2445",
+    "PTOL_2450",
+    "PTOL_2455"
+   ],
+   "signs": [
+    "N35",
+    "D4",
+    "Aa15"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 463,
+   "sec": "section-50",
+   "secLabel": "§50",
+   "line": "x+11",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "m",
+    "ḥꜣb.w"
+   ],
+   "wordIds": [
+    "PTOL_2465",
+    "PTOL_2470"
+   ],
+   "signs": [
+    "Aa15",
+    "V30",
+    "V1"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 467,
+   "sec": "section-50",
+   "secLabel": "§50",
+   "line": "x+11",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ꜣbd",
+    "nb"
+   ],
+   "wordIds": [
+    "PTOL_2485",
+    "PTOL_2490"
+   ],
+   "signs": [
+    "N12",
+    "Z1",
+    "N14",
+    "Aa1",
+    "V30"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 468,
+   "sec": "section-51",
+   "secLabel": "§51",
+   "line": "x+11",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ḫ.t",
+    "nb"
+   ],
+   "wordIds": [
+    "PTOL_2495",
+    "PTOL_2500"
+   ],
+   "signs": [
+    "Aa1",
+    "X1",
+    "Y1",
+    "V30"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 469,
+   "sec": "section-51",
+   "secLabel": "§51",
+   "line": "x+11",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "jr",
+    "=tw",
+    "m"
+   ],
+   "wordIds": [
+    "PTOL_2505",
+    "PTOL_2510",
+    "PTOL_2515"
+   ],
+   "signs": [
+    "D4",
+    "Z7",
+    "X1",
+    "Aa15"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 476,
+   "sec": "section-51",
+   "secLabel": "§51",
+   "line": "x+11",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "s(ı͗)",
+    "nb"
+   ],
+   "wordIds": [
+    "PTOL_2540",
+    "PTOL_2545"
+   ],
+   "signs": [
+    "O34",
+    "Z1",
+    "A1",
+    "V30"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 477,
+   "sec": "section-51",
+   "secLabel": "§51",
+   "line": "x+11",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "jr",
+    "wnw.t",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_2550",
+    "PTOL_2555",
+    "PTOL_2560"
+   ],
+   "signs": [
+    "D4",
+    "N14",
+    "X1",
+    "O34",
+    "N35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 482,
+   "sec": "section-52",
+   "secLabel": "§52",
+   "line": "x+12",
+   "readable": false,
+   "cartouche": true,
+   "words": [
+    "[Pt]wlmys",
+    "ꜥnḫ",
+    ".y"
+   ],
+   "wordIds": [
+    "PTOL_2590",
+    "PTOL_2595",
+    "PTOL_2605"
+   ],
+   "signs": [
+    "V4",
+    "E23",
+    "Aa15",
+    "M17",
+    "M17",
+    "S29",
+    "I10",
+    "S34",
+    "Z13",
+    "X1",
+    "Q3",
+    "X1",
+    "V28",
+    "M17",
+    "M17"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": true
+  },
+  {
+   "quad": 485,
+   "sec": "section-52",
+   "secLabel": "§52",
+   "line": "x+12",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "nb-",
+    "nfr.(w)"
+   ],
+   "wordIds": [
+    "PTOL_2625",
+    "PTOL_2630"
+   ],
+   "signs": [
+    "V30",
+    "F35",
+    "F35",
+    "F35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 490,
+   "sec": "section-52",
+   "secLabel": "§52",
+   "line": "x+12",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "šꜣꜥ",
+    "m"
+   ],
+   "wordIds": [
+    "PTOL_2645",
+    "PTOL_2650"
+   ],
+   "signs": [
+    "D36",
+    "G17"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 493,
+   "sec": "section-52",
+   "secLabel": "§52",
+   "line": "x+12",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "sw",
+    "1"
+   ],
+   "wordIds": [
+    "PTOL_2665",
+    "PTOL_2670"
+   ],
+   "signs": [
+    "N5",
+    "Z1"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 496,
+   "sec": "section-52",
+   "secLabel": "§52",
+   "line": "x+12",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "h(rw)",
+    "5"
+   ],
+   "wordIds": [
+    "PTOL_2680",
+    "PTOL_2685"
+   ],
+   "signs": [
+    "O4",
+    "Z13",
+    "Z15I"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 498,
+   "sec": "section-52",
+   "secLabel": "§52",
+   "line": "x+12",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "r",
+    "ḏꜣḏꜣ",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_2695",
+    "PTOL_2700",
+    "PTOL_2705"
+   ],
+   "signs": [
+    "D21",
+    "D1",
+    "Z1",
+    "O34",
+    "N35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 509,
+   "sec": "section-52",
+   "secLabel": "§52",
+   "line": "x+12",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "ḫ.t",
+    "nb"
+   ],
+   "wordIds": [
+    "PTOL_2735",
+    "PTOL_2740"
+   ],
+   "signs": [
+    "Aa1",
+    "X1",
+    "Y1",
+    "V30"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 512,
+   "sec": "section-52",
+   "secLabel": "§52",
+   "line": "x+12",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "n(ï)",
+    "jr.(y)t{ï}"
+   ],
+   "wordIds": [
+    "PTOL_2750",
+    "PTOL_2755"
+   ],
+   "signs": [
+    "N35",
+    "D4",
+    "X1",
+    "Z4"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 522,
+   "sec": "section-53",
+   "secLabel": "§53",
+   "line": "x+12",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "nb",
+    "ḥr",
+    "rn"
+   ],
+   "wordIds": [
+    "PTOL_2785",
+    "PTOL_2790",
+    "PTOL_2795"
+   ],
+   "signs": [
+    "V30",
+    "D2",
+    "Z1",
+    "V10"
+   ],
+   "D": {
+    "linkedWords": 1,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 526,
+   "sec": "section-53",
+   "secLabel": "§53",
+   "line": "x+12",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "kꜣ.tw",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_2805",
+    "PTOL_2810"
+   ],
+   "signs": [
+    "Z7",
+    "X1",
+    "O34",
+    "N35",
+    "Z2"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 528,
+   "sec": "section-53",
+   "secLabel": "§53",
+   "line": "x+12",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "nṯr",
+    "pr(j)"
+   ],
+   "wordIds": [
+    "PTOL_2820",
+    "PTOL_2825"
+   ],
+   "signs": [
+    "O4",
+    "D21",
+    "D54"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 529,
+   "sec": "section-53",
+   "secLabel": "§53",
+   "line": "x+12",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "nb-",
+    "nfr.w"
+   ],
+   "wordIds": [
+    "PTOL_2830",
+    "PTOL_2835"
+   ],
+   "signs": [
+    "V30",
+    "F35",
+    "F35",
+    "F35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 550,
+   "sec": "sections-54-55",
+   "secLabel": "§54–55",
+   "line": "x+13",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "nb-",
+    "nfr.w"
+   ],
+   "wordIds": [
+    "PTOL_2900",
+    "PTOL_2905"
+   ],
+   "signs": [
+    "V30",
+    "F35",
+    "F35",
+    "F35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 554,
+   "sec": "sections-54-55",
+   "secLabel": "§54–55",
+   "line": "x+13",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "ḏr.t",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_2930",
+    "PTOL_2935"
+   ],
+   "signs": [
+    "D46",
+    "X1",
+    "Z1",
+    "O34",
+    "N35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 562,
+   "sec": "section-56",
+   "secLabel": "§56",
+   "line": "x+13",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "wn(n)",
+    "=s"
+   ],
+   "wordIds": [
+    "PTOL_2955",
+    "PTOL_2960"
+   ],
+   "signs": [
+    "E34",
+    "N35",
+    "O34"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 569,
+   "sec": "section-56",
+   "secLabel": "§56",
+   "line": "x+13",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ntï",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_2980",
+    "PTOL_2985"
+   ],
+   "signs": [
+    "N35",
+    "X1",
+    "Z4",
+    "O34",
+    "N35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 584,
+   "sec": "section-56",
+   "secLabel": "§56",
+   "line": "x+13",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "nb-",
+    "nfr.w"
+   ],
+   "wordIds": [
+    "PTOL_3035",
+    "PTOL_3040"
+   ],
+   "signs": [
+    "V30",
+    "F35",
+    "F35",
+    "F35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 585,
+   "sec": "section-56",
+   "secLabel": "§56",
+   "line": "x+13",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "r",
+    "rd(.t)"
+   ],
+   "wordIds": [
+    "PTOL_3045",
+    "PTOL_3050"
+   ],
+   "signs": [
+    "D21",
+    "D21",
+    "X1",
+    "D36"
+   ],
+   "D": {
+    "linkedWords": 2,
+    "rel": "S"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 587,
+   "sec": "section-56",
+   "secLabel": "§56",
+   "line": "x+13",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "=s",
+    "m",
+    "pr"
+   ],
+   "wordIds": [
+    "PTOL_3060",
+    "PTOL_3065",
+    "PTOL_3070"
+   ],
+   "signs": [
+    "O34",
+    "Aa15",
+    "O1",
+    "Z1"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 590,
+   "sec": "section-56",
+   "secLabel": "§56",
+   "line": "x+13",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "m{w}w",
+    "=sn"
+   ],
+   "wordIds": [
+    "PTOL_3080",
+    "PTOL_3085"
+   ],
+   "signs": [
+    "Z7",
+    "Z7",
+    "O34",
+    "N35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 592,
+   "sec": "section-56",
+   "secLabel": "§56",
+   "line": "x+13",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "jr(.t)",
+    "ḥꜣb.(w)"
+   ],
+   "wordIds": [
+    "PTOL_3090",
+    "PTOL_3095"
+   ],
+   "signs": [
+    "D4",
+    "V30",
+    "Z2"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 601,
+   "sec": "section-57",
+   "secLabel": "§57",
+   "line": "x+13",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "r",
+    "rd(.t)"
+   ],
+   "wordIds": [
+    "PTOL_3130",
+    "PTOL_3135"
+   ],
+   "signs": [
+    "D21",
+    "D21",
+    "X1",
+    "D36"
+   ],
+   "D": {
+    "linkedWords": 1,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 603,
+   "sec": "section-57",
+   "secLabel": "§57",
+   "line": "x+13",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "sjꜣ.w",
+    ".tw"
+   ],
+   "wordIds": [
+    "PTOL_3140",
+    "PTOL_3145"
+   ],
+   "signs": [
+    "A69",
+    "Z7",
+    "X1"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 608,
+   "sec": "section-57",
+   "secLabel": "§57",
+   "line": "x+13",
+   "readable": true,
+   "cartouche": false,
+   "words": [
+    "ḥr",
+    "ḏsr"
+   ],
+   "wordIds": [
+    "PTOL_3165",
+    "PTOL_3170"
+   ],
+   "signs": [
+    "D2",
+    "Z1",
+    "D45",
+    "D21"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 618,
+   "sec": "section-58",
+   "secLabel": "§58",
+   "line": "x+14",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "ntï",
+    "ꜥꜣ.t"
+   ],
+   "wordIds": [
+    "PTOL_3200",
+    "PTOL_3205"
+   ],
+   "signs": [
+    "N35",
+    "X1",
+    "Z4",
+    "O29",
+    "X1",
+    "O1"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 619,
+   "sec": "section-58",
+   "secLabel": "§58",
+   "line": "x+14",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "rwḏ(.t)",
+    "m"
+   ],
+   "wordIds": [
+    "PTOL_3210",
+    "PTOL_3215"
+   ],
+   "signs": [
+    "T12",
+    "Aa15"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 621,
+   "sec": "section-58",
+   "secLabel": "§58",
+   "line": "x+14",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "n(ï)",
+    "md(w).(w)-nṯr"
+   ],
+   "wordIds": [
+    "PTOL_3225",
+    "PTOL_3230"
+   ],
+   "signs": [
+    "N35",
+    "R8",
+    "S43"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": true
+  },
+  {
+   "quad": 633,
+   "sec": "section-58",
+   "secLabel": "§58",
+   "line": "x+14",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "sḫ{ꜣ}y(.w)",
+    "n(ï)"
+   ],
+   "wordIds": [
+    "PTOL_3250",
+    "PTOL_3255"
+   ],
+   "signs": [
+    "F20",
+    "S3"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 640,
+   "sec": "section-58",
+   "secLabel": "§58",
+   "line": "x+14",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "ꜥḥꜥ",
+    "=f"
+   ],
+   "wordIds": [
+    "PTOL_3270",
+    "PTOL_3275"
+   ],
+   "signs": [
+    "D36",
+    "D54",
+    "I9"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 645,
+   "sec": "section-58",
+   "secLabel": "§58",
+   "line": "x+14",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "m",
+    "r‘.(w)-pr"
+   ],
+   "wordIds": [
+    "PTOL_3290",
+    "PTOL_3295"
+   ],
+   "signs": [
+    "Aa15",
+    "D21",
+    "Z2"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 647,
+   "sec": "section-58",
+   "secLabel": "§58",
+   "line": "x+14",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "nb",
+    "ḥr",
+    "rn"
+   ],
+   "wordIds": [
+    "PTOL_3300",
+    "PTOL_3305",
+    "PTOL_3310"
+   ],
+   "signs": [
+    "V30",
+    "D2",
+    "Z1",
+    "V10"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 649,
+   "sec": "section-58",
+   "secLabel": "§58",
+   "line": "x+14",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "m",
+    "{1}"
+   ],
+   "wordIds": [
+    "PTOL_3320",
+    "PTOL_3325"
+   ],
+   "signs": [
+    "F45A",
+    "Z1"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  },
+  {
+   "quad": 660,
+   "sec": "section-58",
+   "secLabel": "§58",
+   "line": "x+14",
+   "readable": false,
+   "cartouche": true,
+   "words": [
+    "Ptwlmys",
+    "ꜥnḫ",
+    "mr.y"
+   ],
+   "wordIds": [
+    "PTOL_3365",
+    "PTOL_3370",
+    "PTOL_3380"
+   ],
+   "signs": [
+    "Q3",
+    "X1",
+    "E23",
+    "Aa15",
+    "M17",
+    "M17",
+    "S29",
+    "I10",
+    "S34",
+    "Z13",
+    "X1",
+    "Q3",
+    "X1",
+    "V28",
+    "U6",
+    "M17",
+    "M17"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": true
+  },
+  {
+   "quad": 663,
+   "sec": "section-58",
+   "secLabel": "§58",
+   "line": "x+14",
+   "readable": false,
+   "cartouche": false,
+   "words": [
+    "nb-",
+    "nfr.(w)"
+   ],
+   "wordIds": [
+    "PTOL_3400",
+    "PTOL_3405"
+   ],
+   "signs": [
+    "V30",
+    "F35",
+    "F35",
+    "F35"
+   ],
+   "D": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "G": {
+    "linkedWords": 0,
+    "rel": "U"
+   },
+   "transposed": false
+  }
+ ],
+ "quadratClasses": {
+  "readable": {
+   "oneWord": 113,
+   "partOfWord": 197,
+   "crossing": 100
+  }
+ },
+ "pairClasses": {
+  "other": {
+   "pairs": 251,
+   "inOneQuadrat": 50
+  },
+  "nb": {
+   "pairs": 15,
+   "inOneQuadrat": 11
+  },
+  "prep": {
+   "pairs": 49,
+   "inOneQuadrat": 25
+  },
+  "suffix": {
+   "pairs": 42,
+   "inOneQuadrat": 32
+  },
+  "gen": {
+   "pairs": 14,
+   "inOneQuadrat": 7
+  },
+  "conj": {
+   "pairs": 5,
+   "inOneQuadrat": 3
+  },
+  "epithet": {
+   "pairs": 4,
+   "inOneQuadrat": 4
+  }
+ },
+ "perSection": {
+  "section-36": {
+   "quadrats": 31,
+   "crossing": 9,
+   "fin": {
+    "D": [
+     2,
+     2
+    ],
+    "G": [
+     1,
+     1
+    ],
+    "H": [
+     1,
+     1
+    ]
+   }
+  },
+  "section-37": {
+   "quadrats": 27,
+   "crossing": 3,
+   "fin": {
+    "D": [
+     6,
+     6
+    ],
+    "G": [
+     1,
+     1
+    ],
+    "H": [
+     1,
+     1
+    ]
+   }
+  },
+  "section-38": {
+   "quadrats": 25,
+   "crossing": 6,
+   "fin": {
+    "D": [
+     1,
+     1
+    ],
+    "G": [
+     3,
+     3
+    ],
+    "H": [
+     3,
+     3
+    ]
+   }
+  },
+  "section-39": {
+   "quadrats": 13,
+   "crossing": 4,
+   "fin": {
+    "D": [
+     0,
+     0
+    ],
+    "G": [
+     0,
+     0
+    ],
+    "H": [
+     0,
+     0
+    ]
+   }
+  },
+  "section-40": {
+   "quadrats": 28,
+   "crossing": 8,
+   "fin": {
+    "D": [
+     0,
+     0
+    ],
+    "G": [
+     0,
+     0
+    ],
+    "H": [
+     1,
+     1
+    ]
+   }
+  },
+  "section-41": {
+   "quadrats": 21,
+   "crossing": 4,
+   "fin": {
+    "D": [
+     0,
+     0
+    ],
+    "G": [
+     0,
+     0
+    ],
+    "H": [
+     0,
+     0
+    ]
+   }
+  },
+  "section-42": {
+   "quadrats": 10,
+   "crossing": 0,
+   "fin": {
+    "D": [
+     0,
+     0
+    ],
+    "G": [
+     0,
+     0
+    ],
+    "H": [
+     0,
+     0
+    ]
+   }
+  },
+  "section-43": {
+   "quadrats": 23,
+   "crossing": 8,
+   "fin": {
+    "D": [
+     3,
+     3
+    ],
+    "G": [
+     0,
+     1
+    ],
+    "H": [
+     2,
+     2
+    ]
+   }
+  },
+  "section-44": {
+   "quadrats": 32,
+   "crossing": 6,
+   "fin": {
+    "D": [
+     0,
+     0
+    ],
+    "G": [
+     1,
+     2
+    ],
+    "H": [
+     2,
+     2
+    ]
+   }
+  },
+  "section-45": {
+   "quadrats": 17,
+   "crossing": 6,
+   "fin": {
+    "D": [
+     0,
+     0
+    ],
+    "G": [
+     1,
+     1
+    ],
+    "H": [
+     2,
+     2
+    ]
+   }
+  },
+  "section-46": {
+   "quadrats": 13,
+   "crossing": 5,
+   "fin": {
+    "D": [
+     0,
+     0
+    ],
+    "G": [
+     0,
+     0
+    ],
+    "H": [
+     0,
+     0
+    ]
+   }
+  },
+  "section-47": {
+   "quadrats": 13,
+   "crossing": 1,
+   "fin": {
+    "D": [
+     2,
+     2
+    ],
+    "G": [
+     1,
+     1
+    ],
+    "H": [
+     1,
+     1
+    ]
+   }
+  },
+  "section-48": {
+   "quadrats": 9,
+   "crossing": 2,
+   "fin": {
+    "D": [
+     4,
+     4
+    ],
+    "G": [
+     0,
+     0
+    ],
+    "H": [
+     0,
+     0
+    ]
+   }
+  },
+  "section-50": {
+   "quadrats": 19,
+   "crossing": 4,
+   "fin": {
+    "D": [
+     0,
+     0
+    ],
+    "G": [
+     1,
+     1
+    ],
+    "H": [
+     0,
+     0
+    ]
+   }
+  },
+  "section-51": {
+   "quadrats": 13,
+   "crossing": 4,
+   "fin": {
+    "D": [
+     0,
+     0
+    ],
+    "G": [
+     0,
+     0
+    ],
+    "H": [
+     1,
+     1
+    ]
+   }
+  },
+  "section-53": {
+   "quadrats": 30,
+   "crossing": 4,
+   "fin": {
+    "D": [
+     1,
+     1
+    ],
+    "G": [
+     0,
+     0
+    ],
+    "H": [
+     1,
+     1
+    ]
+   }
+  },
+  "section-56": {
+   "quadrats": 45,
+   "crossing": 7,
+   "fin": {
+    "D": [
+     5,
+     5
+    ],
+    "G": [
+     0,
+     0
+    ],
+    "H": [
+     2,
+     2
+    ]
+   }
+  },
+  "section-57": {
+   "quadrats": 8,
+   "crossing": 3,
+   "fin": {
+    "D": [
+     6,
+     6
+    ],
+    "G": [
+     0,
+     2
+    ],
+    "H": [
+     1,
+     1
+    ]
+   }
+  },
+  "sections-28-30": {
+   "quadrats": 31,
+   "crossing": 14,
+   "fin": {
+    "D": [
+     2,
+     2
+    ],
+    "G": [
+     2,
+     2
+    ],
+    "H": [
+     5,
+     5
+    ]
+   }
+  }
+ },
+ "sectionTest": {
+  "n": 10,
+  "rho": 0.2621888354023719,
+  "pPermutation": 0.46775
+ },
+ "finiteVerbInitial": {
+  "H": [
+   33,
+   33
+  ],
+  "D": [
+   47,
+   47
+  ],
+  "G": [
+   19,
+   27
+  ]
+ },
+ "demoticReadable": [
+  32,
+  32
+ ]
+}
