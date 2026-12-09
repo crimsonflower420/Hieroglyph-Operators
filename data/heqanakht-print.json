@@ -1,0 +1,273 @@
+{
+ "generated_by": "tools/heqanakht_print.py",
+ "read": "2026-12-09",
+ "allen2002": {
+  "citation": "Allen, J. P. 2002. The Heqanakht Papyri. Publications of the Metropolitan Museum of Art Egyptian Expedition 27. New York: The Metropolitan Museum of Art.",
+  "copy": "Met Libraries digital collection p15324coll10/id/177421 (copyrighted), PDF 386 pages, downloaded 9 Dec 2026",
+  "pdfOffset": "printed page = pdf page - 19 (checked on pp. 76, 77, 193, 227)",
+  "signListPages": "193-226 (pdf 212-245): individual signs 193-217, ligatures 217-222, numerals 222-226",
+  "scanResolution": "sign-list page images are about 96 ppi in the PDF (795 x 1275 px on p. 193)",
+  "printsStrokeOrder": false,
+  "printsStrokeOrderNote": "no stroke numbers, arrows or written per-sign order on any of the 34 sign-list pages; the only statements on order are general (p. 77)",
+  "statements": [
+   {
+    "page": "xvi",
+    "what": "Plates: facsimiles drawn by computer in CorelDraw over high-resolution scans; individual strokes drawn wherever they could be seen; strokes are clearer in the white-filled examples of the Sign List."
+   },
+   {
+    "page": "76",
+    "what": "Versos of Letters I and III are in retrograde columns (left to right); verso of Letter II in normal order."
+   },
+   {
+    "page": "77",
+    "what": "Most signs have one to four strokes, some up to nine elements (E16). From the weight of ink and the overlap of elements under the microscope, signs appear normally drawn from top to bottom and, except right-to-left diagonals, from left to right. Number and order of strokes generally consistent for each sign; exceptions within one hand: N35, Z7, O29, Q3, V23."
+   },
+   {
+    "page": "77",
+    "what": "Brush dips: on average 21-22 strokes per dip (counted in Appendix B)."
+   },
+   {
+    "page": "193",
+    "what": "Sign List: forms taken directly from the facsimiles of pls. 27-57, reproduced in outline so that the arrangement of overlapping strokes can be seen; most typical form first; column/line given in parentheses; 1:1 except a few at 75%."
+   },
+   {
+    "page": "227",
+    "what": "Brush Usage: strokes per brush dip by column, with the text written by each dip; stroke counts, no order inside signs."
+   }
+  ]
+ },
+ "akuProvenance": "AKU project page (aku.uni-mainz.de, tab Kooperierende, read 9 Dec 2026): James P. Allen, Brown University: Digitale Faksimiles (Vektorgrafiken) der Heqanacht-Papyri (Allen 2002). AKU records: facsimile creator James P. Allen, origin Kooperationspartner.",
+ "method": {
+  "tie": 0.02,
+  "centroid": "shapely area centroid of each <path>",
+  "y": "SVG y grows downward (lower = larger y)",
+  "rule": "Allen p. 77 read as stroke order: a later stroke lower (top to bottom) and further right (left to right)",
+  "printed": "a form from the same document and column is printed in the sign list (same column, not necessarily the same token)"
+ },
+ "allen": {
+  "n": 45,
+  "firstLast": {
+   "lower": 30,
+   "higher": 13,
+   "vtie": 2,
+   "right": 32,
+   "left": 12,
+   "htie": 1,
+   "n": 45,
+   "pLower": 0.0137181850586785,
+   "pRight": 0.003657766827927844
+  },
+  "firstLastRule": {
+   "agrees": 23,
+   "mixed": 18,
+   "contradicts": 4,
+   "tie": 0
+  },
+  "pairs": {
+   "lower": 98,
+   "higher": 43,
+   "vtie": 10,
+   "right": 93,
+   "left": 51,
+   "htie": 7,
+   "n": 151,
+   "pLower": 4.153501073376076e-06,
+   "pRight": 0.0005851398425063647
+  },
+  "adjacent": {
+   "lower": 46,
+   "higher": 32,
+   "vtie": 9,
+   "right": 51,
+   "left": 30,
+   "htie": 6,
+   "n": 87,
+   "pLower": 0.14053828626952244,
+   "pRight": 0.02565435797169625
+  },
+  "fileEqualsTopOrder": 18,
+  "fileEqualsTopOrderChance": 11.82,
+  "outlinesHistogram": {
+   "2": 16,
+   "3": 22,
+   "4": 3,
+   "5": 3,
+   "7": 1
+  }
+ },
+ "other": {
+  "n": 72,
+  "firstLast": {
+   "lower": 47,
+   "higher": 18,
+   "vtie": 7,
+   "right": 43,
+   "left": 23,
+   "htie": 6,
+   "n": 72,
+   "pLower": 0.0004221303234752052,
+   "pRight": 0.018657260354021005
+  },
+  "firstLastRule": {
+   "agrees": 37,
+   "mixed": 26,
+   "contradicts": 9,
+   "tie": 0
+  },
+  "pairs": {
+   "lower": 334,
+   "higher": 130,
+   "vtie": 35,
+   "right": 244,
+   "left": 226,
+   "htie": 29,
+   "n": 499,
+   "pLower": 9.33245397245795e-22,
+   "pRight": 0.43298286711978146
+  },
+  "adjacent": {
+   "lower": 104,
+   "higher": 56,
+   "vtie": 21,
+   "right": 97,
+   "left": 70,
+   "htie": 14,
+   "n": 181,
+   "pLower": 0.00018309649451364962,
+   "pRight": 0.0439023853580117
+  },
+  "fileEqualsTopOrder": 28,
+  "fileEqualsTopOrderChance": 17.91,
+  "outlinesHistogram": {
+   "2": 27,
+   "3": 24,
+   "4": 9,
+   "5": 4,
+   "6": 2,
+   "7": 1,
+   "8": 2,
+   "11": 1,
+   "12": 1,
+   "13": 1
+  }
+ },
+ "printedCount": 22,
+ "printedPages": [
+  193,
+  194,
+  195,
+  197,
+  198,
+  199,
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  207,
+  208,
+  209,
+  210,
+  212,
+  217
+ ],
+ "repeats": {
+  "G1": [
+   3,
+   3
+  ],
+  "G43": [
+   2,
+   2
+  ],
+  "H8": [
+   2,
+   2
+  ],
+  "M23": [
+   3,
+   3
+  ],
+  "N29": [
+   2,
+   3,
+   2
+  ],
+  "O1": [
+   3,
+   3
+  ],
+  "O34": [
+   3,
+   3
+  ],
+  "Q3": [
+   3,
+   4
+  ],
+  "S34": [
+   3,
+   3
+  ],
+  "V28": [
+   3,
+   2
+  ],
+  "Z2": [
+   2,
+   2,
+   2
+  ]
+ },
+ "versoDirections": [
+  "Kolumnen, rechtsläufig retrograd"
+ ],
+ "records": [
+  {"ht": 4179, "mdc": "A1", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "2", "ref": "vo. 2", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "A1", "allenPage": 193, "allenRefs": ["2", "vo. 1"], "printed": false, "outlines": 3, "overlapPairs": 2, "orderFixedByOverlap": false, "firstLastRule": "agrees", "fileEqualsTopOrder": false},
+  {"ht": 4382, "mdc": "A2", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "7", "ref": "vo. 7", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "A2", "allenPage": 193, "allenRefs": ["vo. 7", "vo. 17"], "printed": true, "outlines": 4, "overlapPairs": 3, "orderFixedByOverlap": false, "firstLastRule": "agrees", "fileEqualsTopOrder": false},
+  {"ht": 4055, "mdc": "D2", "mma": "22.3.518", "doc": "III", "side": "verso", "col": "1", "ref": "vo. 1", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "D2", "allenPage": 194, "allenRefs": ["8", "vo. 1", "vo. 1"], "printed": true, "outlines": 5, "overlapPairs": 5, "orderFixedByOverlap": true, "firstLastRule": "agrees", "fileEqualsTopOrder": false},
+  {"ht": 4183, "mdc": "D21", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "2", "ref": "vo. 2", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "D21", "allenPage": 195, "allenRefs": ["vo. 13", "vo. 1", "vo. 16"], "printed": false, "outlines": 2, "overlapPairs": 1, "orderFixedByOverlap": true, "firstLastRule": "mixed", "fileEqualsTopOrder": false},
+  {"ht": 3828, "mdc": "D58", "mma": "22.3.518", "doc": "III", "side": "recto", "col": "7", "ref": "7", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "D58", "allenPage": 197, "allenRefs": ["8", "2"], "printed": false, "outlines": 2, "overlapPairs": 1, "orderFixedByOverlap": true, "firstLastRule": "agrees", "fileEqualsTopOrder": true},
+  {"ht": 4760, "mdc": "F31", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "15", "ref": "vo. 15", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "F31", "allenPage": 198, "allenRefs": ["vo. 15"], "printed": true, "outlines": 7, "overlapPairs": 3, "orderFixedByOverlap": false, "firstLastRule": "agrees", "fileEqualsTopOrder": false},
+  {"ht": 2752, "mdc": "F35", "mma": "22.3.516", "doc": "I", "side": "recto", "col": "5", "ref": "5", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "F35", "allenPage": 198, "allenRefs": ["5"], "printed": true, "outlines": 3, "overlapPairs": 2, "orderFixedByOverlap": false, "firstLastRule": "agrees", "fileEqualsTopOrder": true},
+  {"ht": 4181, "mdc": "Aa15", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "2", "ref": "vo. 2", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "Aa13-16", "allenPage": 217, "allenRefs": ["vo. 2"], "printed": true, "outlines": 3, "overlapPairs": 1, "orderFixedByOverlap": false, "firstLastRule": "agrees", "fileEqualsTopOrder": false},
+  {"ht": 3156, "mdc": "G1", "mma": "22.3.516", "doc": "I", "side": "recto", "col": "13", "ref": "13", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "G1", "allenPage": 198, "allenRefs": ["12", "2", "vo. 17"], "printed": false, "outlines": 3, "overlapPairs": 0, "orderFixedByOverlap": false, "firstLastRule": "mixed", "fileEqualsTopOrder": false},
+  {"ht": 4447, "mdc": "G1", "mma": "22.3.517", "doc": "II", "side": "recto", "col": "5", "ref": "5", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "G1", "allenPage": 198, "allenRefs": ["32", "34", "32", "3"], "printed": false, "outlines": 3, "overlapPairs": 1, "orderFixedByOverlap": false, "firstLastRule": "mixed", "fileEqualsTopOrder": true},
+  {"ht": 4762, "mdc": "G14", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "15", "ref": "vo. 15", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "G14", "allenPage": 199, "allenRefs": ["vo. 15"], "printed": true, "outlines": 5, "overlapPairs": 2, "orderFixedByOverlap": false, "firstLastRule": "agrees", "fileEqualsTopOrder": false},
+  {"ht": 3792, "mdc": "G17", "mma": "22.3.518", "doc": "III", "side": "recto", "col": "6", "ref": "6", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "G17", "allenPage": 199, "allenRefs": ["7", "2"], "printed": false, "outlines": 2, "overlapPairs": 1, "orderFixedByOverlap": true, "firstLastRule": "mixed", "fileEqualsTopOrder": true},
+  {"ht": 2630, "mdc": "G43", "mma": "22.3.516", "doc": "I", "side": "recto", "col": "2", "ref": "2", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "G43", "allenPage": 201, "allenRefs": ["2", "3", "vo. 10", "2", "vo. 10"], "printed": true, "outlines": 2, "overlapPairs": 1, "orderFixedByOverlap": true, "firstLastRule": "agrees", "fileEqualsTopOrder": true},
+  {"ht": 4242, "mdc": "G43", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "3", "ref": "vo. 3", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "G43", "allenPage": 201, "allenRefs": ["2", "3", "vo. 10", "2", "vo. 10"], "printed": false, "outlines": 2, "overlapPairs": 1, "orderFixedByOverlap": true, "firstLastRule": "agrees", "fileEqualsTopOrder": true},
+  {"ht": 4156, "mdc": "H6", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "1", "ref": "vo. 1", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "H6", "allenPage": 201, "allenRefs": ["vo. 1"], "printed": true, "outlines": 3, "overlapPairs": 3, "orderFixedByOverlap": true, "firstLastRule": "agrees", "fileEqualsTopOrder": false},
+  {"ht": 2678, "mdc": "H8", "mma": "22.3.516", "doc": "I", "side": "recto", "col": "3", "ref": "3", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "H8", "allenPage": 201, "allenRefs": ["3", "15"], "printed": true, "outlines": 2, "overlapPairs": 1, "orderFixedByOverlap": true, "firstLastRule": "mixed", "fileEqualsTopOrder": true},
+  {"ht": 3700, "mdc": "H8", "mma": "22.3.518", "doc": "III", "side": "recto", "col": "4", "ref": "4", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "H8", "allenPage": 201, "allenRefs": ["7", "4"], "printed": true, "outlines": 2, "overlapPairs": 1, "orderFixedByOverlap": true, "firstLastRule": "mixed", "fileEqualsTopOrder": true},
+  {"ht": 4245, "mdc": "M17", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "3", "ref": "vo. 3", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "M17", "allenPage": 202, "allenRefs": ["4", "3", "9", "vo. 7"], "printed": false, "outlines": 3, "overlapPairs": 2, "orderFixedByOverlap": false, "firstLastRule": "agrees", "fileEqualsTopOrder": false},
+  {"ht": 2579, "mdc": "M23", "mma": "22.3.516", "doc": "I", "side": "recto", "col": "1", "ref": "1", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "M23", "allenPage": 203, "allenRefs": ["7"], "printed": false, "outlines": 3, "overlapPairs": 1, "orderFixedByOverlap": false, "firstLastRule": "mixed", "fileEqualsTopOrder": true},
+  {"ht": 4405, "mdc": "M23", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "7", "ref": "vo. 7", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "M23", "allenPage": 203, "allenRefs": ["7"], "printed": false, "outlines": 3, "overlapPairs": 2, "orderFixedByOverlap": false, "firstLastRule": "agrees", "fileEqualsTopOrder": false},
+  {"ht": 4034, "mdc": "N5", "mma": "22.3.518", "doc": "III", "side": "verso", "col": "3", "ref": "vo. 3", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "N5", "allenPage": 204, "allenRefs": ["vo. 3"], "printed": true, "outlines": 3, "overlapPairs": 1, "orderFixedByOverlap": false, "firstLastRule": "mixed", "fileEqualsTopOrder": true},
+  {"ht": 4206, "mdc": "N16", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "2", "ref": "vo. 2", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "N16", "allenPage": 205, "allenRefs": ["vo. 13"], "printed": false, "outlines": 3, "overlapPairs": 2, "orderFixedByOverlap": false, "firstLastRule": "agrees", "fileEqualsTopOrder": false},
+  {"ht": 2582, "mdc": "N29", "mma": "22.3.516", "doc": "I", "side": "recto", "col": "1", "ref": "1", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "N29", "allenPage": 205, "allenRefs": ["2", "vo. 18", "1"], "printed": true, "outlines": 2, "overlapPairs": 1, "orderFixedByOverlap": true, "firstLastRule": "mixed", "fileEqualsTopOrder": false},
+  {"ht": 3637, "mdc": "N29", "mma": "22.3.518", "doc": "III", "side": "recto", "col": "1", "ref": "1", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "N29", "allenPage": 205, "allenRefs": ["1"], "printed": true, "outlines": 3, "overlapPairs": 3, "orderFixedByOverlap": true, "firstLastRule": "agrees", "fileEqualsTopOrder": false},
+  {"ht": 4915, "mdc": "N29", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "18", "ref": "vo. 18", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "N29", "allenPage": 205, "allenRefs": ["2", "vo. 18", "1"], "printed": true, "outlines": 2, "overlapPairs": 1, "orderFixedByOverlap": true, "firstLastRule": "mixed", "fileEqualsTopOrder": false},
+  {"ht": 3801, "mdc": "O6", "mma": "22.3.518", "doc": "III", "side": "recto", "col": "6", "ref": "6", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "O6", "allenPage": 206, "allenRefs": ["6"], "printed": true, "outlines": 5, "overlapPairs": 7, "orderFixedByOverlap": false, "firstLastRule": "agrees", "fileEqualsTopOrder": false},
+  {"ht": 2683, "mdc": "O1", "mma": "22.3.516", "doc": "I", "side": "recto", "col": "3", "ref": "3", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "O1", "allenPage": 206, "allenRefs": ["15"], "printed": false, "outlines": 3, "overlapPairs": 2, "orderFixedByOverlap": true, "firstLastRule": "mixed", "fileEqualsTopOrder": false},
+  {"ht": 4889, "mdc": "O1", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "17", "ref": "vo. 17", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "O1", "allenPage": 206, "allenRefs": ["15"], "printed": false, "outlines": 3, "overlapPairs": 2, "orderFixedByOverlap": false, "firstLastRule": "agrees", "fileEqualsTopOrder": false},
+  {"ht": 2638, "mdc": "O34", "mma": "22.3.516", "doc": "I", "side": "recto", "col": "2", "ref": "2", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "O34", "allenPage": 207, "allenRefs": ["10"], "printed": false, "outlines": 3, "overlapPairs": 2, "orderFixedByOverlap": false, "firstLastRule": "agrees", "fileEqualsTopOrder": false},
+  {"ht": 4684, "mdc": "O34", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "13", "ref": "vo. 13", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "O34", "allenPage": 207, "allenRefs": ["10"], "printed": false, "outlines": 3, "overlapPairs": 2, "orderFixedByOverlap": false, "firstLastRule": "agrees", "fileEqualsTopOrder": false},
+  {"ht": 2734, "mdc": "O29", "mma": "22.3.516", "doc": "I", "side": "recto", "col": "4", "ref": "4", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "O29", "allenPage": 207, "allenRefs": ["4", "vo. 11"], "printed": true, "outlines": 2, "overlapPairs": 1, "orderFixedByOverlap": true, "firstLastRule": "contradicts", "fileEqualsTopOrder": false},
+  {"ht": 4211, "mdc": "P1", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "2", "ref": "vo. 2", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "P1c", "allenPage": 207, "allenRefs": ["vo. 2"], "printed": true, "outlines": 4, "overlapPairs": 2, "orderFixedByOverlap": false, "firstLastRule": "contradicts", "fileEqualsTopOrder": false},
+  {"ht": 2642, "mdc": "Q3", "mma": "22.3.516", "doc": "I", "side": "recto", "col": "2", "ref": "2", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "Q3", "allenPage": 208, "allenRefs": ["9", "2"], "printed": true, "outlines": 3, "overlapPairs": 2, "orderFixedByOverlap": true, "firstLastRule": "agrees", "fileEqualsTopOrder": false},
+  {"ht": 4622, "mdc": "Q3", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "11", "ref": "vo. 11", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "Q3", "allenPage": 208, "allenRefs": ["9", "2"], "printed": false, "outlines": 4, "overlapPairs": 3, "orderFixedByOverlap": false, "firstLastRule": "agrees", "fileEqualsTopOrder": false},
+  {"ht": 3640, "mdc": "R8", "mma": "22.3.518", "doc": "III", "side": "recto", "col": "1", "ref": "1", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "R8", "allenPage": 208, "allenRefs": ["1"], "printed": true, "outlines": 2, "overlapPairs": 1, "orderFixedByOverlap": true, "firstLastRule": "mixed", "fileEqualsTopOrder": true},
+  {"ht": 3641, "mdc": "S34", "mma": "22.3.518", "doc": "III", "side": "recto", "col": "1", "ref": "1", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "S34", "allenPage": 209, "allenRefs": ["4", "3", "2"], "printed": false, "outlines": 3, "overlapPairs": 2, "orderFixedByOverlap": false, "firstLastRule": "mixed", "fileEqualsTopOrder": false},
+  {"ht": 4649, "mdc": "S34", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "12", "ref": "vo. 12", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "S34", "allenPage": 208, "allenRefs": ["vo. 12"], "printed": true, "outlines": 3, "overlapPairs": 2, "orderFixedByOverlap": true, "firstLastRule": "agrees", "fileEqualsTopOrder": true},
+  {"ht": 4170, "mdc": "S29", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "1", "ref": "vo. 1", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "S29", "allenPage": 208, "allenRefs": ["5", "6", "10", "vo. 6", "vo. 9"], "printed": false, "outlines": 2, "overlapPairs": 1, "orderFixedByOverlap": true, "firstLastRule": "contradicts", "fileEqualsTopOrder": true},
+  {"ht": 3904, "mdc": "T22", "mma": "22.3.518", "doc": "III", "side": "recto", "col": "8", "ref": "8", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "T22", "allenPage": 209, "allenRefs": ["8"], "printed": true, "outlines": 3, "overlapPairs": 2, "orderFixedByOverlap": true, "firstLastRule": "agrees", "fileEqualsTopOrder": true},
+  {"ht": 2593, "mdc": "U7", "mma": "22.3.516", "doc": "I", "side": "recto", "col": "1", "ref": "1", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "U7", "allenPage": 210, "allenRefs": ["1"], "printed": true, "outlines": 3, "overlapPairs": 3, "orderFixedByOverlap": true, "firstLastRule": "contradicts", "fileEqualsTopOrder": true},
+  {"ht": 3643, "mdc": "V28", "mma": "22.3.518", "doc": "III", "side": "recto", "col": "1", "ref": "1", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "V28", "allenPage": 212, "allenRefs": ["4", "7", "8", "vo. 1", "2"], "printed": false, "outlines": 3, "overlapPairs": 1, "orderFixedByOverlap": false, "firstLastRule": "mixed", "fileEqualsTopOrder": true},
+  {"ht": 4653, "mdc": "V28", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "12", "ref": "vo. 12", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "V28", "allenPage": 212, "allenRefs": ["16", "1", "vo. 4", "vo. 8", "vo. 13"], "printed": false, "outlines": 2, "overlapPairs": 1, "orderFixedByOverlap": true, "firstLastRule": "mixed", "fileEqualsTopOrder": true},
+  {"ht": 2888, "mdc": "Z2", "mma": "22.3.516", "doc": "I", "side": "recto", "col": "8", "ref": "8", "writingDirection": "Kolumnen, linksläufig prograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "M33 (Z2 → M33, p. 215)", "allenPage": 203, "allenRefs": ["12", "15", "vo. 16", "vo. 19"], "printed": false, "outlines": 2, "overlapPairs": 1, "orderFixedByOverlap": true, "firstLastRule": "mixed", "fileEqualsTopOrder": false},
+  {"ht": 4202, "mdc": "Z2", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "2", "ref": "vo. 2", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "M33 (Z2 → M33, p. 215)", "allenPage": 203, "allenRefs": ["12", "15", "vo. 16", "vo. 19"], "printed": false, "outlines": 2, "overlapPairs": 1, "orderFixedByOverlap": true, "firstLastRule": "mixed", "fileEqualsTopOrder": false},
+  {"ht": 4585, "mdc": "Z2", "mma": "22.3.516", "doc": "I", "side": "verso", "col": "10", "ref": "vo. 10", "writingDirection": "Kolumnen, rechtsläufig retrograd", "facsimileOrigin": "Kooperationspartner", "allenEntry": "M33 (Z2 → M33, p. 215)", "allenPage": 203, "allenRefs": ["12", "15", "vo. 16", "vo. 19"], "printed": false, "outlines": 2, "overlapPairs": 0, "orderFixedByOverlap": false, "firstLastRule": "mixed", "fileEqualsTopOrder": true}
+ ]
+}
