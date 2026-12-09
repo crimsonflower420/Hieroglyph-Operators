@@ -21,6 +21,104 @@ CLS = {'one outline': ('輪郭一つ', 'one outline'), 'several outlines, some o
        'several outlines, none overlapping': ('輪郭が複数・重なりなし', 'several outlines, none overlapping')}
 
 
+# ------------------------------------------------------------------ item 13 (9 Dec 2026): Allen 2002 against the outline view
+HP = json.load(open(ROOT / 'data/heqanakht-print.json', encoding='utf8'))
+
+SOURCES += [
+ ('Allen, J. P. <i>The Heqanakht Papyri</i>. Publications of the Metropolitan Museum of Art Egyptian Expedition 27. New York: The Metropolitan Museum of Art, 2002. Read 9 Dec 2026 in the Met Libraries digital copy (386 pdf pages; copyrighted, so only page references, paraphrase and derived data are used here). Checked on the page images: pp. xii, xvi, 76, 77, 193–226 (Appendix A, Sign List: pp. 193, 194, 195, 197, 198, 199, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 212, 215, 217, 222), 227 (Appendix B).', 'https://libmma.contentdm.oclc.org/digital/collection/p15324coll10/id/177421'),
+ ('AKU – Altägyptische Kursivschriften, project page, tab “Kooperierende”: “James P. Allen, Brown University: Digitale Faksimiles (Vektorgrafiken) der Heqanacht-Papyri (Allen 2002)”. Read 9 Dec 2026.', 'https://aku.uni-mainz.de/'),
+ ('Gülden, S. A. “Digitale Faksimiles oder: grafische Annotation – Teil 1: Einführung.” <i>Hieratisch AKUell</i> (blog), 12 Oct 2022. Read 9 Dec 2026 through the blog’s RSS feed (the page itself returned a bot-check page to a plain fetch).', 'https://aku.hypotheses.org/2700'),
+]
+
+
+def _p(x):
+    if x is None:
+        return '—'
+    return 'p < 0.0001' if x < 0.0001 else f'p = {x:.4f}' if x < 0.001 else f'p = {x:.3f}' if x < 0.01 else f'p = {x:.2f}'
+
+
+def allen_section(bi):
+    A, O = HP['allen'], HP['other']
+    fl, pr, ad = A['firstLast'], A['pairs'], A['adjacent']
+    ofl, opr = O['firstLast'], O['pairs']
+    ru, oru = A['firstLastRule'], O['firstLastRule']
+    R = HP['records']
+    nprint = HP['printedCount']
+    contra = [r for r in R if r['firstLastRule'] == 'contradicts']
+    rep = HP['repeats']; same = [k for k, v in rep.items() if len(set(v)) == 1]; diff = [k for k, v in rep.items() if len(set(v)) > 1]
+    cl = ', '.join(f"{r['mdc']} ({r['doc']} {r['ref']})" for r in contra)
+    dl = ', '.join(f"{k} ({'/'.join(map(str, rep[k]))})" for k in diff)
+    RULE = {'agrees': ('合う', 'agrees'), 'mixed': ('半々', 'mixed'), 'contradicts': ('反する', 'contradicts'), 'tie': ('同位置', 'tie')}
+
+    def row(r):
+        pr_ = bi('あり', 'yes') if r['printed'] else bi('なし', 'no')
+        return (f'<tr><td class="num"><a href="https://aku-pal.uni-mainz.de/signs/{r["ht"]}">{r["ht"]}</a></td><td>{r["mdc"]}</td>'
+                f'<td>{r["doc"]} {r["ref"]}</td><td>{r["allenEntry"]}</td><td class="num">{r["allenPage"]}</td>'
+                f'<td>{", ".join(r["allenRefs"])}</td><td>{pr_}</td><td class="num">{r["outlines"]}</td><td>{bi(*RULE[r["firstLastRule"]])}</td></tr>')
+    table = (f'<div class="table-scroll"><table><tr><th class="num">AKU</th><th>MdC</th><th>{bi("文書・列", "doc., col.")}</th>'
+             f'<th>{bi("Allen の項", "Allen entry")}</th><th class="num">{bi("頁", "p.")}</th><th>{bi("その文書で印刷された列", "columns printed for that document")}</th>'
+             f'<th>{bi("同じ列", "same col.")}</th><th class="num">{bi("輪郭", "outl.")}</th><th>{bi("最初→最後と規則", "first→last vs rule")}</th></tr>'
+             + ''.join(row(r) for r in R) + '</table></div>')
+
+    def trow(lab_ja, lab_en, t, n):
+        return (f'<tr><td>{bi(lab_ja, lab_en)}</td><td class="num">{n}</td>'
+                f'<td class="num">{t["lower"]} / {t["higher"]} / {t["vtie"]}</td><td>{_p(t["pLower"])}</td>'
+                f'<td class="num">{t["right"]} / {t["left"]} / {t["htie"]}</td><td>{_p(t["pRight"])}</td></tr>')
+    rtable = (f'<div class="table-scroll"><table><tr><th>{bi("比べる組", "pairs compared")}</th><th class="num">n</th>'
+              f'<th class="num">{bi("あとが下 / 上 / 同じ", "later lower / higher / tie")}</th><th>{bi("二項検定", "binomial")}</th>'
+              f'<th class="num">{bi("あとが右 / 左 / 同じ", "later right / left / tie")}</th><th>{bi("二項検定", "binomial")}</th></tr>'
+              + trow('Allen：最初と最後', 'Allen: first and last', fl, fl['n'])
+              + trow('Allen：すべての組', 'Allen: all pairs', pr, pr['n'])
+              + trow('Allen：隣り合う組', 'Allen: adjacent pairs', ad, ad['n'])
+              + trow(f'ほかの模写者（{O["n"]}点）：最初と最後', f'other facsimilists ({O["n"]}): first and last', ofl, ofl['n'])
+              + trow('ほかの模写者：すべての組', 'other facsimilists: all pairs', opr, opr['n'])
+              + '</table></div>')
+
+    return f'''
+<h2 id="allen-print">{bi("8. Allen の印刷と輪郭表示の順（2026年12月9日、項目13）", "8. Allen’s print against the outline-view order (9 Dec 2026, item 13)")}</h2>
+<p>{bi(
+ "Allen（2002）の本を、メトロポリタン美術館図書館のデジタル版（PDF、386頁）で読んだ。本文の印刷頁は PDF の頁から19を引いた数であり、pp. 76, 77, 193, 227 の頁画像で確かめた。字形表（付録 A）は pp. 193–226 にあり、個々の記号が pp. 193–217、合字が pp. 217–222、数字が pp. 222–226 である。<b>字形表には筆の番号も矢印もなく、記号ごとの筆順を述べる文もない</b>（34頁すべてを頁画像で見た）。印刷されているのは、文書ごとの代表的な字形と、その字形がある列・行の番号である。字形は図版（pls. 27–57）の模写からそのまま取り、重なる筆の配置が見えるように輪郭で描いてある（p. 193）。字形表は AKU の輪郭表示と同じ見せ方をとるが、どの筆が先に書かれたかは記していない（出典）。",
+ "Allen (2002) was read in the Metropolitan Museum Libraries’ digital copy (PDF, 386 pages). In the body, the printed page is the pdf page minus 19, checked on the page images of pp. 76, 77, 193 and 227. The sign list (Appendix A) runs over pp. 193–226: single signs pp. 193–217, ligatures pp. 217–222, numerals pp. 222–226. <b>It prints no stroke numbers, no arrows and no statement of stroke order for any sign</b> (all 34 pages were looked at on the page images). What it prints is a typical form of each sign in each document, with the column or line where that form occurs. The forms are taken directly from the facsimile plates (pls. 27–57) and drawn in outline so that the arrangement of overlapping strokes can be seen (p. 193). So the sign list uses the same device as the AKU outline view, but it does not say which stroke was written first (source).")}</p>
+<ul class="ev">
+<li><span class="k">{bi("出典", "source")}</span>{bi("<b>Allen 2002, p. xvi</b>：図版の模写は、高解像度のスキャンの上に CorelDraw で描いた。筆が見える所では一本一本の筆を描いた。図版では濃淡の塗りのため筆が見えにくく、字形表の白抜きの例のほうが見やすい。", "<b>Allen 2002, p. xvi</b>: the plates were drawn in CorelDraw over high-resolution scans, with the individual strokes drawn wherever they could be seen; the shaded fill of the plates hides them, and they show more clearly in the white-filled examples of the Sign List.")}</li>
+<li><span class="k">{bi("出典", "source")}</span>{bi("<b>Allen 2002, p. 77</b>：たいていの記号は1〜4筆で、E16 は9つの要素まである。インクの濃さと要素の重なり（顕微鏡で見える）から、記号はふつう上から下へ、また右から左への斜線を除いて左から右へ描かれたようである。筆の数と順は同じ記号ならおおむね一定だが、同じ書き手の中でも例外がある（N35, Z7, O29, Q3, V23）。", "<b>Allen 2002, p. 77</b>: most signs have one to four strokes, E16 up to nine elements. From the weight of ink and the overlap of elements (visible under the microscope), signs appear to have been drawn normally from top to bottom and, except for right-to-left diagonals, from left to right. The number and order of strokes are generally consistent for each sign, with exceptions even within one hand (N35, Z7, O29, Q3, V23).")}</li>
+<li><span class="k">{bi("出典", "source")}</span>{bi("<b>Allen 2002, p. 76</b>：書簡 I と III の裏は逆行の列（左から右へ）で書かれ、書簡 II の裏はふつうの順である。AKU の記録でも、Allen の模写のうち裏のもの（22.3.516 と 22.3.518）はすべて「Kolumnen, rechtsläufig retrograd」とされ、これと合う（観察）。", "<b>Allen 2002, p. 76</b>: the versos of Letters I and III are in retrograde columns (left to right), the verso of Letter II in normal order. The AKU records agree: every Allen facsimile from a verso (22.3.516 and 22.3.518) is marked “Kolumnen, rechtsläufig retrograd” (observation).")}</li>
+<li><span class="k">{bi("出典", "source")}</span>{bi("<b>Allen 2002, p. 227（付録 B）</b>：墨継ぎごとの筆の数を列ごとに数えるが、記号の中の筆の順は書かない。", "<b>Allen 2002, p. 227 (Appendix B)</b>: counts the strokes made with each dip of the brush, column by column; it gives no order of strokes inside a sign.")}</li>
+<li><span class="k">{bi("出典", "source")}</span>{bi("<b>Gülden 2018, p. 95 注32</b>：筆ごとの輪郭を写す先例として Allen, Heqanakht, 193–226 を挙げる。この項目の頁の範囲はここから来ており、筆順の印刷を指したものではない。", "<b>Gülden 2018, p. 95 n. 32</b>: cites Allen, Heqanakht, 193–226 as a precedent for outlining single strokes. That is where this item’s page range came from; it does not point to printed stroke order.")}</li>
+</ul>
+<p>{bi(
+ "AKU の Allen の模写は Allen 自身の描いたものである。AKU のプロジェクトのページは、協力者として「James P. Allen, Brown University：ヘカナクト・パピルスのデジタル模写（ベクトル画像）（Allen 2002）」を挙げ（「Kooperierende」の欄、2026年12月9日に読んだ）、記録の模写の出所も「Kooperationspartner」である（出典）。F31（I vo. 15）と O6（III 6）では、印刷の字形と AKU の輪郭が同じ図に見える（この解像度での観察）。したがって輪郭表示のファイル順は、Allen の描いた図の中の重ね順をそのまま受けついだものと考えられる（HYPOTHESIS）。",
+ "AKU’s Allen facsimiles are Allen’s own drawings. The AKU project page lists as a cooperating partner “James P. Allen, Brown University: digital facsimiles (vector graphics) of the Heqanakht papyri (Allen 2002)” (tab “Kooperierende”, read 9 Dec 2026), and the records give the facsimile origin as “Kooperationspartner” (source). For F31 (I vo. 15) and O6 (III 6) the printed form and the AKU outline look like the same drawing (observation at this resolution). The file order of the outline view is therefore most likely the stacking order inherited from Allen’s own drawing (HYPOTHESIS).")}</p>
+
+<h3>{bi("比べられること、比べられないこと", "What can and cannot be compared")}</h3>
+<ul>
+<li>{bi("<b>記号ごとの印刷の筆順</b>：Allen は印刷していないので、記号ごとの一致・不一致は数えられない（<b>OPEN</b>）。", "<b>Printed stroke order sign by sign</b>: Allen does not print it, so agreements and disagreements sign by sign cannot be counted (<b>OPEN</b>).")}</li>
+<li>{bi(f"<b>印刷の重なり</b>：AKU の45点のうち{nprint}点は、同じ文書の同じ列の字形が字形表に印刷されている（同じ列であり、同じ一字とは確かめていない。下の表）。しかし PDF の字形表の頁画像は約96 ppi で（p. 193 で795×1275画素）、高さ1 cm の記号は30〜40画素ほどにしかならず、どの輪郭が上かを読みとることはできない。しかも AKU の模写は Allen 自身の図なので、重なりが一致しても独立した確かめにはならない（<b>OPEN</b>）。", f"<b>Overlaps in the print</b>: for {nprint} of the 45 AKU facsimiles, a form from the same document and column is printed in the sign list (same column, not checked to be the same token; table below). But the sign-list page images in the PDF are about 96 ppi (795×1275 px on p. 193), so a 1 cm sign is only some 30–40 px high, and which outline lies on top cannot be read. And since the AKU facsimiles are Allen’s own drawings, agreement in the overlaps would not be an independent check (<b>OPEN</b>).")}</li>
+<li>{bi("<b>p. 77 の一般的な規則</b>：比べられる。規則を記号の中の筆の順として読むと、あとの筆ほど下に、また右にあることになる。輪郭のパスには筆を動かした向きがないので、規則を一本の筆の動く向きとして読む場合は比べられない（右から左への斜線の例外は、むしろ動く向きを指しているようにも読める）。", "<b>The general rule of p. 77</b>: this can be compared. Read as an order of the strokes inside a sign, it says a later stroke lies lower and further right. Outline paths carry no direction of movement, so the rule cannot be tested if it is read as the direction in which each single stroke moved (the exception for right-to-left diagonals may well point to that reading).")}</li>
+</ul>
+
+<h3>{bi("ファイル順と p. 77 の規則", "File order against the rule of p. 77")}</h3>
+<p>{bi(
+ f"各パスの面の重心で位置を比べた（SVG の y は下へ増える。記号の長いほうの辺の{HP['method']['tie']:.0%}未満の差は「同じ」とする）。Allen の45点では、ファイル順で最後の筆が最初の筆より下にあるのが{fl['lower']}点、上が{fl['higher']}点、右が{fl['right']}点、左が{fl['left']}点である。両方の向きで規則に合うか一方が合って他方が同じなのが{ru['agrees']}点、一方が合い他方が反するのが{ru['mixed']}点、規則に反するのが{ru['contradicts']}点（{cl}）である。すべての筆の組で見ても、あとの筆は下に{pr['lower']}組・上に{pr['higher']}組、右に{pr['right']}組・左に{pr['left']}組ある。ファイル順が筆の上端の順とそのまま一致するのは{A['fileEqualsTopOrder']}点で、偶然なら約{A['fileEqualsTopOrderChance']:.0f}点である（観察）。",
+ f"Positions are compared by the area centroid of each path (SVG y grows downward; a difference below {HP['method']['tie']:.0%} of the sign’s longer side counts as a tie). In Allen’s 45, the last stroke in file order is lower than the first in {fl['lower']} and higher in {fl['higher']}, to the right in {fl['right']} and to the left in {fl['left']}. {ru['agrees']} agree with the rule (both directions, or one with the other tied), {ru['mixed']} agree in one direction and go against it in the other, and {ru['contradicts']} go against it ({cl}). Over all stroke pairs, the later stroke is lower in {pr['lower']} and higher in {pr['higher']}, to the right in {pr['right']} and to the left in {pr['left']}. The file order equals the order of the strokes’ top edges in {A['fileEqualsTopOrder']}, against about {A['fileEqualsTopOrderChance']:.0f} expected by chance (observation).")}</p>
+{rtable}
+<p>{bi(
+ f"Allen の模写のファイル順は、上から下へ、左から右へ進むことが偶然より多く、p. 77 の規則と同じ向きである。ほかの模写者の{O['n']}点も上から下への傾きは同じだが、すべての組で見ると左から右への傾きはない（右{opr['right']}・左{opr['left']}）。<b>ただし、これはファイル順が書いた順であることを示さない</b>。模写する人の描く順も同じ傾きを生みうるし、Allen の規則そのものが重なりから引き出されており、その重なりは彼の図の重ね順に写されている。規則は一般論で、記号ごとの順は印刷されていないので、記号ごとに照らすことはできない。輪郭表示の順が書いた順かどうかは <b>OPEN</b> のままである。",
+ f"The file order of Allen’s facsimiles runs top to bottom and left to right more often than chance, the same direction as his rule on p. 77. The other facsimilists’ {O['n']} share the top-to-bottom tendency but, over all pairs, not the left-to-right one (right {opr['right']}, left {opr['left']}). <b>This does not show that the file order is the order of writing.</b> A facsimilist’s drawing order could produce the same tendency, and Allen’s rule is itself drawn partly from overlaps that his drawing’s stacking records. The rule is general and no per-sign order is printed, so nothing can be checked sign by sign. Whether the outline-view order is the order of writing stays <b>OPEN</b>.")}</p>
+<p>{bi(
+ f"Allen は筆の数と順が記号ごとにおおむね一定だと言う。AKU に二点以上ある記号{len(rep)}種のうち{len(same)}種は輪郭の数が同じで、違うのは {dl} である。Q3 は Allen が例外に挙げる記号であり、N29 と V28 は挙げられていない。O29（I 4）も例外の一つで、これは規則に反する4点に入る。輪郭の数が筆の数と同じだとは言わない（観察）。",
+ f"Allen says the number and order of strokes are generally consistent for each sign. Of the {len(rep)} signs with two or more AKU facsimiles, {len(same)} have the same number of outlines in each; the ones that differ are {dl}. Q3 is one of the signs Allen names as exceptions; N29 and V28 are not. O29 (I 4), another named exception, is among the four that go against the rule. Outline counts are not claimed to equal stroke counts (observation).")}</p>
+<details><summary>{bi("45点の一覧（AKU の記録と Allen の字形表）", "All 45 (AKU records and Allen’s sign list)")}</summary>
+{table}
+<p class="meta">{bi("文書は MMA 22.3.516 = 書簡 I、22.3.517 = 書簡 II、22.3.518 = 書簡 III（Allen 2002, p. xii）。「その文書で印刷された列」は字形表のその項にあるその文書の列・行の番号を頁画像から読んだもの。AKU の P1 は Allen では P1c、Aa15 は Aa13–16 の項、Z2 は「M33 を見よ」（p. 215）なので M33 の項（p. 203）を見た。", "Documents: MMA 22.3.516 = Letter I, 22.3.517 = Letter II, 22.3.518 = Letter III (Allen 2002, p. xii). “Columns printed” are the column or line numbers Allen prints for that document under that entry, read on the page images. AKU’s P1 is Allen’s P1c, Aa15 falls under his entry Aa13–16, and Z2 is “See M33” (p. 215), so the M33 entry (p. 203) was used.")}</p>
+</details>
+<p>{bi("計算は <code>tools/heqanakht_print.py</code>、結果は <code>data/heqanakht-print.json</code> にある（AKU のキャッシュから再計算できる）。Allen の本の頁画像や図は保存していない。", "The script is <code>tools/heqanakht_print.py</code> and the results are in <code>data/heqanakht-print.json</code> (recomputed from the AKU cache). No page image or figure from Allen’s book is stored.")}</p>
+<div class="flag">{bi(
+ "<b>模写の指針（Gülden 2018, p. 95 注31）、2026年12月9日の検索。</b>公開版は見つからない。AKU-PAL の「Über AKU-PAL」と文献一覧、AKU のプロジェクトのページ、ブログ Hieratisch AKUell（RSS の15件、2019〜2025年）とウェブ検索を見た。もっとも近い公開の文は Gülden 2022（ブログ、「Teil 1」）であり、記号の筆の順（Strichfolge）が見分けられるなら模写で記録し見せることができる（Allen 2002 を参照）、SVG の模写は筆の順・筆の層位（Strichstratigrafie）の分析を可能にするが、その道具はまだない、と述べる。続きの回は RSS に見当たらない。",
+ "<b>The facsimile guideline (Gülden 2018, p. 95 n. 31), searched 9 Dec 2026.</b> No published version was found. Checked: AKU-PAL’s “Über AKU-PAL” page and bibliography, the AKU project page, the Hieratisch AKUell blog (its RSS feed, 15 posts, 2019–2025) and web search. The closest published statement is Gülden 2022 (blog, “Teil 1”): where a sign’s stroke sequence (Strichfolge) is recognisable, the facsimile can document and show it (with a reference to Allen 2002), and SVG facsimiles allow analyses of stroke order and stroke stratigraphy (Strichstratigrafie), for which tools do not yet exist. No later part of the series appears in the feed.")}</div>
+'''
+
+
 def pc(a, b): return f'{100 * a / b:.0f}%' if b else '—'
 
 
@@ -94,6 +192,8 @@ def pages(bi):
  f"マインツの AKU-PAL は、ヒエラティックの記号を筆ごとの輪郭で写している。だから、記号がいくつの筆に分かれ、どの筆どうしが重なるかはデータにある。しかし筆の順を記す欄はない。順が読めるのは、輪郭表示で上に描かれる筆だけであり、それが紙の上の書いた順かどうかは記録されていない。ラフマンの導出に出る記号の模写{k}点では、{pc(ovl, k)}が重なる複数の輪郭で描かれ、輪郭表示のある{OV['multi']}点のうち{OV['orderFixedByOverlap']}点（{pc(OV['orderFixedByOverlap'], OV['multi'])}）で、重なりだけから筆の順がすべて決まる。ヒエラティックの歩きの層（WALK_stroke）は、記号の中では部分的に読める候補があるにとどまり（HYPOTHESIS）、一般には OPEN である。",
  f"AKU-PAL in Mainz draws hieratic signs as outlines of single strokes. So the data says how many strokes a sign is split into and which strokes overlap. It has no field for stroke order. An order can be read only from which stroke is painted on top in the outline view, and the records do not say whether that is the order of writing on the papyrus. Over {k} facsimiles of the signs in the Rahman derivations, {pc(ovl, k)} are drawn as several overlapping outlines; of the {OV['multi']} with an outline view, {OV['orderFixedByOverlap']} ({pc(OV['orderFixedByOverlap'], OV['multi'])}) have their whole stroke order fixed by the overlaps alone. A walk layer for hieratic (WALK_stroke) is therefore at most a partial candidate inside signs (HYPOTHESIS), and OPEN in general.")}</p>
 
+<div class="flag">{bi("<b>2026年12月9日の追記（項目13）。</b>Allen 2002 の本を読んだ。字形表は記号ごとの筆順を印刷していない。p. 77 の一般的な規則（上から下へ、左から右へ）と比べると、Allen の模写の輪郭表示のファイル順はその向きに合うことが多いが、書いた順かどうかは OPEN のままである（<a href=\"#allen-print\">§8</a>）。", "<b>Update, 9 December 2026 (item 13).</b> Allen 2002 was read. His sign list prints no per-sign stroke order. Against his general rule on p. 77 (top to bottom, left to right), the outline-view file order of his facsimiles mostly runs the same way, but whether it is the order of writing stays OPEN (<a href=\"#allen-print\">§8</a>).")}</div>
+
 <h2>{bi("1. AKU-PAL に何があるか", "1. What AKU-PAL holds")}</h2>
 <ul>
 <li>{bi(f"<b>規模</b>：字素（grapheme）{SRC['graphemesTotal']:,}、ヒエラトグラム（一つ一つの書かれた記号の模写）{SRC['hieratogramsTotal']:,}（API の一覧、2026年11月28日。データ更新日は2026年8月27日、ソフトウェア版1.5.0）。", f"<b>Size</b>: {SRC['graphemesTotal']:,} graphemes and {SRC['hieratogramsTotal']:,} hieratograms, i.e. facsimiles of single written signs (API list, 28 Nov 2026; data of 27 Aug 2026, software 1.5.0).")}</li>
@@ -156,14 +256,16 @@ def pages(bi):
 {gtable}
 <p class="meta">{bi("「全例」は AKU-PAL のその字素のヒエラトグラムの数（Möller を含む）。「順が決まる」は、輪郭表示があり、重なりだけで筆の順がすべて決まる点の数。", "“all” is the number of hieratograms of the grapheme in AKU-PAL (Möller included). “order fixed” counts facsimiles with an outline view whose stroke order is fixed by overlaps alone.")}</p>
 
+{allen_section(bi)}
+
 <div class="flag spec">{bi(
  f"<strong>並行関係（グラントの承認待ち）。</strong>漢字では、KanjiVG が筆の一本一本に番号をつけており、筆順はデータそのものである。筆はおおむね部品の中に収まるので、筆順は部品の木の上の歩きとして書ける（<a href=\"{KANJI}walk-permutation\">書き順と歩き順</a>）。ヒエラティックでは、筆の分かれ方はデータにあるが順はなく、合字では筆が記号の境目をまたぐ。歩きの層の違いとして書けるが、文字の層の話であり、統語の主張ではない。",
  f"<strong>Parallel (for Grant to approve).</strong> In kanji, KanjiVG numbers every stroke, so stroke order is itself data, and since strokes mostly stay inside a component, stroke order can be written as a walk over the component tree (<a href=\"{KANJI}walk-permutation\">written order vs walk order</a>). In hieratic, the split into strokes is in the data but the order is not, and in ligatures a stroke crosses the boundary between signs. This can be written as a difference in the walk layer; it is about the writing layer and is not a syntactic claim.")}</div>
 
 <h2>{bi("未決の問い", "Open questions")}</h2>
 <ul>
-<li>{bi("輪郭表示の重ね順は、模写した人が紙の上の重なりを写したものか。Gülden（2018, p. 95 注31）が準備中とする模写の指針が公開されれば決まる。", "Does the painting order in the outline view copy the superimposition on the papyrus? The facsimile guideline that Gülden (2018, p. 95 n. 31) describes as in preparation would decide it.")}</li>
-<li>{bi("ファイル順を、筆の順が文献に書かれている記号（Allen 2002 の字形表など）と突き合わせること。", "Check the file order against signs whose stroke order is stated in print (e.g. the sign list of Allen 2002).")}</li>
+<li>{bi("輪郭表示の重ね順は、模写した人が紙の上の重なりを写したものか。Gülden（2018, p. 95 注31）が準備中とする模写の指針が公開されれば決まる。2026年12月9日の時点で公開版は見つからない（<a href=\"#allen-print\">§8</a>）。", "Does the painting order in the outline view copy the superimposition on the papyrus? The facsimile guideline that Gülden (2018, p. 95 n. 31) describes as in preparation would decide it. As of 9 Dec 2026 no published version was found (<a href=\"#allen-print\">§8</a>).")}</li>
+<li>{bi("ファイル順を、筆の順が文献に書かれている記号と突き合わせること。Allen 2002 の字形表は記号ごとの筆順を印刷しておらず、一般的な規則（p. 77）としか比べられない（<a href=\"#allen-print\">§8</a>）。筆順を番号や矢印で示す刊行物が要る。", "Check the file order against signs whose stroke order is stated in print. Allen 2002’s sign list prints no per-sign stroke order, so only his general rule (p. 77) can be compared (<a href=\"#allen-print\">§8</a>); a publication that numbers strokes or draws arrows is needed.")}</li>
 <li>{bi("補音の合字が CMPL の節点を一本の筆に入れるかどうか（記号の組み合わせのデータが要る）。", "Whether complement ligatures put a CMPL node inside one stroke (needs data on sign groups).")}</li>
 </ul>
 
