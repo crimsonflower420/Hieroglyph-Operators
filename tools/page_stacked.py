@@ -188,11 +188,18 @@ def pages(bi):
  "<strong>並行関係（グラントの承認待ち）。</strong>漢字には、意符を二つもつ字（会意字）がある。限定符の重なりも、種類を示す部品が一つの語に二つ付く点で似ている。ただし漢字では二つの部品が一つの字の内部で組み合わさって新しい意味を作るのに対し、ここでは二つの限定符は別の方形にあることが多く、一つの語の外側に付く。HYPOTHESIS。統語の主張ではなく、漢字側の数はここでは数えていない。",
  "<strong>Parallel (for Grant to approve).</strong> Kanji include characters with two semantic components (ideogrammic compounds). A stack of determinatives is similar in that two kind-showing parts attach to one word. But in kanji the two parts combine inside one character to make a new meaning, whereas here the two determinatives often sit in different quadrats and attach outside one word. HYPOTHESIS. It is not a claim about syntax, and the kanji side was not counted here.")}</div>
 
+<h2 id="pairs-2026-12-11">{bi("追記 2026-12-11：対の順序と配置、EA 581 の二語", "Update 2026-12-11: pair order and layout, and the two EA 581 words")}</h2>
+<p>{bi("ガーディナー（1957）のページ画像で確かめた（source）。F37（p. 465）は「M21 との混同により」sm「助ける」の音の限定符であり、注は Brit. Mus. 581（EA 581）を挙げる。I9（p. 476）は jt「父」について p. 43 注1 を指し、そこでは見かけの f は「意味の確かめられない象徴的な限定符」とされる。したがって sm（F37＋Y1 異体）は qd（W24＋Y2）と同じく音の限定符＋限定符、jt.pl（I9＋A40）は限定符二つであり、/stacked の規則に F37 と I9 を加えると EA 581 は 2語・2回となる。走る本文の数（2語）と一致し、差は F37・I9 が点検済みの記号の集合に入っていなかったことだけによる。",
+ "Checked on the Gardiner (1957) page images (source). F37 (p. 465) is, “by confusion with M 21”, a phonetic determinative in sm “succour”, and the note cites Brit. Mus. 581 (EA 581). I9 (p. 476) refers jt “father” to p. 43 n. 1, which says the apparent f is “a determinative with some unascertained symbolic meaning”. So sm (F37 + Y1 variant) is phonetic determinative + determinative, like qd (W24 + Y2), and jt.pl (I9 + A40) has two determinatives. With F37 and I9 added to the /stacked rule, EA 581 has 2 words, 2 occurrences. This agrees with the running-text count (2 words); the earlier difference came only from F37 and I9 not being in the checked set.")}</p>
+<p>{bi("順序（our count、七つの石碑の TLA 記号列）：A1 が B1 の前 5/5（すべて EA 562 の rmṯ）、X2 が X4 の前 6/6（うち2回は EA 567 の ḥtp,t で間に Q3 などが入り、重なりではない）、逆順は 0。配置（Nederhof の HieroJax で見つかったもの）：A1+B1 は同じ方形に 0/5、X2+X4 は 3/4、jt.pl の I9+A40 は別の方形、sm は文字列検索で見つからず配置は OPEN。順序が一つの語に偏る点は変わらない（rmṯ 5回）。",
+ "Order (our count, TLA sign strings of the seven stelae): A1 before B1 5/5 (all rmṯ in EA 562), X2 before X4 6/6 (two of them ḥtp,t in EA 567 with Q3 etc. in between, so not stacked), reversed 0. Layout (where found in Nederhof's HieroJax lines): A1+B1 share a quadrat 0/5, X2+X4 3/4, I9+A40 of jt.pl in different quadrats, sm not found by the string search, so its layout is OPEN. The order count still leans on one word (rmṯ, 5 times).")}</p>
+<div class="flag">{bi("OPEN：Wb での šms.w（D54+A40）と qd（W24+Y2）の確認は、この箱で確かめられる Wb の版がないため行っていない。順序が石碑を越えて保たれるかは、TLA の語分割のない 65 テキストでの照合が要る。I9 の「象徴的」意味はガーディナーも未確定とする。データ：data/stacked-pairs.json（tools/stacked_pairs.py）。",
+ "OPEN: šms.w (D54+A40) and qd (W24+Y2) were not looked up in the Wb, because no verified copy of the Wb is on the box. Whether the order holds beyond these stelae needs the 65 texts without TLA word division. Gardiner himself leaves the “symbolic” meaning of I9 unascertained. Data: data/stacked-pairs.json (tools/stacked_pairs.py).")}</div>
+
 <h2>{bi("未決の問い", "Open questions")}</h2>
 <ul>
 <li>{bi("D54+A40（šms.w）で A40 が語を「神の」として閉じるのかを、辞書の用例（Wb）で確かめる。", "Check in the dictionary (Wb) whether A40 in D54+A40 (šms.w) closes the word as “of the god”.")}</li>
 <li>{bi("重なりの記号の順序（A1 が B1 の前、X2 が X4 の前）が、石碑の違いを越えて保たれるかを、より多くのテキストで確かめる。ここでの数は一つの語に偏っている（rmṯ は EA 562 の5回）。", "Check on more texts whether the order of the stacked signs (A1 before B1, X2 before X4) holds across stelae. The counts here lean on one word (rmṯ, five times in EA 562).")}</li>
-<li>{bi("F37・I9 と Y1 の異体を含む EA 581 の二語（sm、jt.pl）を、ガーディナーのページ画像で確かめる。", "Check the two EA 581 words that involve F37, I9 and the Y1 variant (sm, jt.pl) on the Gardiner page images.")}</li>
 </ul>
 
 <h2>{bi("主張しないこと", "What is not claimed")}</h2>
