@@ -31,7 +31,7 @@ The licences page must carry the audit note.
 """
 from __future__ import annotations
 
-import json
+import html, json
 import re
 import sys
 import unicodedata
@@ -1276,13 +1276,13 @@ def check_suffix_hosts(dem, errors):
         hit = next((p for p in dem['formMatched'] if p['section'] == row['section'] and p['form'] == row['form']), None)
         if hit and (row['section'], (hit['hieroglyphic']['lemma'], hit['demotic']['lemma'])) in listed:
             fail(errors, row['section'], 'an unlike suffix is still in the lemma list')
-    for name in ('index.html', 'hieroglyphs/rosetta.html'):
+    for name in ('read/index.html', 'hieroglyphs/rosetta.html'):
         page = (SITE / name).read_text(encoding='utf8')
         if page.count(f'data-k="form-before">{rep["before"]}<') < 2:
             fail(errors, name, 'the form-matched before count is missing')
         if page.count(f'data-k="form-after">{rep["after"]}<') < 2:
             fail(errors, name, 'the form-matched after count is missing')
-    home = (SITE / 'index.html').read_text(encoding='utf8')
+    home = (SITE / 'read/index.html').read_text(encoding='utf8')
     for tr in re.findall(r'<tr>(.*?)</tr>', home, re.S):
         sec_m = re.search(r'href="/read/([^"]+)"', tr)
         num = re.search(r'form-matched (\d+)', tr)
@@ -1290,7 +1290,7 @@ def check_suffix_hosts(dem, errors):
             continue
         after = rep['per'].get(sec_m.group(1), {}).get('after', 0)
         if int(num.group(1)) != after:
-            fail(errors, 'index.html', f'{sec_m.group(1)} form-matched {num.group(1)} is not {after}')
+            fail(errors, 'read/index.html', f'{sec_m.group(1)} form-matched {num.group(1)} is not {after}')
     ros = (SITE / 'hieroglyphs/rosetta.html').read_text(encoding='utf8')
     shown = {}
     for sec, body in re.findall(r'<tr data-sec="([^"]+)">(.*?)</tr>', ros, re.S):
@@ -1313,35 +1313,103 @@ def check_shells(errors):
     saved = json.loads((ROOT / 'data' / 'operator-shells.json').read_text(encoding='utf8'))
     if json.loads(json.dumps(fresh, ensure_ascii=False)) != saved:
         fail(errors, 'shells.html', 'data/operator-shells.json is stale; run python3 tools/operator_shells.py')
-    page = (SITE / 'hieroglyphs' / 'shells.html').read_text(encoding='utf8')
+    page = (SITE / 'shell-maps.html').read_text(encoding='utf8')
     rows, trans_q, flag_q, multi, mapped, held, singles = PS.counts()
     n_fig = len(re.findall(r'<figure class="shell-card[^"]*" id="q', page))
     if n_fig != len(mapped):
-        fail(errors, 'shells.html', f'{n_fig} quadrat figures, expected {len(mapped)}')
+        fail(errors, 'shell-maps.html', f'{n_fig} quadrat figures, expected {len(mapped)}')
     if len(re.findall(r'<figure class="shell-card[^"]*" id="t', page)) != 15:
-        fail(errors, 'shells.html', 'expected 15 transposition figures')
+        fail(errors, 'shell-maps.html', 'expected 15 transposition figures')
+    edge = page[page.find('<section id="edge">'):]
+    if len(re.findall(r'<article class="edge-card[^"]*" id="e\d+"', edge)) != 15:
+        fail(errors, 'shell-maps.html', 'expected 15 side-by-side cards in #edge')
     c = saved['control']['all']
     for needle in (f'{100 * c["shufOK_nonid"] / c["shufN_nonid"]:.1f}%', f'{100 * c["reversed"] / c["quadrats"]:.1f}%',
                    f'{c["onlyReal"]}/{c["quadrats"]}', 'true by construction', 'Parallel (for Grant to approve)', 'CC BY-SA 4.0'):
         if needle not in page and needle not in (SITE / 'hieroglyphs' / 'sources.html').read_text(encoding='utf8'):
-            fail(errors, 'shells.html', f'page does not state: {needle}')
-    if 'sentence level' in page.lower():
-        fail(errors, 'shells.html', 'says "sentence level"')
-    # licensing: no RSO spelling strings, no RSO transliteration of the circle-back words, no TLA lemma data
-    text = _h.unescape(re.sub(r'<[^>]+>', ' ', page))
-    labels = {t['label'] for t in saved['transpositions']}
+            fail(errors, 'shell-maps.html', f'page does not state: {needle}')
+    front = (SITE / 'index.html').read_text(encoding='utf8')
+    for needle in (f'{100 * c["shufOK_nonid"] / c["shufN_nonid"]:.1f}%', '225/225', '>15<', '31 / 45'):
+        if needle not in front:
+            fail(errors, 'index.html', f'front door does not state: {needle}')
+    qpages = sorted((SITE / 'quadrat').glob('*.html'))
+    if len(qpages) != len(multi):
+        fail(errors, 'quadrat/', f'{len(qpages)} quadrat pages, expected {len(multi)}')
+    # licensing on every public shell, atlas and quadrat page: TEI only, no RSO word data
     align = json.loads((ROOT / 'data' / 'rosetta' / 'alignment.json').read_text(encoding='utf8'))
-    for u in align['units']:
-        for w in u['hieroglyphic']['words']:
-            sp = (w.get('spelling') or '').strip()
-            if '–' in sp and len(sp) >= 5 and sp in text:
-                fail(errors, 'shells.html', f'RSO spelling on the page: {sp}')
-    flagged_q = [tuple(f['quads']) for f in saved['flagged']]
+    spells = {(w.get('spelling') or '').strip() for u in align['units'] for w in u['hieroglyphic']['words']}
+    spells = {sp for sp in spells if '–' in sp and len(sp) >= 5}
+    for f in [SITE / 'shell-maps.html', SITE / 'index.html', SITE / 'method.html'] + qpages:
+        pg = f.read_text(encoding='utf8'); name = str(f.relative_to(SITE))
+        text = _h.unescape(re.sub(r'<[^>]+>', ' ', pg))
+        if 'sentence level' in pg.lower():
+            fail(errors, name, 'says "sentence level"')
+        for sp in spells:
+            if sp in text:
+                fail(errors, name, f'RSO spelling on the page: {sp}')
+        if 'tla-lemmas' in pg:
+            fail(errors, name, 'mentions tla-lemmas')
+        if f.parent.name == 'quadrat' and 'CC BY-SA 4.0' not in pg:
+            fail(errors, name, 'no CC BY-SA 4.0 credit')
     for k in ('spelling', 'translit', 'gloss', 'tlaWn'):
         if f'"{k}"' in json.dumps(saved, ensure_ascii=False):
             fail(errors, 'operator-shells.json', f'RSO field {k} in the public data')
-    if 'tla-lemmas' in page:
-        fail(errors, 'shells.html', 'mentions tla-lemmas')
+    for name in ('_redirects',):
+        red = (SITE / name).read_text(encoding='utf8')
+        if '/hieroglyphs/shells /shell-maps 301' not in red:
+            fail(errors, name, 'no redirect /hieroglyphs/shells -> /shell-maps')
+
+
+def _tree(n):
+    if n[0] == 'N':
+        return ('N', n[1], [_tree(k) for k in n[2]])
+    if n[0] == 'X':
+        return ('X', n[1], _tree(n[2]))
+    return tuple(n)
+
+
+def audit_arity(errors):
+    """Port of the kanji audit_arity: strict XP/X′/X⁰ shells with one operator per shell, ternary chains as
+    double shells, raised heads paired with traces, leaf count = sign count; on the data and on every svg.lsv."""
+    import hiero_shell_svg as HS
+    saved = json.loads((ROOT / 'data' / 'operator-shells.json').read_text(encoding='utf8'))
+    for r in saved['rows']:
+        if r.get('struct'):
+            for i in HS.audit(_tree(r['struct']), r['n']):
+                fail(errors, 'operator-shells.json', f'quadrat {r["quad"]}: {i}')
+    for t in saved['transpositions']:
+        for i in HS.audit(_tree(t['writtenStruct']), len(t['codes'])) + HS.audit(_tree(t['candidate'])):
+            fail(errors, 'operator-shells.json', f'{t["label"]}: {i}')
+    hexre = re.compile(r'(?:fill|stroke|color|stop-color)\s*[:=]\s*"?\s*#[0-9a-fA-F]{3,8}')
+    n_svg = n_pages = 0
+    for f in sorted(SITE.rglob('*.html')):
+        pg = f.read_text(encoding='utf8'); name = str(f.relative_to(SITE))
+        svgs = re.findall(r'<svg class="lsv[^"]*"[^>]*>.*?</svg>', pg, flags=re.S)
+        if not svgs:
+            continue
+        n_pages += 1
+        for sv in svgs:
+            n_svg += 1
+            if hexre.search(sv) or 'style="--h' in sv:
+                fail(errors, name, 'unthemed colour inside svg.lsv')
+            m = re.search(r'data-shell="([^"]*)" data-n="(\d+)"', sv)
+            if not m:
+                continue
+            br = html.unescape(m.group(1))
+            toks = re.findall(r'⟨[^⟩]*⟩|[^\s\[\]]+', br)
+            leaves_ = [t for t in toks if not t.startswith('⟨') and not t[0] in HS.IDC and t != 'CARTOUCHE' and not t.endswith(('P', '′'))]
+            leaves_ = [t for t in leaves_ if not re.match(r'^[⿰-⿻]', t)]
+            if len(leaves_) != int(m.group(2)) and 'ᵢ' not in br.replace('⁰ᵢ', ''):
+                fail(errors, name, f'leaf count {len(leaves_)} != sign count {m.group(2)} in {br[:60]}')
+            for x in set(re.findall(r'(⿰|⿱|⿲|⿳|⿴|⿵|⿶|⿷|⿸|⿹|⿺|⿻|⿼|⿽)⁰ᵢ', br)):
+                if f'⟨{x}⁰ᵢ⟩' not in br:
+                    fail(errors, name, f'raised head {x}⁰ᵢ without a trace')
+            if 'ᵢ⟩' in br.replace('⁰ᵢ⟩', '') and not re.search(r'[^⁰⟨]ᵢ[\s\]]', br):
+                fail(errors, name, 'trace without a landing copy')
+        for k in ('"spelling"', '"translit"', '"tlaWn"'):
+            if k in ''.join(svgs):
+                fail(errors, name, f'RSO field {k} inside a figure')
+    print(f'audit_arity: {n_svg} themed shell/role figures on {n_pages} pages')
 
 
 def check_folding(errors):
@@ -1411,6 +1479,7 @@ def main():
     check_order(errors)
     check_folding(errors)
     check_shells(errors)
+    audit_arity(errors)
     check_calque(errors)
     check_tense(errors)
     check_suffix_hosts(dem, errors)

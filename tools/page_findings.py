@@ -36,7 +36,7 @@ def expected():
     caus = _text('causatives.html')
     voice = _text('voice.html')
     layers = _text('layers.html')
-    home = _text('index.html')
+    home = _text('read/index.html')
     verb = _td_nums(morph)[:9]
     dk = _datak(morph)
     art_any = int(re.search(r'冠詞を一つでも書くデモティックの節は (\d+)', morph).group(1))

@@ -89,11 +89,11 @@ def card(d, bi):
         lay.append(f'<div class="layer"><div class="lab">{bi("層 B（別案）", "Layer B (alternative)")}</div><pre class="bracket">{esc(d["B_alt"])}</pre><div class="svgscroll">{DV.svg_tree(Balt, d, "B")}</div></div>')
     if d.get('study'):  # shared syntax-trees figures (tools/d20_trees.py)
         T = ROOT / 'data/trees'; did = d['id']; bk = "The book's figure (comparison)"
-        lay = [f'<div class="layer"><div class="lab">{a_lab} · {bi("石の配置", "the stone")}</div><pre class="bracket">{esc(d["A"])}</pre><div class="tree-figure"><div class="tree-scroll" role="region" tabindex="0" aria-label="layer A">{(T / f"{did}-a.svg").read_text(encoding="utf8")}</div></div></div>']
+        lay = [f'<div class="layer"><div class="lab">{a_lab} · {bi("石の配置", "the stone")}</div><pre class="bracket">{esc(d["A"])}</pre><div class="tree-figure"><div class="tree-scroll" role="region" tabindex="0" aria-label="layer A">{__import__("page_ptolemy").svgfile(f"{did}-a")}</div></div></div>']
         if d.get('A.book'):
             lay.append(f'<div class="layer"><div class="lab">A.book · {bi("本書の図の配置（比較）", bk)} · {esc(d.get("A.book.source", ""))}</div><pre class="bracket">{esc(d["A.book"])}</pre>{book_diff_html(d, bi)}</div>')
         lay.append(f'<div class="layer"><div class="lab">{bi("層 B：型付きの機能（主要部 _H）", "Layer B: typed function (heads _H)")}</div><pre class="bracket">{esc(d["B"])}</pre>'
-                   f'<div class="tree-row">' + ''.join(f'<div class="tree-figure"><div class="tree-scroll" role="region" tabindex="0" aria-label="layer B">{(T / f"{did}-{n}.svg").read_text(encoding="utf8")}</div></div>' for n in ('b', 'b-name', 'b-ankh-djet', 'b-mry-ptah')) + '</div></div>')
+                   f'<div class="tree-row">' + ''.join(f'<div class="tree-figure"><div class="tree-scroll" role="region" tabindex="0" aria-label="layer B">{__import__("page_ptolemy").svgfile(f"{did}-{n}")}</div></div>' for n in ('b', 'b-name', 'b-ankh-djet', 'b-mry-ptah')) + '</div></div>')
     walk = ''
     if d['reorder'] != '-':
         walk = (f'<div class="layer"><div class="lab">WALK_write ≠ WALK_read · {esc(d["reorder"])}</div>'

@@ -9,6 +9,12 @@ from collections import Counter
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import shell_core as S
+import shell_moves as SM
+import hiero_shell_svg as HS
+
+
+def jl(t):
+    return json.loads(json.dumps(t, ensure_ascii=False))
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data/operator-shells.json'
@@ -89,7 +95,22 @@ def compute():
         elif order == 'mry':
             k = Qd.codes.index('V28'); order = list(range(k - 2)) + list(range(k + 1, n)) + [k - 2, k - 1, k]
         tw = Qd.derive(list(range(n))); tr = Qd.derive(order)
-        T.append({'label': label, 'sec': sec, 'quads': qis, 'line': quads[qis[0]]['line'], 'codes': Qd.codes,
+        ws = jl(struct(tw, Qd.codes))
+        extra = {'readingOrder': list(order)}
+        if kind == 'none':
+            extra['candidate'] = jl(struct(tr, Qd.codes))
+        elif kind == 'move':
+            cand, M = SM.move(ws, Qd.codes, order, moved)
+            assert SM.check(cand, order), label
+            extra['candidate'] = jl(cand); extra['movedIdx'] = M
+        else:  # pr-nsw: step 1 raise nsw (sw over t) to the outer spec, step 2 fold its t into the pr quadrat (= written)
+            iM, iX, iO = Qd.codes.index('M23'), Qd.codes.index('X1'), Qd.codes.index('O4')
+            nsw = HS.chain('⿱', [('L', 'M23', iM), ('L', 'X1', iX)])
+            base = HS.chain('⿰', [('L', 'O4', iO), ('T', 'ᵢ', ['M23', 'X1'])])
+            step1 = ('N', '⿰P', [('X', 'ᵢ', nsw), ('N', '⿰′', [('H', '⿰⁰'), base])])
+            assert SM.check(step1, order)
+            extra['candidate'] = jl(step1); extra['movedIdx'] = [iM, iX]
+        T.append({**extra, 'label': label, 'sec': sec, 'quads': qis, 'line': quads[qis[0]]['line'], 'codes': Qd.codes,
                   'readingCodes': [Qd.codes[x] for x in order], 'written': S.show(tw, Qd.codes),
                   'writtenStruct': struct(tw, Qd.codes), 'boxes': [[round(v, 4) for v in bx] for bx in Qd.box], 'readingDerives': tr is not None,
                   'reading': S.show(tr, Qd.codes) if tr else None, 'kind': kind, 'moved': moved})

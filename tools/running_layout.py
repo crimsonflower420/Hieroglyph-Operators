@@ -293,7 +293,7 @@ def role_of(signs):
 def draw(tree, signs, layer, label):
     """svg.dtree for one running-text tree. IDC operators use the site font via the existing .op rule."""
     svg = DV.svg_tree(tree, {'signs_list': signs}, layer, role_of(signs))
-    svg = svg.replace('class="dtree"', 'class="dtree rtree"', 1)
+    svg = svg.replace('class="lsv ', 'class="lsv rtree ', 1)
     esc = html.escape(label, quote=True)
     return re.sub(r'aria-label="[^"]*"', f'aria-label="{esc}"', svg, count=1)
 
