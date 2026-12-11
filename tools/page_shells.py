@@ -9,6 +9,26 @@ from quadrat_word_align import gardiner_to_char
 ROOT = Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / 'data/operator-shells.json').read_text(encoding='utf8'))
 KANJI = 'https://kanji-morphology.pages.dev/'
+FONT = ROOT / 'site/fonts/NotoSansEgyptianHieroglyphs-Regular.woff2'
+
+
+def _font_cmap():
+    from fontTools.ttLib import TTFont
+    return set(TTFont(str(FONT)).getBestCmap())
+
+
+CMAP = _font_cmap()
+
+
+def has_glyph(c):
+    """True when the code has a Unicode sign AND the site font has a glyph for it (checked in the cmap)."""
+    ch = gardiner_to_char(c)
+    return bool(ch) and ord(ch) in CMAP
+
+
+def missing_codes():
+    codes = {c for r in D['rows'] for c in r['codes']} | {c for t in D['transpositions'] for c in t['codes']}
+    return sorted(c for c in codes if not has_glyph(c))
 
 SOURCES = [
     ('Werning, D. A., Lincke, E.-S., Georgakopoulos, Th. et al. <i>The Rosetta Stone</i>, TEI/EpiDoc v1.1 (Humboldt-Universität zu Berlin; Rosetta Stone Online, RSO). CC BY-SA 4.0. Every quadrat, sign code, layout bracket and line number on the shell-map page comes from the hieroglyphic_version zone of this file; the shells, figures and counts are derived from it and are shared under CC BY-SA 4.0.', 'https://creativecommons.org/licenses/by-sa/4.0/'),
@@ -25,8 +45,8 @@ def g(c):
 
 
 def glyphs(codes):
-    return ' '.join(f'<span class="h" title="{html.escape(c)}">{gardiner_to_char(c)}</span>' if gardiner_to_char(c)
-                    else f'<span class="mono">{html.escape(c)}</span>' for c in codes)
+    return ' '.join(f'<span class="h" title="{html.escape(c)}">{gardiner_to_char(c)}</span>' if has_glyph(c)
+                    else f'<span class="mono missing" title="{html.escape(c)}">{html.escape(c)}</span>' for c in codes)
 
 
 OPNAME = {'⿰': 'left–right', '⿱': 'top–bottom', '⿲': 'left–middle–right', '⿳': 'top–middle–bottom',
@@ -48,8 +68,8 @@ def tree_html(st, uid):
         if n[0] == 'L':
             c, i = n[1], n[2]
             ch = gardiner_to_char(c)
-            glyph = f'<span class="st-g">{ch}</span>' if ch else ''
-            return f'<li class="st-leaf" data-s="{i}"><span class="st-sign" tabindex="0">{glyph}<span class="st-code">{html.escape(c)}</span></span></li>'
+            glyph = f'<span class="st-g">{ch}</span>' if has_glyph(c) else ''
+            return f'<li class="st-leaf" data-s="{i}"><span class="st-sign" tabindex="0" role="button" aria-pressed="false">{glyph}<span class="st-code">{html.escape(c)}</span></span></li>'
         if n[0] == 'H':
             lab = n[1]
             trace = lab.startswith('⟨')
@@ -72,13 +92,22 @@ def layout_html(codes, boxes):
     out = []
     for i, (c, b) in enumerate(zip(codes, boxes)):
         x0, x1, y0, y1 = b
-        ch = gardiner_to_char(c) or c
         size = max(0.3, min(x1 - x0, y1 - y0))
-        out.append(f'<span class="ql-s" data-i="{i}" style="left:{x0 * 100:.1f}%;top:{y0 * 100:.1f}%;width:{(x1 - x0) * 100:.1f}%;height:{(y1 - y0) * 100:.1f}%;font-size:{size * 3.3:.2f}rem">{ch}</span>')
+        ok = has_glyph(c)
+        ch = gardiner_to_char(c) if ok else f'<span class="missing">{html.escape(c)}</span>'
+        out.append(f'<span class="ql-s{"" if ok else " ql-missing"}" data-i="{i}" style="left:{x0 * 100:.1f}%;top:{y0 * 100:.1f}%;width:{(x1 - x0) * 100:.1f}%;height:{(y1 - y0) * 100:.1f}%;font-size:{size * 4.7:.2f}rem">{ch}</span>')
     return f'<div class="ql" aria-hidden="true">{"".join(out)}</div>'
 
 
 ASSETS = '<link rel="stylesheet" href="/css/shells.css"><script src="/js/shells.js" defer></script>'
+
+
+def brk(code_html):
+    """bracket string: always shown on wide screens; folded into a closed <details> below 40rem (forced open from 40rem up, see shells.css)."""
+    return f'<details class="brk" open><summary>{BK}</summary>{code_html}</details>'
+
+
+BK = '<span class="ja" lang="ja">括弧表記</span><span class="en" lang="en">Bracket notation</span>'
 
 
 def card(uid, st, codes, boxes, meta, extra=''):
@@ -127,6 +156,7 @@ def pages(bi):
     hs = ', '.join(f'{k} {v}' for k, v in sorted(heads.items(), key=lambda kv: -kv[1]))
     b = ASSETS
     b += f'<h1>{bi("演算子の殻：ロゼッタの方形すべて", "Operator shells: every Rosetta quadrat")}</h1>'
+    b += '<!--JUMP-->'
     b += '<p class="tag">' + bi('グラントの依頼で公開・2026 年 12 月 10 日', 'Published at Grant’s request, 10 Dec 2026') + '</p>'
     b += '<p>' + bi(
         f'厳密なラーソンの殻で、ロゼッタのヒエログリフの方形を記号の単位まで組んだ。すべての句は、記号二つの組でも、折りたたみ演算子を主要部にもつ：[XP Spec [X′ X⁰ Comp]]。線形化は spec が先、補部があとである。読める節の方形 {m["readableQuadrats"]} のうち、記号が二つ以上の {m["multi"]} はすべて殻に組める。主要部は {len(D["rows"]) and sum(heads.values())}（{hs}）である。',
@@ -179,6 +209,15 @@ def pages(bi):
     for r in rows:
         if r['sec'] not in order:
             order.append(r['sec'])
+    opts = ''.join(f'<option value="#{x}">{secl(x)}</option>' for x in order)
+    tops = ''.join(f'<option value="#t{k}">{html.escape(t["label"])} ({secl(t["sec"])}) #t{k}</option>' for k, t in enumerate(D['transpositions'], 1))
+    jump = ('<nav class="jump" aria-label="Jump / 移動"><label for="jump-sec">' + bi('移動', 'Jump to') + '</label> '
+            f'<select id="jump-sec"><option value="">§ / #t</option>'
+            f'<optgroup label="殻の地図 / Shell maps">{opts}</optgroup>'
+            f'<optgroup label="転置 / Transpositions">{tops}</optgroup>'
+            '<option value="#later">' + bi('あとで戻るもの', 'To circle back to') + '</option></select>'
+            ' <a href="#maps">' + bi('殻の地図', 'Shell maps') + '</a> · <a href="#t1">' + bi('転置', 'Transpositions') + '</a></nav>')
+    b = b.replace('<!--JUMP-->', jump)
     for s in order:
         ms = [r for r in mapped if r['sec'] == s]
         ss = [r for r in singles if r['sec'] == s]
@@ -187,7 +226,7 @@ def pages(bi):
             uid = f'q{r["quad"]}'
             b += card(uid, r['struct'], r['codes'], r['boxes'],
                       f'<span class="meta"><a href="#{uid}">#{r["quad"]}</a> · {bi("行", "line")} {html.escape(r["line"])} · {glyphs(r["codes"])}</span>',
-                      f'<code>{html.escape(r["shell"])}</code>')
+                      brk(f'<code>{html.escape(r["shell"])}</code>'))
         b += '</div>'
         if ss:
             b += '<p class="singles"><small>' + bi('一記号：', 'single signs: ') + '</small>' + ' '.join(glyphs(r['codes']) for r in ss) + '</p>'
@@ -201,13 +240,13 @@ def pages(bi):
         uid = f't{i}'
         extra = ''
         if t['readingDerives']:
-            extra = f'<code>{bi("読む順の殻", "reading-order shell")}: {html.escape(t["reading"])}</code>'
+            extra = brk(f'<code>{bi("読む順の殻", "reading-order shell")}: {html.escape(t["reading"])}</code>')
         elif cs:
-            extra = f'<code>{bi("候補", "candidate")}: {html.escape(cs)}</code>'
+            extra = brk(f'<code>{bi("候補", "candidate")}: {html.escape(cs)}</code>')
         b += card(uid, t['writtenStruct'], t['codes'], t['boxes'],
               f'<span class="meta"><b>{html.escape(t["label"])}</b> · <a href="/read/{t["sec"]}">{secl(t["sec"])}</a> · {bi("行", "line")} {html.escape(t["line"])} · #{", ".join(map(str, t["quads"]))}</span>'
               f'<span class="meta">{bi("書く順", "written")}: {glyphs(t["codes"])} — {bi("読む順", "read")}: {glyphs(t["readingCodes"])}</span>'
-              f'<code>{bi("書いた順の殻", "written-order shell")}: {html.escape(t["written"])}</code>{extra}<p><small>{bi(cj, ce)}</small></p>')
+              + brk('<code>' + bi('書いた順の殻', 'written-order shell') + ': ' + html.escape(t['written']) + '</code>') + extra + f'<p><small>{bi(cj, ce)}</small></p>')
     b += f'<h3>{bi("書いた記号の順が転写の順と違う語 " + str(len(D["flagged"])), str(len(D["flagged"])) + " words whose written sign order differs from transliteration order")}</h3><p>' + bi(
         f'読める節の {m["checkedWords"]} 語で、書いた順の記号の音価と転写の順を比べた。その比較に使った語の資料は公開しないので、ここには方形の記号、行、節だけを挙げる。一部はこの検査の作り物であり、一部は本当の書記上の転置かもしれない。まだ分析していない。',
         f'For {m["checkedWords"]} words in the readable sections, the sign values in written order were compared with the order of the transliteration. The word data used for that comparison is not published, so only the signs of the quadrats, the line and the section are listed here. Some are artefacts of the check, and some may be real graphic transpositions. Not yet analysed.') + '</p><ul>'
