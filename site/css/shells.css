@@ -1,17 +1,27 @@
 /* Shell maps (/hieroglyphs/shells): nested-list operator trees. Theme tokens from main.css. */
 .shell-grid { display: flex; flex-wrap: wrap; gap: .9rem; margin: .6rem 0 1.4rem; }
-.shell-card { margin: 0; border: 1px solid var(--border); border-radius: 6px; padding: .6rem .7rem; background: var(--bg-2); max-width: 100%; min-width: 0; }
+.shell-card { margin: 0; border: 1px solid var(--border); border-radius: 6px; padding: .6rem .7rem; background: var(--bg-2); max-width: 100%; min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 22rem; scroll-margin-top: 4rem; }
 .shell-card:target { outline: 2px solid var(--accent); outline-offset: 2px; }
+h3[id] { scroll-margin-top: 4rem; }
 .shell-body { display: flex; gap: .9rem; align-items: flex-start; overflow-x: auto; padding-bottom: .2rem; }
 .shell-card figcaption { margin-top: .4rem; font-size: .8rem; }
 .shell-card figcaption .meta { display: block; font-family: var(--font-sans); color: var(--muted); }
 .shell-card figcaption code { display: block; font-size: .74rem; white-space: normal; overflow-wrap: anywhere; max-width: 42rem; background: none; margin-top: .25rem; }
 .vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.missing { font: .55rem var(--font-sans); color: var(--muted); }
+
+/* jump strip */
+.jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; padding: .4rem .5rem; margin: .6rem 0; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; font-family: var(--font-sans); font-size: .85rem; }
+.jump select { min-height: 1.75rem; max-width: 100%; font: inherit; color: var(--text); background: var(--bg-2); border: 1px solid var(--border); border-radius: 4px; }
+
+/* bracket notation: folded below 40rem, always open above */
+.brk { margin-top: .25rem; }
+.brk > summary { cursor: pointer; min-height: 1.75rem; display: flex; align-items: center; font-family: var(--font-sans); font-size: .75rem; color: var(--muted); }
 
 /* inferred layout box */
-.ql { position: relative; flex: 0 0 auto; width: 4.2rem; height: 4.2rem; border: 1px dashed var(--border); border-radius: 3px; background: var(--bg); }
+.ql { position: relative; flex: 0 0 auto; width: 6rem; height: 6rem; overflow: hidden; border: 1px dashed var(--border); border-radius: 3px; background: var(--bg); }
 .ql-s { position: absolute; display: flex; align-items: center; justify-content: center; font-family: var(--font-hiero); line-height: 1; color: var(--glyph); border-radius: 2px; }
-.ql-s.on { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+.ql-s.on { outline: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 45%, transparent); }
 
 /* tree */
 .st, .st ul { list-style: none; margin: 0; padding: 0; }
@@ -31,16 +41,46 @@
 .st details:not([open]) > summary::after { content: " …"; color: var(--muted); }
 .st details[open] { display: block; text-align: center; }
 .st details[open] > ul { justify-content: center; }
-.st summary:focus-visible, .st-sign:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .st-lab { color: var(--muted); }
-.st-chip { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--text); border-radius: 3px; font-family: "KM IDC Dotted", var(--font-sans); font-size: 1.1rem; background: var(--bg); }
-.st-chip.st-trace { border-style: dashed; color: var(--muted); border-color: var(--muted); }
+.st-chip { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--text); border-radius: 3px; font-family: "KM IDC Dotted", var(--font-sans); font-size: 1.1rem; background: var(--bg); color: var(--text); }
+.st-chip.st-trace { border-style: dashed; color: var(--text); border-color: var(--muted); }
 .st-mark { font-size: .7rem; color: var(--muted); }
-.st-sign { display: inline-flex; flex-direction: column; align-items: center; border-radius: 3px; padding: 0 .1rem; }
+.st-sign { display: inline-flex; flex-direction: column; align-items: center; border-radius: 3px; padding: 0 .1rem; cursor: pointer; }
+.st summary, .st-sign { min-height: 1.75rem; min-width: 1.5rem; display: inline-flex; align-items: center; justify-content: center; }
+.st summary { flex-direction: row; }
+.st-sign:not([tabindex]) { cursor: default; }
 .st-g { font-family: var(--font-hiero); font-size: 1.5rem; line-height: 1.1; color: var(--glyph); }
 .st-code { font-family: var(--font-sans); font-size: .62rem; color: var(--muted); }
-.st .on > details > summary, .st .on > .st-sign { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+/* highlight: 2px accent outline, signs keep full-strength text */
+.st .on > details > summary, .st .on > .st-sign { outline: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.st summary:focus-visible, .st-sign:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; }
 .singles .h { margin-right: .25rem; }
 @media (prefers-reduced-motion: no-preference) {
   .ql-s, .st-sign, .st summary { transition: background-color .12s ease; }
+}
+
+@media (min-width: 40.01rem) {
+  .brk > summary { display: none; }
+  .brk:not([open]) > :not(summary) { display: block; }   /* older engines */
+  .brk::details-content { content-visibility: visible; display: block; block-size: auto; }
+}
+@media (max-width: 40rem) {
+  .shell-body { flex-direction: column; overflow-x: visible; }
+  .ql { width: min(100%, 8rem); height: auto; aspect-ratio: 1; align-self: center; }
+  .st { max-width: 100%; }
+  .st ul { display: block; padding: 0 0 0 .7rem; }
+  .st { width: 100%; }
+  .st > li { position: relative; }
+  .st li { display: block; padding: .15rem 0; text-align: start; }
+  .st details, .st details[open] { display: block; text-align: start; }
+  .st ul > li::after, .st ul::before { display: none; }
+  .st ul > li::before { content: ""; position: absolute; top: 0; bottom: 0; left: -.45rem; height: auto; border-left: 1px solid var(--muted); }
+  .st ul > li > :first-child::before { content: ""; position: absolute; left: -.6rem; top: .9rem; width: .35rem; border-top: 1px solid var(--muted); }
+  .st ul > li:last-child::before { bottom: auto; height: .9rem; }
+  .st details > summary { justify-content: flex-start; }
+  .st-head { display: flex !important; flex-direction: row !important; align-items: center !important; gap: .15rem; }
+  .st-head .st-chip { flex: 0 0 auto; }
+  .st li > .st-sign, .st li > details > summary { position: relative; }
+  .st-sign { flex-direction: row; gap: .35rem; align-items: baseline; justify-content: flex-start; }
+  .st li > details, .st li > .st-sign { position: relative; }
 }
