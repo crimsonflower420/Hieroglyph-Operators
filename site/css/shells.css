@@ -1,6 +1,10 @@
 /* Shell maps (/hieroglyphs/shells): nested-list operator trees. Theme tokens from main.css. */
 .shell-grid { display: flex; flex-wrap: wrap; gap: .9rem; margin: .6rem 0 1.4rem; }
+@media (min-width: 40.01rem) {
+  .shell-grid { width: min(100vw - 2rem, 80rem); margin-inline: calc(50% - min(50vw - 1rem, 40rem)); }
+}
 .shell-card { margin: 0; border: 1px solid var(--border); border-radius: 6px; padding: .6rem .7rem; background: var(--bg-2); max-width: 100%; min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 22rem; scroll-margin-top: 4rem; }
+.shell-card.wide, .shell-card.deep { flex: 1 1 100%; }
 .shell-card:target { outline: 2px solid var(--accent); outline-offset: 2px; }
 h3[id] { scroll-margin-top: 4rem; }
 .shell-body { display: flex; gap: .9rem; align-items: flex-start; overflow-x: auto; padding-bottom: .2rem; }
@@ -19,7 +23,7 @@ h3[id] { scroll-margin-top: 4rem; }
 .brk > summary { cursor: pointer; min-height: 1.75rem; display: flex; align-items: center; font-family: var(--font-sans); font-size: .75rem; color: var(--muted); }
 
 /* inferred layout box */
-.ql { position: relative; flex: 0 0 auto; width: 6rem; height: 6rem; overflow: hidden; border: 1px dashed var(--border); border-radius: 3px; background: var(--bg); }
+.ql { container-type: size; position: relative; flex: 0 0 auto; width: max(6rem, calc(var(--cols, 1) * 1.4rem)); height: max(6rem, calc(var(--rows, 1) * 1.4rem)); overflow: hidden; border: 1px dashed var(--border); border-radius: 3px; background: var(--bg); }
 .ql-s { position: absolute; display: flex; align-items: center; justify-content: center; font-family: var(--font-hiero); line-height: 1; color: var(--glyph); border-radius: 2px; }
 .ql-s.on { outline: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 45%, transparent); }
 
@@ -64,9 +68,31 @@ h3[id] { scroll-margin-top: 4rem; }
   .brk:not([open]) > :not(summary) { display: block; }   /* older engines */
   .brk::details-content { content-visibility: visible; display: block; block-size: auto; }
 }
+
+/* deep trees use the outline layout at every width */
+
+  .shell-card.deep .shell-body { flex-direction: column; overflow-x: visible; }
+  .shell-card.deep .st { max-width: 100%; }
+  .shell-card.deep .st ul { display: block; padding: 0 0 0 .7rem; }
+  .shell-card.deep .st { width: 100%; }
+  .shell-card.deep .st > li { position: relative; }
+  .shell-card.deep .st li { display: block; padding: .15rem 0; text-align: start; }
+  .shell-card.deep .st details, .shell-card.deep .st details[open] { display: block; text-align: start; }
+  .shell-card.deep .st ul > li::after, .shell-card.deep .st ul::before { display: none; }
+  .shell-card.deep .st ul > li::before { content: ""; position: absolute; top: 0; bottom: 0; left: -.45rem; height: auto; border-left: 1px solid var(--muted); }
+  .shell-card.deep .st ul > li > :first-child::before { content: ""; position: absolute; left: -.6rem; top: .9rem; width: .35rem; border-top: 1px solid var(--muted); }
+  .shell-card.deep .st ul > li:last-child::before { bottom: auto; height: .9rem; }
+  .shell-card.deep .st details > summary { justify-content: flex-start; }
+  .shell-card.deep .st-head { display: flex !important; flex-direction: row !important; align-items: center !important; gap: .15rem; }
+  .shell-card.deep .st-head .st-chip { flex: 0 0 auto; }
+  .shell-card.deep .st li > .st-sign, .shell-card.deep .st li > details > summary { position: relative; }
+  .shell-card.deep .st-sign { flex-direction: row; gap: .35rem; align-items: baseline; justify-content: flex-start; }
+  .shell-card.deep .st li > details, .shell-card.deep .st li > .st-sign { position: relative; }
+
+
 @media (max-width: 40rem) {
   .shell-body { flex-direction: column; overflow-x: visible; }
-  .ql { width: min(100%, 8rem); height: auto; aspect-ratio: 1; align-self: center; }
+  .ql { width: min(100%, max(8rem, calc(var(--cols, 1) * 1.4rem))); height: auto; aspect-ratio: var(--cols, 1) / var(--rows, 1); align-self: center; }
   .st { max-width: 100%; }
   .st ul { display: block; padding: 0 0 0 .7rem; }
   .st { width: 100%; }
@@ -84,3 +110,8 @@ h3[id] { scroll-margin-top: 4rem; }
   .st-sign { flex-direction: row; gap: .35rem; align-items: baseline; justify-content: flex-start; }
   .st li > details, .st li > .st-sign { position: relative; }
 }
+
+/* fallback: edge fade when a tree still scrolls sideways */
+.shell-body.ov-r { mask-image: linear-gradient(to right, #000 calc(100% - 2.2rem), transparent); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.2rem), transparent); }
+.shell-body.ov-l { mask-image: linear-gradient(to right, transparent, #000 2.2rem); -webkit-mask-image: linear-gradient(to right, transparent, #000 2.2rem); }
+.shell-body.ov-l.ov-r { mask-image: linear-gradient(to right, transparent, #000 2.2rem, #000 calc(100% - 2.2rem), transparent); -webkit-mask-image: linear-gradient(to right, transparent, #000 2.2rem, #000 calc(100% - 2.2rem), transparent); }
