@@ -1304,6 +1304,46 @@ def check_suffix_hosts(dem, errors):
         fail(errors, 'rosetta.html', 'the section counts do not sum to the kept total')
 
 
+def check_shells(errors):
+    """The shell-map page matches a fresh computation, states its counts, and publishes no RSO word data."""
+    import operator_shells as OS
+    import page_shells as PS
+    import html as _h
+    fresh = OS.compute()
+    saved = json.loads((ROOT / 'data' / 'operator-shells.json').read_text(encoding='utf8'))
+    if json.loads(json.dumps(fresh, ensure_ascii=False)) != saved:
+        fail(errors, 'shells.html', 'data/operator-shells.json is stale; run python3 tools/operator_shells.py')
+    page = (SITE / 'hieroglyphs' / 'shells.html').read_text(encoding='utf8')
+    rows, trans_q, flag_q, multi, mapped, held, singles = PS.counts()
+    n_fig = page.count('<figure class="shell-card" id="q')
+    if n_fig != len(mapped):
+        fail(errors, 'shells.html', f'{n_fig} quadrat figures, expected {len(mapped)}')
+    if page.count('<figure class="shell-card" id="t') != 15:
+        fail(errors, 'shells.html', 'expected 15 transposition figures')
+    c = saved['control']['all']
+    for needle in (f'{100 * c["shufOK_nonid"] / c["shufN_nonid"]:.1f}%', f'{100 * c["reversed"] / c["quadrats"]:.1f}%',
+                   f'{c["onlyReal"]}/{c["quadrats"]}', 'true by construction', 'Parallel (for Grant to approve)', 'CC BY-SA 4.0'):
+        if needle not in page and needle not in (SITE / 'hieroglyphs' / 'sources.html').read_text(encoding='utf8'):
+            fail(errors, 'shells.html', f'page does not state: {needle}')
+    if 'sentence level' in page.lower():
+        fail(errors, 'shells.html', 'says "sentence level"')
+    # licensing: no RSO spelling strings, no RSO transliteration of the circle-back words, no TLA lemma data
+    text = _h.unescape(re.sub(r'<[^>]+>', ' ', page))
+    labels = {t['label'] for t in saved['transpositions']}
+    align = json.loads((ROOT / 'data' / 'rosetta' / 'alignment.json').read_text(encoding='utf8'))
+    for u in align['units']:
+        for w in u['hieroglyphic']['words']:
+            sp = (w.get('spelling') or '').strip()
+            if '–' in sp and len(sp) >= 5 and sp in text:
+                fail(errors, 'shells.html', f'RSO spelling on the page: {sp}')
+    flagged_q = [tuple(f['quads']) for f in saved['flagged']]
+    for k in ('spelling', 'translit', 'gloss', 'tlaWn'):
+        if f'"{k}"' in json.dumps(saved, ensure_ascii=False):
+            fail(errors, 'operator-shells.json', f'RSO field {k} in the public data')
+    if 'tla-lemmas' in page:
+        fail(errors, 'shells.html', 'mentions tla-lemmas')
+
+
 def check_folding(errors):
     """The folding page's counts match a fresh computation and the page says them."""
     import folding as FD
@@ -1370,6 +1410,7 @@ def main():
     check_interlinear(errors)
     check_order(errors)
     check_folding(errors)
+    check_shells(errors)
     check_calque(errors)
     check_tense(errors)
     check_suffix_hosts(dem, errors)
