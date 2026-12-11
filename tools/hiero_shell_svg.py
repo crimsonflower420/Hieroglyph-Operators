@@ -64,7 +64,16 @@ def glyph_symbol(cp):
     pen = SVGPathPen(gs)
     g.draw(pen)
     w = max(g.width, 1)
-    return (f'<symbol id="hg-{cp:05x}" viewBox="0 {-asc} {w} {asc - desc}"><path transform="scale(1,-1)" d="{pen.getCommands()}"/></symbol>')
+    # one em-sized square per sign (signs keep their relative size), centred on the advance;
+    # tighter than ascender-to-descender so the glyph fills the leaf box
+    from fontTools.pens.boundsPen import BoundsPen
+    bp = BoundsPen(gs); g.draw(bp)
+    x0, y0, x1, y1 = bp.bounds or (0, 0, w, 1000)
+    top, bot = max(1030, y1 + 20), max(90, -y0 + 20)          # never clip a tall or deep sign
+    S = max(top + bot, x1 - x0 + 40, w + 40)
+    vy = -(top + (S - top - bot) / 2)
+    vx = (x0 + x1) / 2 - S / 2
+    return (f'<symbol id="hg-{cp:05x}" viewBox="{vx:.0f} {vy:.0f} {S:.0f} {S:.0f}"><path transform="scale(1,-1)" d="{pen.getCommands()}"/></symbol>')
 
 
 def sprite_for(page_html):
@@ -246,7 +255,8 @@ def idc_icon(op, x, y, s, cls='ls-s-head'):
 
 
 # ---------------------------------------------------------------- layout
-LEAF_W, HEAD_W, PHR_W, DY, GAP = 44, 40, 40, 50, 6
+LEAF_W, HEAD_W, PHR_W, DY, GAP = 54, 40, 40, 54, 6
+GLYPH = 44   # leaf glyph box (px); 1.47x the first cut's 30px
 
 
 class _Box:
@@ -289,17 +299,19 @@ def _label(lab):
 
 
 def leaf_svg(code, x, y, extra='', role_cls=''):
-    """glyph (sprite <use>) or a dashed rounded box with the code; code text under it."""
+    """glyph (sprite <use>) with its Gardiner code under it, or, for a sign without Unicode,
+    a dashed rounded box carrying the code once (no second caption)."""
     cp = codepoint(code) if code else None
     o = []
     if role_cls:
         o.append(role_cls)
+    g = GLYPH
     if cp:
-        o.append(f'<use href="#hg-{cp:05x}" x="{x - 15:.1f}" y="{y - 15:.1f}" width="30" height="30" class="ls-f-glyph"/>')
+        o.append(f'<use href="#hg-{cp:05x}" x="{x - g / 2:.1f}" y="{y - g / 2:.1f}" width="{g}" height="{g}" class="ls-f-glyph"/>')
+        o.append(f'<text x="{x:.1f}" y="{y + g / 2 + 11:.1f}" class="ls-t ls-code" text-anchor="middle">{esc(code)}{extra}</text>')
     else:
-        o.append(f'<rect x="{x - 15:.1f}" y="{y - 14:.1f}" width="30" height="28" rx="5" class="ls-miss"/>'
-                 f'<text x="{x:.1f}" y="{y + 4:.1f}" class="ls-t ls-misscode" text-anchor="middle">{esc(code)}</text>')
-    o.append(f'<text x="{x:.1f}" y="{y + 27:.1f}" class="ls-t ls-code" text-anchor="middle">{esc(code)}{extra}</text>')
+        o.append(f'<rect x="{x - 22:.1f}" y="{y - 16:.1f}" width="44" height="32" rx="7" class="ls-miss"/>'
+                 f'<text x="{x:.1f}" y="{y + 4:.1f}" class="ls-t ls-misscode" text-anchor="middle">{esc(code)}{extra}</text>')
     return ''.join(o)
 
 
@@ -312,7 +324,7 @@ def render(tree, title='', n_signs=None, status='c', cls='', note=''):
     has_move = any(b.kind == 'T' for b in boxes)
     TOP = 22
     W = root.w + 24
-    H = TOP + depth * DY + 46 + (44 if has_move else 0)
+    H = TOP + depth * DY + 56 + (44 if has_move else 0)
     Y = lambda b: TOP + b.y * DY
     o = []
     edges, raise_links, heads = [], [], {}
@@ -387,8 +399,8 @@ def render(tree, title='', n_signs=None, status='c', cls='', note=''):
     for b in boxes:
         if b.kind == 'T' and b.n[1] in lands:
             L = lands[b.n[1]].kids[0]
-            ly = Y(L) + (30 if L.kind == 'L' else 10)
-            d = f'M{b.x:.1f} {Y(b) + 32:.1f} C{b.x:.1f} {base + 34:.1f} {L.x:.1f} {base + 34:.1f} {L.x:.1f} {ly + 6:.1f}'
+            ly = Y(L) + (36 if L.kind == 'L' else 10)
+            d = f'M{b.x:.1f} {Y(b) + 36:.1f} C{b.x:.1f} {base + 34:.1f} {L.x:.1f} {base + 34:.1f} {L.x:.1f} {ly + 6:.1f}'
             o.append(f'<path d="{d}" class="ls-move ls-s-hook"/>')
             o.append(f'<path d="M{L.x - 5:.1f} {ly + 14:.1f} L{L.x:.1f} {ly + 4:.1f} L{L.x + 5:.1f} {ly + 14:.1f} Z" class="ls-f-hook"/>')
     br = bracket(tree)
@@ -420,17 +432,17 @@ def render_b(t, code_of, role_of=None, label_of=None, title=''):
     def h(n):
         return 0 if 'id' in n else 1 + max(h(k) for k in n['kids'])
     Hh = h(t)
-    DX, TOP = 56, 22
+    DX, TOP = 66, 22
     pos = {}
 
     def place(n, d):
         if 'id' in n:
-            x = DX / 2 + DX * leaves.index(n); pos[id(n)] = (x, TOP + 50 * Hh); return x
+            x = DX / 2 + DX * leaves.index(n); pos[id(n)] = (x, TOP + 56 * Hh); return x
         xs = [place(k, d + 1) for k in n['kids']]
-        x = sum(xs) / len(xs); pos[id(n)] = (x, TOP + 50 * d); return x
+        x = sum(xs) / len(xs); pos[id(n)] = (x, TOP + 56 * d); return x
     place(t, 0)
     W = max(DX * len(leaves), 60)
-    Ht = TOP + 50 * Hh + 62
+    Ht = TOP + 56 * Hh + 80
     o = []
 
     def draw(n):
@@ -439,7 +451,7 @@ def render_b(t, code_of, role_of=None, label_of=None, title=''):
             return
         for k in n['kids']:
             kx, ky = pos[id(k)]
-            o.append(f'<line x1="{x:.1f}" y1="{y + 8:.1f}" x2="{kx:.1f}" y2="{ky - 18:.1f}" class="ls-s-branch ls-edge"/>')
+            o.append(f'<line x1="{x:.1f}" y1="{y + 8:.1f}" x2="{kx:.1f}" y2="{ky - 30:.1f}" class="ls-s-branch ls-edge"/>')
             draw(k)
         o.append(f'<text x="{x:.1f}" y="{y + 4:.1f}" class="ls-t ls-bop" text-anchor="middle">{esc(n["op"])}</text>')
     draw(t)
@@ -447,13 +459,13 @@ def render_b(t, code_of, role_of=None, label_of=None, title=''):
         x, y = pos[id(n)]
         role = role_of(n['id']) if role_of else (n.get('role') or '')
         fam = ROLE_FAM.get((role or '').upper(), ROLE_FAM.get(re.sub(r'\d', '', role or '').upper(), 'none'))
-        shape = (f'<rect x="{x - 22:.1f}" y="{y - 18:.1f}" width="44" height="40" rx="3" class="ls-role ls-r-{fam}"/>' if fam == 'logo'
-                 else f'<circle cx="{x:.1f}" cy="{y + 2:.1f}" r="21" class="ls-role ls-r-{fam}"/>')
+        shape = (f'<rect x="{x - 28:.1f}" y="{y - 27:.1f}" width="56" height="54" rx="3" class="ls-role ls-r-{fam}"/>' if fam == 'logo'
+                 else f'<circle cx="{x:.1f}" cy="{y:.1f}" r="28" class="ls-role ls-r-{fam}"/>')
         if fam == 'det':
-            shape += f'<circle cx="{x:.1f}" cy="{y + 2:.1f}" r="17" class="ls-role-in ls-r-{fam}"/>'
+            shape += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="24" class="ls-role-in ls-r-{fam}"/>'
         lab = (label_of(n) if label_of else ((n.get('role') or '') + ('_H' if n.get('head') else '')))
         o.append(leaf_svg(code_of(n['id']), x, y, '', shape))
-        o.append(f'<text x="{x:.1f}" y="{y + 41:.1f}" class="ls-t ls-role-lab{" ls-headrole" if n.get("head") else ""}" text-anchor="middle">{esc(lab)}</text>')
+        o.append(f'<text x="{x:.1f}" y="{y + 50:.1f}" class="ls-t ls-role-lab{" ls-headrole" if n.get("head") else ""}" text-anchor="middle">{esc(lab)}</text>')
     svg = (f'<svg class="lsv lsv-b" viewBox="0 0 {W:.0f} {Ht:.0f}" width="{W:.0f}" height="{Ht:.0f}" role="img" '
            f'aria-label="{esc(title)}">{"".join(o)}</svg>')
     return svg, W, Ht

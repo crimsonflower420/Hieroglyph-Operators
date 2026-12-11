@@ -62,31 +62,6 @@ def _leaves(n):
     return [x for c in n[2] for x in _leaves(c)]
 
 
-def tree_html(st, uid):
-    """nested <ul> with <details>; operator heads as chips with a visually hidden name; signs selectable."""
-    def node(n):
-        if n[0] == 'L':
-            c, i = n[1], n[2]
-            ch = gardiner_to_char(c)
-            glyph = f'<span class="st-g">{ch}</span>' if has_glyph(c) else ''
-            return f'<li class="st-leaf" data-s="{i}"><span class="st-sign" tabindex="0" role="button" aria-pressed="false">{glyph}<span class="st-code">{html.escape(c)}</span></span></li>'
-        if n[0] == 'H':
-            lab = n[1]
-            trace = lab.startswith('⟨')
-            op = lab[1] if trace else lab[0]
-            idx = 'ᵢ' if 'ᵢ' in lab else ''
-            name = OPNAME.get(op, op)
-            hidden = f'{name} {op} head' + (', trace of the raised head' if trace else (', raised' if idx else ''))
-            return (f'<li class="st-head"><span class="st-chip{" st-trace" if trace else ""}" title="{html.escape(hidden)}">'
-                    f'<span aria-hidden="true">{op}</span><span class="vh">{html.escape(hidden)}</span></span>'
-                    f'<span class="st-mark" aria-hidden="true">⁰{idx}</span></li>')
-        sig = ' '.join(map(str, _leaves(n)))
-        kids = ''.join(node(k) for k in n[2])
-        return (f'<li class="st-node" data-s="{sig}"><details open><summary><span class="st-lab">{html.escape(n[1])}</span></summary>'
-                f'<ul>{kids}</ul></details></li>')
-    return f'<ul class="st">{node(st)}</ul>'
-
-
 def layout_html(codes, boxes):
     """the inferred sign layout (reading direction normalised to left to right)."""
     out = []
@@ -131,11 +106,25 @@ def grid_dims(boxes):
     return bands([(b[2] + b[3]) / 2 for b in boxes]), bands([(b[0] + b[1]) / 2 for b in boxes])
 
 
-def card(uid, st, codes, boxes, meta, extra=''):
+def _tup(n):
+    if n[0] == 'N':
+        return ('N', n[1], [_tup(k) for k in n[2]])
+    if n[0] == 'X':
+        return ('X', n[1], _tup(n[2]))
+    return tuple(n)
+
+
+def card(uid, st, codes, boxes, meta, extra='', href=None, status='c'):
+    """quadrat layout beside its themed Larson-shell SVG (tools/hiero_shell_svg.py); the SVG links to /quadrat/<N>."""
+    import hiero_shell_svg as HS
     w, d = tree_metrics(st)
     rows, cols = grid_dims(boxes)
     cls = 'shell-card' + (' wide' if w > 380 else '') + (' deep' if d >= 8 else '')
-    return (f'<figure class="{cls}" id="{uid}" data-tw="{w}" data-depth="{d}" style="--rows:{rows};--cols:{cols}"><div class="shell-body">{layout_html(codes, boxes)}{tree_html(st, uid)}</div>'
+    svg, W, H = HS.render(_tup(st), title=f'{uid}: ' + ' '.join(codes), n_signs=len(codes), status=status)
+    fig = f'<div class="ls-scroll sc-tree" style="--natw:{W:.0f}px">{svg}</div>'
+    if href:
+        fig = f'<a class="sc-link" href="{href}">{fig}</a>'
+    return (f'<figure class="{cls}" id="{uid}" data-tw="{w}" data-depth="{d}" style="--rows:{rows};--cols:{cols}"><div class="shell-body">{layout_html(codes, boxes)}{fig}</div>'
             f'<figcaption>{meta}{extra}</figcaption></figure>')
 
 
@@ -250,7 +239,7 @@ def pages(bi):
             uid = f'q{r["quad"]}'
             b += card(uid, r['struct'], r['codes'], r['boxes'],
                       f'<span class="meta"><a href="#{uid}">#{r["quad"]}</a> · {bi("行", "line")} {html.escape(r["line"])} · {glyphs(r["codes"])}</span>',
-                      brk(f'<code>{html.escape(r["shell"])}</code>'))
+                      brk(f'<code>{html.escape(r["shell"])}</code>'), href=f'/quadrat/{r["quad"]}')
         b += '</div>'
         if ss:
             b += '<p class="singles"><small>' + bi('一記号：', 'single signs: ') + '</small>' + ' '.join(glyphs(r['codes']) for r in ss) + '</p>'
@@ -270,7 +259,7 @@ def pages(bi):
         b += card(uid, t['writtenStruct'], t['codes'], t['boxes'],
               f'<span class="meta"><b>{html.escape(t["label"])}</b> · <a href="/read/{t["sec"]}">{secl(t["sec"])}</a> · {bi("行", "line")} {html.escape(t["line"])} · #{", ".join(map(str, t["quads"]))}</span>'
               f'<span class="meta">{bi("書く順", "written")}: {glyphs(t["codes"])} — {bi("読む順", "read")}: {glyphs(t["readingCodes"])}</span>'
-              + brk('<code>' + html.escape(t['written']) + '</code>', bi('書いた順の殻', 'Written-order shell')) + extra + f'<p><small>{bi(cj, ce)}</small></p>')
+              + brk('<code>' + html.escape(t['written']) + '</code>', bi('書いた順の殻', 'Written-order shell')) + extra + f'<p><small>{bi(cj, ce)}</small></p>', href=f'#e{i}', status='h')
     b += f'<h3>{bi("書いた記号の順が転写の順と違う語 " + str(len(D["flagged"])), str(len(D["flagged"])) + " words whose written sign order differs from transliteration order")}</h3><p>' + bi(
         f'読める節の {m["checkedWords"]} 語で、書いた順の記号の音価と転写の順を比べた。その比較に使った語の資料は公開しないので、ここには方形の記号、行、節だけを挙げる。一部はこの検査の作り物であり、一部は本当の書記上の転置かもしれない。まだ分析していない。',
         f'For {m["checkedWords"]} words in the readable sections, the sign values in written order were compared with the order of the transliteration. The word data used for that comparison is not published, so only the signs of the quadrats, the line and the section are listed here. Some are artefacts of the check, and some may be real graphic transpositions. Not yet analysed.') + '</p><ul>'

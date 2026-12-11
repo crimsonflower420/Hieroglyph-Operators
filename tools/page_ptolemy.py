@@ -94,13 +94,14 @@ def svgfile(name):
 FULL = {'d20-a', 'd20-a-book', 'd20-b-name', 'd20-b-mry-ptah', 'd20-shell', 'd20-a-mry-ptah'}   # trees wider than a phone
 
 def enlarge(bi, slug):
-    return f'<a class="enlarge" href="fig-{slug}">{bi("⤢ 原寸で見る", "⤢ View full size")}</a>'
+    """The fig-* pages now redirect to anchors on this page; every tree sits in a scroll box, so no enlarge link."""
+    return ''
 
 def tree_fig(bi, name, cap_ja, cap_en, extra_cls='', uid=None):
     svg = svgfile(name); fid = uid or name
     if uid: svg = svg.replace(f'"{name}-', f'"{uid}-').replace(f' {name}-desc', f' {uid}-desc').replace(f'#{name}-', f'#{uid}-')
     return (f'<figure class="tree-figure{extra_cls}" id="fig-{fid}"><div class="tree-scroll" role="region" tabindex="0" aria-labelledby="cap-{fid}">{svg}</div>'
-            f'<figcaption id="cap-{fid}">{bi(cap_ja, cap_en)}{(" " + enlarge(bi, name)) if name in FULL else ""}</figcaption>'
+            f'<figcaption id="cap-{fid}">{bi(cap_ja, cap_en)}</figcaption>'
             f'<details class="tree-alt"><summary>{bi("括弧表記", "Bracket notation")}</summary><p class="tree-bracket" translate="no">{html.escape(BR[name])}</p></details></figure>')
 
 def qrow(qs, cart=True):

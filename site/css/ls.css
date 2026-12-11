@@ -15,7 +15,7 @@ html[data-theme="dark"] {
   --ls-tint: 22%;
 }
 .lsv { display: block; overflow: hidden; font-family: var(--font-sans); }
-.lsv .ls-t { font-family: var(--font-sans); }
+.lsv .ls-t { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; stroke: none; paint-order: normal; font-synthesis: none; text-rendering: geometricPrecision; }
 .ls-edge { stroke-width: 1.2; }
 .ls-f-panel2 { fill: var(--ls-panel2); } .ls-node { stroke: var(--ls-rule); stroke-width: 1; }
 .ls-s-branch { stroke: var(--ls-branch); } .ls-s-raise { stroke: var(--ls-raise); } .ls-s-hook { stroke: var(--ls-hook); } .ls-f-hook { fill: var(--ls-hook); }
@@ -32,9 +32,9 @@ html[data-theme="dark"] {
 .ls-moveidx { font-size: 13px; font-weight: 700; fill: var(--ls-hook); }
 .ls-tracebox { fill: none; stroke: var(--ls-hook); stroke-width: 1.2; stroke-dasharray: 3 2; }
 .ls-tracecode { font-size: 12px; fill: var(--ls-hook); }
-.ls-code { font-size: 10px; fill: var(--ls-branch); }
+.ls-code { font-size: 10.5px; font-weight: 500; letter-spacing: .01em; fill: var(--ls-branch); }
 .ls-miss { fill: var(--ls-mutedbg); stroke: var(--ls-branch); stroke-width: 1.3; stroke-dasharray: 3 2; }
-.ls-misscode { font-size: 9px; font-weight: 700; fill: var(--ls-ink); }
+.ls-misscode { font-size: 10.5px; font-weight: 600; fill: var(--ls-ink); }
 .ls-frame { fill: none; stroke: var(--ls-frame); stroke-width: 1.6; }
 .ls-bop { font-size: 11px; font-weight: 600; fill: var(--ls-ink); }
 .ls-role { stroke-width: 1.4; }
@@ -146,3 +146,13 @@ pre.bracket, .brk code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .qp-glyph { overflow-wrap: anywhere; word-break: break-all; }
 .svgscroll, .tree-scroll { max-width: 100%; }
 pre.greek-gloss { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+/* inline vector IDC icons in metadata rows and filter chips (never tofu) */
+.idc-i { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -0.15em; margin: 0 .08em; overflow: visible; }
+.idc-i .ls-idc { stroke: currentColor; stroke-width: 1.3; fill: none; }
+.idc-i .ls-idc-in { stroke-dasharray: 2 1.4; }
+/* /shell-maps q/t cards: themed SVG tree beside the quadrat layout */
+.shell-card { content-visibility: auto; contain-intrinsic-size: auto 20rem; min-width: 0; }
+.shell-card .sc-link { display: block; min-width: 0; text-decoration: none; color: inherit; border-radius: 6px; }
+.shell-card .sc-link:hover, .shell-card .sc-link:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.shell-card .sc-tree { background: var(--ls-bg); border: 1px solid var(--ls-rule); border-radius: 6px; padding: .25rem; }
+.shell-card .sc-tree .lsv { width: 100%; height: auto; max-height: 26rem; }

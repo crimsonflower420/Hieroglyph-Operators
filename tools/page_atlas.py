@@ -31,6 +31,16 @@ def T(n):
     return tuple(n)
 
 
+def idc(op):
+    """tiny inline vector IDC icon (same helper as the tree heads) with the character as its accessible name."""
+    return (f'<svg class="idc-i" viewBox="0 0 16 16" role="img" aria-label="{op}"><title>{op}</title>'
+            f'{HS.idc_icon(op, 8, 8, 13, "ls-idc-c")}</svg>')
+
+
+def idcs(ops):
+    return ' '.join(idc(o) for o in ops)
+
+
 def status(q):
     return 'h' if q in TRQ else ('u' if q in FLAG else 'c')
 
@@ -131,7 +141,7 @@ def quadrat_page(bi, r):
         en = next((e for e in EDGEQ if e > q), EDGEQ[0])
     svg, W = shell_svg(r)
     hyp = '<span class="ls-badge">HYPOTHESIS</span>' if st == 'h' else ''
-    ops = ' '.join(sorted(ops_of(T(r['struct']))))
+    ops = idcs(sorted(ops_of(T(r['struct']))))
     body = (f'<p class="meta"><a href="/#atlas">{bi("← 地図", "← Atlas")}</a> · <a href="/read/{r["sec"]}">{secl(r["sec"])}</a></p>'
             f'<div class="qp-hero"><span class="qp-glyph" aria-hidden="true">{glyphs(r["codes"])}</span>'
             f'<div><h1>{bi(f"方形 {q}", f"Quadrat {q}")}</h1><p class="meta">{" ".join(r["codes"])}</p></div></div>'
@@ -161,7 +171,7 @@ def atlas(bi):
     for r in ROWS:
         for o in ops_of(T(r['struct'])):
             ops[o] = ops.get(o, 0) + 1
-    chips = ''.join(f'<button type="button" data-f="op" data-v="{o}" aria-pressed="false">{o} <span class="n">{n}</span></button>' for o, n in sorted(ops.items(), key=lambda x: -x[1]))
+    chips = ''.join(f'<button type="button" data-f="op" data-v="{o}" aria-pressed="false">{idc(o)} <span class="n">{n}</span></button>' for o, n in sorted(ops.items(), key=lambda x: -x[1]))
     sts = ''.join(f'<button type="button" data-f="st" data-v="{k}" aria-pressed="false">{bi(j, e)}</button>' for k, j, e in (('c', '導出', 'derived'), ('h', '仮説', 'hypothesis'), ('u', '再訪', 'circle back')))
     items = ''.join(
         f'<li class="is-{status(r["quad"])}" data-q="{r["quad"]}" data-sec="{r["sec"].split("-", 1)[1]}" data-codes="{" ".join(r["codes"])}" data-op="{" ".join(sorted(ops_of(T(r["struct"]))))}" data-st="{status(r["quad"])}" data-nu="{1 if nonuni(r) else 0}">'
