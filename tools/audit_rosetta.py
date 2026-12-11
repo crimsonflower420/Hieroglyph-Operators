@@ -1315,10 +1315,10 @@ def check_shells(errors):
         fail(errors, 'shells.html', 'data/operator-shells.json is stale; run python3 tools/operator_shells.py')
     page = (SITE / 'hieroglyphs' / 'shells.html').read_text(encoding='utf8')
     rows, trans_q, flag_q, multi, mapped, held, singles = PS.counts()
-    n_fig = page.count('<figure class="shell-card" id="q')
+    n_fig = len(re.findall(r'<figure class="shell-card[^"]*" id="q', page))
     if n_fig != len(mapped):
         fail(errors, 'shells.html', f'{n_fig} quadrat figures, expected {len(mapped)}')
-    if page.count('<figure class="shell-card" id="t') != 15:
+    if len(re.findall(r'<figure class="shell-card[^"]*" id="t', page)) != 15:
         fail(errors, 'shells.html', 'expected 15 transposition figures')
     c = saved['control']['all']
     for needle in (f'{100 * c["shufOK_nonid"] / c["shufN_nonid"]:.1f}%', f'{100 * c["reversed"] / c["quadrats"]:.1f}%',

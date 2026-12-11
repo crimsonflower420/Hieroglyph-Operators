@@ -95,23 +95,47 @@ def layout_html(codes, boxes):
         size = max(0.3, min(x1 - x0, y1 - y0))
         ok = has_glyph(c)
         ch = gardiner_to_char(c) if ok else f'<span class="missing">{html.escape(c)}</span>'
-        out.append(f'<span class="ql-s{"" if ok else " ql-missing"}" data-i="{i}" style="left:{x0 * 100:.1f}%;top:{y0 * 100:.1f}%;width:{(x1 - x0) * 100:.1f}%;height:{(y1 - y0) * 100:.1f}%;font-size:{size * 4.7:.2f}rem">{ch}</span>')
+        out.append(f'<span class="ql-s{"" if ok else " ql-missing"}" data-i="{i}" style="left:{x0 * 100:.1f}%;top:{y0 * 100:.1f}%;width:{(x1 - x0) * 100:.1f}%;height:{(y1 - y0) * 100:.1f}%;font-size:min({(x1 - x0) * 150:.1f}cqw,{(y1 - y0) * 120:.1f}cqh)">{ch}</span>')
     return f'<div class="ql" aria-hidden="true">{"".join(out)}</div>'
 
 
 ASSETS = '<link rel="stylesheet" href="/css/shells.css"><script src="/js/shells.js" defer></script>'
 
 
-def brk(code_html):
+def brk(code_html, label=None):
     """bracket string: always shown on wide screens; folded into a closed <details> below 40rem (forced open from 40rem up, see shells.css)."""
-    return f'<details class="brk" open><summary>{BK}</summary>{code_html}</details>'
+    return f'<details class="brk" open><summary>{label or BK}</summary>{code_html}</details>'
 
 
 BK = '<span class="ja" lang="ja">括弧表記</span><span class="en" lang="en">Bracket notation</span>'
 
 
+def tree_metrics(st):
+    """(estimated tree width in px, depth in levels) of the rendered tree view."""
+    def walk(n):
+        if n[0] in ('L', 'H'):
+            return (44 if n[0] == 'L' else 40), 1
+        ws = [walk(c) for c in n[2]]
+        return sum(w for w, _ in ws), 1 + max(d for _, d in ws)
+    return walk(st)
+
+
+def grid_dims(boxes):
+    """rows and columns of the inferred grid: distinct y-bands and x-bands (bands closer than 0.08 count as one)."""
+    def bands(vals):
+        out = []
+        for v in sorted(vals):
+            if not out or v - out[-1] > 0.08:
+                out.append(v)
+        return max(1, len(out))
+    return bands([(b[2] + b[3]) / 2 for b in boxes]), bands([(b[0] + b[1]) / 2 for b in boxes])
+
+
 def card(uid, st, codes, boxes, meta, extra=''):
-    return (f'<figure class="shell-card" id="{uid}"><div class="shell-body">{layout_html(codes, boxes)}{tree_html(st, uid)}</div>'
+    w, d = tree_metrics(st)
+    rows, cols = grid_dims(boxes)
+    cls = 'shell-card' + (' wide' if w > 380 else '') + (' deep' if d >= 8 else '')
+    return (f'<figure class="{cls}" id="{uid}" data-tw="{w}" data-depth="{d}" style="--rows:{rows};--cols:{cols}"><div class="shell-body">{layout_html(codes, boxes)}{tree_html(st, uid)}</div>'
             f'<figcaption>{meta}{extra}</figcaption></figure>')
 
 
@@ -240,13 +264,13 @@ def pages(bi):
         uid = f't{i}'
         extra = ''
         if t['readingDerives']:
-            extra = brk(f'<code>{bi("読む順の殻", "reading-order shell")}: {html.escape(t["reading"])}</code>')
+            extra = brk(f'<code>{html.escape(t["reading"])}</code>', bi('読む順の殻', 'Reading-order shell'))
         elif cs:
-            extra = brk(f'<code>{bi("候補", "candidate")}: {html.escape(cs)}</code>')
+            extra = brk(f'<code>{html.escape(cs)}</code>', bi('候補', 'Candidate'))
         b += card(uid, t['writtenStruct'], t['codes'], t['boxes'],
               f'<span class="meta"><b>{html.escape(t["label"])}</b> · <a href="/read/{t["sec"]}">{secl(t["sec"])}</a> · {bi("行", "line")} {html.escape(t["line"])} · #{", ".join(map(str, t["quads"]))}</span>'
               f'<span class="meta">{bi("書く順", "written")}: {glyphs(t["codes"])} — {bi("読む順", "read")}: {glyphs(t["readingCodes"])}</span>'
-              + brk('<code>' + bi('書いた順の殻', 'written-order shell') + ': ' + html.escape(t['written']) + '</code>') + extra + f'<p><small>{bi(cj, ce)}</small></p>')
+              + brk('<code>' + html.escape(t['written']) + '</code>', bi('書いた順の殻', 'Written-order shell')) + extra + f'<p><small>{bi(cj, ce)}</small></p>')
     b += f'<h3>{bi("書いた記号の順が転写の順と違う語 " + str(len(D["flagged"])), str(len(D["flagged"])) + " words whose written sign order differs from transliteration order")}</h3><p>' + bi(
         f'読める節の {m["checkedWords"]} 語で、書いた順の記号の音価と転写の順を比べた。その比較に使った語の資料は公開しないので、ここには方形の記号、行、節だけを挙げる。一部はこの検査の作り物であり、一部は本当の書記上の転置かもしれない。まだ分析していない。',
         f'For {m["checkedWords"]} words in the readable sections, the sign values in written order were compared with the order of the transliteration. The word data used for that comparison is not published, so only the signs of the quadrats, the line and the section are listed here. Some are artefacts of the check, and some may be real graphic transpositions. Not yet analysed.') + '</p><ul>'

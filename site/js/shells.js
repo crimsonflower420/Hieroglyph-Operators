@@ -45,4 +45,16 @@
   // jump strip
   var sel = document.getElementById('jump-sec');
   if (sel) sel.addEventListener('change', function () { if (sel.value) location.hash = sel.value; });
+  // edge fade when a tree overflows its card sideways
+  function fades() {
+    document.querySelectorAll('.shell-body').forEach(function (b) {
+      var over = b.scrollWidth - b.clientWidth > 2;
+      b.classList.toggle('ov-r', over && b.scrollLeft + b.clientWidth < b.scrollWidth - 2);
+      b.classList.toggle('ov-l', over && b.scrollLeft > 2);
+    });
+  }
+  fades();
+  window.addEventListener('resize', fades, { passive: true });
+  document.addEventListener('scroll', function (e) { if (e.target.classList && e.target.classList.contains('shell-body')) fades(); }, true);
+  document.addEventListener('toggle', fades, true);
 })();
