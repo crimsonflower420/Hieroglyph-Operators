@@ -1,0 +1,270 @@
+{
+ "generated_by": "tools/stacked_pairs.py",
+ "gardiner": {
+  "F37": {
+   "page": 465,
+   "pdf": 501,
+   "entry": "By confusion with M 21, phon. det. sm in sm 'succour' (n. 4: Brit. Mus. 581)"
+  },
+  "I9": {
+   "page": 476,
+   "pdf": 512,
+   "entry": "For it 'father' see p. 43, n. 1"
+  },
+  "p43n1": {
+   "page": 43,
+   "pdf": 79,
+   "entry": "The apparent f written in this word has been shown to be a determinative with some unascertained symbolic meaning"
+  }
+ },
+ "pairs": [
+  {
+   "pair": [
+    "A1",
+    "B1"
+   ],
+   "inOrder": 5,
+   "reversed": 0,
+   "tokens": [
+    {
+     "text": "EA 562",
+     "tr": "r(m)ṯ.pl",
+     "hiero": "D21-V13-A1-B1-Z3",
+     "gloss": "Mensch; Mann",
+     "order": "in order",
+     "adjacent": true,
+     "final": true,
+     "layout": [
+      {
+       "line": 2,
+       "how": "whole token",
+       "detQuadrats": 2,
+       "rel": "determinatives in different quadrats"
+      }
+     ]
+    },
+    {
+     "text": "EA 562",
+     "tr": "r(m)ṯ.pl",
+     "hiero": "D21-V13-A1-B1-Z3",
+     "gloss": "Mensch; Mann",
+     "order": "in order",
+     "adjacent": true,
+     "final": true,
+     "layout": [
+      {
+       "line": 2,
+       "how": "whole token",
+       "detQuadrats": 2,
+       "rel": "determinatives in different quadrats"
+      }
+     ]
+    },
+    {
+     "text": "EA 562",
+     "tr": "r(m)ṯ.pl",
+     "hiero": "D21-V13-A1-B1-Z3",
+     "gloss": "Mensch; Mann",
+     "order": "in order",
+     "adjacent": true,
+     "final": true,
+     "layout": [
+      {
+       "line": 2,
+       "how": "whole token",
+       "detQuadrats": 2,
+       "rel": "determinatives in different quadrats"
+      }
+     ]
+    },
+    {
+     "text": "EA 562",
+     "tr": "r(m)ṯ.pl",
+     "hiero": "D21-V13-A1-B1-Z3",
+     "gloss": "Mensch; Mann",
+     "order": "in order",
+     "adjacent": true,
+     "final": true,
+     "layout": [
+      {
+       "line": 2,
+       "how": "whole token",
+       "detQuadrats": 2,
+       "rel": "determinatives in different quadrats"
+      }
+     ]
+    },
+    {
+     "text": "EA 562",
+     "tr": "r(m)ṯ.pl",
+     "hiero": "D21-V13-A1-B1-Z3",
+     "gloss": "Mensch; Mann",
+     "order": "in order",
+     "adjacent": true,
+     "final": true,
+     "layout": [
+      {
+       "line": 2,
+       "how": "whole token",
+       "detQuadrats": 2,
+       "rel": "determinatives in different quadrats"
+      }
+     ]
+    }
+   ],
+   "sameQuadrat": 0,
+   "located": 5
+  },
+  {
+   "pair": [
+    "X2",
+    "X4"
+   ],
+   "inOrder": 6,
+   "reversed": 0,
+   "tokens": [
+    {
+     "text": "EA 162",
+     "tr": "tʾ.pl",
+     "hiero": "X1-X2-X4-Z2",
+     "gloss": "Brot (allg.)",
+     "order": "in order",
+     "adjacent": true,
+     "final": true,
+     "layout": [
+      {
+       "line": 2,
+       "how": "whole token",
+       "detQuadrats": 1,
+       "rel": "determinatives share a quadrat, base elsewhere"
+      }
+     ]
+    },
+    {
+     "text": "EA 567",
+     "tr": "ḥtp,t",
+     "hiero": "R4-X1-X2-Q3-X1-X4A",
+     "gloss": "Opfer",
+     "order": "in order",
+     "adjacent": false,
+     "final": true,
+     "layout": []
+    },
+    {
+     "text": "EA 567",
+     "tr": "ḥtp",
+     "hiero": "R4-X1-X2-Q3-X4A",
+     "gloss": "Speiseopfer",
+     "order": "in order",
+     "adjacent": false,
+     "final": true,
+     "layout": []
+    },
+    {
+     "text": "EA 567",
+     "tr": "ḥtp〈.t〉",
+     "hiero": "R4-X1-Q3-X2-X4",
+     "gloss": "Speiseopfer",
+     "order": "in order",
+     "adjacent": true,
+     "final": true,
+     "layout": [
+      {
+       "line": 16,
+       "how": "whole token",
+       "detQuadrats": 1,
+       "rel": "determinatives share a quadrat, base elsewhere"
+      }
+     ]
+    },
+    {
+     "text": "EA 567",
+     "tr": "ḥtp,t",
+     "hiero": "R4-X1-Q3-X2-X4A",
+     "gloss": "Opfer",
+     "order": "in order",
+     "adjacent": true,
+     "final": true,
+     "layout": [
+      {
+       "line": 16,
+       "how": "whole token",
+       "detQuadrats": 1,
+       "rel": "determinatives share a quadrat, base elsewhere"
+      }
+     ]
+    },
+    {
+     "text": "EA 562",
+     "tr": "tʾ.pl",
+     "hiero": "X1-X2-X4-Z3",
+     "gloss": "Brot (allg.)",
+     "order": "in order",
+     "adjacent": true,
+     "final": true,
+     "layout": [
+      {
+       "line": 6,
+       "how": "whole token",
+       "detQuadrats": 2,
+       "rel": "determinatives in different quadrats"
+      }
+     ]
+    }
+   ],
+   "sameQuadrat": 3,
+   "located": 4
+  },
+  {
+   "pair": [
+    "F37",
+    "US248Y1VARB"
+   ],
+   "inOrder": 1,
+   "reversed": 0,
+   "tokens": [
+    {
+     "text": "EA 581",
+     "tr": "sm",
+     "hiero": "S29-G17-F37-US248Y1VARB",
+     "gloss": "versorgen",
+     "order": "in order",
+     "adjacent": true,
+     "final": true,
+     "layout": []
+    }
+   ],
+   "sameQuadrat": 0,
+   "located": 0
+  },
+  {
+   "pair": [
+    "I9",
+    "A40"
+   ],
+   "inOrder": 1,
+   "reversed": 0,
+   "tokens": [
+    {
+     "text": "EA 581",
+     "tr": "jt.pl",
+     "hiero": "X1-I9-A40-Z3",
+     "gloss": "Vorfahren",
+     "order": "in order",
+     "adjacent": true,
+     "final": true,
+     "layout": [
+      {
+       "line": 5,
+       "how": "whole token",
+       "detQuadrats": 2,
+       "rel": "determinatives in different quadrats"
+      }
+     ]
+    }
+   ],
+   "sameQuadrat": 0,
+   "located": 1
+  }
+ ]
+}
