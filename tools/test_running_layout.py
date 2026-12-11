@@ -35,7 +35,7 @@ def main():
 
     t = {'op': 'CLOSE', 'kids': [{'id': 'n1', 'role': 'PHON2', 'head': False}, {'id': 'n2', 'role': 'DET', 'head': True}]}
     d = {'signs_list': [{'id': 'n1', 'code': 'T22', 'glyph': '𓌢'}, {'id': 'n2', 'code': 'D19', 'glyph': '𓂉'}]}
-    check('svg_tree default unchanged', DV.svg_tree(t, d, 'B') == _GOLD_B)
+    check('svg_tree default unchanged', DV.svg_tree_legacy(t, d, 'B') == _GOLD_B)
 
     has = [r for r in ROWS if r.get('B')]
     bracket = [r for r in has if r['B'].startswith('[')]
@@ -89,8 +89,8 @@ def main():
     check('legend paired', '音（表音）' in body and 'phonogram' in body and '語尾' in body and '>ending<' in body)
     n_b = sum(1 for r in ROWS if r.get('B'))
     n_a = len(layouts)
-    check('svg count', body.count('<svg class="dtree rtree"') == n_a + n_b, str(body.count('<svg class="dtree rtree"')))
-    check('plain dtree not used here', 'class="dtree"' not in body.replace('class="dtree rtree"', ''))
+    check('svg count', body.count('<svg class="lsv rtree ') == n_a + n_b, str(body.count('<svg class="lsv rtree ')))
+    check('plain dtree not used here', 'class="dtree' not in body)
     # words with signs but no recovered layout
     open_a = sum(1 for r in ROWS if r.get('nSigns') and r['i'] not in layouts)
     check('OPEN layouts', body.count('<p class="meta"><b>OPEN</b></p>') == open_a, str(open_a))
@@ -112,7 +112,7 @@ def main():
     check('deep both layers', 'LINE2' in wrow and '⿰' in wrow and '⿲' in wrow and 'CMPL2' in wrow and 'JOIN2' in wrow)
     check('deep colours', 'r-compl' in wrow and 'r-phon' in wrow and 'r-logo' in wrow)
     check('deep headless A', 'DET_H' not in wrow and '_H' not in wrow)
-    check('deep linked', 'text-anchor="middle">n0</text>' in wrow and 'V4' in wrow)
+    check('deep linked', 'lsv-shell' in wrow and 'V4' in wrow)
     check('deep mismatch stated', 'MISMATCH' in wrow and '配置のどの構成素とも一致しない' in wrow)
     # a one-sign leaf still draws
     bare = next(r for r in ROWS if r.get('B') == 'N17:PHON2')

@@ -292,6 +292,20 @@ def esc(s): return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&g
 def hue(i, n): return int(360 * i / max(n, 1) + 20) % 360
 
 def svg_tree(t, d, layer, role_of=None):
+    """Draw a derivation tree as a themed Larson-shell figure (tools/hiero_shell_svg.py).
+    Layer A: strict [XP Spec [X′ X⁰ Comp]] shells with IDC operator heads. Layer B: the same function tree,
+    restyled with role colours plus shape cues; the analysis itself is unchanged."""
+    import hiero_shell_svg as HS
+    sg = {s['id']: s for s in d['signs_list']}; order = [s['id'] for s in d['signs_list']]
+    code_of = lambda i: sg[i]['code'] if i in sg else str(i)
+    if layer == 'A':
+        tree = HS.from_layout(t, code_of, lambda i: order.index(i) + 1 if i in order else 0)
+        svg, W, H = HS.render(tree, title=bracket(t), n_signs=len(leaves(t)))
+        return svg
+    svg, W, H = HS.render_b(t, code_of, role_of=role_of, title=bracket(t))
+    return svg
+
+def svg_tree_legacy(t, d, layer, role_of=None):
     """Draw a derivation tree. role_of(id) -> role family ('phon', …) adds class r-<family> on that leaf.
     With role_of omitted the markup is unchanged, so the Rahman and Ptolemy figures stay as they are."""
     sg = {s['id']: s for s in d['signs_list']}; order = [s['id'] for s in d['signs_list']]

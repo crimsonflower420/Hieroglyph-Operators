@@ -31,16 +31,23 @@ import page_reader as PREAD
 import page_study as PSTUDY
 import page_folding as PFOLD
 import page_shells as PSHELL
+import page_atlas as PATLAS
+import hiero_shell_svg as HS
 
 NAV = [('index', 'トップ', 'Top'), ('concept', '考え方', 'Concept'), ('operators', '演算子', 'Operators'),
        ('derivations', '二層の導出', 'Derivations'), ('notation', '記法', 'Notation'),
-       ('pilot', 'パイロット調査', 'Pilot'), ('rahman', 'ラフマン再読', 'Rahman'), ('ptolemy', 'd20 石で読む', 'd20 on the stone'), ('folding', '折りたたみと読み順', 'Folding'), ('shells', '演算子の殻', 'Shells'), ('depth', '深さの在りか', 'Depth'), ('boundaries', '方形と語', 'Boundaries'), ('second-text', '二つ目のテキスト', 'Second texts'), ('crossing', 'またぐ割合', 'Crossing'), ('crossing-rate', 'またぐ割合の開き', 'Crossing spread'), ('same-phrase', '同じ語を行と列で', 'Same words'), ('resolutions', '未決の解決', 'Resolutions'), ('hieratic', 'ヒエラティックの筆', 'Hieratic'), ('determinatives', '限定符と CLOSE', 'Determinatives'), ('stacked', '重なる限定符', 'Stacked determinatives'), ('y1-variant', 'Y1 の異体', 'Y1 variant'), ('variation', '配置の揺れ', 'Variation'), ('running-text', '走る本文の層 B', 'Running text'), ('rosetta', 'ロゼッタ', 'Rosetta'), ('sources', '出典', 'Sources')]
+       ('pilot', 'パイロット調査', 'Pilot'), ('rahman', 'ラフマン再読', 'Rahman'), ('ptolemy', 'd20 石で読む', 'd20 on the stone'), ('folding', '折りたたみと読み順', 'Folding'), ('depth', '深さの在りか', 'Depth'), ('boundaries', '方形と語', 'Boundaries'), ('second-text', '二つ目のテキスト', 'Second texts'), ('crossing', 'またぐ割合', 'Crossing'), ('crossing-rate', 'またぐ割合の開き', 'Crossing spread'), ('same-phrase', '同じ語を行と列で', 'Same words'), ('resolutions', '未決の解決', 'Resolutions'), ('hieratic', 'ヒエラティックの筆', 'Hieratic'), ('determinatives', '限定符と CLOSE', 'Determinatives'), ('stacked', '重なる限定符', 'Stacked determinatives'), ('y1-variant', 'Y1 の異体', 'Y1 variant'), ('variation', '配置の揺れ', 'Variation'), ('running-text', '走る本文の層 B', 'Running text'), ('rosetta', 'ロゼッタ', 'Rosetta'), ('sources', '出典', 'Sources')]
 
 def bi(ja, en, tag='span', cls=''):
     c = f' {cls}' if cls else ''
     return f'<{tag} class="ja{c}" lang="ja">{ja}</{tag}><{tag} class="en{c}" lang="en">{en}</{tag}>'
 
+TOPNAV = [('/#atlas', '地図', 'Atlas', ('atlas', 'quadrat')), ('/read/', 'ロゼッタ', 'Rosetta', ('home', 'read', 'guide', 'findings', 'order', 'calque', 'tense', 'layers', 'morph', 'lex', 'frames', 'caus', 'voice', 'lic')),
+          ('/shell-maps', '殻の地図', 'Shell maps', ('shell-maps', 'shells')), ('/method', '方法', 'Method', ('method',)), ('/contents', '記事一覧', 'All articles', ('contents',))]
+
 def page(slug, title_ja, title_en, body, nav_items):
+    if nav_items is not None:
+        nav_items = [(h, j, e, slug if slug in keys else h) for h, j, e, keys in TOPNAV]
     nav = ''.join(
         f'<li><a href="{href}"{" aria-current=\"page\"" if key == slug else ""}>{bi(j, e)}</a></li>'
         for href, j, e, key in nav_items)
@@ -61,6 +68,7 @@ def page(slug, title_ja, title_en, body, nav_items):
 <link rel="preload" href="/fonts/NotoSansEgyptianHieroglyphs-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/trees.css">
 <link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/ls.css">
 <script>
 (function () {{
   try {{
@@ -80,6 +88,7 @@ def page(slug, title_ja, title_en, body, nav_items):
   <div class="wrap">
     <a class="brand" href="/"><span class="brand-glyph" aria-hidden="true" data-q="𓊪𓐰𓏏" data-size="1.7em"></span>{bi("ヒエログリフの演算子", "Hieroglyph Operators")}<small>{bi("ロゼッタ・ストーンを読む", "reading the Rosetta Stone")}</small></a>
     <div class="controls">
+      <form class="qj" role="search" action="/" autocomplete="off"><input type="search" placeholder="/ 跳ぶ" aria-label="Quick jump (press /)"><ul role="listbox"></ul></form>
       <form class="seg lang-toggle" aria-label="Language"><label><input type="radio" name="lang" value="ja"><span>JA</span></label><label><input type="radio" name="lang" value="en"><span>EN</span></label></form>
       <form class="seg theme-toggle" aria-label="Theme"><label><input type="radio" name="theme" value="light"><span>{bi("明", "Light")}</span></label><label><input type="radio" name="theme" value="auto"><span>{bi("自動", "Auto")}</span></label><label><input type="radio" name="theme" value="dark"><span>{bi("暗", "Dark")}</span></label></form>
     </div>
@@ -87,7 +96,7 @@ def page(slug, title_ja, title_en, body, nav_items):
   </div>
 </header>
 <main id="main"><div class="wrap">
-{body}
+{HS.sprite_for(body)}{body}
 </div></main>
 <footer class="site-footer"><div class="wrap">
 <p>{bi("研究ノートのサイトであり、随時改訂する。", "A research-notes site, revised as the work goes on.")} <a href="{REPO}">Hieroglyph-Operators</a> · {bi("姉妹サイト", "Sister site")}: <a href="{KANJI}">{bi("順序の漢字", "Kanji in Order")}</a></p>
@@ -96,6 +105,7 @@ def page(slug, title_ja, title_en, body, nav_items):
 </div></footer>
 <script src="/js/site.js" defer></script>
 <script src="/js/quadrat.js" defer></script>
+<script src="/js/ls.js" defer></script>
 </body>
 </html>
 '''
@@ -532,7 +542,7 @@ PAGES += [('derivations', '二層の導出', 'Two-layer derivations', _der), ('n
           ('rosetta', 'ロゼッタ・ストーンのヒエログリフ', 'The Rosetta Stone hieroglyphs', PRO.pages(bi)),
           ('ptolemy', 'd20 プトレマイオスの称号を石で読む', "d20 Ptolemy's epithet on the stone", PT.pages(bi)),
           ('folding', '折りたたみと読み順：ロゼッタのヒエログリフ', 'Folding and reading order on the Rosetta hieroglyphs', PFOLD.pages(bi)),
-          ('shells', '演算子の殻：ロゼッタの方形すべて', 'Operator shells: every Rosetta quadrat', PSHELL.pages(bi))]
+          ]
 PAGES += PT.figure_pages(bi)
 HIERO = [('/hieroglyphs/' if s == 'index' else f'/hieroglyphs/{s}', j, e, s) for s, j, e in NAV]
 HIERO = [('/', 'ロゼッタ', 'Rosetta', 'home')] + HIERO
@@ -569,11 +579,23 @@ for slug, tj, te, body in PAGES:
                 + '</p>' + body)
     (hiero / f'{slug}.html').write_text(page(slug, tj, te, body, HIERO), encoding='utf8')
     placed.append(slug)
-(site / 'index.html').write_text(
-    page('home', 'ロゼッタ・ストーンを読む', 'Reading the Rosetta Stone', PHOME.pages(bi), ROSETTA),
-    encoding='utf8')
 read = site / 'read'
 read.mkdir(exist_ok=True)
+(read / 'index.html').write_text(
+    page('home', 'ロゼッタ・ストーンを読む', 'Reading the Rosetta Stone', PHOME.pages(bi), ROSETTA),
+    encoding='utf8')
+(site / 'index.html').write_text(
+    page('atlas', 'ヒエログリフの演算子の殻', 'Hieroglyph operator shells', PATLAS.front(bi), ROSETTA),
+    encoding='utf8')
+qd = site / 'quadrat'
+qd.mkdir(exist_ok=True)
+for r in PATLAS.ROWS:
+    (qd / f"{r['quad']}.html").write_text(
+        page('quadrat', f"方形 {r['quad']}", f"Quadrat {r['quad']}", PATLAS.quadrat_page(bi, r), ROSETTA), encoding='utf8')
+(site / 'shell-maps.html').write_text(
+    page('shell-maps', '殻の地図', 'Shell maps', PATLAS.edge_section(bi) + PSHELL.pages(bi), ROSETTA), encoding='utf8')
+(site / 'method.html').write_text(page('method', '方法', 'Method', PATLAS.method(bi), ROSETTA), encoding='utf8')
+(site / 'jump.json').write_text(PATLAS.jump(), encoding='utf8')
 for slug, tj, te, body in PREAD.section_pages(bi):
     (read / f'{slug}.html').write_text(
         page('read', tj, te, PG.link_terms(body), ROSETTA), encoding='utf8')
@@ -651,5 +673,16 @@ for slug in placed:
         continue
     lines.append(f'/{slug} /hieroglyphs/{slug} 301')
     lines.append(f'/{slug}.html /hieroglyphs/{slug} 301')
+def stub(path, to):
+    path.write_text(f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{to}"><meta http-equiv="refresh" content="0; url={to}"><meta name="robots" content="noindex"></head><body><p><a href="{to}">{to}</a></p></body></html>\n''', encoding='utf8')
+moved = {'shells': '/shell-maps'}
+for slug, *_ in PT.figure_pages(bi):
+    moved[slug] = '/hieroglyphs/ptolemy#' + ('walks' if slug == 'fig-d20-walks' else slug)
+for slug, to in moved.items():
+    stub(hiero / f'{slug}.html', to)
+lines = [f'/hieroglyphs/{k} {v} 301' for k, v in moved.items()] + [f'/{k} {v} 301' for k, v in moved.items()] + [l for l in lines if l.split()[0].strip('/').removesuffix('.html') not in moved]
+arts = ''.join(f'<li><a href="/hieroglyphs/{s_}">{bi(j, e)}</a></li>' for s_, j, e in NAV if s_ not in moved and s_ != 'index')
+arts += ''.join(f'<li><a href="{h}">{bi(j, e)}</a></li>' for h, j, e, k in ROSETTA[1:] if h.startswith('/') and '#' not in h)
+(site / 'contents.html').write_text(page('contents', '記事一覧', 'All articles', f'<h1>{bi("記事一覧", "All articles")}</h1><ul>{arts}<li><a href="/shell-maps">{bi("殻の地図", "Shell maps")}</a></li><li><a href="/method">{bi("方法", "Method")}</a></li></ul>', ROSETTA), encoding='utf8')
 (site / '_redirects').write_text('\n'.join(lines) + '\n', encoding='utf8')
 print('built home +', placed)

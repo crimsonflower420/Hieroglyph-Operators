@@ -15,7 +15,7 @@ Operators: ⿱ spec wholly above comp; ⿰ spec wholly before comp in reading di
 import itertools, json, random, re, sys, unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
-REPO = Path('/workspace/glyphs/hieroglyphs/repo')
+REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / 'tools'))
 import rosetta_layers as LY
 

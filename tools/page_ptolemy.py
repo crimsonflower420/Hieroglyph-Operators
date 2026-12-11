@@ -43,18 +43,65 @@ REFS = [
 ]
 SOURCES = [(t, u) for _, t, u in REFS]
 
-def svgfile(name): return (ROOT / f'data/trees/{name}.svg').read_text(encoding='utf8').strip()
+def _parse_br(s):
+    """'[OP (q8–q12) ⿱ [Q3 𓊪] ...]' from data/trees/d20-brackets.json -> {'op','kids'} / {'id','code','role'}."""
+    import re as _re
+    toks = _re.findall(r'\[|\]|\([^)]*\)|[^\s\[\]]+', s); i = 0
+    def node():
+        nonlocal i
+        assert toks[i] == '['; i += 1
+        head = toks[i]; i += 1; kids = []; rest = []
+        while toks[i] != ']':
+            if toks[i] == '[': kids.append(node())
+            else: rest.append(toks[i]); i += 1
+        i += 1
+        if not kids:
+            return {'leaf': True, 'head': head, 'rest': rest}
+        return {'op': head, 'kids': kids}
+    return node()
+
+def shellfig(name):
+    """Layer A (d20-a*) as strict operator shells, layer B (d20-b*) as the themed role tree. Analysis is the bracket in d20-brackets.json."""
+    import hiero_shell_svg as HS, derivations as DV
+    rev = {v: k for k, v in DV.GARD.items()}
+    t = _parse_br(BR[name]); n = [0]
+    def fix(x, layer):
+        if x.get('leaf'):
+            n[0] += 1; g = x['rest'][0] if x['rest'] else ''
+            if layer == 'A': return {'id': f's{n[0]}', 'code': x['head']}
+            role = x['head']; h = role.endswith('_H'); role = role[:-2] if h else role
+            return {'id': f's{n[0]}', 'code': rev.get(g, g), 'role': role, 'head': h}
+        return {'op': x['op'], 'kids': [fix(k, layer) for k in x['kids']]}
+    layer = 'A' if name.startswith('d20-a') else 'B'
+    t = fix(t, layer)
+    codes = {}
+    def walk(x):
+        if 'id' in x: codes[x['id']] = x['code']
+        else: [walk(k) for k in x['kids']]
+    walk(t)
+    if layer == 'A':
+        order = list(codes)
+        svg, W, H = HS.render(HS.from_layout(t, codes.get, lambda i: order.index(i) + 1), title=BR[name], n_signs=len(codes))
+    else:
+        svg, W, H = HS.render_b(t, codes.get, title=BR[name])
+    return svg
+
+def svgfile(name):
+    if name.startswith(('d20-a', 'd20-b')):
+        return shellfig(name)
+    return (ROOT / f'data/trees/{name}.svg').read_text(encoding='utf8').strip()
 
 FULL = {'d20-a', 'd20-a-book', 'd20-b-name', 'd20-b-mry-ptah', 'd20-shell', 'd20-a-mry-ptah'}   # trees wider than a phone
 
 def enlarge(bi, slug):
-    return f'<a class="enlarge" href="fig-{slug}">{bi("⤢ 原寸で見る", "⤢ View full size")}</a>'
+    """The fig-* pages now redirect to anchors on this page; every tree sits in a scroll box, so no enlarge link."""
+    return ''
 
 def tree_fig(bi, name, cap_ja, cap_en, extra_cls='', uid=None):
     svg = svgfile(name); fid = uid or name
     if uid: svg = svg.replace(f'"{name}-', f'"{uid}-').replace(f' {name}-desc', f' {uid}-desc').replace(f'#{name}-', f'#{uid}-')
     return (f'<figure class="tree-figure{extra_cls}" id="fig-{fid}"><div class="tree-scroll" role="region" tabindex="0" aria-labelledby="cap-{fid}">{svg}</div>'
-            f'<figcaption id="cap-{fid}">{bi(cap_ja, cap_en)}{(" " + enlarge(bi, name)) if name in FULL else ""}</figcaption>'
+            f'<figcaption id="cap-{fid}">{bi(cap_ja, cap_en)}</figcaption>'
             f'<details class="tree-alt"><summary>{bi("括弧表記", "Bracket notation")}</summary><p class="tree-bracket" translate="no">{html.escape(BR[name])}</p></details></figure>')
 
 def qrow(qs, cart=True):
